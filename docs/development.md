@@ -50,7 +50,7 @@ bun run check     # everything CI runs
 `bun run dev` starts the host and vite together:
 
 - Web: http://127.0.0.1:3000 (`ETA_WEB_PORT` changes the port)
-- host: http://127.0.0.1:8787 (`ETA_PORT` changes the port), data in `~/.eta/` — the same directory an
+- host: http://127.0.0.1:8787 (`ETA_PORT` changes the port), data in `~/.touko/` — the same directory an
   installed instance uses; vite proxies `/ws` to it and the host allow-lists vite's origin
 
 In the web UI, add a model service under Settings → Model services first (an API key, or a device-code
@@ -74,7 +74,7 @@ CLIProxyAPI and the daemon for every platform), puts it in `~/.local/share/eta/h
 login and restarts on failure, with the PATH you installed from (so agents find git, gh, Claude Code,
 Codex). Running it again after `git pull` is one way to upgrade; the daemons follow on their next connect.
 On a headless Linux box, `loginctl enable-linger` keeps user services up without a login.
-`~/.local/share/eta/host/eta-host uninstall-service` removes the service; the data stays in `~/.eta`.
+`~/.local/share/eta/host/eta-host uninstall-service` removes the service; the data stays in `~/.touko`.
 
 Or run the host by hand:
 

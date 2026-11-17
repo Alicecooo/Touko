@@ -10,7 +10,7 @@
  * fsync'd appends are readable by a fresh handle, and the transcript a restart
  * rebuilds is the one the model answered from.
  *
- *   ETA_SMOKE_CONFIG=~/.eta/config.json bun run test test/smoke.e2e.test.ts
+ *   ETA_SMOKE_CONFIG=~/.touko/config.json bun run test test/smoke.e2e.test.ts
  */
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";

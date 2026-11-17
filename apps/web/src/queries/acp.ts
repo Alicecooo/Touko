@@ -9,7 +9,7 @@ import { getWire } from "@/lib/wire";
 import { usePluginError, useTarget, useWireMutation } from "@/queries/wire";
 
 // External agents on the wire: the `acp` target and its calls. Every machine keeps its own
-// ~/.eta/acp.json; the target's one section, `machines`, is each known machine's list by machine
+// ~/.touko/acp.json; the target's one section, `machines`, is each known machine's list by machine
 // id, and every call names the machine it is for. The host keeps the files; the page only asks.
 // The shapes are the contract's (`packages/client-contracts/src/acp.ts`); the call arguments and
 // results below are how this page names them.

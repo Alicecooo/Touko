@@ -6,7 +6,7 @@
  * Not the model: a session runs on the one its agent names, and a default model here would be one
  * the user never sees being used (a `model` key in an older file is ignored). Everything else about a session is decided at the
  * moment it matters (which tools are installed, which prompt is composed) or lives in its own
- * file (`~/.eta/config.json` owns providers).
+ * file (`~/.touko/config.json` owns providers).
  *
  * The one rule that shapes the whole file: **settings are a starting point, not a live control.**
  * A session applies them when it is created; changing them afterwards does not reach back into

@@ -30,7 +30,7 @@ const agent = (
   machineId: null,
   plugins: [],
   skippedPlugins: [],
-  home: `/Users/eric/.eta/agents/${id}`,
+  home: `/Users/eric/.touko/agents/${id}`,
   homeProjectId: `home-${id}`,
   status,
   createdAt: minutesAgo(90_000),

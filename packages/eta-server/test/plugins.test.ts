@@ -22,7 +22,7 @@ afterEach(async () => {
     await rm(root, { recursive: true, force: true });
 });
 
-/** A scratch `~/.eta` with a plugin directory, so a test writes real files. */
+/** A scratch `~/.touko` with a plugin directory, so a test writes real files. */
 async function scratch(): Promise<{ modules: string; plugins: string }> {
   const root = await mkdtemp(join(tmpdir(), "eta-plugins-"));
   roots.push(root);

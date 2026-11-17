@@ -383,9 +383,9 @@ describe("an ACP agent on a daemon", () => {
   it("runs what that machine's own acp.json lists, and says so when it lists none", async () => {
     const fake = fakeAgent("fake");
     const dataDir = await mkdtemp(join(tmpdir(), "eta-daemon-acp-"));
-    mkdirSync(join(dataDir, ".eta"), { recursive: true });
+    mkdirSync(join(dataDir, ".touko"), { recursive: true });
     writeFileSync(
-      join(dataDir, ".eta", "acp.json"),
+      join(dataDir, ".touko", "acp.json"),
       JSON.stringify({ agents: [fake.config] }),
     );
     const r = await remoteWorld({}, { dataDir });
@@ -422,7 +422,7 @@ describe("an ACP agent on a daemon", () => {
 
 describe("one machine at a time: the settings page on a daemon", () => {
   const daemonFile = (r: RemoteWorld) =>
-    join(r.daemon.dataDir, ".eta", "acp.json");
+    join(r.daemon.dataDir, ".touko", "acp.json");
   const primaryFile = (w: World) => join(w.host.dataDir, "acp.json");
   const readAgents = (path: string) =>
     existsSync(path)
@@ -514,7 +514,7 @@ describe("one machine at a time: the settings page on a daemon", () => {
     const r = await remoteWorld();
     const machineId = r.daemon.machineId;
     const one = fakeAgent("one").config;
-    mkdirSync(join(r.daemon.dataDir, ".eta"), { recursive: true });
+    mkdirSync(join(r.daemon.dataDir, ".touko"), { recursive: true });
     const text = `{ "agents": [${JSON.stringify(one)},] }`;
     writeFileSync(daemonFile(r), text);
     r.client.subscribe("acp");

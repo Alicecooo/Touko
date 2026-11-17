@@ -54,7 +54,7 @@ const server = (
 ): McpServerView => ({
   agentId: "a1",
   agentName: "Ada",
-  source: "~/.eta/mcp.json",
+  source: "~/.touko/mcp.json",
   transport: "stdio",
   lifecycle: "lazy",
   state: "not-connected",
@@ -98,7 +98,7 @@ describe("MCP 服务器设置", () => {
       }),
       server({
         server: "files",
-        source: "~/.eta/mcp.json",
+        source: "~/.touko/mcp.json",
         state: "failed",
         error: "spawn ENOENT",
       }),
@@ -119,7 +119,7 @@ describe("MCP 服务器设置", () => {
         section.getAttribute("aria-label"),
       ),
     ).toEqual(["Ada", "Bob"]);
-    expect(text()).toContain("~/.eta/mcp.json");
+    expect(text()).toContain("~/.touko/mcp.json");
     expect(text()).toContain(".mcp.json");
     expect(text()).toContain("已连接");
     expect(text()).toContain("12 个工具");
@@ -139,11 +139,11 @@ describe("MCP 服务器设置", () => {
         server: "notion-mcp",
         source: "plugin:notion",
         transport: "http",
-        overriddenBy: { source: "~/.eta/mcp.json", name: "notion-mcp" },
+        overriddenBy: { source: "~/.touko/mcp.json", name: "notion-mcp" },
       }),
       server({
         server: "notion-mcp",
-        source: "~/.eta/mcp.json",
+        source: "~/.touko/mcp.json",
         state: "connected",
         toolCount: 12,
         overrides: "plugin:notion",
@@ -154,13 +154,13 @@ describe("MCP 服务器设置", () => {
     const plugin = document.querySelector(
       'ul[aria-label="Ada plugin:notion"]',
     )!;
-    expect(plugin.textContent).toContain("被 ~/.eta/mcp.json 覆盖");
+    expect(plugin.textContent).toContain("被 ~/.touko/mcp.json 覆盖");
     expect(plugin.textContent).toContain(
-      "这个插件服务器不会启动，用的是 ~/.eta/mcp.json 里的同名服务器。",
+      "这个插件服务器不会启动，用的是 ~/.touko/mcp.json 里的同名服务器。",
     );
     expect(plugin.querySelectorAll("button")).toHaveLength(0);
     const user = document.querySelector(
-      'ul[aria-label="Ada ~/.eta/mcp.json"]',
+      'ul[aria-label="Ada ~/.touko/mcp.json"]',
     )!;
     expect(user.textContent).toContain("12 个工具 · 覆盖了 plugin:notion");
     // Only the server that is used can be connected.

@@ -78,7 +78,7 @@ export interface HostOptions {
   /** Where the agent's home is, for personas. Defaults to the real one. */
   home?: string;
   /**
-   * MCP for the sessions this host runs (`~/.eta/mcp.json`, the project's `.mcp.json`) is always
+   * MCP for the sessions this host runs (`~/.touko/mcp.json`, the project's `.mcp.json`) is always
    * on; this is a test's tuning (the library's fetch pointed at a fake, and its manager without
    * timers).
    */
@@ -112,7 +112,7 @@ export interface HostOptions {
   runtimes?: ListedRuntimes | false;
   /**
    * The ACP agents agents may run on, each a runtime `acp.<id>`: the ones `acp.json` in the data
-   * directory lists, by default (`~/.eta/acp.json` on an installed host). They are offered
+   * directory lists, by default (`~/.touko/acp.json` on an installed host). They are offered
    * beside `runtimes`; `false` offers none.
    */
   acp?: AcpRuntimes | false;

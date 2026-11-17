@@ -38,7 +38,7 @@ Checked at proposal time: requesting `worktree` for a project that is not a repo
 **The worktree location** is a stable path under that machine's own eta data directory, not inside the project directory:
 
 - primary: `<data directory>/worktrees/<project id>/task-<number>`
-- daemon machine: `~/.eta/worktrees/<project id>/task-<number>` (the daemon runs as the same user that reads and writes files for sessions)
+- daemon machine: `~/.touko/worktrees/<project id>/task-<number>` (the daemon runs as the same user that reads and writes files for sessions)
 
 It is placed outside the project directory to keep the project's `git status` clean; the path is determined only by the task, so a rerun returns to the same files; nothing deletes it, because it holds work that is being accepted. If the branch already exists (created by a previous run), it is reused directly. Creating a worktree is a shell snippet executed through the machine's transport: primary in its own shell, daemon over the link, with identical text (`workspace.ts`). The worktree path and branch are written back to the task after the first run creates them, and are shown on the task page.
 

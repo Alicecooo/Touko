@@ -120,7 +120,7 @@ Install a resident host and move to it from the temporary host
 
 ### Examples
 
-- `/install-service`: Keep agents running after eta quits
+- `/install-service`: Keep agents running after Touko quits
 
 ## /invite
 

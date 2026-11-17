@@ -78,9 +78,9 @@ function withMcpEndpoint(
 
 async function setUp(options: { publicUrl?: string } = {}) {
   const dataDir = await tempDir();
-  await mkdir(join(dataDir, ".eta"), { recursive: true });
+  await mkdir(join(dataDir, ".touko"), { recursive: true });
   await writeFile(
-    join(dataDir, ".eta", "mcp.json"),
+    join(dataDir, ".touko", "mcp.json"),
     JSON.stringify({
       // `approveTools` is still read, and no longer asks anything.
       mcpServers: {
@@ -140,7 +140,7 @@ describe("signing in to an OAuth MCP server", () => {
     const s = await setUp();
     expect(s.remote()).toMatchObject({
       agentName: "Ada",
-      source: "~/.eta/mcp.json",
+      source: "~/.touko/mcp.json",
       transport: "http",
       lifecycle: "lazy",
       state: "not-connected",
@@ -270,7 +270,7 @@ describe("signing in to an OAuth MCP server", () => {
 describe("a plugin's remote server", () => {
   /**
    * A host with a plugin whose `mcp.json` names the fake's endpoint and nothing about auth; its
-   * extension and the user's `~/.eta/mcp.json` are what a test gives.
+   * extension and the user's `~/.touko/mcp.json` are what a test gives.
    */
   async function withPlugin(
     options: { extension?: unknown; userServers?: unknown } = {},
@@ -289,9 +289,9 @@ describe("a plugin's remote server", () => {
       }),
     );
     if (options.userServers !== undefined) {
-      await mkdir(join(dataDir, ".eta"), { recursive: true });
+      await mkdir(join(dataDir, ".touko"), { recursive: true });
       await writeFile(
-        join(dataDir, ".eta", "mcp.json"),
+        join(dataDir, ".touko", "mcp.json"),
         JSON.stringify({ mcpServers: options.userServers }),
       );
     }
@@ -435,11 +435,14 @@ describe("a plugin's remote server", () => {
       state: "not-connected",
       toolCount: 0,
       auth: "none",
-      overriddenBy: { source: "~/.eta/mcp.json", name: "remote-plugin-remote" },
+      overriddenBy: {
+        source: "~/.touko/mcp.json",
+        name: "remote-plugin-remote",
+      },
       overrides: null,
     });
     // Replaced whole: the plugin's implied OAuth is not the user's server's.
-    const used = bySource("~/.eta/mcp.json");
+    const used = bySource("~/.touko/mcp.json");
     expect(used).toMatchObject({
       overriddenBy: null,
       overrides: "plugin:remote-plugin",

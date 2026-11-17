@@ -217,7 +217,7 @@ export function createProduct(options: {
   web?: Omit<WebOptions, "warn"> | undefined;
   /** The external runtimes the primary machine has, with their models, for the agent editor. */
   runtimes?: ((fresh: boolean) => Promise<AgentRuntimeInfo[]>) | undefined;
-  /** The ACP agents this host runs (`~/.eta/acp.json`), for the `acp` target; absent has none. */
+  /** The ACP agents this host runs (`~/.touko/acp.json`), for the `acp` target; absent has none. */
   acp?: AcpRuntimes | undefined;
   /**
    * Tailscale on this host: discovery of the tailnet's nodes, the address new machines dial, and

@@ -2,7 +2,7 @@
 
 Agents use external tools via MCP. The library lives in `packages/eta-mcp` (`@eta/mcp`; its architecture comes from pi-mcp-adapter and it does not depend on any harness); the `McpHost` in `apps/daemon/src/mcp-host.ts` connects it to the sessions of a machine (the main node and every daemon make one each), and `McpService` (`apps/eta/src/mcp/service.ts`) adds the credentials, the logins and the settings page.
 
-Both the main node and the daemon have MCP for eta's own loop. On a daemon (`apps/daemon/src/node.ts`), `McpHost` is the session manager's `mcpFor`; the daemon also gives its sessions on eta's own loop an ESM realm and the platform briefing (`platformFor`, without the config line: the providers are the primary's), which they had lacked, so `import "mcp:<server>"` has somewhere to run. Its sources are the same as the main node's, read on the daemon's machine: the agent's plugins (from the copies the daemon keeps, with the values `machine.open` sent), `~/.eta/mcp.json` in the daemon user's home, and the project's `.mcp.json`. Servers start on the daemon's machine. Its OAuth credentials are the main node's (see OAuth below). A session on an external runtime is given its plugins' servers by that runtime, on whichever machine it runs.
+Both the main node and the daemon have MCP for eta's own loop. On a daemon (`apps/daemon/src/node.ts`), `McpHost` is the session manager's `mcpFor`; the daemon also gives its sessions on eta's own loop an ESM realm and the platform briefing (`platformFor`, without the config line: the providers are the primary's), which they had lacked, so `import "mcp:<server>"` has somewhere to run. Its sources are the same as the main node's, read on the daemon's machine: the agent's plugins (from the copies the daemon keeps, with the values `machine.open` sent), `~/.touko/mcp.json` in the daemon user's home, and the project's `.mcp.json`. Servers start on the daemon's machine. Its OAuth credentials are the main node's (see OAuth below). A session on an external runtime is given its plugins' servers by that runtime, on whichever machine it runs.
 
 ## What a session gets
 
@@ -14,11 +14,11 @@ Both the main node and the daemon have MCP for eta's own loop. On a daemon (`app
 
 Later sources override earlier ones for servers with the same name. The override is whole, not a merge of fields: the earlier server's `url`, `headers`, `env`, `auth` and everything else are dropped, and nothing connects to it (`resolveServers`, which lists what it replaced in `overridden`).
 
-| Source            | Location                      | Description                                                                                 |
-| ----------------- | ----------------------------- | ------------------------------------------------------------------------------------------- |
-| `plugin:<plugin>` | The agent's enabled plugins   | Only for agents on eta's own loop; one source per plugin, servers named `<plugin>-<server>` |
-| `~/.eta/mcp.json` | This machine's user directory | For all agents on this machine                                                              |
-| `.mcp.json`       | Session working directory     | Loaded directly, no approval needed (it is in the user's own project)                       |
+| Source              | Location                      | Description                                                                                 |
+| ------------------- | ----------------------------- | ------------------------------------------------------------------------------------------- |
+| `plugin:<plugin>`   | The agent's enabled plugins   | Only for agents on eta's own loop; one source per plugin, servers named `<plugin>-<server>` |
+| `~/.touko/mcp.json` | This machine's user directory | For all agents on this machine                                                              |
+| `.mcp.json`         | Session working directory     | Loaded directly, no approval needed (it is in the user's own project)                       |
 
 Plugin sources come from `pluginMcpSources` (`apps/daemon/src/plugin-launch.ts`) through `McpHostOptions.pluginSources`: on the main node `Plugins.mcpSourcesFor(agentId)`, on a daemon the plugins of the agent's opening in that conversation. `McpHost` does not read plugin directories. They are resolved the same way as for an external runtime (see [plugins](plugins.md#what-a-session-gets)) and then take `@eta/mcp`'s shape: a stdio server keeps its own `cwd` (no `sh` wrapper), sse is taken, and a remote server's `auth` is what the extension declares (`mcp.<server>.auth`: `false` or `"oauth"`, see [plugins](plugins.md#configuration)), else `"oauth"` unless the extension already sends an `Authorization` header (`authOf` in `plugin-launch.ts`, the one place this is decided). The plugin's `mcp.json` itself is still read as the spec says, with no `auth` field.
 
@@ -40,7 +40,7 @@ Connections are keyed by (agent, server name): all sessions of the same agent on
 
 Remote HTTP servers set `"auth": "oauth"`; a plugin's remote server has it unless its extension declares `auth: false` or, declaring nothing, sends `Authorization`.
 
-`auth: false` means no sign-in will help: a 401 from such a server is a failure (`failed`, with an error that says it is a 401 and that the server is declared `auth: false`), held in the usual failure backoff, and never `needs-auth`, so no sign-in is offered and none can be started. This holds for `auth: false` in `~/.eta/mcp.json` and `.mcp.json` too; before, such a server showed as needing a sign-in.
+`auth: false` means no sign-in will help: a 401 from such a server is a failure (`failed`, with an error that says it is a 401 and that the server is declared `auth: false`), held in the usual failure backoff, and never `needs-auth`, so no sign-in is offered and none can be started. This holds for `auth: false` in `~/.touko/mcp.json` and `.mcp.json` too; before, such a server showed as needing a sign-in.
 
 - **Credentials** live in the main node's `credential` table (migration 0033, `integration = 'mcp'`). Each value is JSON, encrypted with AES-256-GCM using `secret.key` in the data directory, with a random 12-byte IV, stored as `iv | tag | ciphertext`; if tampered with or the key is changed, it cannot be read and is treated as not signed in. It stores `tokens`, `clientInformation`, `discoveryState`, and the `codeVerifier` for an in-progress login.
 - **Server key** is the SHA-256 of the server URL (with the fragment removed): independent of agent and configuration source, so one login is valid for all agents and all machines.

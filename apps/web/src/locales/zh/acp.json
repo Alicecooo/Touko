@@ -1,6 +1,6 @@
 {
   "title": "外部 Agent",
-  "description": "智能体在哪台机器上运行，就能选那台机器上的外部 Agent（ACP agent）。每一个都作为运行方式 acp.<id> 提供，记在那台机器的 ~/.eta/acp.json 里。",
+  "description": "智能体在哪台机器上运行，就能选那台机器上的外部 Agent（ACP agent）。每一个都作为运行方式 acp.<id> 提供，记在那台机器的 ~/.touko/acp.json 里。",
   "machine": {
     "label": "机器",
     "primarySuffix": "（主机器）",

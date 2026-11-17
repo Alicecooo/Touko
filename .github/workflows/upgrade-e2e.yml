@@ -133,8 +133,8 @@ jobs:
           mkdir -p e2e-logs
           cp upgrade-e2e-results.json e2e-logs/ || true
           cp -r e2e-shots e2e-logs/ || true
-          cp ~/.eta/upgrade-status.json e2e-logs/ || true
-          cp ~/.eta/service/*.log e2e-logs/ || true
+          cp ~/.touko/upgrade-status.json e2e-logs/ || true
+          cp ~/.touko/service/*.log e2e-logs/ || true
           cp ~/Library/Logs/eta/*.log e2e-logs/ || true
 
       - name: What Windows said

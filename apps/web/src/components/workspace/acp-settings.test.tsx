@@ -263,14 +263,14 @@ describe("Settings → External agents", () => {
       lists: {
         [PRIMARY.id]: {
           error:
-            "/home/me/.eta/acp.json is not valid JSON: Unexpected comma. Fix the file by hand; nothing is changed until it reads.",
+            "/home/me/.touko/acp.json is not valid JSON: Unexpected comma. Fix the file by hand; nothing is changed until it reads.",
         },
       },
     });
     await mount(<AcpSettings />);
     await flush();
     expect(document.querySelector("[role=alert]")?.textContent).toContain(
-      "/home/me/.eta/acp.json is not valid JSON",
+      "/home/me/.touko/acp.json is not valid JSON",
     );
     expect(text()).not.toContain("还没有外部 Agent");
     // Nowhere to add to.

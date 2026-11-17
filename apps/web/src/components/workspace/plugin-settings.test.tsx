@@ -66,7 +66,7 @@ const plugin = (fields: Partial<PluginView> = {}): PluginView => ({
   name: "hello",
   version: "1.0.0",
   description: "Says hello.",
-  source: { kind: "local", path: "/h/.eta/plugins/hello" },
+  source: { kind: "local", path: "/h/.touko/plugins/hello" },
   state: "needs_config",
   problem: null,
   reports: [],
@@ -197,7 +197,7 @@ describe("the plugin list", () => {
     host([]);
     await mount(<PluginSettings />);
     await flush();
-    expect(text()).toContain("~/.eta/plugins/");
+    expect(text()).toContain("~/.touko/plugins/");
   });
 });
 

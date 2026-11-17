@@ -17,7 +17,7 @@
  */
 
 import { mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
-import { dirname } from "node:path";
+import { dirname, posix, win32 } from "node:path";
 import {
   MEMORY_EXTRACT_PROMPT,
   MEMORY_EXTRACT_SYSTEM_PROMPT,
@@ -69,16 +69,24 @@ function shortHash(value: string): string {
   return (h >>> 0).toString(16).padStart(8, "0").slice(0, 4);
 }
 
+function pathsFor(path: string): typeof posix {
+  return (win32.isAbsolute(path) && !posix.isAbsolute(path)) ||
+    path.startsWith("//")
+    ? win32
+    : posix;
+}
+
 /**
  * Short, path-derived label. `eta-agent~9f3c` for a project file; `user` is kept for a file
- * that sits at `~/.eta` — which is what a session opened in $HOME now is, not a global tier.
- * The directory owning `.eta/MEMORY.md` names it; the hash keeps two same-named directories apart.
+ * that sits at `~/.touko` — which is what a session opened in $HOME now is, not a global tier.
+ * The directory owning `.touko/MEMORY.md` names it; the hash keeps two same-named directories apart.
  */
 export function memoryFileLabel(path: string, home: string): string {
-  if (path === `${home}/.eta/${MEMORY_FILE}`) return "user";
-  const owner = path.replace(new RegExp(`/.eta/${MEMORY_FILE}$`), "");
-  const name =
-    (owner.split("/").pop() ?? "").replace(/[^\w.-]/g, "_") || "root";
+  const paths = pathsFor(path);
+  const dir = paths.dirname(path);
+  const owner = paths.basename(dir) === ".touko" ? paths.dirname(dir) : dir;
+  if (owner === paths.normalize(home)) return "user";
+  const name = paths.basename(owner).replace(/[^\w.-]/g, "_") || "root";
   return `${name}~${shortHash(owner)}`;
 }
 
@@ -152,25 +160,27 @@ export async function scanMemory(
   home: string,
 ): Promise<MemoryScan> {
   const paths: string[] = [];
-  let dir = cwd;
+  const path = pathsFor(cwd);
+  const opened = path.normalize(cwd);
+  let dir = opened;
   let projectRoot: string | undefined;
   for (;;) {
-    const candidate = `${dir}/.eta/${MEMORY_FILE}`;
+    const candidate = path.join(dir, ".touko", MEMORY_FILE);
     if ((await fs.mtime(candidate)) !== undefined) paths.unshift(candidate);
-    if ((await fs.mtime(`${dir}/.git`)) !== undefined) {
+    if ((await fs.mtime(path.join(dir, ".git"))) !== undefined) {
       projectRoot = dir;
       break;
     }
-    if (dir === "/") break;
-    const parent = dir.replace(/\/[^/]*$/, "") || "/";
+    const parent = path.dirname(dir);
     if (parent === dir) break;
     dir = parent;
   }
   // Outside any checkout the folder you opened *is* the project: notes stay with the work
   // rather than leaking to the filesystem root, which is not writable by a person anyway.
-  projectRoot ??= cwd;
+  projectRoot ??= opened;
   // Scan order is outermost first, so the last project entry is the nearest one.
-  const targetPath = paths.at(-1) ?? `${projectRoot}/.eta/${MEMORY_FILE}`;
+  const targetPath =
+    paths.at(-1) ?? path.join(projectRoot, ".touko", MEMORY_FILE);
   return {
     files: paths.map((path) => ({ path, label: memoryFileLabel(path, home) })),
     target: { path: targetPath, label: memoryFileLabel(targetPath, home) },

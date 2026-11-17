@@ -278,7 +278,7 @@ describe("launchd", () => {
 
   it("gives a detached run a plist of its own that does not stay", async () => {
     process.env.SERVICE_TEST_TOKEN = "s3cret";
-    const path = join(home, ".eta", "service", `${job.name}.plist`);
+    const path = join(home, ".touko", "service", `${job.name}.plist`);
     let plist = "";
     const { calls, run } = recorder({ "launchctl print": new Error("113") });
     await launchdRunner(home, async (file, args, options) => {
@@ -360,7 +360,7 @@ describe("windows", () => {
     api,
     password: () => Promise.resolve("hunter2"),
   });
-  const config = () => join(home, ".eta", "service", "io.eta.host.json");
+  const config = () => join(home, ".touko", "service", "io.eta.host.json");
 
   async function write(state: object): Promise<void> {
     await mkdir(dirname(config()), { recursive: true });
@@ -571,7 +571,7 @@ describe("windows", () => {
       ...job,
       argv: [file, "upgrade", "--target", file],
     });
-    const dir = join(home, ".eta", "service");
+    const dir = join(home, ".touko", "service");
     const copy = join(dir, `${job.name}.exe`);
     expect(await readFile(copy, "utf8")).toBe("program");
     expect(
@@ -601,7 +601,7 @@ describe("windows", () => {
         argv: [file],
       }),
     ).rejects.toThrow(/no/);
-    const dir = join(home, ".eta", "service");
+    const dir = join(home, ".touko", "service");
     expect(existsSync(join(dir, `${job.name}.exe`))).toBe(false);
     expect(existsSync(join(dir, `${job.name}.json`))).toBe(false);
   });

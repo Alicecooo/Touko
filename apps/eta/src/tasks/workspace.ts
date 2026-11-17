@@ -6,7 +6,7 @@
  * a git worktree of the project's repository, on the branch `eta/task-<number>`, which starts at
  * the commit the project's checkout is on. The worktree lives outside the project's directory, in
  * the machine's own eta data (`<data dir>/worktrees/<project id>/task-<number>` on the primary,
- * `~/.eta/worktrees/...` on a daemon's machine): the project's `git status` stays clean, the path
+ * `~/.touko/worktrees/...` on a daemon's machine): the project's `git status` stays clean, the path
  * is a function of the task (so a rerun finds its way back to the same files), and nothing
  * deletes it, since it holds the work that is being reviewed. A task in `local` mode works in the
  * project's directory itself.
@@ -49,7 +49,7 @@ export interface Worktree {
 
 /**
  * Make the worktree of a task, or find the one an earlier run made. `root` is a shell word for the
- * eta data directory of the machine: `"$HOME/.eta"`, since that is where it always is.
+ * eta data directory of the machine: `"$HOME/.touko"`, since that is where it always is.
  */
 export async function prepareWorktree(
   transport: SshTransport,

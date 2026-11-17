@@ -10,7 +10,7 @@ give it, and starts it: a systemd user unit (`io.eta.host`) on Linux, a launchd 
 started at login and restarted on failure. It records the `PATH` you ran it from, so agents find git,
 gh, Claude Code and Codex. Running it again changes the flags and restarts. On a headless Linux box,
 `loginctl enable-linger` keeps user services up without a login. `eta-host uninstall-service` removes the
-service; the data stays in `~/.eta`.
+service; the data stays in `~/.touko`.
 
 On Windows, `eta-host.exe install-service [flags]` in an Administrator terminal makes it a real Windows
 service, started at boot. It asks for your Windows password once, because the service runs as you (so
@@ -19,7 +19,7 @@ agents can read your Claude, Codex and gh logins), and hands it to Windows witho
 `--host tailscale` listens on the tailnet address only, which is what other machines join over. Without
 `--host` the host stays on `127.0.0.1`.
 
-The data directory is always `$HOME/.eta`; there is no switch. To move it, move `HOME` (in systemd,
+The data directory is always `$HOME/.touko`; there is no switch. To move it, move `HOME` (in systemd,
 `Environment=HOME=/var/lib/eta`).
 
 ## Upgrading
@@ -32,7 +32,7 @@ Settings → Update, or from a terminal:
 ```
 
 It checks the download, waits for working agents (`--force` does not), backs up the database to
-`~/.eta/backups`, restarts the service, and goes back on its own if the new build does not hold. A
+`~/.touko/backups`, restarts the service, and goes back on its own if the new build does not hold. A
 process of its own does this, so it outlives the terminal and the host.
 
 Releases come from the repository the build was released from, so a fork's builds follow the fork.
@@ -83,14 +83,14 @@ host carries the daemon for every platform, and Settings → Machines hands out 
    a launchd agent (macOS).
 
 The daemon only dials out to the main node, which therefore has to be reachable from it (a reverse
-proxy has to upgrade `/machines/connect`). Its data directory is `~/.eta/daemon`, the same root as the
+proxy has to upgrade `/machines/connect`). Its data directory is `~/.touko/daemon`, the same root as the
 host, decided by `$HOME` — no switch. How it works: [Machines and daemon](architecture/machines.md).
 
 ## Memory
 
 Memory is a SQLite file in the data directory, next to the sessions and the artifacts, and it is
 queried per conversation. There is no separate service to run and nothing to configure: it comes with
-the install, it travels with `$HOME/.eta`, and a row you delete stays deleted. See
+the install, it travels with `$HOME/.touko`, and a row you delete stays deleted. See
 [Memory](architecture/memory.md).
 
 ## Access

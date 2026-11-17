@@ -1,7 +1,7 @@
 /**
  * The data an upgrade has to keep: `test/upgrade-seed/<version>/`, one directory per release that
  * changed what a host stores. All of it is made up. The directory is what a host of that version
- * left in `~/.eta` after a person used it, through the same calls the page makes, and
+ * left in `~/.touko` after a person used it, through the same calls the page makes, and
  * `manifest.json` is what must still be true of it later.
  *
  *   bun scripts/upgrade-e2e/seed.ts <eta-host> <version>
@@ -218,7 +218,7 @@ export function problemsIn(
 
 async function generate(binary: string, version: string): Promise<void> {
   const home = SEED_HOME;
-  const data = join(home, ".eta");
+  const data = join(home, ".touko");
   rmSync(home, { recursive: true, force: true });
   mkdirSync(data, { recursive: true });
   writeFileSync(join(data, "config.json"), JSON.stringify(CONFIG));

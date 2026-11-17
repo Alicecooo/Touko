@@ -50,7 +50,7 @@ afterEach(() => {
 async function upgraded(version: string) {
   const seed = join(SEEDS, version);
   const home = await tempDir("eta-seed-home-");
-  const dataDir = join(home, ".eta");
+  const dataDir = join(home, ".touko");
   // `restoreSeed` empties a data directory a host already has; it does not make one.
   mkdirSync(dataDir, { recursive: true });
   restoreSeed(seed, dataDir, home);

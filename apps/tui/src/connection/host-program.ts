@@ -23,7 +23,7 @@ function pathVariable(
 }
 
 /**
- * Where `eta-host` is: `ETA_HOST_BIN`, else `eta-host` on `PATH`, else `~/.eta/bin/eta-host`
+ * Where `eta-host` is: `ETA_HOST_BIN`, else `eta-host` on `PATH`, else `~/.touko/bin/eta-host`
  * (`eta-host.exe` on Windows). A non-empty `ETA_HOST_BIN` is the only place looked at: when it
  * names no file the answer is undefined, not a program found elsewhere.
  */
@@ -41,7 +41,7 @@ export function findHostProgram(options: {
   const path = platform === "win32" ? win32 : posix;
   const installed = path.join(
     home,
-    ".eta",
+    ".touko",
     "bin",
     platform === "win32" ? `${PROGRAM}.exe` : PROGRAM,
   );

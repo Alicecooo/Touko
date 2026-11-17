@@ -1,6 +1,6 @@
 {
   "title": "External agents",
-  "description": "An agent can run on the external agents (ACP agents) of the machine it runs on. Each is offered as the runtime acp.<id> and kept in that machine's ~/.eta/acp.json.",
+  "description": "An agent can run on the external agents (ACP agents) of the machine it runs on. Each is offered as the runtime acp.<id> and kept in that machine's ~/.touko/acp.json.",
   "machine": {
     "label": "Machine",
     "primarySuffix": " (primary)",

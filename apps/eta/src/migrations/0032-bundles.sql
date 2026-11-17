@@ -1,5 +1,5 @@
 -- Environment bundles. The bundles themselves are directories (built in, in the user's
--- `~/.eta/bundles`, or fetched from a repository); this is what the host adds to them.
+-- `~/.touko/bundles`, or fetched from a repository); this is what the host adds to them.
 --
 -- The values a bundle is configured with, as one sealed blob per bundle: AES-256-GCM under the
 -- host's key (`secret.key` in the data directory), so a copy of the database alone reads nothing.

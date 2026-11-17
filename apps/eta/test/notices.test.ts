@@ -85,7 +85,7 @@ describe("thirdPartyNotices", () => {
   it("names what this repository's build carries", () => {
     const notices = thirdPartyNotices(REPOSITORY);
 
-    expect(notices).toContain("## Eta Sans (font)");
+    expect(notices).toContain("## Touko Sans (font)");
     expect(notices).toContain("## npm packages in this build");
     expect(notices).toContain("### @botiverse/oar ");
   });

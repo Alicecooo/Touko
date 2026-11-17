@@ -129,7 +129,10 @@ describe("resolveServers", () => {
           },
         },
       },
-      { name: "~/.eta/mcp.json", servers: { "p-a": { url: "https://user" } } },
+      {
+        name: "~/.touko/mcp.json",
+        servers: { "p-a": { url: "https://user" } },
+      },
       { name: ".mcp.json", servers: { "p-a": { command: "local" } } },
     ]);
     // Replaced whole: none of the plugin's url, headers or auth reach the winner.
@@ -144,7 +147,7 @@ describe("resolveServers", () => {
       overridden.map(({ definition, by }) => [definition.source, by]),
     ).toEqual([
       ["plugin:p", ".mcp.json"],
-      ["~/.eta/mcp.json", ".mcp.json"],
+      ["~/.touko/mcp.json", ".mcp.json"],
     ]);
     expect(overridden[0]?.definition.url).toBe("https://plugin");
   });

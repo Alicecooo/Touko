@@ -120,7 +120,7 @@ eta 终端界面的斜杠命令，在首页或对话的输入框里输入。命�
 
 ### 例子
 
-- `/install-service`: 退出 eta 后 agent 继续运行
+- `/install-service`: 退出 Touko 后 agent 继续运行
 
 ## /invite
 

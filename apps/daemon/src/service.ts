@@ -136,7 +136,7 @@ export interface ServiceUnit {
 
 /**
  * One daemon per user, in one directory: the name says which, and nothing else has to. No
- * `--data-dir` in the unit: the daemon's directory is `$HOME/.eta/daemon`, and a user service
+ * `--data-dir` in the unit: the daemon's directory is `$HOME/.touko/daemon`, and a user service
  * (systemd's or launchd's) already runs with that user's HOME. A path baked in here would be a
  * second way to say where the data is, which is the thing this unit no longer offers.
  */
@@ -225,7 +225,7 @@ WantedBy=default.target
     };
   }
   if (platform === "win32") {
-    const path = join(home, ".eta", "service", `${name}.json`);
+    const path = join(home, ".touko", "service", `${name}.json`);
     return {
       name,
       path,

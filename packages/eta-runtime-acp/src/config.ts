@@ -1,5 +1,5 @@
 /**
- * `~/.eta/acp.json`: the ACP agents this machine runs, as the user configured them.
+ * `~/.touko/acp.json`: the ACP agents this machine runs, as the user configured them.
  *
  * The file is `{ "agents": AcpAgentConfig[] }`. It is read every time it is asked for (it is a
  * few lines, and the user may edit it by hand), and written whole. Because it is written whole, a
@@ -28,7 +28,7 @@ export function acpAgentId(runtime: string): string | undefined {
 }
 
 export function defaultAcpConfigPath(home: string = homedir()): string {
-  return join(home, ".eta", "acp.json");
+  return join(home, ".touko", "acp.json");
 }
 
 /**

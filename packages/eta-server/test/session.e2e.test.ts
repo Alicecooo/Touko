@@ -4,7 +4,7 @@
  * Skipped unless a configuration file is named, so the normal suite stays offline
  * and deterministic:
  *
- *   ETA_SMOKE_CONFIG=~/.eta/config.json bun run --cwd packages/eta-server smoke
+ *   ETA_SMOKE_CONFIG=~/.touko/config.json bun run --cwd packages/eta-server smoke
  *   ETA_SMOKE_MODEL=provider:model   (defaults to the file's own defaultModel)
  *
  * Nothing about the endpoint is hardcoded: provider, base URL, key and model come

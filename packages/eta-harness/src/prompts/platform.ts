@@ -60,7 +60,7 @@ const draftRule = (steps: boolean): string =>
  *
  * It is stable for a session — the paths do not move — so it sits with the blocks a
  * provider cache keeps, and it is written in terms of this session's real paths, because
- * "create .eta/MEMORY.md" is only useful next to a directory the agent is standing in.
+ * "create .touko/MEMORY.md" is only useful next to a directory the agent is standing in.
  *
  * One paragraph names `draft_task` and `create_task`: those are the eta deployment's board
  * tools, and the sentence is written for a deployment that has them. A session without a
@@ -79,7 +79,7 @@ export function renderPlatformBlock(info: PlatformPromptInfo): string {
   ];
   if (info.sessionDir !== undefined) lines.push(sessionLine(info.sessionDir));
   lines.push(
-    `Personas are markdown cards. Write \`<id>.persona.md\` into ${home}/.eta/persona (every session) or ${cwd}/.eta/persona (this project only): the file name is the persona id and the body is what gets injected as the persona block. Saving the file is enough — persona directories are re-read while the app runs, so a new card is pickable without a restart.`,
+    `Personas are markdown cards. Write \`<id>.persona.md\` into ${home}/.touko/persona (every session) or ${cwd}/.touko/persona (this project only): the file name is the persona id and the body is what gets injected as the persona block. Saving the file is enough — persona directories are re-read while the app runs, so a new card is pickable without a restart.`,
   );
   lines.push("");
   lines.push(
@@ -87,7 +87,7 @@ export function renderPlatformBlock(info: PlatformPromptInfo): string {
       ? `Long-term memory is temporarily paused for this conversation or task. Do not call remember or recall, and do not write ${info.memoryTarget}; the host will not recall or capture memory for this scope until the user resumes it.`
       : info.memoryExists
         ? `Memory belongs to the project, not to the session. This project's memory is ${info.memoryTarget}, and it is loaded above as the memory block. Read it before contradicting it; edit it like any file when a note goes stale — it is re-read every turn, and the app appends to it itself when a run ends.`
-        : `Memory belongs to the project, not to the session, and nothing has been remembered here yet. When something is worth keeping, create ${cwd}/.eta/ and write MEMORY.md in it — the write creates the directory. The app treats the nearest .eta/MEMORY.md up the tree from the working directory as that project's memory, so ${info.memoryTarget} is where yours belongs.`,
+        : `Memory belongs to the project, not to the session, and nothing has been remembered here yet. When something is worth keeping, create ${cwd}/.touko/ and write MEMORY.md in it — the write creates the directory. The app treats the nearest .touko/MEMORY.md up the tree from the working directory as that project's memory, so ${info.memoryTarget} is where yours belongs.`,
   );
   if (info.memoryPaused !== true)
     lines.push(

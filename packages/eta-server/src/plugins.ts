@@ -4,8 +4,8 @@
  * Two directories, one loader:
  *
  * ```
- * ~/.eta/modules/<name>/    official, distributed plugins (not hot-reloaded)
- * ~/.eta/plugins/<name>/    user plugins (hot-reloaded; see reload.ts)
+ * ~/.touko/modules/<name>/    official, distributed plugins (not hot-reloaded)
+ * ~/.touko/plugins/<name>/    user plugins (hot-reloaded; see reload.ts)
  * ```
  *
  * `plugins/` is shared with the product's Agent Plugins, which have a `plugin.json` and keep their

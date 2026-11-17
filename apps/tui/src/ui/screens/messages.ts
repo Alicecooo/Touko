@@ -40,9 +40,9 @@ export const screenMessages = defineMessages({
 
     existingHostTitle: "A host is already running on this computer",
     existingHostNotTemporary:
-      "Two hosts cannot use the same ~/.eta at once, so Touko did not start a temporary host.",
+      "Two hosts cannot use the same ~/.touko at once, so Touko did not start a temporary host.",
     existingHostNotInstall:
-      "Two hosts cannot use the same ~/.eta at once, so Touko did not install a resident host.",
+      "Two hosts cannot use the same ~/.touko at once, so Touko did not install a resident host.",
     existingHostTokenUnreadable:
       "Its token could not be read from {file}. Paste the token if the host asks for one.",
     choiceConnectExisting: "Connect to it",
@@ -109,9 +109,9 @@ export const screenMessages = defineMessages({
 
     existingHostTitle: "这台电脑上已经有一个 host 在跑",
     existingHostNotTemporary:
-      "两个 host 不能同时用同一个 ~/.eta，所以 Touko 没有再起临时 host。",
+      "两个 host 不能同时用同一个 ~/.touko，所以 Touko 没有再起临时 host。",
     existingHostNotInstall:
-      "两个 host 不能同时用同一个 ~/.eta，所以 Touko 没有再装常驻 host。",
+      "两个 host 不能同时用同一个 ~/.touko，所以 Touko 没有再装常驻 host。",
     existingHostTokenUnreadable: "读不到令牌文件 {file}。host 要令牌时请贴上。",
     choiceConnectExisting: "连接它",
     choiceBack: "返回",

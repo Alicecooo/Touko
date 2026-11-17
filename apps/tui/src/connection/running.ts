@@ -1,5 +1,5 @@
 /**
- * Which host already serves this computer's `~/.eta`, asked of `eta-host running`
+ * Which host already serves this computer's `~/.touko`, asked of `eta-host running`
  * (`apps/eta/src/running.ts`) before the TUI starts one: two hosts must not run over the same
  * data directory. The host checks its own record (a live pid, an answering `/up`) and the
  * computer's service, and prints one line of JSON, `{ address, tokenFile, from }` or `null`.

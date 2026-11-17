@@ -11,11 +11,11 @@ import type { ServiceCommand } from "./service";
  *   eta-daemon version                       print the build
  *
  * One file once built (`bun build --compile`): the sessions, their journals and the one
- * credential live in `$HOME/.eta/daemon`. There is no web, no database and no provider
+ * credential live in `$HOME/.touko/daemon`. There is no web, no database and no provider
  * configuration here: models and product tools are the primary's.
  *
  * `$HOME` is the only thing that picks the location, on purpose. The daemon used to have a tree of
- * its own (`~/.eta-daemon`) while reading `~/.eta/mcp.json` and the user's persona cards out of
+ * its own (`~/.eta-daemon`) while reading `~/.touko/mcp.json` and the user's persona cards out of
  * the other one — two roots on one machine, the shape that keeps making "where did my data go"
  * questions. It refuses to start on the old directory rather than treat it as empty: a machine
  * that moved silently would just be a machine with no sessions.
@@ -66,7 +66,7 @@ if (existsSync(legacyDir) && !existsSync(dataDir)) {
       `${legacyDir} is where an older eta-daemon kept its data.`,
       `This one uses ${dataDir}. Move it before starting:`,
       "",
-      `  mkdir -p "$HOME/.eta" && mv "$HOME/.eta-daemon" "$HOME/.eta/daemon"`,
+      `  mkdir -p "$HOME/.touko" && mv "$HOME/.eta-daemon" "$HOME/.touko/daemon"`,
       "",
       "A service registered by an older version points at the old directory:",
       "uninstall it with that version first (`eta-daemon uninstall-service`),",

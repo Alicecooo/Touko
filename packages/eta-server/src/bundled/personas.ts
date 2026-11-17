@@ -132,7 +132,7 @@ export function personasPlugin(options: PersonasPluginOptions) {
         for (const base of [options.home, process.cwd()]) {
           try {
             const watcher = watch(
-              `${base}/.eta/persona`,
+              `${base}/.touko/persona`,
               { persistent: false },
               () => {
                 void read(latest?.cwd ?? process.cwd()).then(() =>

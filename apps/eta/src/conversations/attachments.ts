@@ -318,7 +318,7 @@ export class AttachmentStore {
   /**
    * Make each file reachable by an agent whose session is on `transport`'s machine, and say where:
    * for this machine the stored file itself, for a daemon a copy under its home
-   * (`~/.eta/uploads/<conversation>/`), written through the link in pieces and skipped when a
+   * (`~/.touko/uploads/<conversation>/`), written through the link in pieces and skipped when a
    * file of the same size is already there. A file that could not be delivered is left out of the
    * answer and the reason is returned beside it.
    */
@@ -350,7 +350,7 @@ export class AttachmentStore {
       await stat(local);
       return local;
     }
-    const file = `"$HOME"/.eta/uploads/${shellQuote(record.conversationId)}/${shellQuote(`${record.id}-${record.name}`)}`;
+    const file = `"$HOME"/.touko/uploads/${shellQuote(record.conversationId)}/${shellQuote(`${record.id}-${record.name}`)}`;
     const present = await transport.run(
       `f=${file}; if [ -f "$f" ] && [ "$(wc -c < "$f")" -eq ${record.size} ]; then printf '%s' "$f"; else printf ''; fi`,
     );

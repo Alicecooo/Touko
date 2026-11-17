@@ -2,13 +2,13 @@
  * The host the app runs, and the one it does not.
  *
  * The app and its host have versions of their own. The app carries no host: the first time it
- * runs one here it downloads it into `~/.eta/desktop/host/` (`download.ts`), and runs it from there
+ * runs one here it downloads it into `~/.touko/desktop/host/` (`download.ts`), and runs it from there
  * from then on. That file is the one the host's upgrade replaces, keeping the build before it
  * beside it as `eta-host.prev` (`apps/daemon/src/swap.ts`). Nothing in the app's bundle changes,
  * which a signature would not survive, and a newer app leaves the host alone: the host is updated
  * from Settings.
  *
- * A host that already serves `~/.eta` (the command line's service, or another start) is opened
+ * A host that already serves `~/.touko` (the command line's service, or another start) is opened
  * rather than joined by a second one over the same database; it is not this app's to restart or
  * upgrade. The host's file is what is asked (`eta-host running`), so the app knows of every kind of
  * service the host does.
@@ -22,10 +22,10 @@ const RUNNING_TIMEOUT_MS = 15_000;
 
 /** Where the app keeps the host it runs. */
 export const hostHome = (home: string): string =>
-  join(home, ".eta", "desktop", "host");
+  join(home, ".touko", "desktop", "host");
 
 /**
- * The host serving `~/.eta` by its own say (`running-host.json`, `apps/eta/src/running.ts`): alive
+ * The host serving `~/.touko` by its own say (`running-host.json`, `apps/eta/src/running.ts`): alive
  * and answering `/up`. What the app asks before it has a host file to ask `eta-host running`, so a
  * running host is opened rather than downloaded for. A service from before the record is not seen
  * here; once downloaded, the host file finds it.

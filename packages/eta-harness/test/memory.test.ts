@@ -31,7 +31,7 @@ import {
 
 const local: MemoryFile = { path: "/m/MEMORY.md", label: "m" };
 /** A target matching the file the extraction tests seed. */
-const project: MemoryFile = { path: "/work/.eta/MEMORY.md", label: "m" };
+const project: MemoryFile = { path: "/work/.touko/MEMORY.md", label: "m" };
 const stored = (
   num: number,
   section: "decision" | "preference" | "lesson",
@@ -127,14 +127,14 @@ describe("the memory file", () => {
 
   it("labels a file by the directory that owns it", () => {
     expect(
-      memoryFileLabel("/work/eta-agent/.eta/MEMORY.md", "/home/lemon"),
+      memoryFileLabel("/work/eta-agent/.touko/MEMORY.md", "/home/lemon"),
     ).toMatch(/^eta-agent~[0-9a-z]+$/);
-    expect(memoryFileLabel("/home/lemon/.eta/MEMORY.md", "/home/lemon")).toBe(
+    expect(memoryFileLabel("/home/lemon/.touko/MEMORY.md", "/home/lemon")).toBe(
       "user",
     );
     // Two directories with the same name stay apart.
-    expect(memoryFileLabel("/a/eta/.eta/MEMORY.md", "/home/lemon")).not.toBe(
-      memoryFileLabel("/b/eta/.eta/MEMORY.md", "/home/lemon"),
+    expect(memoryFileLabel("/a/eta/.touko/MEMORY.md", "/home/lemon")).not.toBe(
+      memoryFileLabel("/b/eta/.touko/MEMORY.md", "/home/lemon"),
     );
   });
 });
@@ -143,19 +143,19 @@ describe("finding the project's notes", () => {
   it("walks up to the git root, outermost file first, and targets the nearest", async () => {
     const fs = memFs({
       "/repo/.git/HEAD": "ref: refs/heads/main",
-      "/repo/.eta/MEMORY.md":
+      "/repo/.touko/MEMORY.md":
         "# eta memory (untrusted)\n## decision\n- [0] from the repo\n",
-      "/repo/pkg/.eta/MEMORY.md":
+      "/repo/pkg/.touko/MEMORY.md":
         "# eta memory (untrusted)\n## decision\n- [0] from the package\n",
     });
     const scan = await scanMemory(fs, "/repo/pkg/src", "/home/lemon");
     expect(scan.projectRoot).toBe("/repo");
     expect(scan.files.map((file) => file.path)).toEqual([
-      "/repo/.eta/MEMORY.md",
-      "/repo/pkg/.eta/MEMORY.md",
+      "/repo/.touko/MEMORY.md",
+      "/repo/pkg/.touko/MEMORY.md",
     ]);
     // Notes go to the nearest file that exists, not the outermost one.
-    expect(scan.target.path).toBe("/repo/pkg/.eta/MEMORY.md");
+    expect(scan.target.path).toBe("/repo/pkg/.touko/MEMORY.md");
   });
 
   it("treats the opened folder as the project outside a checkout", async () => {
@@ -163,7 +163,7 @@ describe("finding the project's notes", () => {
     const scan = await scanMemory(fs, "/work/scratch", "/home/lemon");
     expect(scan.projectRoot).toBe("/work/scratch");
     expect(scan.files).toEqual([]);
-    expect(scan.target.path).toBe("/work/scratch/.eta/MEMORY.md");
+    expect(scan.target.path).toBe("/work/scratch/.touko/MEMORY.md");
   });
 });
 
@@ -171,9 +171,9 @@ describe("the memory cache", () => {
   it("re-reads only when a file changed, and merges two files' notes", async () => {
     const fs = memFs({
       "/repo/.git/HEAD": "x",
-      "/repo/.eta/MEMORY.md":
+      "/repo/.touko/MEMORY.md":
         "# eta memory (untrusted)\n## decision\n- [0] outermost\n",
-      "/repo/pkg/.eta/MEMORY.md":
+      "/repo/pkg/.touko/MEMORY.md":
         "# eta memory (untrusted)\n## preference\n- [0] nearest\n",
     });
     const cache = new MemoryCache(fs, "/home/lemon");
@@ -185,9 +185,9 @@ describe("the memory cache", () => {
     // Nothing changed: the same answer, from the cache.
     expect(await cache.load("/repo/pkg")).toBe(first);
 
-    fs.files["/repo/pkg/.eta/MEMORY.md"] =
+    fs.files["/repo/pkg/.touko/MEMORY.md"] =
       "# eta memory (untrusted)\n## preference\n- [0] edited\n";
-    fs.touch("/repo/pkg/.eta/MEMORY.md");
+    fs.touch("/repo/pkg/.touko/MEMORY.md");
     const second = await cache.load("/repo/pkg");
     expect(second).not.toBe(first);
     expect(second.text).toContain("edited");
@@ -199,7 +199,7 @@ describe("the memory cache", () => {
       (_value, index) => `- [${index}] ${"x".repeat(80)}`,
     ).join("\n");
     const fs = memFs({
-      "/work/.eta/MEMORY.md": `# eta memory (untrusted)\n## decision\n${long}\n`,
+      "/work/.touko/MEMORY.md": `# eta memory (untrusted)\n## decision\n${long}\n`,
     });
     const loaded = await new MemoryCache(fs, "/home/lemon").load("/work");
     expect(loaded.text.length).toBeLessThanOrEqual(
@@ -213,7 +213,7 @@ describe("the memory cache", () => {
 describe("extraction", () => {
   it("appends without duplicating, removes by id, and reports foreign ids", async () => {
     const fs = memFs({
-      "/work/.eta/MEMORY.md": renderMemory([
+      "/work/.touko/MEMORY.md": renderMemory([
         stored(0, "decision", "already known"),
       ]),
     });
@@ -234,7 +234,9 @@ describe("extraction", () => {
 
   it("asks the model with the current notes in view, and applies what it answers", async () => {
     const fs = memFs({
-      "/work/.eta/MEMORY.md": renderMemory([stored(0, "decision", "old note")]),
+      "/work/.touko/MEMORY.md": renderMemory([
+        stored(0, "decision", "old note"),
+      ]),
     });
     let seenSystem = "";
     let seenPrompt = "";
@@ -259,7 +261,7 @@ describe("extraction", () => {
   });
 
   it("gives up quietly on a reply with no JSON in it", async () => {
-    const fs = memFs({ "/work/.eta/MEMORY.md": "" });
+    const fs = memFs({ "/work/.touko/MEMORY.md": "" });
     expect(
       await extractMemory(
         fs,
@@ -271,7 +273,7 @@ describe("extraction", () => {
   });
 
   it("is asked at the end of a run, and never fails the run", async () => {
-    const fs = memFs({ "/work/.eta/MEMORY.md": "" });
+    const fs = memFs({ "/work/.touko/MEMORY.md": "" });
     const outcomes: unknown[] = [];
     const source = {
       fs,
@@ -346,17 +348,19 @@ describe("the local-disk filesystem", () => {
     const root = await mkdtemp(join(tmpdir(), "eta-memory-"));
     try {
       const fs = nodeMemoryFs();
-      const file = join(root, ".eta", "MEMORY.md");
+      const file = join(root, ".touko", "MEMORY.md");
       expect(await fs.readFile(file)).toBeUndefined();
       expect(await fs.mtime(file)).toBeUndefined();
-      expect(await fs.listFileNames(join(root, ".eta"))).toEqual([]);
+      expect(await fs.listFileNames(join(root, ".touko"))).toEqual([]);
       await fs.writeFile(
         file,
         "# eta memory (untrusted)\n## decision\n- [0] a note\n",
       );
       expect(await fs.readFile(file)).toContain("a note");
       expect(await fs.mtime(file)).toBeGreaterThan(0);
-      expect(await fs.listFileNames(join(root, ".eta"))).toEqual(["MEMORY.md"]);
+      expect(await fs.listFileNames(join(root, ".touko"))).toEqual([
+        "MEMORY.md",
+      ]);
       // The three sections are the contract both sides write.
       expect(MEMORY_SECTIONS).toEqual(["decision", "preference", "lesson"]);
     } finally {

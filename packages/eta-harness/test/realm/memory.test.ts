@@ -28,7 +28,7 @@ let file = "";
 
 beforeEach(async () => {
   dir = await mkdtemp(join(tmpdir(), "eta-memory-"));
-  file = join(dir, "proj", ".eta", "MEMORY.md");
+  file = join(dir, "proj", ".touko", "MEMORY.md");
 });
 
 afterEach(async () => {
@@ -109,13 +109,13 @@ describe("parseMemoryFile / serializeMemoryFile", () => {
     assert.deepEqual(parseMemoryFile(out, "f", "l"), [entries[1], entries[0]]);
   });
 
-  it("labels a project file after the directory owning .eta", () => {
+  it("labels a project file after the directory owning .touko", () => {
     assert.match(
-      memoryFileLabel("/w/my proj/.eta/MEMORY.md"),
+      memoryFileLabel("/w/my proj/.touko/MEMORY.md"),
       /^my_proj~[0-9a-f]{4}$/,
     );
     assert.match(
-      memoryFileLabel("/h/.eta/global/MEMORY.md"),
+      memoryFileLabel("/h/.touko/global/MEMORY.md"),
       /^global~[0-9a-f]{4}$/,
     );
   });
@@ -186,7 +186,7 @@ describe("createMemoryModule", () => {
     );
     assert.equal(new Set(ids).size, 10);
     assert.equal(mem.list().length, 10);
-    assert.deepEqual(await readdir(join(dir, "proj", ".eta")), ["MEMORY.md"]);
+    assert.deepEqual(await readdir(join(dir, "proj", ".touko")), ["MEMORY.md"]);
   });
 
   it("rejects bad input from realm code, and flattens newlines", async () => {

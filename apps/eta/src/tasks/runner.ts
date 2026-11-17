@@ -923,7 +923,7 @@ export class TaskRunner implements TaskRuns {
         root:
           machine.kind === "primary"
             ? shellQuote(this.#deps.dataDir)
-            : '"$HOME/.eta"',
+            : '"$HOME/.touko"',
       }).catch((error: unknown) => {
         if (why === undefined) throw error;
         throw new Error(

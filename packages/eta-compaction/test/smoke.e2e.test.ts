@@ -3,7 +3,7 @@
  *
  * Skipped unless a configuration file is named, like the other smoke tests:
  *
- *   ETA_SMOKE_CONFIG=~/.eta/config.json bun run test test/smoke.e2e.test.ts
+ *   ETA_SMOKE_CONFIG=~/.touko/config.json bun run test test/smoke.e2e.test.ts
  *
  * What it proves that the scripted tests cannot: a real model reads a real
  * conversation and writes notes in the format the next reader depends on, the

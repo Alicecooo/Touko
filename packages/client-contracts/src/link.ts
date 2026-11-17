@@ -197,7 +197,7 @@ export interface DaemonServiceParams {
   /** The external agent runtimes this machine has, with their models; `fresh` asks them again. */
   runtimes: { fresh?: boolean };
   /**
-   * The ACP agents in this machine's own `~/.eta/acp.json`, as the settings page shows them: as
+   * The ACP agents in this machine's own `~/.touko/acp.json`, as the settings page shows them: as
    * known now, or (`settled`) once every look under way has finished. A file that cannot be read
    * whole is an error saying so.
    */

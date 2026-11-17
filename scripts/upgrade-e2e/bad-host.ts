@@ -12,7 +12,7 @@ import { Database } from "bun:sqlite";
 
 const MIGRATION = "9999-bad.sql";
 const args = process.argv.slice(2);
-const database = join(homedir(), ".eta", "eta.sqlite");
+const database = join(homedir(), ".touko", "eta.sqlite");
 
 if (args.includes("--version")) {
   console.log("eta-host 99.0.0 (bad)");

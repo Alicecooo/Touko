@@ -26,7 +26,7 @@ describe("eta-host --version", () => {
     });
     expect(run.stdout.trim()).toBe("eta-host dev");
     expect(run.status).toBe(0);
-    expect(existsSync(join(home, ".eta"))).toBe(false);
+    expect(existsSync(join(home, ".touko"))).toBe(false);
   });
 });
 
@@ -50,7 +50,7 @@ describe("eta-host --help", () => {
     expect(run.status).toBe(0);
     expect(run.stdout).toContain("eta-host upgrade [version]");
     expect(run.stderr).toBe("");
-    expect(existsSync(join(home, ".eta"))).toBe(false);
+    expect(existsSync(join(home, ".touko"))).toBe(false);
   });
 
   it("does not install anything when it follows a subcommand", async () => {
@@ -65,7 +65,7 @@ describe("eta-host --help", () => {
     const home = await tempDir("eta-help-");
     const run = host(["upgrade", "--help"], home);
     expect(run.status).toBe(0);
-    expect(run.stdout).toContain("~/.eta/backups");
+    expect(run.stdout).toContain("~/.touko/backups");
     expect(run.stdout).toContain("--force");
     expect(run.stdout).toContain("--repo");
     expect(run.stdout).toContain("this build follows: 0xfe-project/eta");
@@ -116,7 +116,7 @@ describe("eta-host --migrations", () => {
     const run = host(["--migrations"], home);
     expect(run.status).toBe(0);
     expect(run.stdout.split("\n")[0]).toMatch(/^0001-/);
-    expect(existsSync(join(home, ".eta"))).toBe(false);
+    expect(existsSync(join(home, ".touko"))).toBe(false);
   });
 });
 

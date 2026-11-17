@@ -1,7 +1,7 @@
 /**
  * The bundled `providers` plugin (S19).
  *
- * The plugin's job is small and specific: put `~/.eta/config.json` on the wire as a state target
+ * The plugin's job is small and specific: put `~/.touko/config.json` on the wire as a state target
  * with actions that carry a revision, and push when the file changes underneath. These tests
  * load it the way a loader would and check only through the pipe's doors.
  */

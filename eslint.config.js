@@ -19,8 +19,8 @@ export default antfu(
     toml: false,
     ignores: [
       "**/*.gen.ts",
-      // `.eta` is the session's own directory (memory, scratch copies of packages), not source.
-      ".eta/**",
+      // `.touko` is the session's own directory (memory, scratch copies of packages), not source.
+      ".touko/**",
       // Generated from the shadcn registry.
       "apps/web/src/components/ui/**",
       "**/.venv/**",

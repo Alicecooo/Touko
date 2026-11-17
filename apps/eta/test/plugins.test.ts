@@ -34,6 +34,7 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { createRuntimeRegistry } from "@botiverse/oar";
 import { scriptedRuntime } from "@botiverse/oar/testing";
 import { createOarRuntimes } from "@eta/runtime-oar";
@@ -45,8 +46,9 @@ import { call, say, scriptedModels } from "./support/models";
 import { remoteWorld } from "./support/remote";
 import { world } from "./support/world";
 
-const FIXTURE = new URL("./fixtures/plugins/hello-plugin/", import.meta.url)
-  .pathname;
+const FIXTURE = fileURLToPath(
+  new URL("./fixtures/plugins/hello-plugin/", import.meta.url),
+);
 const NAME = "hello-plugin";
 
 const API_KEY = "sk-noneLevelSentinel123";

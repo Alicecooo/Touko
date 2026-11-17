@@ -69,7 +69,7 @@ export async function startDaemon(
   const node = new DaemonNode({
     dataDir,
     version: "test",
-    // The real home (its personas, its `~/.eta/mcp.json`) is not this test's business.
+    // The real home (its personas, its `~/.touko/mcp.json`) is not this test's business.
     home: dataDir,
     warn: options.warn ?? (() => undefined),
     ...options.node,

@@ -4,8 +4,8 @@
  * A card is a markdown file, `<id>.persona.md`, in one of two places:
  *
  * ```
- * ~/.eta/persona/<id>.persona.md     every session, everywhere
- * <cwd>/.eta/persona/<id>.persona.md this project only
+ * ~/.touko/persona/<id>.persona.md     every session, everywhere
+ * <cwd>/.touko/persona/<id>.persona.md this project only
  * ```
  *
  * And then there are the built-in cards (`builtinPersonas`, the harness's battery): they are
@@ -35,7 +35,7 @@ export const FALLBACK_PERSONA = "Thinker";
 
 /** The persona directories that apply to one working directory, most specific first. */
 export function personaDirs(cwd: string, home: string): string[] {
-  return [join(cwd, ".eta", "persona"), join(home, ".eta", "persona")];
+  return [join(cwd, ".touko", "persona"), join(home, ".touko", "persona")];
 }
 
 export interface DiscoverPersonasOptions {

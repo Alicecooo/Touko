@@ -86,12 +86,12 @@ describe("the service definition", () => {
       "/Users/u",
       host,
     );
-    expect(path).toBe("/Users/u/.eta/service/io.eta.host.json");
+    expect(path).toBe("/Users/u/.touko/service/io.eta.host.json");
     expect(JSON.parse(content)).toEqual({
       argv: ["C:\\eta\\eta-host.exe", "--port", "8790"],
       env: host.env,
-      log: "/Users/u/.eta/service/io.eta.host.log",
-      state: "/Users/u/.eta/service/io.eta.host.state.json",
+      log: "/Users/u/.touko/service/io.eta.host.log",
+      state: "/Users/u/.touko/service/io.eta.host.state.json",
       once: false,
     });
   });

@@ -22,7 +22,7 @@ import process from "node:process";
  */
 export interface OverriddenServer {
   definition: McpServerDefinition;
-  /** The source of the server that won in the end, e.g. `~/.eta/mcp.json`. */
+  /** The source of the server that won in the end, e.g. `~/.touko/mcp.json`. */
   by: string;
 }
 

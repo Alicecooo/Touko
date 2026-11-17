@@ -61,7 +61,7 @@ import {
 import { Select, SelectOption } from "./select-field";
 
 // Settings → External agents: every machine's ACP agents at once, grouped by machine. Each machine
-// keeps its own ~/.eta/acp.json, and each agent there is a runtime an agent on that machine can
+// keeps its own ~/.touko/acp.json, and each agent there is a runtime an agent on that machine can
 // run on as `acp.<id>`. The page asks every reachable machine for its list and shows them
 // together; every save, delete and test names the machine its agent is on. An offline daemon
 // keeps its group and says it cannot be read: nothing goes to another machine instead.

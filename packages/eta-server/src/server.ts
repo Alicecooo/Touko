@@ -56,7 +56,7 @@ import { WireService } from "./wire-service";
 export interface AssembleOptions {
   /** Where sessions live: one directory each. */
   dataDir: string;
-  /** The providers config file. Defaults to `~/.eta/config.json`. */
+  /** The providers config file. Defaults to `~/.touko/config.json`. */
   configPath?: string;
   /** The port to listen on. Zero means "any free one". */
   port?: number;
@@ -99,7 +99,7 @@ export interface AssembleOptions {
   overlayModels?: ((base: KernelModels) => KernelModels) | undefined;
   /** Which bundled plugins to mount. Default: all of them. */
   plugins?: readonly BundledPluginName[];
-  /** The agent's home, for `~/.eta/persona`. Defaults to the real one. */
+  /** The agent's home, for `~/.touko/persona`. Defaults to the real one. */
   home?: string | undefined;
   /**
    * The per-session hooks a host product wires into the manager (see `SessionManagerOptions`):
@@ -417,11 +417,11 @@ export async function assembleServer(
         home,
         configPath,
         sessionDir: join(options.dataDir, "sessions", meta.id),
-        memoryTarget: join(meta.cwd, ".eta", "MEMORY.md"),
+        memoryTarget: join(meta.cwd, ".touko", "MEMORY.md"),
         // A synchronous stat: the briefing is rendered per generation and a fact about
         // whether a file exists is cheap enough to read then.
         memoryExists:
-          memoryEnabled && existsSync(join(meta.cwd, ".eta", "MEMORY.md")),
+          memoryEnabled && existsSync(join(meta.cwd, ".touko", "MEMORY.md")),
         ...(memoryEnabled ? {} : { memoryPaused: true }),
       };
     },

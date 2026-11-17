@@ -66,7 +66,7 @@ describe("the app as a service", () => {
 
   it("says what the app says, and asks it to stop and start the host", async () => {
     const app = fakeApp({
-      program: "/home/u/.eta/desktop/host/eta-host",
+      program: "/home/u/.touko/desktop/host/eta-host",
       port: 1,
       running: true,
       crashed: false,
@@ -74,7 +74,7 @@ describe("the app as a service", () => {
     });
     servers.push(app.server);
     const service = await desktopService(app.shell);
-    expect(service?.program).toBe("/home/u/.eta/desktop/host/eta-host");
+    expect(service?.program).toBe("/home/u/.touko/desktop/host/eta-host");
     expect(await service?.status()).toEqual<ServiceStatus>({
       running: true,
       crashed: false,

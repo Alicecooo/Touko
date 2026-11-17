@@ -21,7 +21,7 @@ describe("a host already serving the data directory, before there is a host file
       port: 0,
       fetch: () => new Response("ok"),
     });
-    const data = join(dir, ".eta");
+    const data = join(dir, ".touko");
     await Bun.write(
       join(data, "running-host.json"),
       JSON.stringify({
@@ -40,7 +40,7 @@ describe("a host already serving the data directory, before there is a host file
   });
 
   it("is nothing without a record, or with a dead one", async () => {
-    const data = join(dir, ".eta");
+    const data = join(dir, ".touko");
     expect(await recordedHost(data)).toBeUndefined();
     await Bun.write(
       join(data, "running-host.json"),
@@ -54,9 +54,9 @@ describe("a host already serving the data directory, before there is a host file
     expect(await recordedHost(data)).toBeUndefined();
   });
 
-  it("lives under the user's .eta", () => {
+  it("lives under the user's .touko", () => {
     expect(hostHome(join(dir, "home"))).toBe(
-      join(dir, "home", ".eta", "desktop", "host"),
+      join(dir, "home", ".touko", "desktop", "host"),
     );
   });
 });

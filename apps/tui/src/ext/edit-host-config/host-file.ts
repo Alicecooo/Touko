@@ -1,4 +1,4 @@
-/** The host's two files the user edits by hand, under its data directory `~/.eta`. */
+/** The host's two files the user edits by hand, under its data directory `~/.touko`. */
 export const HOST_FILES = ["config.json", "mcp.json"] as const;
 export type HostFile = (typeof HOST_FILES)[number];
 

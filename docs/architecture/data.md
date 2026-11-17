@@ -1,8 +1,8 @@
 # Data
 
-Product data lives in SQLite (`bun:sqlite`); sessions are stored as files, as upstream does. Everything lives in **one data directory**: `$HOME/.eta`, not a switch. For a different location, change `HOME`; in the Docker image `HOME=/data` and the volume is mounted at `/data`, so contents live in `/data/.eta/`, owned by the non-root user `bun` (uid 1000), which is what the host and session bash run as.
+Product data lives in SQLite (`bun:sqlite`); sessions are stored as files, as upstream does. Everything lives in **one data directory**: `$HOME/.touko`, not a switch. For a different location, change `HOME`; in the Docker image `HOME=/data` and the volume is mounted at `/data`, so contents live in `/data/.touko/`, owned by the non-root user `bun` (uid 1000), which is what the host and session bash run as.
 
-No second root is allowed here. There used to be a `--data-dir`: it only moved config, database, and sessions, while persona cards were still read from the real `~/.eta/persona`, so a process started with a different directory looked like "the model config is gone". Once user-level things like persona and MCP config also follow `$HOME`, one root is enough.
+No second root is allowed here. There used to be a `--data-dir`: it only moved config, database, and sessions, while persona cards were still read from the real `~/.touko/persona`, so a process started with a different directory looked like "the model config is gone". Once user-level things like persona and MCP config also follow `$HOME`, one root is enough.
 
 ## Directory layout
 
@@ -16,7 +16,7 @@ No second root is allowed here. There used to be a `--data-dir`: it only moved c
   attachments/<conversation id>/    files users attach to messages: <attachment id>-<file name> (in-progress uploads are .up-<id>, cleaned up on restart)
   agents/<agent id>/       the agent's workspace (it is also a project)
   routines/<routine id>/   the working directory for each routine run
-  worktrees/<project id>/task-<number>/   the task's git worktree on primary (kept after the run; on daemon machines it is in ~/.eta/worktrees/)
+  worktrees/<project id>/task-<number>/   the task's git worktree on primary (kept after the run; on daemon machines it is in ~/.touko/worktrees/)
   artifacts/<artifact id>/<version>/   archive.zip and the unpacked files/; artifacts/.preview-key is the signing key for preview URLs
   plugins/<directory>/      Agent Plugins (with plugin.json, see [plugins](plugins.md)) and eta-server user plugins (package.json contains eta-plugin); the two are recognized separately
   plugins/data/<plugin name>/    the plugin's PLUGIN_DATA, preserved across updates
@@ -27,7 +27,7 @@ No second root is allowed here. There used to be a `--data-dir`: it only moved c
   secret.key                sealing key for email and MCP (0600, generated on first use)
 ```
 
-daemon data lives in the same root: `~/.eta/daemon/` (see [machines and daemon](machines.md)), sessions in `daemon/sessions/`. It shares `$HOME` with the host, each occupying its own subdirectory. The memory sidecar's data lives in its own PostgreSQL, not here.
+daemon data lives in the same root: `~/.touko/daemon/` (see [machines and daemon](machines.md)), sessions in `daemon/sessions/`. It shares `$HOME` with the host, each occupying its own subdirectory. The memory sidecar's data lives in its own PostgreSQL, not here.
 
 ## SQLite
 

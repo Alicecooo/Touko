@@ -155,7 +155,7 @@ function detail(task: Fixture): {
   };
 }
 
-const WORKTREE_128 = "/Users/eric/.eta/worktrees/eta/task-128";
+const WORKTREE_128 = "/Users/eric/.touko/worktrees/eta/task-128";
 
 const replay = run("run-128", "completed", {
   workspace: WORKTREE_128,
@@ -268,7 +268,7 @@ const FEATURED: Fixture[] = [
     updatedAt: minutesAgo(20),
     createdAt: at(1, 22, 4),
     description:
-      "Every week, pack ~/.eta and archive it to nas, keeping the latest four copies.",
+      "Every week, pack ~/.touko and archive it to nas, keeping the latest four copies.",
     runs: [
       run("run-129", "failed", {
         machineId: "nas",

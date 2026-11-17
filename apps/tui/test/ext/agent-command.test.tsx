@@ -77,7 +77,7 @@ interface Session {
 
 /** A host with one configured provider, so the guide has models to list. */
 async function dataDirWithProvider(): Promise<string> {
-  const dataDir = join(await tempDir("eta-tui-agent-"), ".eta");
+  const dataDir = join(await tempDir("eta-tui-agent-"), ".touko");
   await mkdir(dataDir, { recursive: true });
   await writeFile(
     join(dataDir, "config.json"),

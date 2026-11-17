@@ -33,7 +33,7 @@ export const BACKUPS_KEPT = 3;
 
 const BACKUP_FILE = /^upgrade-.+\.sqlite$/;
 
-/** The database a backup goes beside: `~/.eta/backups/upgrade-<when>-<from version>.sqlite`. */
+/** The database a backup goes beside: `~/.touko/backups/upgrade-<when>-<from version>.sqlite`. */
 const backupDir = (dataDir: string): string => join(dataDir, "backups");
 
 function readonly<T>(dataDir: string, read: (db: Database) => T): T {

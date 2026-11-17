@@ -213,8 +213,8 @@ jobs:
         run: |
           mkdir -p e2e-logs
           cp upgrade-e2e-results.json e2e-logs/ || true
-          cp ~/.eta/upgrade-status.json e2e-logs/ || true
-          cp ~/.eta/service/*.log e2e-logs/ || true
+          cp ~/.touko/upgrade-status.json e2e-logs/ || true
+          cp ~/.touko/service/*.log e2e-logs/ || true
           cp ~/Library/Logs/eta/*.log e2e-logs/ || true
           journalctl --user -u io.eta.host -u io.eta.host-upgrade -n 300 > e2e-logs/journal.txt || true
 

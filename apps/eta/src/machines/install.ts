@@ -5,7 +5,7 @@
  * SSH on a tailnet node; whatever keys and config the user already has):
  *
  * 1. ask the computer what it is (`uname`) and where its home is;
- * 2. send it the daemon build this primary carries for that platform, as `~/.eta/bin/eta-daemon`;
+ * 2. send it the daemon build this primary carries for that platform, as `~/.touko/bin/eta-daemon`;
  * 3. register it with a fresh install code (`setup --no-wait`);
  * 4. install it as the user's service (`install-service`), and on Linux ask for the user's services
  *    to outlive the SSH session (`loginctl enable-linger`; a refusal is not a failure).
@@ -111,7 +111,7 @@ export function platformOf(
 /** Quoted for a POSIX shell. */
 const quote = (value: string): string => `'${value.replace(/'/g, `'\\''`)}'`;
 
-const BIN = '"$HOME/.eta/bin/eta-daemon"';
+const BIN = '"$HOME/.touko/bin/eta-daemon"';
 
 export interface InstallInput {
   /** Where to SSH to: a host name, `user@host`, or an alias of the user's SSH config. */
@@ -180,7 +180,7 @@ export async function installDaemon(
   deps.onStep?.("send");
   await step(
     "Sending the daemon",
-    `mkdir -p "$HOME/.eta/bin" && cat > ${BIN}.part && chmod 755 ${BIN}.part && mv -f ${BIN}.part ${BIN}`,
+    `mkdir -p "$HOME/.touko/bin" && cat > ${BIN}.part && chmod 755 ${BIN}.part && mv -f ${BIN}.part ${BIN}`,
     Bun.file(await build.path()),
   );
   deps.onStep?.("register");

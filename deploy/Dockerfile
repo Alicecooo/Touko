@@ -32,9 +32,9 @@ RUN mkdir /data && chown bun:bun /data
 
 # The one volume: the database, the session files, the agents' workspaces, the artifacts, the
 # provider config, the LLM gateway's credentials and the access token all live under it, inside
-# `.eta` — the host writes to `$HOME/.eta` and HOME is /data here, so the volume's contents are
-# `/data/.eta/…`. A volume from before this (files straight in /data) needs one move:
-# `docker run --rm -v eta-data:/data alpine sh -c 'mkdir -p /data/.eta && mv /data/* /data/.eta'`
+# `.touko` — the host writes to `$HOME/.touko` and HOME is /data here, so the volume's contents are
+# `/data/.touko/…`. A volume from before this (files straight in /data) needs one move:
+# `docker run --rm -v eta-data:/data alpine sh -c 'mkdir -p /data/.touko && mv /data/* /data/.touko'`
 VOLUME /data
 USER bun
 ENV HOME=/data

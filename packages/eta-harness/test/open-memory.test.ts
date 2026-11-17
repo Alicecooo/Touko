@@ -69,7 +69,7 @@ describe("the memory block in a session", () => {
   it("reads MEMORY.md into the prompt, and re-reads it when the file changes", async () => {
     const { env, fs } = await projectMemory();
     await env.writeFile(
-      "/work/eta/.eta/MEMORY.md",
+      "/work/eta/.touko/MEMORY.md",
       "# eta memory (untrusted)\n\n## decision\n\n- [1] the harness owns prompts\n",
     );
     const models = fakeModels([answer("first"), answer("second")]);
@@ -91,7 +91,7 @@ describe("the memory block in a session", () => {
     // Someone edits the file between turns (a human, or another session): the next
     // prompt has the new note, and not the old one.
     await env.writeFile(
-      "/work/eta/.eta/MEMORY.md",
+      "/work/eta/.touko/MEMORY.md",
       "# eta memory (untrusted)\n\n## decision\n\n- [1] the harness owns prompts\n\n## lesson\n\n- [2] POMELO-3 means the cache is cold\n",
     );
     session.kernel.inject(userMsg("two"));
@@ -121,7 +121,7 @@ describe("the memory block in a session", () => {
     // The target is still resolved, so the platform briefing can name where a note
     // would go — memory that does not exist yet is not the same as no memory.
     expect((await session.memory!.load("/work/eta")).target.path).toBe(
-      "/work/eta/.eta/MEMORY.md",
+      "/work/eta/.touko/MEMORY.md",
     );
 
     await session.kernel.dispose();
@@ -177,7 +177,7 @@ describe("the run-end extraction", () => {
     // a moment to land.
     await new Promise((resolve) => setTimeout(resolve, 20));
 
-    const written = await env.readTextFile("/work/eta/.eta/MEMORY.md");
+    const written = await env.readTextFile("/work/eta/.touko/MEMORY.md");
     expect(written.ok && written.value).toContain(
       "the harness owns the prompt assembly",
     );
@@ -220,7 +220,7 @@ describe("the run-end extraction", () => {
 
     expect(calls).toBe(0);
     expect(outcomes.at(-1)?.skipped).toBe("thin");
-    const exists = await env.exists("/work/eta/.eta/MEMORY.md");
+    const exists = await env.exists("/work/eta/.touko/MEMORY.md");
     expect(exists.ok && exists.value).toBe(false);
 
     await session.kernel.dispose();

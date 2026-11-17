@@ -39,7 +39,7 @@ describe("resource", () => {
     const name = "migrations/0001-agents.sql";
     expect(resourceNames("migrations")).toContain(name);
     expect(readFileSync(resource(name), "utf8")).toContain("CREATE TABLE");
-    expect(resource("Touko-Logo.png")).toMatch(
+    expect(resource("Touko-Logo.png").replaceAll("\\", "/")).toMatch(
       /apps\/web\/public\/Touko-Logo\.png$/,
     );
     expect(statSync(resource("Touko-Logo.png")).size).toBeGreaterThan(0);
@@ -197,7 +197,9 @@ describe("the daemon builds a compiled host carries", () => {
   it("unpacks a build on demand to the bytes the manifest describes", async () => {
     const build = (await carried()).get(PLATFORM);
     const path = await build?.path();
-    expect(path).toMatch(/unpacked\/daemon-bbbb\/eta-daemon-linux-x64$/);
+    expect(path?.replaceAll("\\", "/")).toMatch(
+      /unpacked\/daemon-bbbb\/eta-daemon-linux-x64$/,
+    );
     const bytes = readFileSync(path as string);
     expect(sha256(bytes)).toBe(build?.sha256);
     expect(bytes.length).toBe(build?.size);

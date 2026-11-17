@@ -29,14 +29,14 @@ afterEach(async () => {
   await rm(dir, { recursive: true, force: true, maxRetries: 5 });
 });
 
-/** HOME is where the host keeps `.eta`; USERPROFILE is what a home is on Windows. */
+/** HOME is where the host keeps `.touko`; USERPROFILE is what a home is on Windows. */
 const env = (): NodeJS.ProcessEnv => ({
   ...process.env,
   HOME: home,
   USERPROFILE: home,
 });
 
-const record = (): string => join(home, ".eta", "running-host.json");
+const record = (): string => join(home, ".touko", "running-host.json");
 
 const up = async (port: number): Promise<boolean> =>
   await fetch(`http://127.0.0.1:${String(port)}/up`).then(

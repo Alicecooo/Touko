@@ -46,7 +46,7 @@ describe("the platform briefing", () => {
         cwd: meta.cwd,
         configPath: join(root, "config.json"),
         sessionDir: join(root, "sessions", meta.id),
-        memoryTarget: join(meta.cwd, ".eta", "MEMORY.md"),
+        memoryTarget: join(meta.cwd, ".touko", "MEMORY.md"),
         memoryExists: false,
       }),
     });
@@ -57,7 +57,7 @@ describe("the platform briefing", () => {
     );
     expect(platform?.text).toContain(join(root, "config.json"));
     expect(platform?.text).toContain(join(root, "sessions", created.meta.id));
-    expect(platform?.text).toContain(`${root}/.eta/persona`);
+    expect(platform?.text).toContain(`${root}/.touko/persona`);
     // The words are the harness's: this is a briefing about eta, rendered from this app's paths.
     expect(platform?.text).toContain("<platform>");
   });
@@ -76,9 +76,9 @@ describe("memory", () => {
   it("reads the project's memory through the environment the session runs in", async () => {
     const root = await scratch();
     const project = join(root, "project");
-    await mkdir(join(project, ".eta"), { recursive: true });
+    await mkdir(join(project, ".touko"), { recursive: true });
     await writeFile(
-      join(project, ".eta", "MEMORY.md"),
+      join(project, ".touko", "MEMORY.md"),
       "## decision\n- [x#1] the wire is four words\n",
       "utf8",
     );

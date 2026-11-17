@@ -242,7 +242,7 @@ function wireRun(from: number): ViewMessageRow[] {
     {
       id: "t11",
       name: "bash",
-      input: { command: "rm -rf ~/.eta/cache" },
+      input: { command: "rm -rf ~/.touko/cache" },
       output: "blocked by approvals: user rejected this call",
       error: true,
     },

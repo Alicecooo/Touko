@@ -12,7 +12,7 @@
  * 3. runs `eta-host install-service <flags>` from there, which writes the user service and
  *    restarts it on the new files.
  *
- * The data stays where it always is, `~/.eta`; this only places the program. The daemons the host
+ * The data stays where it always is, `~/.touko`; this only places the program. The daemons the host
  * keeps are replaced with the build it now carries the next time they connect.
  */
 import { cpSync, existsSync, renameSync, rmSync } from "node:fs";
@@ -44,5 +44,5 @@ rmSync(previous, { recursive: true, force: true });
 
 await $`${join(target, "eta-host")} install-service ${flags}`;
 console.log(
-  `The host is in ${target}; its data in ${join(homedir(), ".eta")}.`,
+  `The host is in ${target}; its data in ${join(homedir(), ".touko")}.`,
 );

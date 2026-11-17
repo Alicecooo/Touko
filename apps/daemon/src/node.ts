@@ -78,7 +78,7 @@ export interface DaemonNodeOptions {
   dataDir: string;
   version: string;
   warn?: ((message: string) => void) | undefined;
-  /** The user's home on this machine (personas, `~/.eta/mcp.json`); the real one by default. */
+  /** The user's home on this machine (personas, `~/.touko/mcp.json`); the real one by default. */
   home?: string | undefined;
   /** How this process was started; read from the environment by default. */
   install?: DaemonInstall | undefined;
@@ -93,7 +93,7 @@ export interface DaemonNodeOptions {
     | undefined;
   /**
    * The external runtimes. By default oar's, and the ACP agents this machine's own
-   * `~/.eta/acp.json` lists: an agent process runs where its session is, so what can run here is
+   * `~/.touko/acp.json` lists: an agent process runs where its session is, so what can run here is
    * what is configured here. (A test hands in scripted ones.)
    */
   runtimes?: ListedRuntimes | undefined;
@@ -149,7 +149,7 @@ export class DaemonNode {
   readonly #store: FileSessionStore;
   readonly #catalog = new ModelCatalog();
   readonly #runtimes: ListedRuntimes;
-  /** This machine's `~/.eta/acp.json`, as the primary's settings page edits it. */
+  /** This machine's `~/.touko/acp.json`, as the primary's settings page edits it. */
   readonly #acp: AcpAdmin | undefined;
   /** MCP for the sessions on eta's own loop; its OAuth credentials are the primary's. */
   readonly #mcp: McpHost;
@@ -185,7 +185,7 @@ export class DaemonNode {
       options.acp ??
       (options.runtimes === undefined
         ? createAcpRuntimes({
-            configPath: join(home, ".eta", "acp.json"),
+            configPath: join(home, ".touko", "acp.json"),
             warn,
           })
         : undefined);
@@ -226,7 +226,7 @@ export class DaemonNode {
       // directory here. The config line is left out: the providers are the primary's.
       platformFor: (meta) => {
         if (meta.runtime !== undefined) return undefined;
-        const target = join(meta.cwd, ".eta", "MEMORY.md");
+        const target = join(meta.cwd, ".touko", "MEMORY.md");
         return {
           cwd: meta.cwd,
           home,

@@ -107,7 +107,7 @@ describe("the reminder reaching a request", () => {
         home: "/home/u",
         cwd: "/work",
         configPath: "/cfg",
-        memoryTarget: "/work/.eta/MEMORY.md",
+        memoryTarget: "/work/.touko/MEMORY.md",
         memoryExists: false,
       },
     });

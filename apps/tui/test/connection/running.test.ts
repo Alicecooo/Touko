@@ -86,7 +86,7 @@ describe("askRunning", () => {
     const answer = await ask(program, {
       FAKE_ANSWER: `${JSON.stringify({
         address: "http://127.0.0.1:54321",
-        tokenFile: "/home/me/.eta/access-token",
+        tokenFile: "/home/me/.touko/access-token",
         from: "service",
       })}\n`,
     });
@@ -94,7 +94,7 @@ describe("askRunning", () => {
       result: "found",
       host: {
         url: "http://127.0.0.1:54321",
-        tokenFile: "/home/me/.eta/access-token",
+        tokenFile: "/home/me/.touko/access-token",
       },
     });
   });
@@ -282,7 +282,7 @@ setInterval(() => undefined, 1_000);
 
   it("names the real host's own temporary host, over the home it serves", async () => {
     const home = await tempDir("eta-tui-running-home-");
-    await mkdir(join(home, ".eta"), { recursive: true });
+    await mkdir(join(home, ".touko"), { recursive: true });
     const env = childEnv(home);
     const launched = await launchTemporaryHost({
       program: SOURCE_HOST,

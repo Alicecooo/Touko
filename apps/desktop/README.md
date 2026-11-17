@@ -4,12 +4,12 @@ eta 的桌面壳。host 跑在哪里由用户决定：首次打开时在壳自�
 
 - **本机**：壳启动 host（`apps/eta`，一个 Bun 进程，页面、数据库和 WebSocket 都在它的
   一个端口后面），窗口指向它；退出应用就把 host 停掉。跑的是用户目录里的
-  `~/.eta/desktop/host/eta-host`，第一次启动从包里复制过去，之后从设置里的按钮升级，壳是它的服务
-  （`src/bun/service.ts`）。本机已经有 host 在用 `~/.eta`（比如命令行装的服务）时，直接打开那一个，
+  `~/.touko/desktop/host/eta-host`，第一次启动从包里复制过去，之后从设置里的按钮升级，壳是它的服务
+  （`src/bun/service.ts`）。本机已经有 host 在用 `~/.touko`（比如命令行装的服务）时，直接打开那一个，
   不再启动第二个。细节见 `docs/release.md` 的「桌面应用」。
 - **远程**：不启动本机 host，窗口直接加载远程 host 的页面。
 
-两种模式的数据互相独立，切换不迁移，本机数据一直留在 `~/.eta`。
+两种模式的数据互相独立，切换不迁移，本机数据一直留在 `~/.touko`。
 
 前端打过包（`apps/web/dist` 存在）时，host 用 `--web-dir` 自己托管页面，窗口打开的就是
 产品本身。没打包时 host 只提供 socket，窗口提示先构建，页面仍由 `bun run dev` 的 vite
@@ -33,7 +33,7 @@ bun run --cwd apps/desktop package
 ```
 
 这条命令就是 `hutch run build`，产物在 `artifacts/`。安装包里没有 host：选“在这台电脑上运行”时，
-应用从 Release 下载它能跑的最新 host 到 `~/.eta/desktop/host/`，之后从那里运行、在设置里升级
+应用从 Release 下载它能跑的最新 host 到 `~/.touko/desktop/host/`，之后从那里运行、在设置里升级
 （`src/bun/download.ts`，`docs/release.md` 的“桌面应用”）。下载的仓库在构建时由 `ETA_HOST_UPSTREAM`
 写进应用，没写就是 `0xfe-project/eta`；运行时 `ETA_RELEASES_URL` 可以换掉它。删掉那个目录，下次
 选本机会重新下载。
@@ -47,7 +47,7 @@ bun run --cwd apps/desktop package
 
 `electrobun dev` 的开发构建不下载，和开发时一样往上找 checkout 运行 host。
 
-数据目录是 `~/.eta`，和命令行启动的 host 共用一份。
+数据目录是 `~/.touko`，和命令行启动的 host 共用一份。
 
 ## 连接方式
 

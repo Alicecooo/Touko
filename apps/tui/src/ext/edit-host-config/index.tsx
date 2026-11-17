@@ -16,7 +16,7 @@ import { homeOf, isLocalHost } from "./locality";
 import { editHostConfigMessages } from "./messages";
 
 export interface EditHostConfigOptions {
-  /** The TUI's environment: its home is where a host on this computer keeps `.eta`. */
+  /** The TUI's environment: its home is where a host on this computer keeps `.touko`. */
   env: NodeJS.ProcessEnv;
   platform: NodeJS.Platform;
   /** Whether the connection's host runs on this computer; `isLocalHost` unless given. */
@@ -37,7 +37,7 @@ async function openLocally(
 ): Promise<Opened> {
   const t = translatorFor(editHostConfigMessages, ctx.locale);
   const home = homeOf(options.env, options.platform, homedir);
-  const path = join(home, ".eta", file);
+  const path = join(home, ".touko", file);
   const { phase } = ctx.connection.getState();
   // A resident host's own home cannot be asked; the TUI's stands in for it.
   const temporary = "temporary" in phase && phase.temporary;
@@ -51,7 +51,7 @@ async function openOverSsh(
   file: HostFile,
   target: string,
 ): Promise<Opened> {
-  const path = `~/.eta/${file}`;
+  const path = `~/.touko/${file}`;
   // Handed to ssh as they are: it joins what follows `--` into one line for the remote shell,
   // which expands `${EDITOR:-vi}` and `~` there.
   const { exitCode } = await ctx.runInteractive("ssh", [

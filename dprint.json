@@ -26,7 +26,7 @@
     "**/uv.lock",
     "**/var",
     "AGENTS.md",
-    "**/.eta",
+    "**/.touko",
     "test/upgrade-seed",
     "**/test/fixtures/**/*.js",
     "**/test/**/fixtures/**/*.js"

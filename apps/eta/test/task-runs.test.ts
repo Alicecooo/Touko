@@ -512,7 +512,7 @@ describe("a task run", () => {
     expect(runsOf(r.w, task.id)[0]!.workspace).toBe(where);
     // The branch is the project's, the worktree is outside its directory, and both stay.
     expect(git(dir, "branch", "--list", "eta/task-1")).toContain("eta/task-1");
-    expect(git(dir, "worktree", "list")).toContain(where);
+    expect(git(dir, "worktree", "list")).toContain(where.replaceAll("\\", "/"));
     expect(git(dir, "status", "--porcelain")).toBe("");
     expect(existsSync(where)).toBe(true);
     expect(git(where, "rev-parse", "--abbrev-ref", "HEAD")).toBe("eta/task-1");
@@ -1215,7 +1215,7 @@ describe("a task run on a daemon's machine", () => {
         await until(() => reviewed(r, task.id));
         const where = join(
           home,
-          ".eta",
+          ".touko",
           "worktrees",
           r.remoteProject.id,
           "task-1",

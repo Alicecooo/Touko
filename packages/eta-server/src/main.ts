@@ -12,7 +12,7 @@ import { join } from "node:path";
  * listens, publishes host/port once it does, and stands down with exit code 3 when a live backend
  * already owns the file — a shell that launches one and finds another running uses that one.
  *
- * Everything else is defaults under `~/.eta`: `config.json` for providers, `settings.json` for the
+ * Everything else is defaults under `~/.touko`: `config.json` for providers, `settings.json` for the
  * defaults new sessions inherit, `sessions/<id>/` for the sessions themselves. That directory is
  * `$HOME`'s and is not a flag — see apps/eta/src/main.ts for why.
  */
@@ -32,7 +32,7 @@ function argument(name: string, fallback: string): string {
   return value ?? fallback;
 }
 
-const dataDir = join(homedir(), ".eta");
+const dataDir = join(homedir(), ".touko");
 const port = Number(argument("port", "8787"));
 // Loopback unless asked otherwise: anything that can reach this port can run commands.
 const hostname = argument("host", "127.0.0.1");

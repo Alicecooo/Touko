@@ -9,7 +9,7 @@
  *
  * Where servers are declared, later overriding earlier by name: the agent's plugins (a source
  * `plugin:<plugin>` each, servers named `<plugin>-<server>`, given by `pluginSources`), then the
- * user's `~/.eta/mcp.json`, then the `.mcp.json` of the session's working directory. All are read
+ * user's `~/.touko/mcp.json`, then the `.mcp.json` of the session's working directory. All are read
  * when a session opens, so an edit reaches the next session.
  *
  * OAuth: `authProviderFor` is the caller's. On the primary it reads the credential table; on a
@@ -40,7 +40,7 @@ const BARE = "session";
 export interface McpHostOptions {
   /** The host's state directory; the library's files go under `mcp/`. */
   dataDir: string;
-  /** The user's home: `~/.eta/mcp.json` is under it. */
+  /** The user's home: `~/.touko/mcp.json` is under it. */
   home: string;
   warn: (message: string) => void;
   /** OAuth for `auth: "oauth"` servers; without it such a server reports it needs sign-in. */
@@ -91,7 +91,7 @@ function mcpSources(
   warn: (message: string) => void,
 ): McpConfigSource[] {
   const files: [string, string][] = [
-    ["~/.eta/mcp.json", join(home, ".eta", "mcp.json")],
+    ["~/.touko/mcp.json", join(home, ".touko", "mcp.json")],
     ...(cwd === undefined
       ? []
       : [[".mcp.json", join(cwd, ".mcp.json")] as [string, string]]),

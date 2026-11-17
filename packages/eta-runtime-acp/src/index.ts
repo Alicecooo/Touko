@@ -2,7 +2,7 @@
  * ACP (Agent Client Protocol) agents as runtimes an eta session can run on.
  *
  * `createAcpRuntimes` is what a session host is given (`SessionRuntimes`), beside oar's: every
- * agent in this machine's `~/.eta/acp.json` is a runtime `acp.<id>`. For a session whose metadata
+ * agent in this machine's `~/.touko/acp.json` is a runtime `acp.<id>`. For a session whose metadata
  * names one, it opens a delegate that starts the agent as a stdio child and hands it the
  * session's runs. `catalog` is what a settings screen reads; `config` is the file.
  */
@@ -34,7 +34,7 @@ export interface AcpRuntimes extends SessionRuntimes {
 }
 
 export interface AcpRuntimesOptions {
-  /** The file that lists the agents; `~/.eta/acp.json` by default. */
+  /** The file that lists the agents; `~/.touko/acp.json` by default. */
   configPath?: string;
   warn?: (message: string) => void;
   /** How long a catalog answer is good for. */

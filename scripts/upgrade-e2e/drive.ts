@@ -27,7 +27,7 @@
  *
  *   Its runs are not among the pull request's checks: `gh run list --workflow upgrade-cross.yml`.
  *
- * It runs as a user with a real home and a GUI session or a service logon, and it owns `~/.eta`
+ * It runs as a user with a real home and a GUI session or a service logon, and it owns `~/.touko`
  * there: not for a computer anyone uses. On Windows it needs an Administrator's terminal and
  * ETA_E2E_PASSWORD, the password of this account.
  */
@@ -68,7 +68,7 @@ const BUILDS = resolve(process.argv[2] ?? "builds");
 const ONLY = process.argv.slice(3);
 const DIR = join(HOME, "eta-e2e");
 const EXE = join(DIR, WINDOWS ? "eta-host.exe" : "eta-host");
-const DATA = join(HOME, ".eta");
+const DATA = join(HOME, ".touko");
 const SERVICE = "io.eta.host";
 const PORT = 18_790;
 const UP = `http://127.0.0.1:${PORT}/up`;
@@ -289,7 +289,7 @@ async function serviceKnowsReleases(): Promise<void> {
 
 /** Its processes that are not the service's main one, by where their files are. */
 async function leftovers(): Promise<string[]> {
-  const unpacked = WINDOWS ? ".eta\\unpacked" : ".eta/unpacked";
+  const unpacked = WINDOWS ? ".touko\\unpacked" : ".touko/unpacked";
   if (WINDOWS) {
     const { out } = await run("powershell.exe", [
       "-NoProfile",
@@ -661,7 +661,7 @@ const SCENARIOS: Record<string, () => Promise<void>> = {
     record(
       "its data is in the user's home",
       existsSync(join(DATA, "eta.sqlite")),
-      "no ~/.eta/eta.sqlite",
+      "no ~/.touko/eta.sqlite",
     );
     if (WINDOWS) {
       const { out } = await run("sc.exe", ["qc", SERVICE]);

@@ -4,7 +4,7 @@ import { editorLaunch } from "../src/ui/editor";
 const noProgram = () => null;
 
 describe("editorLaunch", () => {
-  const file = "/home/u/.eta/tui.json";
+  const file = "/home/u/.touko/tui.json";
 
   it("prefers VISUAL over EDITOR", () => {
     expect(
@@ -66,7 +66,7 @@ describe("editorLaunch", () => {
     const launch = editorLaunch({
       env: { EDITOR: "code --wait" },
       platform: "win32",
-      file: "C:\\Users\\u\\.eta\\tui.json",
+      file: "C:\\Users\\u\\.touko\\tui.json",
       which: (name) =>
         name === "code" ? "C:\\Program Files\\VS Code\\bin\\code.cmd" : null,
     });
@@ -76,7 +76,7 @@ describe("editorLaunch", () => {
         "/d",
         "/s",
         "/c",
-        `""C:\\Program Files\\VS Code\\bin\\code.cmd" "--wait" "C:\\Users\\u\\.eta\\tui.json""`,
+        `""C:\\Program Files\\VS Code\\bin\\code.cmd" "--wait" "C:\\Users\\u\\.touko\\tui.json""`,
       ],
       windowsVerbatimArguments: true,
     });

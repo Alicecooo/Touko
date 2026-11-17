@@ -616,7 +616,7 @@ describe("in a desktop app that updates itself", () => {
 
   it("keeps its own version apart from the host's, and does nothing unasked", async () => {
     const { asked } = await openDesktop("local");
-    expect(text()).toContain("eta 桌面应用 · 这台电脑");
+    expect(text()).toContain("Touko 桌面应用 · 这台电脑");
     expect(text()).toContain("还没检查过");
     expect(text()).toContain("0.2.0");
     expect(text()).toContain("1.0.0");

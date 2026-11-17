@@ -41,7 +41,7 @@ export type ConnectionPhase =
   | { name: "host-missing"; wanted: "temporary" | "install" }
   /**
    * The user asked for a host on this computer (`wanted`), and `eta-host running` named one that
-   * already serves its `~/.eta`: none is started over it, and the user may connect to that one.
+   * already serves its `~/.touko`: none is started over it, and the user may connect to that one.
    */
   | {
       name: "existing-host";

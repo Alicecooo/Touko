@@ -256,7 +256,7 @@ export function installCreate(host: FakeHost): void {
       machineId: fields.machineId ?? null,
       plugins: fields.plugins ?? [],
       skippedPlugins: [],
-      home: `${HOME}/.eta/agents/${agentId}`,
+      home: `${HOME}/.touko/agents/${agentId}`,
       homeProjectId: `home-${agentId}`,
       status: "idle",
       createdAt: Date.now(),

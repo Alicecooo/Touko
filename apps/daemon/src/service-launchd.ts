@@ -185,7 +185,7 @@ export function launchdRunner(
   return {
     start: async ({ argv, name, passEnv }) => {
       // Only to read it into launchd: it may hold a token, and is gone again once that is done.
-      const path = join(home, ".eta", "service", `${name}.plist`);
+      const path = join(home, ".touko", "service", `${name}.plist`);
       const log = launchdLog(home, name);
       await mkdir(dirname(path), { recursive: true });
       await mkdir(dirname(log), { recursive: true });

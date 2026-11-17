@@ -42,7 +42,7 @@ export async function dataDirWith(options: {
   await writeFile(join(dataDir, "config.json"), JSON.stringify(config));
   if (options.cards !== undefined) {
     // `testHost` makes the data directory the agent's home too.
-    const cards = join(dataDir, ".eta", "persona");
+    const cards = join(dataDir, ".touko", "persona");
     await mkdir(cards, { recursive: true });
     for (const id of options.cards)
       await writeFile(join(cards, `${id}.persona.md`), `# ${id}\n`);

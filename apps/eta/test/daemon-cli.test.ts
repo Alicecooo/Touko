@@ -3,7 +3,7 @@ import type { Buffer } from "node:buffer";
  * The daemon as a program: `setup` against a host, the approval, and `run` as a separate process.
  *
  * Child processes are started by their pid and stopped by it; each has a `HOME` of its own, and
- * the daemon's data is `$HOME/.eta/daemon` inside it — the one root, the same rule it runs by on
+ * the daemon's data is `$HOME/.touko/daemon` inside it — the one root, the same rule it runs by on
  * a real machine.
  */
 import type { ChildProcess } from "node:child_process";
@@ -60,7 +60,7 @@ describe.skipIf(process.platform === "win32")(
       async () => {
         const w = await world();
         const home = await tempDir("eta-daemon-cli-");
-        const dataDir = join(home, ".eta", "daemon");
+        const dataDir = join(home, ".touko", "daemon");
         const { code, url } = await makeCode(w.client, w.host, "from the cli");
 
         const setup = daemon(home, ["setup", url, code]);
@@ -120,7 +120,7 @@ describe.skipIf(process.platform === "win32")(
       async () => {
         const w = await world();
         const home = await tempDir("eta-daemon-cli-");
-        const dataDir = join(home, ".eta", "daemon");
+        const dataDir = join(home, ".touko", "daemon");
         const setup = daemon(home, [
           "setup",
           `http://127.0.0.1:${w.host.port}`,
@@ -152,7 +152,7 @@ describe.skipIf(process.platform === "win32")(
       // lose them without a word.
       expect(await run.exited).toBe(2);
       expect(run.output()).toContain(
-        'mv "$HOME/.eta-daemon" "$HOME/.eta/daemon"',
+        'mv "$HOME/.eta-daemon" "$HOME/.touko/daemon"',
       );
       expect(run.output()).toContain("uninstall-service");
     });

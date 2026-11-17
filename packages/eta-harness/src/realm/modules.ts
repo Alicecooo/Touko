@@ -311,7 +311,7 @@ export function mountModules(
   ]);
 
   // One MEMORY.md per layer, next to that layer's env.js:
-  // self → ~/.eta/sessions/{id}/, project → {project}/.eta/, global → ~/.eta/global/.
+  // self → ~/.touko/sessions/{id}/, project → {project}/.touko/, global → ~/.touko/global/.
   const memoryModules = new Map<Layer, MemoryApi>();
   for (const layer of ["self", "project", "global"] as const) {
     const env = layers?.get(layer);

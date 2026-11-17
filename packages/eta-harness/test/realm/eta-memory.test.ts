@@ -16,7 +16,7 @@ describe("eta:{layer}:memory in a realm", () => {
   beforeEach(() => {
     base = join(tmpdir(), `eta-memory-realm-${Date.now()}-${Math.random()}`);
     selfDir = join(base, "sessions", "s1");
-    projectDir = join(base, "proj", ".eta");
+    projectDir = join(base, "proj", ".touko");
     globalDir = join(base, "global");
     for (const dir of [selfDir, projectDir, globalDir]) {
       mkdirSync(dir, { recursive: true });

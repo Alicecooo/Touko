@@ -1,9 +1,9 @@
 {
   "title": "Plugins",
-  "description": "Plugins give agents skills and MCP servers, from directories under ~/.eta/plugins/ or from git. One must be configured before it can be enabled. Its configuration is global; each agent chooses which plugins to use.",
+  "description": "Plugins give agents skills and MCP servers, from directories under ~/.touko/plugins/ or from git. One must be configured before it can be enabled. Its configuration is global; each agent chooses which plugins to use.",
   "empty": {
     "title": "No plugins yet",
-    "description": "Put a plugin in ~/.eta/plugins/<name>/, or add one from a git repository."
+    "description": "Put a plugin in ~/.touko/plugins/<name>/, or add one from a git repository."
   },
   "state": {
     "needsConfig": "Needs configuring",

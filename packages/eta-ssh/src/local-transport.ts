@@ -16,26 +16,34 @@ import { Buffer } from "node:buffer";
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
+import { delimiter, dirname, isAbsolute, join, resolve } from "node:path";
 import process from "node:process";
 
-const WINDOWS_SHELL = "C:\\Program Files\\Git\\usr\\bin\\sh.exe";
+/** Resolve Git Bash from the installation on PATH, including custom drive locations. */
+function localShell(): string {
+  if (process.platform !== "win32") return "/bin/sh";
+  if (process.env.ETA_LOCAL_SHELL) return process.env.ETA_LOCAL_SHELL;
+  const directories = (process.env.PATH ?? "")
+    .split(delimiter)
+    .map((entry) => entry.replace(/^"|"$/g, ""))
+    .filter(Boolean);
+  const candidates = directories.flatMap((directory) => [
+    ...(existsSync(join(directory, "git.exe"))
+      ? [resolve(directory, "..", "usr", "bin", "sh.exe")]
+      : []),
+    join(directory, "sh.exe"),
+  ]);
+  if (process.env.ProgramFiles)
+    candidates.push(
+      join(process.env.ProgramFiles, "Git", "usr", "bin", "sh.exe"),
+    );
+  return candidates.find((candidate) => existsSync(candidate)) ?? "/bin/sh";
+}
 
-/**
- * Bun on Windows cannot execute the POSIX literal `/bin/sh`. Git for Windows ships the same
- * shell the scripts are written for; use it when present, while retaining an explicit override
- * for a machine whose installation lives elsewhere.
- */
-const shellCommand =
-  process.platform === "win32"
-    ? (process.env.ETA_LOCAL_SHELL ??
-      (existsSync(WINDOWS_SHELL) ? WINDOWS_SHELL : "/bin/sh"))
-    : "/bin/sh";
-
+const shellCommand = localShell();
 const childEnv =
-  process.platform === "win32" && existsSync("C:\\Program Files\\Git\\usr\\bin")
-    ? {
-        PATH: `C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\Git\\bin;${process.env.PATH ?? ""}`,
-      }
+  process.platform === "win32" && isAbsolute(shellCommand)
+    ? { PATH: `${dirname(shellCommand)};${process.env.PATH ?? ""}` }
     : {};
 
 /** Git Bash accepts drive paths with forward slashes; scripts receive shell-quoted paths. */
@@ -75,7 +83,14 @@ export class LocalTransport implements SshTransport {
   async run(script: string, options: SshRunOptions = {}): Promise<SshResult> {
     return await new Promise<SshResult>((resolve) => {
       const child = spawn(shellCommand, ["-c", windowsScript(script)], {
-        env: { ...process.env, ...childEnv, TMPDIR: this.tempDir },
+        env: {
+          ...process.env,
+          ...childEnv,
+          TMPDIR:
+            process.platform === "win32"
+              ? this.tempDir.replaceAll("\\", "/").replace(/^([a-z]):/i, "/$1")
+              : this.tempDir,
+        },
         stdio: ["pipe", "pipe", "pipe"],
       });
       let settled = false;

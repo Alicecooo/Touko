@@ -34,7 +34,7 @@ describe("starting screens", () => {
         temporary: false,
       },
     });
-    expect(plain(r)).toContain("eta dev");
+    expect(plain(r)).toContain("Touko dev");
     expect(plain(r)).toContain("Connecting to http://10.0.0.5:8787");
   });
 
@@ -45,7 +45,7 @@ describe("starting screens", () => {
 
   it("idle: the splash with a starting line", async () => {
     const r = await app({ phase: { name: "idle" } });
-    expect(plain(r)).toContain("eta dev");
+    expect(plain(r)).toContain("Touko dev");
     expect(plain(r)).toContain("Starting");
   });
 });
@@ -233,7 +233,7 @@ describe("host-missing", () => {
     const text = plain(r);
     expect(text).toContain("ETA_HOST_BIN");
     expect(text).toContain("PATH");
-    expect(text).toContain("~/.eta/bin/eta-host");
+    expect(text).toContain("~/.touko/bin/eta-host");
   });
 
   it("gives the Windows install path on Windows", async () => {
@@ -241,7 +241,7 @@ describe("host-missing", () => {
       phase: { name: "host-missing", wanted: "install" },
       platform: "win32",
     });
-    expect(plain(r)).toContain("%USERPROFILE%\\.eta\\bin\\eta-host.exe");
+    expect(plain(r)).toContain("%USERPROFILE%\\.touko\\bin\\eta-host.exe");
   });
 
   it("any key goes back", async () => {
@@ -268,7 +268,7 @@ describe("existing-host", () => {
     const text = plain(r);
     expect(text).toContain("A host is already running on this computer");
     expect(text).toContain(url);
-    expect(text).toContain("so eta did not start a temporary host");
+    expect(text).toContain("so Touko did not start a temporary host");
     expect(text).toContain("1");
     expect(text).toContain("Connect to it");
     expect(text).toContain("Back");
@@ -277,27 +277,27 @@ describe("existing-host", () => {
 
   it("says no resident host was installed", async () => {
     const r = await app({ phase: existing({ wanted: "install" }) });
-    expect(plain(r)).toContain("so eta did not install a resident host");
+    expect(plain(r)).toContain("so Touko did not install a resident host");
   });
 
   it("says in Chinese what it found, and which token file it could not read", async () => {
     const r = await app({
       phase: existing({
-        token: { kind: "unreadable", file: "/home/me/.eta/access-token" },
+        token: { kind: "unreadable", file: "/home/me/.touko/access-token" },
       }),
       config: zh,
     });
     const text = plain(r);
     expect(text).toContain("这台电脑上已经有一个 host 在跑");
-    expect(text).toContain("所以没有再起临时 host");
-    expect(text).toContain("读不到令牌文件 /home/me/.eta/access-token");
+    expect(text).toContain("所以 Touko 没有再起临时 host");
+    expect(text).toContain("读不到令牌文件 /home/me/.touko/access-token");
     expect(text).toContain("连接它");
     expect(text).toContain("返回");
     const install = await app({
       phase: existing({ wanted: "install" }),
       config: zh,
     });
-    expect(plain(install)).toContain("所以没有再装常驻 host");
+    expect(plain(install)).toContain("所以 Touko 没有再装常驻 host");
   });
 
   it("1 connects at once with the token read from its file, and saves it as the connection", async () => {

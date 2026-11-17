@@ -55,7 +55,7 @@ Otherwise only the file is replaced and restarting is up to you.
   --status            say how the last upgrade went, or where the running one is
   --cancel            stop a running upgrade, if it has not stopped the service yet
 
-Database backups: ~/.eta/backups/upgrade-<time>-<old version>.sqlite, the newest ${BACKUPS_KEPT} are kept.
+Database backups: ~/.touko/backups/upgrade-<time>-<old version>.sqlite, the newest ${BACKUPS_KEPT} are kept.
 The old build stays beside this file as <file>.prev.
 
 Where a release comes from decides whose code this host runs. The first of these that is given:
@@ -227,7 +227,7 @@ export async function upgradeCommand(args: string[]): Promise<number> {
       return fail(`--repo: ${errorText(error)}`);
     }
   }
-  const dataDir = join(homedir(), ".eta");
+  const dataDir = join(homedir(), ".touko");
   if (values.status === true) return showStatus(dataDir);
   if (values.cancel === true) {
     const cancelled = await cancelWorker(dataDir);

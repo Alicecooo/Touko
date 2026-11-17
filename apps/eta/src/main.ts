@@ -7,7 +7,7 @@
  *                                       the flags and restarts
  *   eta-host uninstall-service
  *   eta-host upgrade [version]         replace this file with a release (`upgrade/command.ts`)
- *   eta-host running                   the host already serving ~/.eta, as one line of JSON, or
+ *   eta-host running                   the host already serving ~/.touko, as one line of JSON, or
  *                                      `null` (`running.ts`): what the desktop app asks first
  *   eta-host --help                    the usage; a flag it does not know gets it too, on stderr
  *
@@ -25,7 +25,7 @@
  *
  * A compiled host serves the page it carries (`resources.ts`) unless told another `--web-dir`.
  *
- * The data directory is `~/.eta` and is not a flag. A second one was a second half: personas went
+ * The data directory is `~/.touko` and is not a flag. A second one was a second half: personas went
  * on being read from the real home while the config came from somewhere else, so a process pointed
  * at another directory looked like a config that had gone missing. One root, `$HOME` decides it.
  */
@@ -49,7 +49,7 @@ import { VERSION, VERSION_JSON, VERSION_LINE } from "./version";
 // Before anything can start a process that would inherit it.
 takeDesktopShell();
 
-const dataDir = join(homedir(), ".eta");
+const dataDir = join(homedir(), ".touko");
 
 // A subcommand comes first; every other argument is a flag of the run.
 const [command, ...rest] = process.argv.slice(2);
@@ -119,7 +119,7 @@ if (serviceCommand !== undefined) {
       console.log(
         values.host === "127.0.0.1" || values.host === "localhost"
           ? `It listens on http://127.0.0.1:${port}.`
-          : `It asks for a token beyond loopback: open the page once with ?token=<the token in ${join(homedir(), ".eta", "access-token")}>.`,
+          : `It asks for a token beyond loopback: open the page once with ?token=<the token in ${join(homedir(), ".touko", "access-token")}>.`,
       );
     }
   } catch (error) {

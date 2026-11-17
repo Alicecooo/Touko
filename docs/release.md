@@ -89,11 +89,11 @@ The installer does not contain the host. The launch step picks "Run on this comp
 
 ### The first time "Run on this computer" is picked
 
-The app downloads only when there is no host in `~/.eta/desktop/host/`; picking "Connect to an existing host" downloads nothing at all (`apps/desktop/src/bun/download.ts`):
+The app downloads only when there is no host in `~/.touko/desktop/host/`; picking "Connect to an existing host" downloads nothing at all (`apps/desktop/src/bun/download.ts`):
 
-1. First check `~/.eta/running-host.json`: if a host is already serving `~/.eta`, open it directly with no download. Older versions that do not write this file are not recognized here; after downloading, `eta-host running` will recognize it and still will not start a second one.
+1. First check `~/.touko/running-host.json`: if a host is already serving `~/.touko`, open it directly with no download. Older versions that do not write this file are not recognized here; after downloading, `eta-host running` will recognize it and still will not start a second one.
 2. Find the newest stable host Release in the repository baked into the app at build time (`ETA_HOST_UPSTREAM`, the same as the host's; `ETA_RELEASES_URL` can override it), read its `eta-host.json`, and if `minDesktop` is newer than the app look at the previous one, up to 10. Older versions without `eta-host.json` are not given to the app.
-3. Download to `~/.eta/desktop/host/eta-host.<pid>.download` (on Windows `eta-host.<pid>.download.exe`: Bun inside the app only runs `.exe` on Windows), and the window shows the shell's own progress page; verify against `SHA256SUMS`, run `--version` once to confirm the version, and only then rename it to `eta-host`. If any step fails the file is deleted and the next attempt downloads from scratch; a partial file is never treated as the host.
+3. Download to `~/.touko/desktop/host/eta-host.<pid>.download` (on Windows `eta-host.<pid>.download.exe`: Bun inside the app only runs `.exe` on Windows), and the window shows the shell's own progress page; verify against `SHA256SUMS`, run `--version` once to confirm the version, and only then rename it to `eta-host`. If any step fails the file is deleted and the next attempt downloads from scratch; a partial file is never treated as the host.
 4. From then on it always starts from there, and upgrades with the button on the settings page (see "The host in the desktop app").
 
 The token order is the same as for host upgrades: `GH_TOKEN`, `GITHUB_TOKEN`, `gh auth token --hostname github.com` (`gh` located using the login shell's `PATH`), and anonymous if none is available; the app has no settings page for saving a token. The failure page distinguishes causes: cannot connect, download interrupted, checksum mismatch, private repository without a token (and what to set), server refused, no usable version, the downloaded file will not run, the disk cannot be written. Each has "Retry" and "Switch connection method" (you can change to connect to a remote host).
@@ -225,7 +225,7 @@ Running it and installing it as a service: see [Self-hosting](self-hosting.md).
 
 ## Install as a service
 
-`eta-host install-service <args>` registers this file as a service, starting at boot or login, and restarting on crash. Running it again changes the args and restarts. `eta-host uninstall-service` removes the service; data stays in `~/.eta`.
+`eta-host install-service <args>` registers this file as a service, starting at boot or login, and restarting on crash. Running it again changes the args and restarts. `eta-host uninstall-service` removes the service; data stays in `~/.touko`.
 
 | Platform | What it is                      | When it starts                | Permissions needed |
 | -------- | ------------------------------- | ----------------------------- | ------------------ |
@@ -243,7 +243,7 @@ Run in an **administrator terminal** (search Terminal in the Start menu, right-c
 
 Put the file in a directory you can write to, e.g. `%LOCALAPPDATA%\eta`, not `Program Files`: upgrades replace the files next to it, and the host itself has no admin privileges.
 
-The service runs as **the account that ran this command**. Agents under the host need to read this user's Claude, Codex and `gh` login state and `~/.eta`; LocalSystem can't read them, and running agents as SYSTEM is too dangerous. So installation asks for the Windows password once:
+The service runs as **the account that ran this command**. Agents under the host need to read this user's Claude, Codex and `gh` login state and `~/.touko`; LocalSystem can't read them, and running agents as SYSTEM is too dangerous. So installation asks for the Windows password once:
 
 - The password is read from the console without echo and handed to Windows via `CreateServiceW` to store; it never reaches the command line, logs, or files on disk. From a script, pass one line on stdin.
 - This account gets the "Log on as a service" right. It's revoked on uninstall; rights the account already had are left alone.
@@ -260,13 +260,13 @@ Windows has no SIGTERM. Each time the shell starts, it generates a named pipe na
 
 When something goes wrong, check these:
 
-| What to check  | Where                                                                                    |
-| -------------- | ---------------------------------------------------------------------------------------- |
-| host output    | `~/.eta/service/io.eta.host.log`                                                         |
-| Upgrade output | `~/.eta/service/io.eta.host-upgrade.log`                                                 |
-| Service config | `~/.eta/service/io.eta.host.json`: command to run, environment variables, stop wait time |
-| Run status     | `~/.eta/service/io.eta.host.state.json`, `sc query io.eta.host`                          |
-| Windows logs   | Event Viewer: Windows Logs → System, Source Service Control Manager                      |
+| What to check  | Where                                                                                      |
+| -------------- | ------------------------------------------------------------------------------------------ |
+| host output    | `~/.touko/service/io.eta.host.log`                                                         |
+| Upgrade output | `~/.touko/service/io.eta.host-upgrade.log`                                                 |
+| Service config | `~/.touko/service/io.eta.host.json`: command to run, environment variables, stop wait time |
+| Run status     | `~/.touko/service/io.eta.host.state.json`, `sc query io.eta.host`                          |
+| Windows logs   | Event Viewer: Windows Logs → System, Source Service Control Manager                        |
 
 ## Upgrade
 
@@ -281,7 +281,7 @@ eta-host upgrade --status     # result of the last upgrade, or the stage current
 eta-host upgrade --cancel     # cancel the in-progress upgrade; cannot cancel if the service has already stopped
 ```
 
-The “Updates” section in settings does the same thing, but never to a version you name: it upgrades to the latest stable release, or with "Pre-releases" switched on, to the highest published `v*` including pre-releases (`-alpha`, `-beta`, `-rc`, …). A full release is higher than its own pre-releases, so `0.3.0` replaces `0.3.0-rc.1`. The switch is the host's setting `upgrade.prerelease`, next to `upgrade.upstream` and `upgrade.token`; from a window connected to a remote host it is that host's. `eta-host upgrade` without a version and the worker the button starts read the same setting from `~/.eta` (`savedPrerelease`), so the button upgrades to what the page showed.
+The “Updates” section in settings does the same thing, but never to a version you name: it upgrades to the latest stable release, or with "Pre-releases" switched on, to the highest published `v*` including pre-releases (`-alpha`, `-beta`, `-rc`, …). A full release is higher than its own pre-releases, so `0.3.0` replaces `0.3.0-rc.1`. The switch is the host's setting `upgrade.prerelease`, next to `upgrade.upstream` and `upgrade.token`; from a window connected to a remote host it is that host's. `eta-host upgrade` without a version and the worker the button starts read the same setting from `~/.touko` (`savedPrerelease`), so the button upgrades to what the page showed.
 
 Pre-releases are looked for among the newest 100 releases of the repository (one page of the API); a `v*` further back is not seen.
 
@@ -293,15 +293,15 @@ The first version with `upgrade` must be installed with `bun run host:install` o
 
 On Windows, run it under the account that installed the service; administrator privileges are not required. Running under another account is rejected, and reports who installed it.
 
-While the service is running, the upgrade is handled by a separate worker, `io.eta.host-upgrade`. It is started by the service manager and is not a child process of the host, so stopping the service does not kill it. `eta-host upgrade` merely prints progress: closing the terminal, killing this command, or stopping the host does not affect it. Progress is written to `~/.eta/upgrade-status.json`. This file is not kept in the database because the database is replaced during a rollback.
+While the service is running, the upgrade is handled by a separate worker, `io.eta.host-upgrade`. It is started by the service manager and is not a child process of the host, so stopping the service does not kill it. `eta-host upgrade` merely prints progress: closing the terminal, killing this command, or stopping the host does not affect it. Progress is written to `~/.touko/upgrade-status.json`. This file is not kept in the database because the database is replaced during a rollback.
 
 | Platform | What the worker is                                                     | Logs                                         |
 | -------- | ---------------------------------------------------------------------- | -------------------------------------------- |
 | Linux    | Temporary user unit, not in the host's cgroup                          | `journalctl --user -u io.eta.host-upgrade`   |
 | macOS    | Temporary launchd job with its own process group                       | `~/Library/Logs/eta/io.eta.host-upgrade.log` |
-| Windows  | One-shot service registered during installation, not in the host's job | `~/.eta/service/io.eta.host-upgrade.log`     |
+| Windows  | One-shot service registered during installation, not in the host's job | `~/.touko/service/io.eta.host-upgrade.log`   |
 
-On Windows, a running exe cannot be overwritten or deleted, but it can be renamed, so there are two differences: the worker runs from a temporary copy in `~/.eta/service`, which is deleted afterward; when swapping files, always rename the old file to `.prev` first. If the previous `.prev` is still in use by a process (such as an `eta-host upgrade` that has not exited yet), it is first renamed to `.prev.<pid>.old`. On rollback, likewise first rename the failed version to `.prev.<pid>.failed.old`, then swap back the old version: a file that has just run may remain locked for a while, during which it can be renamed but not overwritten. These `.old` files are cleaned up on the next upgrade; each is about 390 MB. Downloaded new files must be scanned by antivirus, so the test run timeout is 2 minutes, versus 20 seconds on other platforms.
+On Windows, a running exe cannot be overwritten or deleted, but it can be renamed, so there are two differences: the worker runs from a temporary copy in `~/.touko/service`, which is deleted afterward; when swapping files, always rename the old file to `.prev` first. If the previous `.prev` is still in use by a process (such as an `eta-host upgrade` that has not exited yet), it is first renamed to `.prev.<pid>.old`. On rollback, likewise first rename the failed version to `.prev.<pid>.failed.old`, then swap back the old version: a file that has just run may remain locked for a while, during which it can be renamed but not overwritten. These `.old` files are cleaned up on the next upgrade; each is about 390 MB. Downloaded new files must be scanned by antivirus, so the test run timeout is 2 minutes, versus 20 seconds on other platforms.
 
 The order is as follows; the first half does not affect the running host:
 
@@ -362,7 +362,7 @@ Take the first available token:
 
 Environment variables and `gh` are read fresh each time, never stored. The “access token” in settings is the only token eta stores, and is meant for when the service cannot reach the `gh` login:
 
-- It is encrypted with the host machine's key (`~/.eta/secret.key`) and stored in the database's `setting` table. It is ciphertext in database backups too.
+- It is encrypted with the host machine's key (`~/.touko/secret.key`) and stored in the database's `setting` table. It is ciphertext in database backups too.
 - When saved, it is bound to the upstream host machine at that time and only sent to that host machine. If the upstream is later switched to another host machine, it is no longer used, and the page says so.
 - It is never shown again after saving; the page only knows which host machine it belongs to.
 - A token in the server's environment variables takes precedence over it, and the page says so. It cannot be saved when the upstream is another server, and that row is not shown then either.
@@ -406,13 +406,13 @@ The button only appears for a compiled host, and only when `io.eta.host` or the 
 
 ### The host machine in the desktop app
 
-In local mode the desktop app is itself the host machine's service, alongside systemd, launchd, and the Windows service (`apps/desktop/src/bun/service.ts`; on the host machine side it is `apps/eta/src/upgrade/desktop.ts`). It runs `~/.eta/desktop/host/eta-host`, downloaded the first time it is needed (see “the first time you pick ‘run on this computer’”), and started from there ever after. App upgrades never touch this host machine; the host machine is upgraded only from the button in settings, so files in the installer are never modified and the signature is unaffected.
+In local mode the desktop app is itself the host machine's service, alongside systemd, launchd, and the Windows service (`apps/desktop/src/bun/service.ts`; on the host machine side it is `apps/eta/src/upgrade/desktop.ts`). It runs `~/.touko/desktop/host/eta-host`, downloaded the first time it is needed (see “the first time you pick ‘run on this computer’”), and started from there ever after. App upgrades never touch this host machine; the host machine is upgraded only from the button in settings, so files in the installer are never modified and the signature is unaffected.
 
 The shell opens a port on the local loopback whose token only it and the host machine know, and puts the address and token into the host machine's environment variables (the host machine removes them from the environment as soon as it starts, so processes it spawns never see them). After the button is clicked the flow is the same as with the service: the host machine asks the shell to start `eta-host upgrade --worker`; the worker is the shell's child process, not the host machine's, so it survives the host machine stopping. It downloads, verifies, and test-runs, then asks the shell to stop the host machine, backs up the database, swaps the files, asks the shell to start the new version on the original port, and checks `/up` and the migrations; on failure it swaps back to `eta-host.prev`, restores the database, and starts the old version again. The port stays the same, the window does not need to change, and the page's own waiting page refreshes once the host machine returns. The shell only runs `<host file> upgrade …` on behalf of the host machine and rejects every other command.
 
 Quitting the app mid-upgrade: an upgrade that hasn't stopped the host yet is canceled; if the host has already been stopped, the app waits for it to finish (success or rollback) before exiting.
 
-If a host on this machine is already using `~/.eta` (the command-line-installed `io.eta.host`, or one running in a terminal), the shell no longer starts a second one; it opens that one directly and leaves its upgrade alone—its settings page reports its own status. The way to determine this is to ask the host binary (`eta-host running`): first check `~/.eta/running-host.json`, written by the running host (it only counts if the pid is alive and `/up` responds), then ask the system service manager, so older services that don't write this file are also recognized. If that host stops, the window shows a failure page after 30 seconds, just like remote mode; on retry it re-evaluates and may switch to the app's own host.
+If a host on this machine is already using `~/.touko` (the command-line-installed `io.eta.host`, or one running in a terminal), the shell no longer starts a second one; it opens that one directly and leaves its upgrade alone—its settings page reports its own status. The way to determine this is to ask the host binary (`eta-host running`): first check `~/.touko/running-host.json`, written by the running host (it only counts if the pid is alive and `/up` responds), then ask the system service manager, so older services that don't write this file are also recognized. If that host stops, the window shows a failure page after 30 seconds, just like remote mode; on retry it re-evaluates and may switch to the app's own host.
 
 When the shell is force-killed, the host is not left behind: the wrapper script between the shell and the host checks once a second whether the shell is still there, and stops the host if it isn't. On Windows it's more direct: child processes started by Bun share the same job object as the shell; as soon as the shell dies, the wrapper script and host end together on the spot, too quickly for a clean exit, so `running-host.json` is left behind, and on next startup the pid is used to determine that it is no longer alive. On normal app exit, the shell writes a line to the host's `ETA_STOP_PIPE`, and the host exits cleanly as if it had received SIGTERM (all three rounds pass on the Windows runner, `apps/desktop/test/real-host.test.ts`).
 
@@ -420,19 +420,19 @@ On Windows the buttons are initiated by the service, so the host works without a
 
 ### Backup
 
-Backups are written to `~/.eta/backups/upgrade-<UTC time>-<old version>.sqlite` using `VACUUM INTO`, with permissions 0600, and a `quick_check` is run after writing. After each backup, only the latest 3 are kept; other files in this directory are left untouched. Each backup is the same size as the database.
+Backups are written to `~/.touko/backups/upgrade-<UTC time>-<old version>.sqlite` using `VACUUM INTO`, with permissions 0600, and a `quick_check` is run after writing. After each backup, only the latest 3 are kept; other files in this directory are left untouched. Each backup is the same size as the database.
 
-The service is stopped before backup, so rollback does not lose data. Only `eta.sqlite` is backed up; session files and configuration in `~/.eta` are left untouched.
+The service is stopped before backup, so rollback does not lose data. Only `eta.sqlite` is backed up; session files and configuration in `~/.touko` are left untouched.
 
 ### Manual rollback
 
-Migrations cannot necessarily be reversed (for example, `0042` dropped a column), so going back to an old version requires going back to the old database as well. The desktop app's host is in `~/.eta/desktop/host/`; quit the app first, swap the files and database, then open it again—no need for the service commands below:
+Migrations cannot necessarily be reversed (for example, `0042` dropped a column), so going back to an old version requires going back to the old database as well. The desktop app's host is in `~/.touko/desktop/host/`; quit the app first, swap the files and database, then open it again—no need for the service commands below:
 
 ```sh
 systemctl --user stop io.eta.host
 cd ~/.local/share/eta/host && mv eta-host.prev eta-host
-cp ~/.eta/backups/upgrade-<time>-<old version>.sqlite ~/.eta/eta.sqlite
-rm -f ~/.eta/eta.sqlite-wal ~/.eta/eta.sqlite-shm
+cp ~/.touko/backups/upgrade-<time>-<old version>.sqlite ~/.touko/eta.sqlite
+rm -f ~/.touko/eta.sqlite-wal ~/.touko/eta.sqlite-shm
 systemctl --user start io.eta.host
 ```
 
@@ -441,8 +441,8 @@ On macOS, replace the first and last lines with `launchctl bootout gui/$(id -u)/
 ```powershell
 sc stop io.eta.host
 Move-Item -Force eta-host.exe.prev eta-host.exe
-Copy-Item -Force "$HOME\.eta\backups\upgrade-<time>-<old version>.sqlite" "$HOME\.eta\eta.sqlite"
-Remove-Item -Force "$HOME\.eta\eta.sqlite-wal", "$HOME\.eta\eta.sqlite-shm" -ErrorAction SilentlyContinue
+Copy-Item -Force "$HOME\.touko\backups\upgrade-<time>-<old version>.sqlite" "$HOME\.touko\eta.sqlite"
+Remove-Item -Force "$HOME\.touko\eta.sqlite-wal", "$HOME\.touko\eta.sqlite-shm" -ErrorAction SilentlyContinue
 sc start io.eta.host
 ```
 

@@ -70,7 +70,7 @@ test("04: the whole process in human words", async () => {
   expect(app.texts()).toContain("前面 3 步");
   expect(app.texts()).toContain("“last_seq” · 18 处");
   expect(app.texts()).toContain("被拦");
-  expect(app.texts()).toContain("rm -rf ~/.eta/cache");
+  expect(app.texts()).toContain("rm -rf ~/.touko/cache");
   expect(app.texts()).toContain("全过");
   expect(app.texts()).toContain("迁移脚本要直接在生产库上跑吗？");
   await app.press("text:前面 3 步");

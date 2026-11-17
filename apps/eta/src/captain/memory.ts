@@ -229,12 +229,12 @@ export class CaptainMemory {
     const agent = this.#agents.get(agentId);
     if (agent !== undefined)
       paths.set(
-        join(agentHome(this.#dataDir, agentId), ".eta", "MEMORY.md"),
+        join(agentHome(this.#dataDir, agentId), ".touko", "MEMORY.md"),
         "agent",
       );
     for (const project of this.#projects.list()) {
       if (project.kind === "agent_home" && project.stewardId === agentId)
-        paths.set(join(project.path, ".eta", "MEMORY.md"), "agent");
+        paths.set(join(project.path, ".touko", "MEMORY.md"), "agent");
       const used = this.#conversations
         .list()
         .some(
@@ -244,8 +244,8 @@ export class CaptainMemory {
               .participants(conversation.id)
               .some((participant) => participant.agentId === agentId),
         );
-      if (used && !paths.has(join(project.path, ".eta", "MEMORY.md")))
-        paths.set(join(project.path, ".eta", "MEMORY.md"), "project");
+      if (used && !paths.has(join(project.path, ".touko", "MEMORY.md")))
+        paths.set(join(project.path, ".touko", "MEMORY.md"), "project");
     }
     const items: CaptainMemoryItem[] = [];
     for (const [path, source] of paths) {

@@ -1,9 +1,9 @@
 {
   "title": "插件",
-  "description": "插件给智能体带来 skill 和 MCP 服务器，来自 ~/.eta/plugins/ 下的目录或 git 仓库。配置好才能启用，配置全局一份，每个智能体选择启用哪些。",
+  "description": "插件给智能体带来 skill 和 MCP 服务器，来自 ~/.touko/plugins/ 下的目录或 git 仓库。配置好才能启用，配置全局一份，每个智能体选择启用哪些。",
   "empty": {
     "title": "还没有插件",
-    "description": "把插件放到 ~/.eta/plugins/<name>/，或从 git 仓库添加。"
+    "description": "把插件放到 ~/.touko/plugins/<name>/，或从 git 仓库添加。"
   },
   "state": {
     "needsConfig": "待配置",

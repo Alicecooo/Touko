@@ -329,7 +329,7 @@ describe("on a remote machine", () => {
         requests[0]!.transcript.join("\n"),
       )?.[1];
       expect(path).toBe(
-        join(home, ".eta", "uploads", group.id, `${file.id}-big.bin`),
+        join(home, ".touko", "uploads", group.id, `${file.id}-big.bin`),
       );
       expect((await readFile(path!)).equals(bytes)).toBe(true);
       // The primary keeps its own copy; the agent was pointed at the daemon's.

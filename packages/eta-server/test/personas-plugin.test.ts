@@ -123,7 +123,7 @@ describe("the personas target", () => {
     const h = await harness();
     const unload = await h.load();
     await card(
-      join(h.home, ".eta", "persona"),
+      join(h.home, ".touko", "persona"),
       "Executor",
       "# Executor\nShip the thing.\n",
     );
@@ -162,7 +162,7 @@ describe("putting a session on a card", () => {
     const h = await harness();
     const unload = await h.load();
     await card(
-      join(h.home, ".eta", "persona"),
+      join(h.home, ".touko", "persona"),
       "Executor",
       "# Executor\nShip the thing.\n",
     );
@@ -220,7 +220,7 @@ describe("putting a session on a card", () => {
     const h = await harness();
     const unload = await h.load();
     await card(
-      join(h.home, ".eta", "persona"),
+      join(h.home, ".touko", "persona"),
       "Executor",
       "# Executor\nShip.\n",
     );

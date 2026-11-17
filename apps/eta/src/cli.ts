@@ -52,7 +52,7 @@ Flags:
   --no-web                do not give agents web_fetch and web_search
   --searxng-url <url>     the SearXNG web_search asks
 
-The data directory is $HOME/.eta.
+The data directory is $HOME/.touko.
 `;
 
 /** What the parser said, without its advice about `--`; the usage is printed after it. */

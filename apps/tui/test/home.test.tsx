@@ -91,7 +91,7 @@ describe("splash on the home screen", () => {
     const text = plain(r);
     for (const line of LOGO_LINES.filter((l) => l.trim() !== ""))
       expect(text).toContain(line.trimEnd());
-    expect(text).toContain("eta 1.4.0");
+    expect(text).toContain("Touko 1.4.0");
     expect(text).toContain(TEST_URL);
     expect(text).toContain("/help");
     expect(text).toContain("Commands and keys");
@@ -126,13 +126,13 @@ describe("splash on the home screen", () => {
   it("falls back to one line on a narrow terminal", async () => {
     const r = await app({ columns: 30, tuiVersion: "1.4.0" });
     const text = plain(r);
-    expect(text).toContain(`eta 1.4.0 · ${TEST_URL}`.slice(0, 29));
+    expect(text).toContain(`Touko 1.4.0 · ${TEST_URL}`.slice(0, 29));
     expect(text).not.toContain("█");
   });
 
   it("falls back to one line on a short terminal", async () => {
     const r = await app({ rows: 9 });
-    expect(plain(r)).toContain(`eta dev · ${TEST_URL}`);
+    expect(plain(r)).toContain(`Touko dev · ${TEST_URL}`);
     expect(plain(r)).not.toContain("█");
     expect(plain(r).split("\n")).toHaveLength(9);
   });
@@ -155,7 +155,7 @@ describe("splash on the home screen", () => {
       state: { tabs: [{ kind: "chat", id: "a" }], activeTab: 0 },
     });
     expect(plain(r)).not.toContain("█");
-    expect(plain(r)).not.toContain("eta dev");
+    expect(plain(r)).not.toContain("Touko dev");
   });
 });
 
@@ -354,7 +354,7 @@ describe("home layout", () => {
   it("puts the one-line splash first on a narrow terminal, the input right under it", async () => {
     const r = await app({ columns: 30, tuiVersion: "1.4.0" });
     const all = plain(r).split("\n");
-    expect(all[0]).toContain("eta 1.4.0");
+    expect(all[0]).toContain("Touko 1.4.0");
     expect(isRule(all[1] ?? "", 30)).toBe(true);
     expect(all[2]?.startsWith("› ")).toBe(true);
     expect(isRule(all[3] ?? "", 30)).toBe(true);
@@ -376,7 +376,7 @@ describe("home layout", () => {
     const r = await app({ rows: 13 });
     const all = plain(r).split("\n");
     expect(plain(r)).not.toContain("█");
-    expect(all[0]).toContain(`eta dev · ${TEST_URL}`);
+    expect(all[0]).toContain(`Touko dev · ${TEST_URL}`);
     expect(isRule(all[1] ?? "")).toBe(true);
     expect(all[4]).toContain("New conversation");
   });
@@ -386,7 +386,7 @@ describe("home layout", () => {
     const r = await app({ rows: 6 });
     const all = plain(r).split("\n");
     expect(all).toHaveLength(6);
-    expect(all[0]).toContain("eta dev");
+    expect(all[0]).toContain("Touko dev");
     expect(isRule(all[1] ?? "")).toBe(true);
     expect(all[2]?.startsWith("› ")).toBe(true);
     expect(isRule(all[3] ?? "")).toBe(true);

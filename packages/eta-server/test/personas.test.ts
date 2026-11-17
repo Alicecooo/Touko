@@ -85,7 +85,7 @@ describe("finding cards", () => {
     // The built-ins are there from the first read; a file arrives beside them.
     expect((await discoverPersonas({ cwd: project, home })).size).toBe(4);
     await card(
-      join(home, ".eta", "persona"),
+      join(home, ".touko", "persona"),
       "Newcomer",
       "# Newcomer\nJust arrived.\n",
     );
@@ -96,7 +96,7 @@ describe("finding cards", () => {
 
   it("treats an unreadable or empty card as absent rather than as a failure", async () => {
     const { home, project } = await scratch();
-    const dir = join(home, ".eta", "persona");
+    const dir = join(home, ".touko", "persona");
     await card(dir, "Good", "# Good\nFine.\n");
     await card(dir, "Empty", "   \n");
     // A directory where a card should be: not a card.
@@ -119,7 +119,7 @@ describe("finding cards", () => {
 
   it("ignores a file that is not a card", async () => {
     const { home, project } = await scratch();
-    const dir = join(home, ".eta", "persona");
+    const dir = join(home, ".touko", "persona");
     await card(dir, "Real", "# Real\nYes.\n");
     await writeFile(join(dir, "notes.md"), "not a card", "utf8");
     await writeFile(join(dir, ".persona.md"), "no id", "utf8");
@@ -143,7 +143,7 @@ describe("the built-in cards", () => {
     expect(cards.get(FALLBACK_PERSONA)?.content.length ?? 0).toBeGreaterThan(0);
 
     await card(
-      join(project, ".eta", "persona"),
+      join(project, ".touko", "persona"),
       "Thinker",
       "# Thinker\nThis project thinks.\n",
     );
@@ -154,12 +154,12 @@ describe("the built-in cards", () => {
   it("are the only cards a summary does not mark custom", async () => {
     const { home, project } = await scratch();
     await card(
-      join(project, ".eta", "persona"),
+      join(project, ".touko", "persona"),
       "Thinker",
       "# Thinker\nThis project thinks.\n",
     );
     await card(
-      join(project, ".eta", "persona"),
+      join(project, ".touko", "persona"),
       "Scribe",
       "# Scribe\nWrites.\n",
     );
@@ -179,7 +179,7 @@ describe("the built-in cards", () => {
 describe("a session whose card is gone", () => {
   it("folds case, then falls back, and says it was not exact", async () => {
     const { home, project } = await scratch();
-    const dir = join(home, ".eta", "persona");
+    const dir = join(home, ".touko", "persona");
     await card(dir, "Executor", "# Executor\nWork.\n");
     await card(dir, FALLBACK_PERSONA, "# Thinker\nThink.\n");
     const cards = await discoverPersonas({ cwd: project, home });
@@ -204,7 +204,7 @@ describe("a session whose card is gone", () => {
 describe("picking one", () => {
   it("takes the caller's preference, else the fallback, else anything", async () => {
     const { home, project } = await scratch();
-    const dir = join(home, ".eta", "persona");
+    const dir = join(home, ".touko", "persona");
     await card(dir, "Executor", "# Executor\nWork.\n");
     await card(dir, FALLBACK_PERSONA, "# Thinker\nThink.\n");
     const cards = await discoverPersonas({ cwd: project, home });
@@ -253,7 +253,7 @@ describe("picking one", () => {
 
   it("asks the model, and takes its answer when it names a card", async () => {
     const { home, project } = await scratch();
-    const dir = join(home, ".eta", "persona");
+    const dir = join(home, ".touko", "persona");
     await card(dir, "Executor", "# Executor\nWork.\n");
     await card(dir, "Thinker", "# Thinker\nThink.\n");
     const cards = await discoverPersonas({ cwd: project, home });
@@ -278,7 +278,7 @@ describe("picking one", () => {
 
   it("falls back on every failure: no model, a throw, prose, a timeout", async () => {
     const { home, project } = await scratch();
-    const dir = join(home, ".eta", "persona");
+    const dir = join(home, ".touko", "persona");
     await card(dir, "Executor", "# Executor\nWork.\n");
     const cards = await discoverPersonas({ cwd: project, home });
     const model = (answer: string | (() => never)): AutopickModel => ({

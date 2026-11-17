@@ -2,7 +2,7 @@
  * The `mcp` target: the MCP servers of every agent on the primary, as the settings page sees them.
  *
  * One section, `list`: for each agent and each source its servers come from (the user's
- * a plugin, the user's `~/.eta/mcp.json`, a project's `.mcp.json`), the server's name, how it is reached, whether it is
+ * a plugin, the user's `~/.touko/mcp.json`, a project's `.mcp.json`), the server's name, how it is reached, whether it is
  * connected, how many tools it has, its last error and, for an OAuth server, whether anyone has
  * signed in. Credentials never leave the host: a sign-in is a URL to open and a redirect URL to
  * hand back.
@@ -34,7 +34,7 @@ export interface McpServerView {
   agentId: string;
   agentName: string;
   server: string;
-  /** Where the server is declared: `plugin:<plugin>`, `~/.eta/mcp.json` or `.mcp.json`. */
+  /** Where the server is declared: `plugin:<plugin>`, `~/.touko/mcp.json` or `.mcp.json`. */
   source: string;
   transport: McpTransport;
   lifecycle: McpLifecycleKind;

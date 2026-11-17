@@ -141,9 +141,9 @@ const hostTool = (name: string): KernelTool =>
 const platformFor = (meta: { id: string; cwd: string }) => ({
   cwd: meta.cwd,
   home: "/home/lemon",
-  configPath: "/home/lemon/.eta/config.json",
-  sessionDir: `/home/lemon/.eta/sessions/${meta.id}`,
-  memoryTarget: `${meta.cwd}/.eta/MEMORY.md`,
+  configPath: "/home/lemon/.touko/config.json",
+  sessionDir: `/home/lemon/.touko/sessions/${meta.id}`,
+  memoryTarget: `${meta.cwd}/.touko/MEMORY.md`,
   memoryExists: false,
 });
 
@@ -190,8 +190,8 @@ describe("what an external runtime is told about the app", () => {
     expect(prompt.startsWith("In this conversation you are Probe.")).toBe(true);
     expect(prompt).toContain("<platform>");
     expect(prompt).toContain("Propose it with `draft_task`");
-    expect(prompt).toContain("/home/lemon/.eta/config.json");
-    expect(prompt).toContain(`/home/lemon/.eta/sessions/${managed.meta.id}`);
+    expect(prompt).toContain("/home/lemon/.touko/config.json");
+    expect(prompt).toContain(`/home/lemon/.touko/sessions/${managed.meta.id}`);
     expectNoneOf(prompt);
     expect(prompt).not.toContain("finish_task");
     await manager.closeAll();
@@ -208,7 +208,7 @@ describe("what an external runtime is told about the app", () => {
     await run(managed, "and another");
     expect(turns[0]!.options.appendSystemPrompt).toBeUndefined();
     expect(turns[0]!.input).toContain("Propose it with `draft_task`");
-    expect(turns[0]!.input).toContain("/home/lemon/.eta/config.json");
+    expect(turns[0]!.input).toContain("/home/lemon/.touko/config.json");
     expect(turns[0]!.input.endsWith("change a line")).toBe(true);
     expectNoneOf(turns[0]!.input);
     expect(turns[1]!.input).toBe("and another");
@@ -223,7 +223,7 @@ describe("what an external runtime is told about the app", () => {
     const managed = await manager.create({ cwd: "/work", runtime: "claude" });
     await run(managed, "do the task");
     const prompt = turns[0]!.options.appendSystemPrompt ?? "";
-    expect(prompt).toContain("/home/lemon/.eta/config.json");
+    expect(prompt).toContain("/home/lemon/.touko/config.json");
     expect(prompt).toContain("This session is one of those");
     expect(prompt).not.toContain("draft_task");
     expect(prompt).not.toContain("create_task");

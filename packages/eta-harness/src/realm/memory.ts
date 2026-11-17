@@ -59,13 +59,13 @@ function shortHash(value: string): string {
 }
 
 /**
- * Path-derived label. `{project}/.eta/MEMORY.md` is named after `{project}`
+ * Path-derived label. `{project}/.touko/MEMORY.md` is named after `{project}`
  * (matching the harness, e.g. `eta~dcdc`); any other file after its directory
- * (`~/.eta/sessions/{id}` → `{id}~…`, `~/.eta/global` → `global~…`).
+ * (`~/.touko/sessions/{id}` → `{id}~…`, `~/.touko/global` → `global~…`).
  */
 export function memoryFileLabel(path: string): string {
   const dir = dirname(path);
-  const owner = basename(dir) === ".eta" ? dirname(dir) : dir;
+  const owner = basename(dir) === ".touko" ? dirname(dir) : dir;
   const name = basename(owner).replace(/[^\w.-]/g, "_") || "root";
   return `${name}~${shortHash(owner)}`;
 }

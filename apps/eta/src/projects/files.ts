@@ -18,7 +18,7 @@ import { shellQuote } from "@eta/ssh";
 const SKIP_DIRECTORIES: ReadonlySet<string> = new Set([
   "node_modules",
   ".git",
-  ".eta",
+  ".touko",
   "dist",
   "out",
   "build",

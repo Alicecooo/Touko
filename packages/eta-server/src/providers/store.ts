@@ -1,5 +1,5 @@
 /**
- * The providers config store: `~/.eta/config.json`, read and written with a revision.
+ * The providers config store: `~/.touko/config.json`, read and written with a revision.
  *
  * The file is the source of truth, and it is a *shared* file — a user edits it in an editor, a
  * settings page edits it over the wire, and the two can be doing so at the same moment. Three
@@ -40,9 +40,9 @@ export class ProviderConfigError extends Error {
   }
 }
 
-/** The default location: the same `~/.eta/config.json` the desktop app reads. */
+/** The default location: the same `~/.touko/config.json` the desktop app reads. */
 export function defaultConfigPath(home: string): string {
-  return join(home, ".eta", "config.json");
+  return join(home, ".touko", "config.json");
 }
 
 export interface ProviderConfigStoreOptions {

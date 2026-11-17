@@ -36,7 +36,7 @@ them:
 
 ## ACP agents
 
-Every machine keeps its own `~/.eta/acp.json` (`{ "agents": AcpAgentConfig[] }`, types in
+Every machine keeps its own `~/.touko/acp.json` (`{ "agents": AcpAgentConfig[] }`, types in
 `packages/client-contracts/src/acp.ts`), and every agent in it is a runtime `acp.<id>` on that
 machine. There are no presets: the list is the file. The same id on two machines is two agents.
 An agent has an id, a label, a command, args and env; nothing else. The process always starts in
@@ -85,7 +85,7 @@ on) and one ACP session in it, started at the first run and kept until the sessi
 
 A process that died is replaced at the next run, which picks the agent's session up again.
 
-On a daemon, what runs is what that machine's own `~/.eta/acp.json` lists: the agent process runs
+On a daemon, what runs is what that machine's own `~/.touko/acp.json` lists: the agent process runs
 where the session is, and so does its configuration. An id the session's machine does not list
 fails the run with `the ACP agent <id> is not configured on this machine`.
 

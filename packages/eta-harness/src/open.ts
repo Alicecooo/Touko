@@ -148,7 +148,7 @@ export interface OpenSessionOptions {
   skillsSection?: string | undefined;
   /**
    * The memory block, re-read per generation. The caller owns where memory comes
-   * from (`MemoryCache` over `.eta/MEMORY.md` is the usual answer) so a session can
+   * from (`MemoryCache` over `.touko/MEMORY.md` is the usual answer) so a session can
    * run without any memory at all.
    */
   memorySource?:
@@ -202,7 +202,7 @@ export interface SessionMemoryOptions {
   fs: MemoryFs;
   /** The project's working directory; memory is scanned up from here. */
   cwd: string;
-  /** The agent's home, for the `~/.eta` label. Optional. */
+  /** The agent's home, for the `~/.touko` label. Optional. */
   home?: string | undefined;
   /**
    * The one-shot call the extraction makes. Without it memory is read and never

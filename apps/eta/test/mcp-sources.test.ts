@@ -1,5 +1,5 @@
 /**
- * The order of a session's MCP sources: the agent's plugins, then `~/.eta/mcp.json`, then the
+ * The order of a session's MCP sources: the agent's plugins, then `~/.touko/mcp.json`, then the
  * project's `.mcp.json`. A later one replaces an earlier server of the same name, so the user's
  * files are how a plugin's server is overridden; this pins that it is not the other way round.
  */
@@ -35,9 +35,9 @@ async function setUp(files: { user?: boolean; project?: boolean }) {
   const dataDir = await tempDir("eta-data-");
   const cwd = await tempDir("eta-project-");
   if (files.user === true) {
-    await mkdir(join(home, ".eta"), { recursive: true });
+    await mkdir(join(home, ".touko"), { recursive: true });
     await writeFile(
-      join(home, ".eta", "mcp.json"),
+      join(home, ".touko", "mcp.json"),
       mcpJson("https://user.test/mcp"),
     );
   }
@@ -62,19 +62,19 @@ describe("where a session's MCP servers come from", () => {
     const { host, cwd } = await setUp({ user: true, project: true });
     expect(
       host.sourcesFor({ agentId: "ada" }, cwd).map((source) => source.name),
-    ).toEqual(["plugin:demo", "~/.eta/mcp.json", ".mcp.json"]);
+    ).toEqual(["plugin:demo", "~/.touko/mcp.json", ".mcp.json"]);
   });
 
   it("lets the user's file override a plugin's server, and says so", async () => {
     const { host } = await setUp({ user: true });
     const scope = host.inspect("ada");
     expect(scope.definition(NAME)).toMatchObject({
-      source: "~/.eta/mcp.json",
+      source: "~/.touko/mcp.json",
       url: "https://user.test/mcp",
     });
     expect(scope.definition(NAME)?.auth).toBeUndefined();
     expect(scope.issues).toContain(
-      `server "${NAME}": "~/.eta/mcp.json" overrides "plugin:demo"`,
+      `server "${NAME}": "~/.touko/mcp.json" overrides "plugin:demo"`,
     );
   });
 

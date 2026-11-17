@@ -5,9 +5,9 @@
  * `shell.ts` holds the rules for moving between them. In **local** mode the host (`apps/eta`) runs
  * here, the whole product in one Bun process: the page, the database and the socket live behind
  * its one port. This process finds a free port, starts that one, and points the window at it. The
- * host it starts is the user's copy (`~/.eta/desktop/host/`, seeded from the one the app carries,
+ * host it starts is the user's copy (`~/.touko/desktop/host/`, seeded from the one the app carries,
  * `installed.ts`), and this process is its service: the host's own upgrade stops it, replaces the
- * file and has it started again through `service.ts`. A host already serving `~/.eta` (the command
+ * file and has it started again through `service.ts`. A host already serving `~/.touko` (the command
  * line's service) is opened instead of starting a second. With
  * no built page (`apps/web/dist`) the host serves the socket only and the window says so. In
  * **remote** mode no host runs here and the window loads the remote one's page; nothing of the two
@@ -303,7 +303,7 @@ async function startHost(
   let file: string | undefined;
   const home = hostHome(homedir());
   const path = packaged ? await loginShellPath() : undefined;
-  // The host keeps its data in ~/.eta; HOME is the only way to point it elsewhere.
+  // The host keeps its data in ~/.touko; HOME is the only way to point it elsewhere.
   const env: NodeJS.ProcessEnv = {
     ...process.env,
     ...(path === undefined ? {} : { PATH: path }),
@@ -311,8 +311,8 @@ async function startHost(
   if (packaged) {
     file = join(home, `eta-host${EXE}`);
     if (!existsSync(file)) {
-      // A host already serving ~/.eta needs no download to be opened.
-      const recorded = await recordedHost(join(homedir(), ".eta"));
+      // A host already serving ~/.touko needs no download to be opened.
+      const recorded = await recordedHost(join(homedir(), ".touko"));
       if (recorded !== undefined)
         return { ready: true, page: remotePage(recorded), external: recorded };
       try {
@@ -439,6 +439,7 @@ function httpOrigin(url: string): string | undefined {
 
 /** The origin a view's page will have. */
 const originOf = (view: View): string | undefined =>
+  // eslint-disable-next-line ts/no-use-before-define -- Called after the shell server is initialized.
   view.screen === "page" ? httpOrigin(view.page) : pages.origin;
 
 /**
@@ -469,6 +470,7 @@ const shellUpdate = updates
       },
       afterFailedApply: async () => {
         stopping = false;
+        // eslint-disable-next-line ts/no-use-before-define -- The update callback runs after shell initialization.
         await shell.restartLocal();
       },
     })
@@ -517,6 +519,7 @@ const bridge = startNativeBridge({
     },
     windowAction({ action, language }) {
       if (action === "connection") {
+        // eslint-disable-next-line ts/no-use-before-define -- The window callback runs after shell initialization.
         shell.openChooser(language);
         return;
       }
@@ -581,6 +584,7 @@ function preloadFor(view: View): string {
         ? { error: view.failure.detail }
         : {}),
     },
+    // eslint-disable-next-line ts/no-use-before-define -- Called after the shell server is initialized.
     ...(view.screen === "page" ? {} : { shellToken: pages.token }),
   });
 }
@@ -627,6 +631,7 @@ const lightInsetY = (): number => {
 function open(view: View, frame = DEFAULT_FRAME): BrowserWindow {
   const created = new BrowserWindow({
     title: WINDOW_TITLE,
+    // eslint-disable-next-line ts/no-use-before-define -- Windows open after the shell server is initialized.
     url: view.screen === "page" ? view.page : pages.origin,
     frame,
     preload: preloadFor(view),

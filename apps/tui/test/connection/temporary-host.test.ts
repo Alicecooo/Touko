@@ -61,7 +61,7 @@ describe("a real temporary host", () => {
     expect(host.url).toMatch(/^http:\/\/127\.0\.0\.1:\d+$/);
     expect(host.url).not.toBe("http://127.0.0.1:8787");
     expect(await probeUp(host.url, 1_500)).toBe(true);
-    expect(existsSync(join(home, ".eta"))).toBe(true);
+    expect(existsSync(join(home, ".touko"))).toBe(true);
     // The startup summary is in the output.
     expect(host.output()).toContain(`"port":${new URL(host.url).port}`);
 

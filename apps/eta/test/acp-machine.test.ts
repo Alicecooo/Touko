@@ -1,6 +1,6 @@
 /**
  * An external agent's file belongs to one machine, and after the upgrade the page asks per machine.
- * rc.3 had one `~/.eta/acp.json` and no machine in that page at all, so the single point an
+ * rc.3 had one `~/.touko/acp.json` and no machine in that page at all, so the single point an
  * upgrade can lose the agents is here: the file has to come out under **this** machine, with the
  * runtime ids (`acp.<id>`) an agent row still points at.
  *
@@ -58,8 +58,8 @@ async function machine(home: string) {
   const db = openDatabase(databasePath(join(await tempDir(), "eta.sqlite")));
   open.push(db);
   applyMigrations(db, loadMigrations());
-  const config = new AcpConfigFile(join(home, ".eta", "acp.json"));
-  mkdirSync(join(home, ".eta"), { recursive: true });
+  const config = new AcpConfigFile(join(home, ".touko", "acp.json"));
+  mkdirSync(join(home, ".touko"), { recursive: true });
   // The catalog as the page sees it: the file is read every time, so nothing is cached here.
   const catalog = {
     snapshot: (): AcpAgentView[] =>
@@ -112,7 +112,7 @@ describe("whose acp.json it is", () => {
     });
     const primary = m.machines.primary()!;
     writeFileSync(
-      join(home, ".eta", "acp.json"),
+      join(home, ".touko", "acp.json"),
       JSON.stringify(RC3_FILE, null, 2),
     );
 
@@ -135,7 +135,7 @@ describe("whose acp.json it is", () => {
     const home = await tempDir();
     const m = await machine(home);
     writeFileSync(
-      join(home, ".eta", "acp.json"),
+      join(home, ".touko", "acp.json"),
       JSON.stringify(RC3_FILE, null, 2),
     );
     // A database from before the primary was recorded: no machine owns the file yet.
@@ -157,7 +157,7 @@ describe("whose acp.json it is", () => {
       home: "/home/someone",
       os: "linux",
     });
-    writeFileSync(join(home, ".eta", "acp.json"), '{"agents": [{"id": "cla');
+    writeFileSync(join(home, ".touko", "acp.json"), '{"agents": [{"id": "cla');
     const shown = lists(m.service);
     expect(Object.keys(shown)).toEqual([primary.id]);
     expect(shown[primary.id]!.agents).toBeUndefined();

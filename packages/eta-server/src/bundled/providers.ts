@@ -1,5 +1,5 @@
 /**
- * The `providers` plugin: `~/.eta/config.json` on the wire.
+ * The `providers` plugin: `~/.touko/config.json` on the wire.
  *
  * It owns a target called `providers` with one section — the config as a client sees it (keys
  * become booleans, headers stay) plus the revision it was read at — and the actions that change

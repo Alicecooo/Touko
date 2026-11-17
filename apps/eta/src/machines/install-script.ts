@@ -3,7 +3,7 @@
  *
  * It does on the machine what `install.ts` does over SSH: tell the platform by `uname`, fetch the
  * build this primary carries for it (with the install code, which the download checks but does
- * not use up), keep it as `~/.eta/bin/eta-daemon`, register with the code (`setup --no-wait`) and
+ * not use up), keep it as `~/.touko/bin/eta-daemon`, register with the code (`setup --no-wait`) and
  * install the user service. The primary's address in it is the one the script was fetched from,
  * so the machine dials back the way it came.
  */
@@ -35,7 +35,7 @@ case "$(uname -m)" in
   *) echo "eta: the daemon is built for x64 and arm64, not $(uname -m)" >&2; exit 1 ;;
 esac
 
-bin="$HOME/.eta/bin"
+bin="$HOME/.touko/bin"
 mkdir -p "$bin"
 echo "Downloading eta-daemon ($os-$arch) from $origin ..."
 curl -fsSL "$origin${INSTALL_DOWNLOAD_PATH}/$os-$arch?code=$code" -o "$bin/eta-daemon.part"

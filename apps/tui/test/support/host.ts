@@ -103,7 +103,7 @@ export const SOURCE_HOST: HostProgram = {
 };
 
 /**
- * An environment for a host child process whose `~/.eta` lands in `home`, and whose
+ * An environment for a host child process whose `~/.touko` lands in `home`, and whose
  * `upgrade.check` asks a closed port instead of GitHub.
  */
 export function childEnv(home: string): NodeJS.ProcessEnv {

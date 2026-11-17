@@ -140,8 +140,8 @@ export function HostMissingScreen({
   useAnyKey(() => void controller.dismissFailure());
   const installPath =
     platform === "win32"
-      ? "%USERPROFILE%\\.eta\\bin\\eta-host.exe"
-      : "~/.eta/bin/eta-host";
+      ? "%USERPROFILE%\\.touko\\bin\\eta-host.exe"
+      : "~/.touko/bin/eta-host";
   return (
     <Screen>
       <Title>{t("hostMissingTitle")}</Title>
@@ -161,7 +161,7 @@ export function HostMissingScreen({
 }
 
 /**
- * A host already serves this computer's `~/.eta`, so none was started: connect to that one, or
+ * A host already serves this computer's `~/.touko`, so none was started: connect to that one, or
  * go back. Connecting uses the token read from its token file; when there is none to read and the
  * host asks for one, the user pastes it.
  */

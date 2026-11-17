@@ -11,7 +11,7 @@
 
 ## 遗留数据核验（只读、脱敏）
 
-本机 ~/.eta/config.json 无 openai-codex Provider，codex-auth.json 不存在；数据库中 2 个 agent 均引用 llm: 模型，没有旧 Codex Provider 引用。原生 llm/auths 中有 Codex 凭据。
+本机 ~/.touko/config.json 无 openai-codex Provider，codex-auth.json 不存在；数据库中 2 个 agent 均引用 llm: 模型，没有旧 Codex Provider 引用。原生 llm/auths 中有 Codex 凭据。
 
 旧链路使用 pi-ai 与 codex-auth.json；原生账号由 llm/CPA 管理，模型引用为 llm:<id>，不是同一份凭据或配置。本轮未修改用户数据，无待确认迁移。其他机器若存在旧配置，删除凭据/配置或切换引用仍须单独确认，不能据此自动迁移。
 

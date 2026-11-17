@@ -1,6 +1,6 @@
 import type { McpTuning } from "@eta/app/src/product";
 /**
- * `/mcp` against a real host: servers declared in the host's `~/.eta/mcp.json`, read through the
+ * `/mcp` against a real host: servers declared in the host's `~/.touko/mcp.json`, read through the
  * `mcp` target; connecting them, and signing in to an OAuth one at a fake authorization server
  * that the host's MCP requests are routed to.
  */
@@ -80,9 +80,9 @@ const server = (host: HostObserver, name: string) =>
 async function opened(options: { declare?: boolean; agent?: boolean } = {}) {
   const dataDir = await tempDir("eta-tui-mcp-");
   if (options.declare ?? true) {
-    await mkdir(join(dataDir, ".eta"), { recursive: true });
+    await mkdir(join(dataDir, ".touko"), { recursive: true });
     await writeFile(
-      join(dataDir, ".eta", "mcp.json"),
+      join(dataDir, ".touko", "mcp.json"),
       JSON.stringify({
         mcpServers: {
           remote: { url: MCP_URL, auth: "oauth" },
@@ -127,7 +127,7 @@ type Opened = Awaited<ReturnType<typeof opened>>;
 async function openServer(r: Opened["r"], row: number, name: string) {
   for (let i = 0; i < row; i += 1) await r.press(KEYS.down);
   await r.press(KEYS.enter);
-  await r.waitFor(`Declared in: ~/.eta/mcp.json`);
+  await r.waitFor(`Declared in: ~/.touko/mcp.json`);
   expect(r.screen()).toContain(name);
 }
 
@@ -320,9 +320,9 @@ describe("/mcp", () => {
     await startLogin(s);
     await s.r.press(KEYS.escape);
     await s.r.waitForGone("Open this address in a browser to sign in");
-    expect(s.r.screen()).toContain("Declared in: ~/.eta/mcp.json");
+    expect(s.r.screen()).toContain("Declared in: ~/.touko/mcp.json");
     await s.r.press(KEYS.escape);
-    await s.r.waitForGone("Declared in: ~/.eta/mcp.json");
+    await s.r.waitForGone("Declared in: ~/.touko/mcp.json");
     expect(s.r.screen()).toContain("MCP servers");
     await s.r.press(KEYS.escape);
     await s.r.waitForGone("MCP servers");

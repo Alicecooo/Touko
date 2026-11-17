@@ -14,7 +14,7 @@
   "scripts": {
     "test": "NODE_OPTIONS=--experimental-vm-modules vitest --run --passWithNoTests",
     "typecheck": "tsc --noEmit",
-    "smoke": "ETA_SMOKE_CONFIG=\"${ETA_SMOKE_CONFIG:-$HOME/.eta/config.json}\" vitest --run test/smoke.e2e.test.ts test/session.e2e.test.ts",
+    "smoke": "ETA_SMOKE_CONFIG=\"${ETA_SMOKE_CONFIG:-$HOME/.touko/config.json}\" vitest --run test/smoke.e2e.test.ts test/session.e2e.test.ts",
     "lint": "eslint --cache --cache-location node_modules/.cache/eslint ."
   },
   "dependencies": {

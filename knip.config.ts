@@ -6,7 +6,7 @@ export default {
   // System tools the scripts call (uv for the Python sidecar, hdiutil and ditto on macOS).
   ignoreBinaries: ["uv", "hutch", "nsh", "hdiutil", "ditto"],
   // `packages/TOBEREFR` holds plugins parked until the ESM rework is done (TODO.md there).
-  ignore: [".eta/**", "**/test/**/fixtures/**", "packages/TOBEREFR/**"],
+  ignore: [".touko/**", "**/test/**/fixtures/**", "packages/TOBEREFR/**"],
   // CSS files are part of the module graph: their @imports reference
   // packages (fonts, tw-animate-css, shadcn) and other stylesheets.
   compilers: {

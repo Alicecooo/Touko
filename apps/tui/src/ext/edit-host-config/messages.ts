@@ -16,7 +16,7 @@ export const editHostConfigMessages = defineMessages({
       "Saved {path}. Sessions read it when they next open; connected servers can be reconnected in /mcp",
     exited: "{program} exited with code {code}; nothing was reloaded",
     remoteTitle: "{file} is on the host's computer",
-    remoteWhere: "It is at ~/.eta/{file} on the host's computer.",
+    remoteWhere: "It is at ~/.touko/{file} on the host's computer.",
     remoteHow:
       "Set ssh.target in /config (such as me@server) to edit it from here.",
     remoteFooter: "Any key closes",
@@ -38,7 +38,7 @@ export const editHostConfigMessages = defineMessages({
       "已保存 {path}。会话下次打开时读到；已连接的服务器可以在 /mcp 里重连",
     exited: "{program} 以退出码 {code} 结束；没有重新载入任何东西",
     remoteTitle: "{file} 在 host 所在的电脑上",
-    remoteWhere: "它在 host 所在电脑的 ~/.eta/{file}。",
+    remoteWhere: "它在 host 所在电脑的 ~/.touko/{file}。",
     remoteHow:
       "在 /config 里设好 ssh.target（例如 me@server）就能在这里直接改。",
     remoteFooter: "按任意键关闭",

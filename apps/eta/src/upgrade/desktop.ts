@@ -2,7 +2,7 @@
  * The desktop app as the host's service: the fourth kind beside a systemd unit, a launchd agent and
  * a Windows service.
  *
- * The app runs its host from a file in the user's directory (`~/.eta/desktop/host/eta-host`) and
+ * The app runs its host from a file in the user's directory (`~/.touko/desktop/host/eta-host`) and
  * keeps it up as long as it is open. It says so in the host's environment: the address of a
  * loopback port of its own and a token for it (`apps/desktop/src/bun/service.ts`). Through that
  * port the host is what a service manager is to anything else here: something that says whether

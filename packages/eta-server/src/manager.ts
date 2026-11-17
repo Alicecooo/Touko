@@ -495,7 +495,7 @@ export class SessionManager {
       storage: (await this.store.open(meta.id))!.storage,
       models,
       // The ESM realm: scripts resolve in the project; the session's own directory is the
-      // personal layer, the project's .eta the shared one, ~/.eta/global the global one.
+      // personal layer, the project's .touko the shared one, ~/.touko/global the global one.
       cwd: meta.cwd,
       sessionId: meta.id,
       ...(platform?.sessionDir === undefined
@@ -503,8 +503,8 @@ export class SessionManager {
         : {
             esm: {
               root: platform.sessionDir,
-              project: join(meta.cwd, ".eta"),
-              global: join(platform.home, ".eta", "global"),
+              project: join(meta.cwd, ".touko"),
+              global: join(platform.home, ".touko", "global"),
               ...(mcp === undefined ? {} : { mcp: mcp.sink }),
             },
           }),

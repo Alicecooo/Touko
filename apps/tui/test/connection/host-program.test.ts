@@ -29,7 +29,7 @@ describe("findHostProgram", () => {
     const onPath = join(root, "bin");
     await program(onPath, exe("eta-host"));
     const home = join(root, "home");
-    await program(join(home, ".eta", "bin"), exe("eta-host"));
+    await program(join(home, ".touko", "bin"), exe("eta-host"));
     expect(
       findHostProgram({
         env: env({ ETA_HOST_BIN: pinned, PATH: onPath }),
@@ -44,7 +44,7 @@ describe("findHostProgram", () => {
     const onPath = join(root, "bin");
     await program(onPath, exe("eta-host"));
     const home = join(root, "home");
-    await program(join(home, ".eta", "bin"), exe("eta-host"));
+    await program(join(home, ".touko", "bin"), exe("eta-host"));
     expect(
       findHostProgram({
         env: env({ ETA_HOST_BIN: join(root, "gone"), PATH: onPath }),
@@ -59,7 +59,7 @@ describe("findHostProgram", () => {
     const onPath = join(root, "bin");
     const found = await program(onPath, exe("eta-host"));
     const home = join(root, "home");
-    await program(join(home, ".eta", "bin"), exe("eta-host"));
+    await program(join(home, ".touko", "bin"), exe("eta-host"));
     const extras: Record<string, string>[] = [{}, { ETA_HOST_BIN: "" }];
     for (const extra of extras) {
       const result = findHostProgram({
@@ -72,10 +72,10 @@ describe("findHostProgram", () => {
     }
   });
 
-  it("falls back to the program under the home's .eta/bin", async () => {
+  it("falls back to the program under the home's .touko/bin", async () => {
     const root = await tempDir();
     const home = join(root, "home");
-    const found = await program(join(home, ".eta", "bin"), exe("eta-host"));
+    const found = await program(join(home, ".touko", "bin"), exe("eta-host"));
     expect(
       findHostProgram({
         env: env({ PATH: join(root, "empty") }),
@@ -95,7 +95,10 @@ describe("findHostProgram", () => {
   it("does not take the Windows name on other platforms, nor the bare name on Windows", async () => {
     const root = await tempDir();
     const home = join(root, "home");
-    await program(join(home, ".eta", "bin"), WIN ? "eta-host" : "eta-host.exe");
+    await program(
+      join(home, ".touko", "bin"),
+      WIN ? "eta-host" : "eta-host.exe",
+    );
     expect(findHostProgram({ env: env({}), platform, home })).toBeUndefined();
   });
 });

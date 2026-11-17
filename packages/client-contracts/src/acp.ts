@@ -1,5 +1,5 @@
 /**
- * ACP (Agent Client Protocol) agents as runtimes: what each machine's `~/.eta/acp.json` holds, and
+ * ACP (Agent Client Protocol) agents as runtimes: what each machine's `~/.touko/acp.json` holds, and
  * what the `acp` wire target says about it.
  *
  * Every configured agent is a runtime of its own, `acp.<id>`, on the machine whose file lists it:

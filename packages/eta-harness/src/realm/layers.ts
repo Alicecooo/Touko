@@ -5,11 +5,11 @@ import { EnvFile } from "./env-file";
 export type Layer = "self" | "project" | "global";
 
 export interface LayerRoots {
-  /** Personal layer, ~/.eta/sessions/{id}/ */
+  /** Personal layer, ~/.touko/sessions/{id}/ */
   self: string;
-  /** Project layer, {project}/.eta/ (optional) */
+  /** Project layer, {project}/.touko/ (optional) */
   project?: string;
-  /** Global layer, ~/.eta/global/ (optional) */
+  /** Global layer, ~/.touko/global/ (optional) */
   global?: string;
 }
 

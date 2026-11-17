@@ -524,7 +524,7 @@ describe("a session opened with the realm", () => {
         cwd,
         home: cwd,
         configPath: join(cwd, "config.json"),
-        memoryTarget: join(cwd, ".eta", "MEMORY.md"),
+        memoryTarget: join(cwd, ".touko", "MEMORY.md"),
         memoryExists: false,
       },
       tools: [echo as never],

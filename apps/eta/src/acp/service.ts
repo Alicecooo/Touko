@@ -1,7 +1,7 @@
 /**
  * The ACP agents of every machine, as the settings page edits them: one machine at a time.
  *
- * Each machine keeps its own `~/.eta/acp.json`, and the same id on two machines is two agents.
+ * Each machine keeps its own `~/.touko/acp.json`, and the same id on two machines is two agents.
  * The primary's file is edited here, through `AcpAdmin` (`@eta/runtime-acp`); a daemon's is
  * edited by the same code on the daemon, over its link (`acpList`, `acpSave`, `acpDelete`,
  * `acpTest`). A daemon that is not online is an error: nothing falls back to the primary.

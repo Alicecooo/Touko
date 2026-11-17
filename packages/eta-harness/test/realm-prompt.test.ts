@@ -73,8 +73,8 @@ describe("the realm prompt", () => {
     const info = {
       cwd: "/w",
       home: "/h",
-      configPath: "/h/.eta/config.json",
-      memoryTarget: "/w/.eta/MEMORY.md",
+      configPath: "/h/.touko/config.json",
+      memoryTarget: "/w/.touko/MEMORY.md",
       memoryExists: true,
     };
     expect(renderPlatformBlock(info)).not.toContain("esmrun");

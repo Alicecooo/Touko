@@ -373,7 +373,7 @@ export function windowsManager(
 
 export function windowsRunner(options: WindowsOptions): DetachedRunner {
   const api = options.api ?? windowsApi;
-  const dir = join(options.home ?? homedir(), ".eta", "service");
+  const dir = join(options.home ?? homedir(), ".touko", "service");
   return {
     start: async ({ argv, name, passEnv }) => {
       const [program, ...rest] = argv;

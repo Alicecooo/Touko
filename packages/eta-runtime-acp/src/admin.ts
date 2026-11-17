@@ -1,6 +1,6 @@
 /**
  * The ACP agents one machine runs, as a settings page edits them: the primary's own, and a
- * daemon's over its link. Both run this same code on their own `~/.eta/acp.json`.
+ * daemon's over its link. Both run this same code on their own `~/.touko/acp.json`.
  *
  * The list is the file (`createAcpRuntimes` reads it when a session opens, so there is no second
  * copy to keep in step). What this adds is the checking a hand-edit does not get. Which agents

@@ -116,7 +116,7 @@ const HANDLE_RETRY_MS = 50;
  * throws when it never shows. A patch with no window to patch must not report success.
  *
  * A second shell running at the same time shares the title, and this would find whichever window
- * Windows lists first. Two shells at once means two hosts over one `~/.eta`, which is not a state
+ * Windows lists first. Two shells at once means two hosts over one `~/.touko`, which is not a state
  * the app supports — a unique-per-run title would mean a title the window itself does not carry.
  */
 export async function windowHandle(title: string): Promise<WindowHandle> {

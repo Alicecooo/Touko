@@ -2,7 +2,7 @@
 
 ## Development
 
-Requires Bun 1.4.3, Node.js 22.12 or later, and Python with `uv` for the memory service.
+Requires Bun 1.4.4, Node.js 22.12 or later, and Python with `uv` for the memory service.
 
 ```sh
 bun install

@@ -1,6 +1,6 @@
 /**
  * `/edit-host-config` against a real host: which of the host's two files, where it is (this
- * computer's `~/.eta`, or the host's over `ssh -t`), and telling the host to read `config.json`
+ * computer's `~/.touko`, or the host's over `ssh -t`), and telling the host to read `config.json`
  * again when the editor exits cleanly.
  */
 import type { ConnectionPhase } from "../../src/connection/types";
@@ -25,13 +25,13 @@ const PROVIDER = {
 
 interface Started {
   r: HostRendered;
-  /** The TUI's home in the test: the host's data directory is `<home>/.eta`. */
+  /** The TUI's home in the test: the host's data directory is `<home>/.touko`. */
   home: string;
   reloads: () => number;
 }
 
 /**
- * The shell with `/edit-host-config` only. The host's data directory is `.eta` under a
+ * The shell with `/edit-host-config` only. The host's data directory is `.touko` under a
  * temporary home, and the command is given that home as the TUI's, as with a host on this
  * computer. The harness keeps its own temporary HOME for the settings files; the command's
  * environment is handed to it directly.
@@ -45,7 +45,7 @@ async function start(
   } = {},
 ): Promise<Started> {
   const home = await tempDir("eta-tui-host-config-");
-  const dataDir = join(home, ".eta");
+  const dataDir = join(home, ".touko");
   await mkdir(dataDir, { recursive: true });
   const env = { HOME: home, USERPROFILE: home };
   const extension = editHostConfigExtension({
@@ -83,14 +83,14 @@ function providerIds(r: HostRendered): string[] {
 }
 
 describe("/edit-host-config on this computer", () => {
-  it("opens <home>/.eta/config.json and has the host read it again", async () => {
+  it("opens <home>/.touko/config.json and has the host read it again", async () => {
     const { r, home, reloads } = await start({
       write: async (file) =>
         writeFile(file, `${JSON.stringify({ providers: [PROVIDER] })}\n`),
     });
     const release = r.wire.subscribe("providers");
     await r.runCommand("/edit-host-config config.json");
-    const path = join(home, ".eta", "config.json");
+    const path = join(home, ".touko", "config.json");
     await r.waitUntil(() => r.launches.length === 1, "the editor to open");
     expect(r.launches[0]?.args.at(-1)).toBe(path);
     await r.waitFor(path);
@@ -102,10 +102,10 @@ describe("/edit-host-config on this computer", () => {
     release();
   });
 
-  it("opens <home>/.eta/mcp.json and says when it is read", async () => {
+  it("opens <home>/.touko/mcp.json and says when it is read", async () => {
     const { r, home, reloads } = await start();
     await r.runCommand("/edit-host-config mcp.json");
-    const path = join(home, ".eta", "mcp.json");
+    const path = join(home, ".touko", "mcp.json");
     await r.waitUntil(() => r.launches.length === 1, "the editor to open");
     expect(r.launches[0]?.args.at(-1)).toBe(path);
     await r.waitFor("/mcp");
@@ -145,7 +145,7 @@ describe("/edit-host-config on this computer", () => {
     await r.press(KEYS.down);
     await r.press(KEYS.enter);
     await r.waitUntil(() => r.launches.length === 1, "the editor to open");
-    expect(r.launches[0]?.args.at(-1)).toBe(join(home, ".eta", "mcp.json"));
+    expect(r.launches[0]?.args.at(-1)).toBe(join(home, ".touko", "mcp.json"));
   });
 
   it("closes the question on Esc and opens nothing", async () => {
@@ -179,7 +179,7 @@ describe("/edit-host-config on a remote host", () => {
       "--",
       // eslint-disable-next-line no-template-curly-in-string -- shell syntax, left to the remote shell
       "${EDITOR:-vi}",
-      "~/.eta/mcp.json",
+      "~/.touko/mcp.json",
     ]);
   });
 
@@ -187,13 +187,13 @@ describe("/edit-host-config on a remote host", () => {
     const { r, reloads } = await start({ remote: true, sshTarget: "me@box" });
     await r.runCommand("/edit-host-config config.json");
     await r.waitUntil(() => reloads() === 1, "providers.reload");
-    expect(r.launches[0]?.args.at(-1)).toBe("~/.eta/config.json");
+    expect(r.launches[0]?.args.at(-1)).toBe("~/.touko/config.json");
   });
 
   it("starts nothing without ssh.target, and says where the file is and how to reach it", async () => {
     const { r, reloads } = await start({ remote: true });
     await r.runCommand("/edit-host-config config.json");
-    await r.waitFor("~/.eta/config.json");
+    await r.waitFor("~/.touko/config.json");
     expect(r.screen()).toContain("ssh.target");
     expect(r.screen()).toContain("/config");
     await r.settle(300);

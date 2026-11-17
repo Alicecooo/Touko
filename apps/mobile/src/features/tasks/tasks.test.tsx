@@ -148,7 +148,7 @@ test("06c: the properties, and rerunning from there", async () => {
   const app = await task(128);
   await app.press("id:task-properties");
   await app.waitFor("属性");
-  expect(app.shows("~/.eta/worktrees/eta/task-128")).toBe(true);
+  expect(app.shows("~/.touko/worktrees/eta/task-128")).toBe(true);
   await app.press("id:task-rerun");
   await app.waitFor("id:task-rerun", { state: "gone" });
   await app.waitFor("阿澈 排队中 · mac-studio 同时运行的任务数已满，等空位");
@@ -244,7 +244,7 @@ test("06h: a run's log is its session", async () => {
   await app.press("id:task-more");
   await app.press("id:more-runs");
   await app.waitFor("#128 · 阿澈 · 执行记录");
-  await app.waitFor("工作区 ~/.eta/worktrees/eta/task-128");
+  await app.waitFor("工作区 ~/.touko/worktrees/eta/task-128");
   await app.waitFor("先看现在的重连路径，再决定补发从哪里接。");
 });
 

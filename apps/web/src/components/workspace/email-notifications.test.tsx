@@ -116,7 +116,7 @@ describe("ETA mail notifications", () => {
     const set = await watch([]);
     await set([thread({ id: "eta-1", subject: "[eta-mp] New mail" })]);
     expect(mocks.toast).toHaveBeenCalledWith(
-      "收到新的 ETA 邮件",
+      "收到新的 Touko 邮件",
       expect.objectContaining({
         description: "sender@example.com · [eta-mp] New mail",
       }),

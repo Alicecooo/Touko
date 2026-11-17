@@ -128,7 +128,7 @@ describe("the generated table", () => {
     expect(Bun.zstdDecompressSync(packed).toString()).toBe(build);
 
     // The table before the host: this order is what makes it visible to the host's modules.
-    const generated = readFileSync(entry, "utf8");
+    const generated = readFileSync(entry, "utf8").replace(/\\+/g, "/");
     expect(generated.indexOf("embedded.ts")).toBeLessThan(
       generated.indexOf("src/main.ts"),
     );
@@ -217,7 +217,11 @@ console.log(JSON.stringify({
       "web/assets/app-abc.js",
       "web/index.html",
     ]);
-    expect(report.index).toMatch(/^\/\$bunfs\/root\/index-[^/]+\.html$/);
+    expect(report.index).toMatch(
+      process.platform === "win32"
+        ? /^B:\/~BUN\/root\/index-[^/]+\.html$/
+        : /^\/\$bunfs\/root\/index-[^/]+\.html$/,
+    );
     expect(report.read).toBe("<title>eta</title>");
     expect(report.file).toBe("b1");
     expect(report.web).toEqual(["BUILD", "assets/app-abc.js", "index.html"]);

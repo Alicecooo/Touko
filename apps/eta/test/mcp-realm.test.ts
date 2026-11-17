@@ -49,7 +49,7 @@ describe("mCP in a host's sessions", () => {
       mcp: { manager: { resolvers: false, checkIntervalMs: 0 } },
     });
     const cwd = await tempDir("eta-mcp-empty-");
-    await mkdir(join(cwd, ".eta"), { recursive: true });
+    await mkdir(join(cwd, ".touko"), { recursive: true });
     const { session } = await host.server.sessions.create({ cwd });
     await expect(
       session.esm!.agent.run(`import x from "mcp:echo"; export default x;`),
