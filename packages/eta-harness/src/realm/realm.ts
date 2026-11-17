@@ -89,7 +89,8 @@ const DEFAULT_TIMEOUT_MS = 10_000;
  * JSC gives up the identifier we set on the module and prints `unknown`, which
  * is why the file name comes from {@link Realm.#identifier} instead of the frame.
  */
-const FRAME = /^\s*at\s+([^\s()]+\s+\()?([^\s:]+):(\d+):(\d+)\)?$/;
+// Match from the line/column suffix: native Windows paths contain a drive colon and may contain spaces.
+const FRAME = /^\s*at\s+([^\s()]+\s+\()?(\S.*):(\d+):(\d+)\)?$/;
 
 /**
  * JSC (Bun) names module frames `[source:N]` instead of the module's
@@ -117,7 +118,7 @@ function summarize(value: unknown): string {
 
 function basename(file: string): string {
   const path = file.startsWith("file://") ? file.slice("file://".length) : file;
-  return path.split("/").pop() ?? path;
+  return path.split(/[/\\]/).pop() ?? path;
 }
 
 function round(ms: number): number {

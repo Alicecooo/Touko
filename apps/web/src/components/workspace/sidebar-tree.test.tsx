@@ -262,10 +262,11 @@ describe("侧边栏的两块", () => {
   });
 
   it("同目录的卡片挨在一起", async () => {
+    const lastMessageAt = Date.now() - 60_000;
     const { container } = await tree([
-      group("g1", "装配", "p-eta"),
-      group("g2", "装修", "p-house"),
-      group("g3", "装配二", "p-eta"),
+      group("g1", "装配", "p-eta", { lastMessageAt }),
+      group("g2", "装修", "p-house", { lastMessageAt }),
+      group("g3", "装配二", "p-eta", { lastMessageAt }),
     ]);
     expect(cards(container).map((card) => card.text)).toEqual([
       "~/Desktop/eta",

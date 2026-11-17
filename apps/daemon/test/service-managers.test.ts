@@ -6,7 +6,7 @@ import type { Exec, ServiceUnit } from "../src/service";
 import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, posix } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { launchdManager, launchdRunner } from "../src/service-launchd";
 import { detachedRunner, serviceManager } from "../src/service-manager";
@@ -241,7 +241,12 @@ describe("launchd", () => {
   });
 
   it("starts what is not loaded by bootstrap, and what is by kickstart", async () => {
-    const plist = join(home, "Library", "LaunchAgents", "io.eta.host.plist");
+    const plist = posix.join(
+      home,
+      "Library",
+      "LaunchAgents",
+      "io.eta.host.plist",
+    );
     const { calls, run } = recorder({
       "launchctl print": [new Error("113"), "loaded"],
     });
@@ -625,19 +630,24 @@ describe("windows", () => {
 });
 
 describe("choosing", () => {
-  it("gives this computer one, and the daemon none on Windows", () => {
-    const original = Object.getOwnPropertyDescriptor(process, "platform");
-    try {
-      Object.defineProperty(process, "platform", { value: "win32" });
-      expect(() => serviceManager(unit)).toThrow(/no service support on win32/);
-      expect(() => detachedRunner()).toThrow(/win32/);
-    } finally {
-      Object.defineProperty(
-        process,
-        "platform",
-        original as PropertyDescriptor,
-      );
-    }
-    expect(serviceManager(unit).name).toBe("io.eta.host");
-  });
+  it.each(["darwin", "linux", "win32"] as const)(
+    "selects services for %s, requiring a Windows service configuration there",
+    (platform) => {
+      const original = Object.getOwnPropertyDescriptor(process, "platform")!;
+      Object.defineProperty(process, "platform", { value: platform });
+      try {
+        if (platform === "win32") {
+          expect(() => serviceManager(unit)).toThrow(
+            /no service support on win32/,
+          );
+          expect(() => detachedRunner()).toThrow(/win32/);
+        } else {
+          expect(serviceManager(unit).name).toBe("io.eta.host");
+          expect(detachedRunner()).toBeDefined();
+        }
+      } finally {
+        Object.defineProperty(process, "platform", original);
+      }
+    },
+  );
 });

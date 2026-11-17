@@ -15,7 +15,8 @@ import {
 } from "node:fs";
 import { rm } from "node:fs/promises";
 import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, describe, expect, it } from "vitest";
+import { executableFixture } from "../../../test/support/executable";
 import { buildsIn, defaultBuilds } from "../src/machines/builds";
 import {
   embeddedFiles,
@@ -24,7 +25,14 @@ import {
   resourceNames,
   unpack,
 } from "../src/resources";
+
 import { tempDir } from "./support/host";
+
+const programs = executableFixture();
+const RUN = process.platform === "win32" ? "run.exe" : "run";
+const TOOL_NAME = `tool/${RUN}`;
+const TOOL = programs.build('console.log("ok");');
+afterAll(() => programs.close());
 
 const sha256 = (bytes: Uint8Array | string): string =>
   createHash("sha256").update(bytes).digest("hex");
@@ -76,61 +84,63 @@ describe("resource", () => {
 
 describe("unpack", () => {
   /** A table with one executable in `tool/`, at `digest`. */
-  async function tool(body = "#!/bin/sh\necho ok\n", digest = "aaaa") {
+  async function tool(body = TOOL, digest = "aaaa") {
     const dir = await tempDir("eta-carried-");
     const dataDir = await tempDir("eta-data-");
     writeFileSync(join(dir, "run-1234"), body);
     embedResources({
-      files: { "tool/run": join(dir, "run-1234") },
+      files: { [TOOL_NAME]: join(dir, "run-1234") },
       digests: { tool: digest },
     });
     return {
       dataDir,
-      target: join(dataDir, "unpacked", `tool-${digest}`, "run"),
+      target: join(dataDir, "unpacked", `tool-${digest}`, RUN),
     };
   }
 
   it("writes an executable to a directory named after the content", async () => {
     const { dataDir, target } = await tool();
-    expect(await unpack(dataDir, "tool/run")).toBe(target);
-    expect(readFileSync(target, "utf8")).toContain("echo ok");
-    expect(mode(target)).toBe(0o755);
-    expect(mode(join(target, ".."))).toBe(0o755);
+    expect(await unpack(dataDir, TOOL_NAME)).toBe(target);
+    expect(readFileSync(target).equals(TOOL)).toBe(true);
+    if (process.platform !== "win32") {
+      expect(mode(target)).toBe(0o755);
+      expect(mode(join(target, ".."))).toBe(0o755);
+    }
     expect(Bun.spawnSync([target]).stdout.toString()).toBe("ok\n");
   });
 
   it("leaves a file that is already there alone", async () => {
     const { dataDir, target } = await tool();
-    await unpack(dataDir, "tool/run");
+    await unpack(dataDir, TOOL_NAME);
     const before = statSync(target).mtimeMs;
     await Bun.sleep(5);
-    await unpack(dataDir, "tool/run");
+    await unpack(dataDir, TOOL_NAME);
     expect(statSync(target).mtimeMs).toBe(before);
   });
 
   it("writes it once for callers at the same time, and leaves no part behind", async () => {
     const { dataDir, target } = await tool();
     const paths = await Promise.all(
-      Array.from({ length: 8 }, () => unpack(dataDir, "tool/run")),
+      Array.from({ length: 8 }, () => unpack(dataDir, TOOL_NAME)),
     );
     expect(new Set(paths)).toEqual(new Set([target]));
-    expect(readdirSync(join(target, ".."))).toEqual(["run"]);
+    expect(readdirSync(join(target, ".."))).toEqual([RUN]);
   });
 
   it("comes back after the directory is deleted", async () => {
     const { dataDir, target } = await tool();
-    await unpack(dataDir, "tool/run");
+    await unpack(dataDir, TOOL_NAME);
     await rm(join(dataDir, "unpacked"), { recursive: true });
-    expect(await unpack(dataDir, "tool/run")).toBe(target);
+    expect(await unpack(dataDir, TOOL_NAME)).toBe(target);
     expect(existsSync(target)).toBe(true);
   });
 
   it("replaces a file cut short", async () => {
     const { dataDir, target } = await tool();
-    await unpack(dataDir, "tool/run");
+    await unpack(dataDir, TOOL_NAME);
     writeFileSync(target, "#!");
-    await unpack(dataDir, "tool/run");
-    expect(readFileSync(target, "utf8")).toContain("echo ok");
+    await unpack(dataDir, TOOL_NAME);
+    expect(readFileSync(target).equals(TOOL)).toBe(true);
   });
 
   it("removes other versions of the same directory, and only those", async () => {
@@ -140,7 +150,7 @@ describe("unpack", () => {
       mkdirSync(join(root, old), { recursive: true });
       writeFileSync(join(root, old, "file"), "old");
     }
-    await unpack(dataDir, "tool/run");
+    await unpack(dataDir, TOOL_NAME);
     expect(readdirSync(root).sort()).toEqual(["other-dddd", "tool-aaaa"]);
     expect(existsSync(target)).toBe(true);
   });
@@ -148,7 +158,7 @@ describe("unpack", () => {
   it("writes nothing when the content is not what was expected", async () => {
     const { dataDir, target } = await tool();
     await expect(
-      unpack(dataDir, "tool/run", { size: 18, sha256: "0".repeat(64) }),
+      unpack(dataDir, TOOL_NAME, { size: 18, sha256: "0".repeat(64) }),
     ).rejects.toThrow(/unpacked to/);
     expect(readdirSync(join(target, ".."))).toEqual([]);
   });
@@ -203,7 +213,7 @@ describe("the daemon builds a compiled host carries", () => {
     const bytes = readFileSync(path as string);
     expect(sha256(bytes)).toBe(build?.sha256);
     expect(bytes.length).toBe(build?.size);
-    expect(mode(path as string)).toBe(0o755);
+    if (process.platform !== "win32") expect(mode(path as string)).toBe(0o755);
     expect(readdirSync(join(path as string, ".."))).toEqual([
       "eta-daemon-linux-x64",
     ]);

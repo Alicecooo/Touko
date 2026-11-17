@@ -168,7 +168,27 @@ async function write(
           `${name} unpacked to ${sha256}, not ${expected.sha256}`,
         );
       chmodSync(part, 0o755);
-      renameSync(part, target);
+      try {
+        renameSync(part, target);
+      } catch (error) {
+        // Another process may have published and opened this executable already. Windows
+        // refuses to replace an open file; a complete copy of the same content is usable.
+        const code = (error as NodeJS.ErrnoException).code;
+        if (
+          process.platform !== "win32" ||
+          !["EPERM", "EACCES", "EEXIST"].includes(code ?? "") ||
+          sizeOf(target) !== size
+        )
+          throw error;
+        const existing = await Bun.file(target).arrayBuffer();
+        if (
+          createHash("sha256")
+            .update(new Uint8Array(existing))
+            .digest("hex") !== sha256
+        )
+          throw error;
+        rmSync(part, { force: true });
+      }
     } catch (error) {
       rmSync(part, { force: true });
       throw error;

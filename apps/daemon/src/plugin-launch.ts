@@ -31,6 +31,7 @@ import type { RuntimeExtras } from "@eta/server";
 import type { PluginPackage, PluginServer } from "./plugin-package";
 import { mkdirSync, realpathSync, symlinkSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
+import process from "node:process";
 import { effectiveValue } from "@eta/client-contracts/plugin-fields";
 import { renderSkillDirs } from "@eta/server";
 import { fillTemplate, isWithin } from "./plugin-package";
@@ -434,7 +435,11 @@ function skillsOnlyDir(active: ActivePlugin, dataDir: string): string {
   mkdirSync(skills, { recursive: true });
   for (const skill of plugin.skills) {
     try {
-      symlinkSync(skill.dir, join(skills, skill.name));
+      symlinkSync(
+        skill.dir,
+        join(skills, skill.name),
+        process.platform === "win32" ? "junction" : "dir",
+      );
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
     }

@@ -7,7 +7,13 @@ import { mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import {
+  canSymlinkFiles,
+  directoryLinkType,
+} from "../../../test/support/symlinks";
 import { loadPlugin, PluginError } from "../src";
+
+const fileSymlinks = canSymlinkFiles();
 
 const PLUGIN = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json";
 const MCP = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json";
@@ -135,16 +141,19 @@ describe("the manifest", () => {
     expect(loaded.reports).toEqual([]);
   });
 
-  it("rejects a manifest that resolves outside the plugin", async () => {
-    const outside = await temp();
-    await writeFile(
-      join(outside, "plugin.json"),
-      JSON.stringify({ $schema: PLUGIN, name: "demo" }),
-    );
-    const root = await temp();
-    await symlink(join(outside, "plugin.json"), join(root, "plugin.json"));
-    await expect(loadPlugin(root)).rejects.toThrow(/outside the plugin/);
-  });
+  it.skipIf(!fileSymlinks)(
+    "rejects a manifest that resolves outside the plugin",
+    async () => {
+      const outside = await temp();
+      await writeFile(
+        join(outside, "plugin.json"),
+        JSON.stringify({ $schema: PLUGIN, name: "demo" }),
+      );
+      const root = await temp();
+      await symlink(join(outside, "plugin.json"), join(root, "plugin.json"));
+      await expect(loadPlugin(root)).rejects.toThrow(/outside the plugin/);
+    },
+  );
 });
 
 describe("extensions", () => {
@@ -296,11 +305,7 @@ describe("skills", () => {
     const outside = await temp();
     await writeFile(join(outside, "SKILL.md"), skill("out"));
     const root = await plugin({ "skills/a/SKILL.md": skill("a") });
-    await mkdir(join(root, "skills", "out"));
-    await symlink(
-      join(outside, "SKILL.md"),
-      join(root, "skills", "out", "SKILL.md"),
-    );
+    await symlink(outside, join(root, "skills", "out"), directoryLinkType);
     const loaded = await loadPlugin(root);
     expect(loaded.skills.map((item) => item.name)).toEqual(["a"]);
     expect(loaded.reports[0]).toContain("outside the plugin");
@@ -346,15 +351,18 @@ describe("mcp.json", () => {
     expect(loaded.reports[0]).toContain("not a file");
   });
 
-  it("is refused when it resolves outside the plugin", async () => {
-    const outside = await temp();
-    await writeFile(join(outside, "mcp.json"), JSON.stringify(mcp({})));
-    const root = await plugin(withSkill);
-    await symlink(join(outside, "mcp.json"), join(root, "mcp.json"));
-    const loaded = await loadPlugin(root);
-    expect(loaded.skills).toHaveLength(1);
-    expect(loaded.reports[0]).toContain("outside the plugin");
-  });
+  it.skipIf(!fileSymlinks)(
+    "is refused when it resolves outside the plugin",
+    async () => {
+      const outside = await temp();
+      await writeFile(join(outside, "mcp.json"), JSON.stringify(mcp({})));
+      const root = await plugin(withSkill);
+      await symlink(join(outside, "mcp.json"), join(root, "mcp.json"));
+      const loaded = await loadPlugin(root);
+      expect(loaded.skills).toHaveLength(1);
+      expect(loaded.reports[0]).toContain("outside the plugin");
+    },
+  );
 
   const skipped = async (server: unknown): Promise<string> => {
     const loaded = await loadPlugin(
@@ -472,12 +480,16 @@ describe("mcp.json", () => {
     const root = await plugin({
       "bin/real": "#!/bin/sh\n",
       "mcp.json": mcp({
-        inside: { type: "stdio", command: "./bin/link" },
-        out: { type: "stdio", command: "./bin/out" },
+        inside: { type: "stdio", command: "./bin/link/real" },
+        out: { type: "stdio", command: "./bin/out/tool" },
       }),
     });
-    await symlink(join(root, "bin", "real"), join(root, "bin", "link"));
-    await symlink(join(outside, "tool"), join(root, "bin", "out"));
+    await symlink(
+      join(root, "bin"),
+      join(root, "bin", "link"),
+      directoryLinkType,
+    );
+    await symlink(outside, join(root, "bin", "out"), directoryLinkType);
     const loaded = await loadPlugin(root);
     expect(loaded.servers.map((entry) => entry.name)).toEqual(["inside"]);
     expect(loaded.reports[0]).toContain("outside the plugin");

@@ -34,7 +34,7 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRuntimeRegistry } from "@botiverse/oar";
 import { scriptedRuntime } from "@botiverse/oar/testing";
 import { createOarRuntimes } from "@eta/runtime-oar";
@@ -643,7 +643,8 @@ describe("get_plugin_config", () => {
     const path = String(fields.script_key!.path);
     expect(fields.script_key!.level).toBe("file");
     expect(await readFile(path, "utf8")).toBe(SCRIPT_KEY);
-    expect((await stat(path)).mode & 0o777).toBe(0o600);
+    if (process.platform !== "win32")
+      expect((await stat(path)).mode & 0o777).toBe(0o600);
     await rm(join(path, ".."), { recursive: true, force: true });
 
     // The reads of a secret are on record, and the record has no value in it.
@@ -855,27 +856,40 @@ describe("a session on an external runtime", () => {
     expect(turns[0]!.options.launchArgs).toBeUndefined();
   });
 
-  it("gets a server that really runs, with those values", async () => {
-    const { w, turns } = await onClaude();
-    await configure(w, fullConfig);
-    await until(() => view(w).state === "ready");
-    const agent = await enable(w, await w.agent("Cody", { runtime: "claude" }));
-    await ask(w, await direct(w, agent), "hi");
-    const answer = await callServer(pluginServer(turns[0]!));
-    const sha256 = (text: string): string =>
-      new Bun.CryptoHasher("sha256").update(text).digest("hex");
-    expect(answer).toMatchObject({
-      greeting: "Hello Ada from ops",
-      max: "3",
-      cwd: realpathSync(join(w.host.dataDir, "plugins", NAME)),
-      root: realpathSync(join(w.host.dataDir, "plugins", NAME)),
-      data: join(w.host.dataDir, "plugins", "data", NAME),
-      keySha256: sha256(API_KEY),
-    });
-    // It wrote where `PLUGIN_DATA` is, and that stays when the plugin is updated.
-    const log = join(w.host.dataDir, "plugins", "data", NAME, "greetings.log");
-    expect(await readFile(log, "utf8")).toBe("Ada\n");
-  });
+  // The external-runtime cwd wrapper is POSIX; native MCP entries run on every platform.
+  it.skipIf(process.platform === "win32")(
+    "gets a POSIX server that really runs, with those values",
+    async () => {
+      const { w, turns } = await onClaude();
+      await configure(w, fullConfig);
+      await until(() => view(w).state === "ready");
+      const agent = await enable(
+        w,
+        await w.agent("Cody", { runtime: "claude" }),
+      );
+      await ask(w, await direct(w, agent), "hi");
+      const answer = await callServer(pluginServer(turns[0]!));
+      const sha256 = (text: string): string =>
+        new Bun.CryptoHasher("sha256").update(text).digest("hex");
+      expect(answer).toMatchObject({
+        greeting: "Hello Ada from ops",
+        max: "3",
+        cwd: realpathSync(join(w.host.dataDir, "plugins", NAME)),
+        root: realpathSync(join(w.host.dataDir, "plugins", NAME)),
+        data: join(w.host.dataDir, "plugins", "data", NAME),
+        keySha256: sha256(API_KEY),
+      });
+      // It wrote where `PLUGIN_DATA` is, and that stays when the plugin is updated.
+      const log = join(
+        w.host.dataDir,
+        "plugins",
+        "data",
+        NAME,
+        "greetings.log",
+      );
+      expect(await readFile(log, "utf8")).toBe("Ada\n");
+    },
+  );
 
   it("is reopened with the new value when the configuration changes", async () => {
     const { w, turns } = await onClaude();
@@ -1150,7 +1164,8 @@ export default { greeting, cwd, max, servers: eta.mcp.servers().map((s) => s.nam
     expect(fields.script_key?.level).toBe("file");
     const path = String(fields.script_key?.path);
     expect(await readFile(path, "utf8")).toBe(SCRIPT_KEY);
-    expect((await stat(path)).mode & 0o777).toBe(0o600);
+    if (process.platform !== "win32")
+      expect((await stat(path)).mode & 0o777).toBe(0o600);
     await rm(join(path, ".."), { recursive: true, force: true });
   });
 
@@ -1195,10 +1210,10 @@ describe("a plugin from git", () => {
         `---\nname: greet\ndescription: ${text}\n---\n\nBody.\n`,
       );
       await git("add", ".");
-      await git("commit", "-qm", text);
+      await git("commit", "--allow-empty", "-qm", text);
     };
     await commit("first version");
-    return { url: `file://${dir}`, commit };
+    return { url: pathToFileURL(dir).href, commit };
   }
 
   it("stays at the commit it was added at until asked to update", async () => {
@@ -1222,8 +1237,19 @@ describe("a plugin from git", () => {
     expect(view(w).skills[0]?.description).toBe("first version");
 
     await w.client.call("plugins", "update", { name: NAME });
-    await until(() => view(w).skills[0]?.description === "second version");
-    expect((view(w).source as { sha: string }).sha).not.toBe(sha);
+    await until(
+      () =>
+        view(w).skills[0]?.description === "second version" &&
+        (view(w).source as { sha: string }).sha !== sha,
+    );
+    const updatedSha = (view(w).source as { sha: string }).sha;
+    expect(updatedSha).not.toBe(sha);
+
+    // A new commit is visible even when the plugin files have not changed.
+    await commit("second version");
+    await w.client.call("plugins", "update", { name: NAME });
+    await until(() => (view(w).source as { sha: string }).sha !== updatedSha);
+    expect(view(w).skills[0]?.description).toBe("second version");
   });
 
   it("keeps PLUGIN_DATA and the configuration across an update", async () => {

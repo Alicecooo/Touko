@@ -485,8 +485,10 @@ describe("the child process", () => {
       const inConfig = await probe(h2, { cwd: configured }, sessionDir);
       expect(await inConfig.read("cwd")).toBe(await realpath(configured));
     } finally {
-      await rm(sessionDir, { recursive: true, force: true });
-      await rm(configured, { recursive: true, force: true });
+      // A running child keeps its working directory open on Windows.
+      await cleanupAll();
+      await rm(sessionDir, { recursive: true, force: true, maxRetries: 5 });
+      await rm(configured, { recursive: true, force: true, maxRetries: 5 });
     }
   });
 

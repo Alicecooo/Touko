@@ -12,7 +12,7 @@
  * what the sessions run (git, gh, Claude Code, Codex, tailscale) lives on the user's.
  */
 import { homedir } from "node:os";
-import { delimiter, join, posix } from "node:path";
+import { delimiter, posix, win32 } from "node:path";
 import process from "node:process";
 
 export interface ServiceDefinition {
@@ -169,7 +169,7 @@ export function installedEnv(
 
 /** Where launchd puts what a job prints: it keeps no log of its own. */
 export const launchdLog = (home: string, name: string): string =>
-  join(home, "Library", "Logs", "eta", `${name}.log`);
+  posix.join(home, "Library", "Logs", "eta", `${name}.log`);
 
 export function serviceDefinition(
   command: ServiceCommand,
@@ -225,7 +225,7 @@ WantedBy=default.target
     };
   }
   if (platform === "win32") {
-    const path = join(home, ".touko", "service", `${name}.json`);
+    const path = win32.join(home, ".touko", "service", `${name}.json`);
     return {
       name,
       path,

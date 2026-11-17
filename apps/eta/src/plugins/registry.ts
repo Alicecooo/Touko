@@ -155,6 +155,7 @@ export class PluginRegistry {
     return JSON.stringify(
       [...entries.values()].map((entry) => [
         entry.name,
+        entry.source,
         entry.hash,
         entry.problem,
         entry.plugin?.reports,

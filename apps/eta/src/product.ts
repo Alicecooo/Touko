@@ -909,6 +909,7 @@ export function createProduct(options: {
       email.stop();
       await mcp.close();
       await web?.close();
+      await captainAudit.flush();
     },
     async mount(server) {
       running = server;

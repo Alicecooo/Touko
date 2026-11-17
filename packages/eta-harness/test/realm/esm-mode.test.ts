@@ -123,7 +123,6 @@ describe("realm", () => {
   });
 
   it("effects carry the line and column that made the call", async () => {
-    if (process.platform === "win32") return;
     const realm = new Realm({
       name: "test",
       mounts: (r) => mountModules(r, { root }),
@@ -132,12 +131,13 @@ describe("realm", () => {
 
     const result = await realm.evaluate(
       `import { readFile } from "node:fs/promises";\n\nconst text = await readFile(${JSON.stringify(join(root, "note.txt"))});\nexport default text;`,
-      { identifier: join(root, "probe.js") },
+      { identifier: join(root, "probe with spaces.js") },
     );
 
     expect(result.value).toBe("hello");
     expect(result.effects).toHaveLength(1);
     expect(result.effects[0]?.name).toBe("fs.readFile");
+    expect(result.effects[0]?.at.identifier).toBe("probe with spaces.js");
     expect(result.effects[0]?.at.line).toBe(3);
     // 1-based, at the callee: `const text = await |readFile(`.
     expect(result.effects[0]?.at.column).toBe(
@@ -519,9 +519,9 @@ describe("waking", () => {
   });
 });
 
-describe("$", () => {
+// These cases exercise POSIX shell syntax and utilities (sleep, wc, true).
+describe.skipIf(process.platform === "win32")("$ with a POSIX shell", () => {
   it("the shell is there without importing anything", async () => {
-    if (process.platform === "win32") return;
     const agent = new Agent({ root });
     const script =
       "const out = await $`echo hi`;\nexport default { stdout: out.stdout.trim(), code: out.exitCode };";
@@ -532,7 +532,6 @@ describe("$", () => {
   });
 
   it("a failing command throws the way zx throws", async () => {
-    if (process.platform === "win32") return;
     const agent = new Agent({ root });
     const script = "await $`exit 3`;\nexport default 0;";
     const error = (await agent

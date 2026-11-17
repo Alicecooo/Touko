@@ -3,6 +3,7 @@ import type { ResolverEnv } from "../src";
  * Launch acceleration: npx, npm exec, bunx and uvx resolved to cached executables, against fake
  * package caches. Anything doubtful must leave the command alone.
  */
+import { execFileSync } from "node:child_process";
 import {
   chmodSync,
   mkdirSync,
@@ -23,7 +24,7 @@ let root: string;
 let clock: number;
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), "eta-mcp-launch-"));
+  root = await realpath(await mkdtemp(join(tmpdir(), "eta-mcp-launch-")));
   clock = Date.now();
 });
 
@@ -72,7 +73,12 @@ function npxPackage(
   mkdirSync(join(modules, ".bin"), { recursive: true });
   const linkName =
     typeof bin === "string" ? name.split("/").at(-1)! : Object.keys(bin)[0]!;
-  symlinkSync(join(dir, first), join(modules, ".bin", linkName));
+  if (process.platform === "win32") {
+    // npm installs command shims on Windows; the resolver reads the package's bin entry.
+    writeFileSync(join(modules, ".bin", `${linkName}.cmd`), "@echo off\r\n");
+  } else {
+    symlinkSync(join(dir, first), join(modules, ".bin", linkName));
+  }
   return join(dir, first);
 }
 
@@ -473,13 +479,9 @@ describe("in the manager", () => {
     const fixture = fileURLToPath(
       new URL("./fixtures/stdio-server.ts", import.meta.url),
     );
-    // A package whose executable is a shell script starting the fake server; npx itself could not
-    // run it (it would go to the network for a package that does not exist).
-    const bin = npxPackage("mgr", "fake-mcp-pkg", {
-      bin: "run.sh",
-      shebang: "#!/bin/sh",
-    });
-    writeFileSync(bin, `#!/bin/sh\nexec bun ${fixture} "$@"\n`);
+    // Bundle the same server for Node: resolving npx must start the cached JS entry directly.
+    const bin = npxPackage("mgr", "fake-mcp-pkg", { bin: "cli.mjs" });
+    execFileSync("bun", ["build", fixture, "--target=node", "--outfile", bin]);
     const h = await setup({
       resolvers: {
         npmCacheDir: () => join(root, "npm"),

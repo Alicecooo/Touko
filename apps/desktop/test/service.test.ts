@@ -7,8 +7,18 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import process from "node:process";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+} from "vitest";
+import { executableFixture } from "../../../test/support/executable";
 import { HOST_WRAPPER } from "../src/bun/host";
+
 import {
   LocalHost,
   SERVICE_ENV,
@@ -16,19 +26,11 @@ import {
   startServiceServer,
 } from "../src/bun/service";
 
+const programs = executableFixture();
+
 let dir: string;
 let host: LocalHost | undefined;
 let server: ServiceServer | undefined;
-
-beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), "eta-service-"));
-});
-afterEach(async () => {
-  server?.close();
-  await host?.stop();
-  [host, server] = [undefined, undefined];
-  await rm(dir, { recursive: true, force: true });
-});
 
 const FAKE_HOST = String.raw`
 const port = Number(process.argv[process.argv.indexOf("--port") + 1]);
@@ -39,6 +41,14 @@ await Bun.write(process.env.STARTS + "/" + Date.now() + "-" + process.pid, JSON.
 }));
 console.log(JSON.stringify({ port: server.port }));
 process.on("SIGTERM", () => { server.stop(true); process.exit(0); });
+if (process.env.ETA_STOP_PIPE) {
+  const { createServer } = await import("node:net");
+  const pipe = createServer(socket => {
+    socket.on("data", () => { server.stop(true); process.exit(0); });
+    socket.on("error", () => {});
+  });
+  pipe.listen(process.env.ETA_STOP_PIPE);
+}
 setInterval(() => {}, 1000);
 `;
 
@@ -50,10 +60,34 @@ await Bun.write(process.env.JOB_OUT, JSON.stringify({
   service: process.env.ETA_DESKTOP_SERVICE ?? null,
 }));
 process.on("SIGTERM", () => process.exit(130));
+if (process.env.ETA_STOP_PIPE) {
+  const { createServer } = await import("node:net");
+  const server = createServer(socket => {
+    socket.on("data", () => process.exit(130));
+    socket.on("error", () => {});
+  });
+  server.listen(process.env.ETA_STOP_PIPE);
+}
 setInterval(() => {}, 1000);
 `;
 
-async function setUp() {
+beforeAll(() => {
+  programs.build(FAKE_JOB);
+}, 60_000);
+beforeEach(async () => {
+  dir = await mkdtemp(join(tmpdir(), "eta-service-"));
+});
+afterEach(async () => {
+  await server?.finishJob();
+  server?.close();
+  await host?.stop();
+  [host, server] = [undefined, undefined];
+  await rm(dir, { recursive: true, force: true, maxRetries: 5 });
+});
+
+afterAll(() => programs.close());
+
+async function setUp(nativeJob = false) {
   const wrapper = join(dir, "wrapper.ts");
   const fake = join(dir, "host.ts");
   const starts = join(dir, "starts");
@@ -69,16 +103,13 @@ async function setUp() {
     bun: process.execPath,
     summary: join(dir, "summary"),
   });
-  // The job's program is the host's file; here a script bun runs, through a shebang-less stub.
-  const program = join(dir, "eta-host");
-  await writeFile(
-    program,
-    `#!/bin/sh\nexec ${process.execPath} ${join(dir, "job.ts")} "$@"\n`,
-    {
-      mode: 0o755,
-    },
+  const program = join(
+    dir,
+    process.platform === "win32" ? "eta-host.exe" : "eta-host",
   );
-  await writeFile(join(dir, "job.ts"), FAKE_JOB);
+  await writeFile(program, nativeJob ? programs.build(FAKE_JOB) : "", {
+    mode: 0o755,
+  });
   server = startServiceServer({ host, program, dir, env });
   Object.assign(env, server.env);
   await host.spawn();
@@ -178,7 +209,7 @@ describe("the app as the host's service", () => {
   });
 
   it("runs the host's own upgrade as its child, with what the host passed and how to find the app", async () => {
-    const { env, program } = await setUp();
+    const { env, program } = await setUp(true);
     const out = join(dir, "job.json");
     const answer = await ask(env, "/worker/start", {
       name: "io.eta.host-upgrade",

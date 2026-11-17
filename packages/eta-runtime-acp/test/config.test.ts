@@ -77,7 +77,8 @@ describe("acp.json", () => {
     expect(file.read()).toEqual([]);
     file.write([agent]);
     expect(JSON.parse(readFileSync(path, "utf8"))).toEqual({ agents: [agent] });
-    expect(statSync(path).mode & 0o777).toBe(0o600);
+    if (process.platform !== "win32")
+      expect(statSync(path).mode & 0o777).toBe(0o600);
     expect(file.get("gemini")).toEqual(agent);
     expect(warnings).toEqual([]);
   });

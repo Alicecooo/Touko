@@ -11,6 +11,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import { directoryLinkType } from "../../../test/support/symlinks";
 import { pluginChunks, pluginHash, pluginSignature, PluginStore } from "../src";
 
 const dirs: string[] = [];
@@ -48,32 +49,40 @@ describe("a plugin's hash", () => {
     expect(pluginHash(a)).toBe(pluginHash(b));
   });
 
-  it("moves with a byte, a name or the executable bit, and not with .git", async () => {
+  it("moves with a byte or a name, and not with .git", async () => {
     const root = await tree({ "a.txt": "1" });
     const first = pluginHash(root);
     await mkdir(join(root, ".git"));
     await writeFile(join(root, ".git", "HEAD"), "ref");
     expect(pluginHash(root)).toBe(first);
-    chmodSync(join(root, "a.txt"), 0o755);
-    expect(pluginHash(root)).not.toBe(first);
     expect(pluginHash(await tree({ "a.txt": "2" }))).not.toBe(first);
     expect(pluginHash(await tree({ "b.txt": "1" }))).not.toBe(first);
   });
 
-  it("leaves out a symlink that leaves the plugin, and follows one that stays", async () => {
+  it.skipIf(process.platform === "win32")(
+    "moves with the executable bit",
+    async () => {
+      const root = await tree({ "a.txt": "1" });
+      const first = pluginHash(root);
+      chmodSync(join(root, "a.txt"), 0o755);
+      expect(pluginHash(root)).not.toBe(first);
+    },
+  );
+
+  it("leaves out a directory link that leaves the plugin, and follows one that stays", async () => {
     const outside = await tree({ secret: "do not send" });
-    const root = await tree({ "a.txt": "1" });
+    const root = await tree({ "nested/a.txt": "1" });
     const plain = pluginHash(root);
-    await symlink(join(outside, "secret"), join(root, "leak"));
+    await symlink(outside, join(root, "leak"), directoryLinkType);
     expect(pluginHash(root)).toBe(plain);
-    await symlink(join(root, "a.txt"), join(root, "link.txt"));
+    await symlink(join(root, "nested"), join(root, "link"), directoryLinkType);
     const files = [...pluginChunks(root)].flat();
-    expect(files.map((file) => file.path)).toEqual(["a.txt", "link.txt"]);
+    expect(files.map((file) => file.path)).toEqual(["link/a.txt"]);
   });
 
   it("survives a symlink loop", async () => {
     const root = await tree({ "a/b.txt": "1" });
-    await symlink(join(root, "a"), join(root, "a", "loop"));
+    await symlink(join(root, "a"), join(root, "a", "loop"), directoryLinkType);
     expect(typeof pluginHash(root)).toBe("string");
   });
 });
@@ -98,8 +107,13 @@ describe("the copies a daemon keeps", () => {
     send(root, store, hash);
     expect(store.has(hash)).toBe(true);
     expect(pluginHash(store.dir(hash))).toBe(hash);
-    expect(statSync(join(store.dir(hash), "bin", "run")).mode & 0o111).toBe(
-      0o111,
+    if (process.platform !== "win32") {
+      expect(statSync(join(store.dir(hash), "bin", "run")).mode & 0o111).toBe(
+        0o111,
+      );
+    }
+    expect(await readFile(join(store.dir(hash), "bin", "run"), "utf8")).toBe(
+      "#!/bin/sh\n",
     );
   });
 

@@ -95,15 +95,13 @@ describe("esmrun", () => {
   });
 
   it("runs a bare expression in the session cwd, mirrors tools, writes state and saves the script", async () => {
-    if (process.platform === "win32") return;
     const script = [
       'import eta from "eta";',
       'import { writeFile } from "node:fs/promises";',
       'await writeFile("hello.txt", "hi");',
       'eta.state.k = "v";',
       'const said = await eta.platform.echo({ text: "x" });',
-      "const pwd = (await $`pwd`).stdout.trim();",
-      '({ said, pwd, seen: await view("hello.txt") })',
+      '({ said, seen: await view("hello.txt") })',
     ].join("\n");
     const { session, root, cwd } = await open([
       call("esmrun", { script }),
@@ -114,7 +112,6 @@ describe("esmrun", () => {
     const text = resultOf(session, "c-esmrun");
     expect(text).toContain('"said": "echo:x"');
     expect(text).toContain('"seen": "1: hi"');
-    expect(text).toContain(cwd.split("/").at(-1)!);
     expect(existsSync(join(cwd, "hello.txt"))).toBe(true);
     expect(readdirSync(join(root, "runs")).some((f) => f.endsWith(".js"))).toBe(
       true,

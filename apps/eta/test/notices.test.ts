@@ -31,7 +31,11 @@ function installed(
     JSON.stringify({ name, version: "1.0.0", ...manifest }),
   );
   mkdirSync(join(from, "node_modules"), { recursive: true });
-  symlinkSync(dir, join(from, "node_modules", name));
+  symlinkSync(
+    dir,
+    join(from, "node_modules", name),
+    process.platform === "win32" ? "junction" : "dir",
+  );
   return store;
 }
 
@@ -51,7 +55,11 @@ describe("thirdPartyPackages", () => {
     );
     write(root, "packages/lib/package.json", '{"name":"@eta/lib"}');
     mkdirSync(join(app, "node_modules/@eta"), { recursive: true });
-    symlinkSync(join(root, "packages/lib"), join(app, "node_modules/@eta/lib"));
+    symlinkSync(
+      join(root, "packages/lib"),
+      join(app, "node_modules/@eta/lib"),
+      process.platform === "win32" ? "junction" : "dir",
+    );
 
     const store = installed(root, app, "direct", {
       license: { type: "ISC" },

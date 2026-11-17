@@ -1,21 +1,23 @@
-/**
- * `eta-host upgrade`, against a fake of GitHub's release API and a fake service.
- *
- * The "builds" are shell scripts that answer `--version` and `--migrations`, which is all an
- * upgrade runs before a restart. What a build does once started is the fake service's script: the
- * file it finds under the executable's name decides whether `/up` answers. The database is real.
- */
 import type { ReleaseToken } from "@eta/releases";
 import type { HostService } from "../src/upgrade/service";
 import type { UpgradeOptions } from "../src/upgrade/upgrade";
+/**
+ * `eta-host upgrade`, against a fake of GitHub's release API and a fake service.
+ *
+ * The "builds" are native programs that answer `--version` and `--migrations`, which is all an
+ * upgrade runs before a restart. What a build does once started is the fake service's script: the
+ * file it finds under the executable's name decides whether `/up` answers. The database is real.
+ */
+import { Buffer } from "node:buffer";
 import { createHash, randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { networkInterfaces } from "node:os";
-import { join } from "node:path";
+import { delimiter, join } from "node:path";
 import {
   BUILT_UPSTREAM,
   chooseUpstream,
+  hostAsset,
   parseSums,
   parseUpstream,
   Releases,
@@ -23,7 +25,8 @@ import {
   upstreamLabel,
 } from "@eta/releases";
 import { Database } from "bun:sqlite";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
+import { executableFixture } from "../../../test/support/executable";
 import {
   applyMigrations,
   databasePath,
@@ -44,26 +47,36 @@ import { openToken, sealToken, tokenHost } from "../src/upgrade/token";
 import { upgradeHost } from "../src/upgrade/upgrade";
 import { tempDir } from "./support/host";
 
-const PLATFORM = `eta-host-${process.platform}-${process.arch}`;
+const PLATFORM = hostAsset();
+const programs = executableFixture();
+afterAll(() => programs.close());
 
-/** A build: it says `says` is its version and carries `migrations`. */
-const build = (
+const sha256 = (bytes: Uint8Array | string): string =>
+  createHash("sha256").update(bytes).digest("hex");
+const carriedMigrations = new Map<string, readonly string[]>();
+
+/** A standalone build with the same version/migration interface as a release. */
+function build(
   says: string,
   migrations: string[] = ["0001-a", "0002-b"],
-): string =>
-  `#!/bin/sh
-case "$1" in
-  --version) echo "eta-host ${says} (abc123)" ;;
-  --migrations) printf '%s\\n' ${migrations.join(" ")} ;;
-  *) echo "started ${says}" ;;
-esac
-`;
-
-const sha256 = (text: string): string =>
-  createHash("sha256").update(text).digest("hex");
+  listsMigrations = true,
+): Buffer {
+  const bytes = programs.build(`
+    switch (process.argv[2]) {
+      case "--version": console.log(${JSON.stringify(`eta-host ${says} (abc123)`)}); break;
+      case "--migrations":
+        if (!${listsMigrations}) process.exit(3);
+        for (const id of ${JSON.stringify(migrations)}) console.log(id);
+        break;
+      default: console.log(${JSON.stringify(`started ${says}`)});
+    }
+  `);
+  carriedMigrations.set(sha256(bytes), migrations);
+  return bytes;
+}
 
 interface FakeRelease {
-  body: string;
+  body: string | Buffer;
   sums?: string;
   prerelease?: boolean;
 }
@@ -151,13 +164,13 @@ function fakeService(
   exe: string,
   dataDir: string,
   options: {
-    comesUp?: (text: string) => boolean;
-    dies?: (text: string) => boolean;
+    comesUp?: (bytes: Buffer) => boolean;
+    dies?: (bytes: Buffer) => boolean;
   } = {},
 ) {
   const { comesUp = () => true, dies = () => false } = options;
   let running = true;
-  let current = "";
+  let current: Buffer = Buffer.alloc(0);
   let pid = 100;
   const calls: string[] = [];
   const service: HostService = {
@@ -187,11 +200,11 @@ function fakeService(
     },
     start: async () => {
       calls.push("start");
-      current = await readFile(exe, "utf8");
+      current = await readFile(exe);
       running = true;
       pid += 1;
       // The new build's migration, on the database as it stands.
-      if (current.includes("0003-c")) {
+      if (carriedMigrations.get(sha256(current))?.includes("0003-c")) {
         const db = new Database(databasePath(dataDir));
         db.exec("INSERT OR IGNORE INTO eta_migrations VALUES ('0003-c', 'x')");
         db.exec("DROP TABLE IF EXISTS gone");
@@ -218,7 +231,7 @@ describe("eta-host upgrade", () => {
   beforeEach(async () => {
     github = fakeGitHub();
     dir = await tempDir("eta-upgrade-");
-    exe = join(dir, "eta-host");
+    exe = join(dir, process.platform === "win32" ? "eta-host.exe" : "eta-host");
     dataDir = join(dir, "data");
     lines = [];
     await writeFile(exe, build("1.0.0"), { mode: 0o755 });
@@ -287,10 +300,10 @@ describe("eta-host upgrade", () => {
         prerelease: true,
       });
       await upgrade();
-      expect(await readFile(exe, "utf8")).toBe(build("1.1.0"));
+      expect((await readFile(exe)).equals(build("1.1.0"))).toBe(true);
 
       await upgrade({ wanted: "1.2.0-rc.1", version: "1.1.0" });
-      expect(await readFile(exe, "utf8")).toBe(build("1.2.0-rc.1"));
+      expect((await readFile(exe)).equals(build("1.2.0-rc.1"))).toBe(true);
     });
 
     it("takes the latest pre-release when pre-releases are on", async () => {
@@ -300,7 +313,7 @@ describe("eta-host upgrade", () => {
         prerelease: true,
       });
       await upgrade({ prerelease: true });
-      expect(await readFile(exe, "utf8")).toBe(build("1.2.0-rc.1"));
+      expect((await readFile(exe)).equals(build("1.2.0-rc.1"))).toBe(true);
     });
 
     it("stays on a pre-release when they are turned off, and says why", async () => {
@@ -313,7 +326,7 @@ describe("eta-host upgrade", () => {
       expect(said()).toContain(
         "This is the pre-release 1.2.0-rc.1, and pre-releases are off",
       );
-      expect(await readFile(exe, "utf8")).toBe(build("1.0.0"));
+      expect((await readFile(exe)).equals(build("1.0.0"))).toBe(true);
       expect(existsSync(`${exe}.prev`)).toBe(false);
 
       // Its full release is newer than it, and is offered as usual.
@@ -329,7 +342,7 @@ describe("eta-host upgrade", () => {
       await upgrade({ check: true, service });
       expect(said()).toBe("1.1.0 is available; this is 1.0.0.");
       expect(calls).toEqual([]);
-      expect(await readFile(exe, "utf8")).toBe(build("1.0.0"));
+      expect((await readFile(exe)).equals(build("1.0.0"))).toBe(true);
 
       lines.length = 0;
       await upgrade({ check: true, version: "1.1.0" });
@@ -364,7 +377,7 @@ describe("eta-host upgrade", () => {
     it("goes from a checkout's build to a release", async () => {
       github.publish("1.1.0", { body: build("1.1.0") });
       await upgrade({ version: "0f3d99e59084" });
-      expect(await readFile(exe, "utf8")).toBe(build("1.1.0"));
+      expect((await readFile(exe)).equals(build("1.1.0"))).toBe(true);
     });
   });
 
@@ -381,7 +394,7 @@ describe("eta-host upgrade", () => {
           token: () => Promise.resolve({ token: "s3cret" }),
         }),
       });
-      expect(await readFile(exe, "utf8")).toBe(build("1.1.0"));
+      expect((await readFile(exe)).equals(build("1.1.0"))).toBe(true);
     });
 
     it("drops a stale token on a public repository", async () => {
@@ -432,7 +445,7 @@ describe("eta-host upgrade", () => {
       const { service, calls } = fakeService(exe, dataDir);
       await expect(upgrade({ service })).rejects.toThrow(/checksum/);
       expect(calls).toEqual([]);
-      expect(await readFile(exe, "utf8")).toBe(build("1.0.0"));
+      expect((await readFile(exe)).equals(build("1.0.0"))).toBe(true);
       expect(leftovers()).toEqual([]);
       expect(backups()).toEqual([]);
     });
@@ -454,7 +467,7 @@ describe("eta-host upgrade", () => {
       await expect(upgrade({ service })).rejects.toThrow(/says "eta-host 1.3/);
       expect(calls).toEqual([]);
       expect(leftovers()).toEqual([]);
-      expect(await readFile(exe, "utf8")).toBe(build("1.0.0"));
+      expect((await readFile(exe)).equals(build("1.0.0"))).toBe(true);
     });
 
     it("stops at a database ahead of the build", async () => {
@@ -468,10 +481,7 @@ describe("eta-host upgrade", () => {
 
     it("refuses a build that can run but not list its migrations", async () => {
       github.publish("1.1.0", {
-        body: build("1.1.0").replace(
-          "--migrations)",
-          "--migrations) exit 3 ;; x)",
-        ),
+        body: build("1.1.0", undefined, false),
       });
       const { service, calls } = fakeService(exe, dataDir);
       await expect(upgrade({ service })).rejects.toThrow(/did not run/);
@@ -479,19 +489,16 @@ describe("eta-host upgrade", () => {
     });
 
     it("cannot tell with the one release that does not list them", async () => {
-      const old = build("0.1.0").replace(
-        "--migrations)",
-        "--migrations) exit 3 ;; x)",
-      );
+      const old = build("0.1.0", undefined, false);
       github.publish("0.1.0", { body: old });
       // From a checkout's build, whose database may be anything.
       await expect(upgrade({ version: "abc123def456" })).rejects.toThrow(
         /database may be ahead/,
       );
-      expect(await readFile(exe, "utf8")).toBe(build("1.0.0"));
+      expect((await readFile(exe)).equals(build("1.0.0"))).toBe(true);
       // From an older release, which it follows.
       await upgrade({ version: "0.0.9" });
-      expect(await readFile(exe, "utf8")).toBe(old);
+      expect((await readFile(exe)).equals(old)).toBe(true);
       expect(said()).toContain("does not list its migrations");
     });
 
@@ -513,7 +520,7 @@ describe("eta-host upgrade", () => {
       writeFileSync(lock, "2147483646");
       await upgrade();
       expect(existsSync(lock)).toBe(false);
-      expect(await readFile(exe, "utf8")).toBe(build("1.1.0"));
+      expect((await readFile(exe)).equals(build("1.1.0"))).toBe(true);
     });
   });
 
@@ -521,8 +528,8 @@ describe("eta-host upgrade", () => {
     it("replaces the file, backs up, and leaves the restart to the user", async () => {
       github.publish("1.1.0", { body: build("1.1.0") });
       await upgrade();
-      expect(await readFile(exe, "utf8")).toBe(build("1.1.0"));
-      expect(await readFile(`${exe}.prev`, "utf8")).toBe(build("1.0.0"));
+      expect((await readFile(exe)).equals(build("1.1.0"))).toBe(true);
+      expect((await readFile(`${exe}.prev`)).equals(build("1.0.0"))).toBe(true);
       expect(backups()).toHaveLength(1);
       expect(said()).toContain("restart the host yourself");
     });
@@ -535,7 +542,7 @@ describe("eta-host upgrade", () => {
       await upgrade({ service });
       expect(calls).toEqual([]);
       expect(said()).toContain("systemctl --user start");
-      expect(await readFile(exe, "utf8")).toBe(build("1.1.0"));
+      expect((await readFile(exe)).equals(build("1.1.0"))).toBe(true);
     });
   });
 
@@ -547,8 +554,8 @@ describe("eta-host upgrade", () => {
       const fake = fakeService(exe, dataDir);
       await upgrade({ service: fake.service });
       expect(fake.calls).toEqual(["stop", "start"]);
-      expect(fake.runs()).toBe(next);
-      expect(await readFile(`${exe}.prev`, "utf8")).toBe(build("1.0.0"));
+      expect(fake.runs().equals(next)).toBe(true);
+      expect((await readFile(`${exe}.prev`)).equals(build("1.0.0"))).toBe(true);
       expect(backups()).toHaveLength(1);
       expect(backups()[0]).toMatch(/^upgrade-\d{8}T\d{6}Z-1\.0\.0\.sqlite$/);
       expect(said()).toContain("The service runs 1.1.0");
@@ -582,7 +589,7 @@ describe("eta-host upgrade", () => {
     it("says rolled back when it went back", async () => {
       github.publish("1.1.0", { body: next });
       const fake = fakeService(exe, dataDir, {
-        comesUp: (text) => text !== next,
+        comesUp: (text) => !text.equals(next),
       });
       await expect(upgrade({ service: fake.service })).rejects.toMatchObject({
         state: "rolled-back",
@@ -610,20 +617,20 @@ describe("eta-host upgrade", () => {
       };
       await upgrade({ service: fake.service });
       expect(fake.calls).toEqual(["stop", "start"]);
-      expect(fake.runs()).toBe(next);
+      expect(fake.runs().equals(next)).toBe(true);
     });
 
     it("goes back when /up never answers: the file, the database, the service", async () => {
       github.publish("1.1.0", { body: next });
       const fake = fakeService(exe, dataDir, {
-        comesUp: (text) => text !== next,
+        comesUp: (text) => !text.equals(next),
       });
       await expect(upgrade({ service: fake.service })).rejects.toThrow(
         /1\.1\.0 did not hold \(\/up did not answer.*back on 1\.0\.0, database restored/,
       );
       expect(fake.calls).toEqual(["stop", "start", "stop", "start"]);
-      expect(await readFile(exe, "utf8")).toBe(build("1.0.0"));
-      expect(fake.runs()).toBe(build("1.0.0"));
+      expect((await readFile(exe)).equals(build("1.0.0"))).toBe(true);
+      expect(fake.runs().equals(build("1.0.0"))).toBe(true);
       expect(fake.isRunning()).toBe(true);
       // The new build dropped this table and recorded its migration; both are undone.
       expect(stored()).toEqual({ value: "kept" });
@@ -640,12 +647,12 @@ describe("eta-host upgrade", () => {
       github.publish("1.1.0", { body: next });
       let looks = 0;
       const fake = fakeService(exe, dataDir, {
-        dies: (text) => text === next && (looks += 1) > 2,
+        dies: (text) => text.equals(next) && (looks += 1) > 1,
       });
       await expect(upgrade({ service: fake.service })).rejects.toThrow(
         /exited after coming up.*back on 1\.0\.0/,
       );
-      expect(fake.runs()).toBe(build("1.0.0"));
+      expect(fake.runs().equals(build("1.0.0"))).toBe(true);
       expect(stored()).toEqual({ value: "kept" });
     });
 
@@ -657,7 +664,7 @@ describe("eta-host upgrade", () => {
       await expect(upgrade({ service: fake.service })).rejects.toThrow(
         /migrations did not run: 0009-z/,
       );
-      expect(fake.runs()).toBe(build("1.0.0"));
+      expect(fake.runs().equals(build("1.0.0"))).toBe(true);
     });
 
     it("says so when the way back fails too", async () => {
@@ -683,7 +690,7 @@ describe("eta-host upgrade", () => {
       fake.service.stop = onceFailing(stop);
       fake.service.start = onceFailing(start);
       await upgrade({ service: fake.service });
-      expect(fake.runs()).toBe(next);
+      expect(fake.runs().equals(next)).toBe(true);
       expect(said()).toContain("The service runs 1.1.0");
     });
 
@@ -700,8 +707,8 @@ describe("eta-host upgrade", () => {
         /timed out/,
       );
       expect(fake.isRunning()).toBe(true);
-      expect(fake.runs()).toBe(build("1.0.0"));
-      expect(await readFile(exe, "utf8")).toBe(build("1.0.0"));
+      expect(fake.runs().equals(build("1.0.0"))).toBe(true);
+      expect((await readFile(exe)).equals(build("1.0.0"))).toBe(true);
     });
 
     it("starts the old build again when the backup fails, and changes nothing", async () => {
@@ -710,8 +717,8 @@ describe("eta-host upgrade", () => {
       const fake = fakeService(exe, dataDir);
       await expect(upgrade({ service: fake.service })).rejects.toThrow();
       expect(fake.calls).toEqual(["stop", "start"]);
-      expect(fake.runs()).toBe(build("1.0.0"));
-      expect(await readFile(exe, "utf8")).toBe(build("1.0.0"));
+      expect(fake.runs().equals(build("1.0.0"))).toBe(true);
+      expect((await readFile(exe)).equals(build("1.0.0"))).toBe(true);
     });
   });
 
@@ -787,7 +794,7 @@ describe("eta-host upgrade", () => {
       ).rejects.toThrow(/still working.*task #45.*--force/);
       expect(said()).toContain("Waiting for what a restart would stop");
       expect(fake.calls).toEqual([]);
-      expect(await readFile(exe, "utf8")).toBe(build("1.0.0", carried));
+      expect((await readFile(exe)).equals(build("1.0.0", carried))).toBe(true);
       expect(leftovers()).toEqual([]);
     });
 
@@ -821,7 +828,7 @@ describe("eta-host upgrade", () => {
       working();
       github.publish("1.1.0", { body: build("1.1.0", carried) });
       await upgrade();
-      expect(await readFile(exe, "utf8")).toBe(build("1.1.0", carried));
+      expect((await readFile(exe)).equals(build("1.1.0", carried))).toBe(true);
     });
   });
 
@@ -842,8 +849,15 @@ describe("eta-host upgrade", () => {
       db.exec("PRAGMA wal_autocheckpoint = 0");
       db.exec("DELETE FROM gone");
       expect(existsSync(`${databasePath(dataDir)}-wal`)).toBe(true);
-      restoreDatabase(dataDir, backup);
+      // Preserve a committed WAL, then release the database before replacing its files.
+      db.exec("PRAGMA wal_checkpoint(TRUNCATE)");
       db.close();
+      writeFileSync(
+        `${databasePath(dataDir)}-wal`,
+        "stale log from the replaced database",
+      );
+      writeFileSync(`${databasePath(dataDir)}-shm`, "stale shared memory");
+      restoreDatabase(dataDir, backup);
       expect(stored()).toEqual({ value: "kept" });
       expect(existsSync(backup)).toBe(true);
     });
@@ -1103,8 +1117,20 @@ describe("which token", () => {
   /** A `gh` on the PATH: what it answers for `auth token`, and whether it has a user in its config. */
   async function gh(script: string): Promise<NodeJS.ProcessEnv> {
     const bin = await tempDir("eta-gh-");
-    await writeFile(join(bin, "gh"), `#!/bin/sh\n${script}\n`, { mode: 0o755 });
-    return { PATH: `${bin}:${process.env.PATH}` };
+    await writeFile(
+      join(bin, process.platform === "win32" ? "gh.exe" : "gh"),
+      programs.build(script),
+      { mode: 0o755 },
+    );
+    return {
+      ...process.env,
+      GH_TOKEN: "",
+      GITHUB_TOKEN: "",
+      GH_ENTERPRISE_TOKEN: "",
+      GITHUB_ENTERPRISE_TOKEN: "",
+      ETA_RELEASES_TOKEN: "",
+      PATH: [bin, process.env.PATH].filter(Boolean).join(delimiter),
+    };
   }
 
   it("takes GitHub's from the environment, in order", async () => {
@@ -1122,7 +1148,7 @@ describe("which token", () => {
   });
 
   it("does not ask gh about what the environment answers", async () => {
-    const env = await gh("exit 7");
+    const env = await gh("process.exit(7)");
     expect(await releaseToken(github, { ...env, GH_TOKEN: "a" })).toMatchObject(
       { token: "a" },
     );
@@ -1142,7 +1168,7 @@ describe("which token", () => {
   });
 
   it("gives another server only its own, and never asks gh", async () => {
-    const env = await gh('echo "from-gh"');
+    const env = await gh('console.log("from-gh")');
     const all = {
       ...env,
       GH_TOKEN: "a",
@@ -1165,7 +1191,7 @@ describe("which token", () => {
     const saved = { host: "github.com", token: "saved" };
 
     it("comes after the environment and before gh", async () => {
-      const env = await gh('echo "from-gh"');
+      const env = await gh('console.log("from-gh")');
       expect(
         await releaseToken(github, { ...env, GH_TOKEN: "a" }, saved),
       ).toEqual({ token: "a", from: "GH_TOKEN" });
@@ -1176,7 +1202,7 @@ describe("which token", () => {
     });
 
     it("goes to its own host and nowhere else", async () => {
-      const env = await gh('echo "from-gh"');
+      const env = await gh('console.log("from-gh")');
       expect(await releaseToken(enterprise, env, saved)).toEqual({
         token: "from-gh",
         from: "gh",
@@ -1226,7 +1252,7 @@ describe("which token", () => {
 
   it("asks gh about the upstream's own host", async () => {
     const env = await gh(
-      '[ "$1 $2 $3" = "auth token --hostname" ] && echo "for $4"',
+      'if (process.argv.slice(2, 5).join(" ") === "auth token --hostname") console.log("for " + process.argv[5]);',
     );
     expect(await releaseToken(github, env)).toMatchObject({
       token: "for github.com",
@@ -1240,13 +1266,17 @@ describe("which token", () => {
     expect(
       await releaseToken(
         github,
-        await gh('echo "no oauth token found for github.com" >&2; exit 1'),
+        await gh(
+          'console.error("no oauth token found for github.com"); process.exit(1)',
+        ),
       ),
     ).toEqual({ gh: "logged-out" });
     expect(
       await releaseToken(
         github,
-        await gh('[ "$1" = config ] && echo someone && exit 0; exit 1'),
+        await gh(
+          'if (process.argv[2] === "config") console.log("someone"); else process.exit(1)',
+        ),
       ),
     ).toEqual({ gh: "unreadable" });
   });

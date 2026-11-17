@@ -2,15 +2,18 @@
  * A daemon replacing itself: what it checks before the swap, the swap, and settling it after the
  * restart (kept, or put back).
  *
- * The "executables" here are shell scripts that print a version, which is all the trial run asks
+ * The "executables" here are native programs that print a version, which is all the trial run asks
  * of a build.
  */
+import type { Buffer } from "node:buffer";
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
+import { executableFixture } from "../../../test/support/executable";
+
 import {
   daemonPlatform,
   installKind,
@@ -18,13 +21,21 @@ import {
   upgrade,
 } from "../src/upgrade";
 
+const programs = executableFixture();
+
+const script = (version: string): Buffer =>
+  programs.build(`console.log(${JSON.stringify(version)});`);
+
+beforeAll(() => {
+  for (const version of ["v1", "v2", "v3"]) script(version);
+}, 60_000);
 const dirs: string[] = [];
 afterEach(async () => {
   for (const dir of dirs.splice(0))
     await rm(dir, { recursive: true, force: true });
 });
 
-const script = (version: string): string => `#!/bin/sh\necho ${version}\n`;
+afterAll(() => programs.close());
 
 async function setting(): Promise<{
   dir: string;
@@ -38,7 +49,7 @@ async function setting(): Promise<{
   return { dir, exe, dataDir: dir };
 }
 
-const sha256 = (text: string): string =>
+const sha256 = (text: Uint8Array | string): string =>
   createHash("sha256").update(text).digest("hex");
 
 const identity = {
@@ -48,7 +59,7 @@ const identity = {
 };
 
 /** A primary that hands out `body` and remembers what it was asked. */
-function primary(body: string, status = 200) {
+function primary(body: Buffer, status = 200) {
   const asked: { url: string; authorization: string | null }[] = [];
   const fetch = (async (url: string, init?: RequestInit) => {
     asked.push({
@@ -73,7 +84,7 @@ describe("how the daemon was started", () => {
   });
 });
 
-describe.skipIf(process.platform === "win32")("upgrade", () => {
+describe("upgrade", () => {
   it("fetches the build with its credential, tries it, and swaps it in keeping the old one", async () => {
     const { exe, dataDir } = await setting();
     const { fetch, asked } = primary(script("v2"));
@@ -95,8 +106,8 @@ describe.skipIf(process.platform === "win32")("upgrade", () => {
         authorization: "Bearer m1.s3cret",
       },
     ]);
-    expect(await readFile(exe, "utf8")).toBe(script("v2"));
-    expect(await readFile(`${exe}.prev`, "utf8")).toBe(script("v1"));
+    expect((await readFile(exe)).equals(script("v2"))).toBe(true);
+    expect((await readFile(`${exe}.prev`)).equals(script("v1"))).toBe(true);
     expect(existsSync(join(dataDir, "upgrade.json"))).toBe(true);
   });
 
@@ -115,7 +126,7 @@ describe.skipIf(process.platform === "win32")("upgrade", () => {
       },
     );
     expect(done).toMatchObject({ ok: false, reason: /not the one asked for/ });
-    expect(await readFile(exe, "utf8")).toBe(script("v1"));
+    expect((await readFile(exe)).equals(script("v1"))).toBe(true);
     expect(existsSync(`${exe}.next`)).toBe(false);
   });
 
@@ -134,7 +145,7 @@ describe.skipIf(process.platform === "win32")("upgrade", () => {
       },
     );
     expect(done).toMatchObject({ ok: false, reason: /says it is v3/ });
-    expect(await readFile(exe, "utf8")).toBe(script("v1"));
+    expect((await readFile(exe)).equals(script("v1"))).toBe(true);
     expect(existsSync(join(dataDir, "upgrade.json"))).toBe(false);
   });
 
@@ -152,89 +163,86 @@ describe.skipIf(process.platform === "win32")("upgrade", () => {
   });
 });
 
-describe.skipIf(process.platform === "win32")(
-  "settling an upgrade after the restart",
-  () => {
-    async function upgraded() {
-      const s = await setting();
-      const { fetch } = primary(script("v2"));
-      await upgrade(
-        { version: "v2", sha256: sha256(script("v2")) },
-        {
-          identity,
-          dataDir: s.dataDir,
-          version: "v1",
-          execPath: s.exe,
-          install: "service",
-          fetch,
-        },
-      );
-      return s;
-    }
-
-    it("a new build that gets back in keeps its place, and the old file goes", async () => {
-      const { exe, dataDir } = await upgraded();
-      const rolled: string[] = [];
-      const settled = settleUpgrade({
-        dataDir,
-        version: "v2",
-        execPath: exe,
-        rollBack: (reason) => rolled.push(reason),
-      });
-      settled.admitted();
-      expect(rolled).toEqual([]);
-      expect(existsSync(join(dataDir, "upgrade.json"))).toBe(false);
-      expect(existsSync(`${exe}.prev`)).toBe(false);
-      expect(await readFile(exe, "utf8")).toBe(script("v2"));
-    });
-
-    it("one that does not get back in in time puts the old one back", async () => {
-      const { exe, dataDir } = await upgraded();
-      const rolled: string[] = [];
-      settleUpgrade({
-        dataDir,
-        version: "v2",
-        execPath: exe,
-        settleMs: 10,
-        rollBack: (reason) => rolled.push(reason),
-      });
-      await new Promise((resolve) => setTimeout(resolve, 50));
-      expect(rolled).toEqual(["did not get back in"]);
-      expect(await readFile(exe, "utf8")).toBe(script("v1"));
-      expect(existsSync(join(dataDir, "upgrade.json"))).toBe(false);
-    });
-
-    it("one started again and again without getting in is put back at once", async () => {
-      const { exe, dataDir } = await upgraded();
-      const marker = JSON.parse(
-        await readFile(join(dataDir, "upgrade.json"), "utf8"),
-      );
-      await writeFile(
-        join(dataDir, "upgrade.json"),
-        JSON.stringify({ ...marker, starts: 3 }),
-      );
-      const rolled: string[] = [];
-      settleUpgrade({
-        dataDir,
-        version: "v2",
-        execPath: exe,
-        rollBack: (r) => rolled.push(r),
-      });
-      expect(rolled).toHaveLength(1);
-      expect(await readFile(exe, "utf8")).toBe(script("v1"));
-    });
-
-    it("the old build, back after a roll-back, just clears the marker", async () => {
-      const { exe, dataDir } = await upgraded();
-      const rolled: string[] = [];
-      settleUpgrade({
-        dataDir,
+describe("settling an upgrade after the restart", () => {
+  async function upgraded() {
+    const s = await setting();
+    const { fetch } = primary(script("v2"));
+    await upgrade(
+      { version: "v2", sha256: sha256(script("v2")) },
+      {
+        identity,
+        dataDir: s.dataDir,
         version: "v1",
-        execPath: exe,
-        rollBack: (r) => rolled.push(r),
-      });
-      expect(rolled).toEqual([]);
-      expect(existsSync(join(dataDir, "upgrade.json"))).toBe(false);
+        execPath: s.exe,
+        install: "service",
+        fetch,
+      },
+    );
+    return s;
+  }
+
+  it("a new build that gets back in keeps its place, and the old file goes", async () => {
+    const { exe, dataDir } = await upgraded();
+    const rolled: string[] = [];
+    const settled = settleUpgrade({
+      dataDir,
+      version: "v2",
+      execPath: exe,
+      rollBack: (reason) => rolled.push(reason),
     });
-  },
-);
+    settled.admitted();
+    expect(rolled).toEqual([]);
+    expect(existsSync(join(dataDir, "upgrade.json"))).toBe(false);
+    expect(existsSync(`${exe}.prev`)).toBe(false);
+    expect((await readFile(exe)).equals(script("v2"))).toBe(true);
+  });
+
+  it("one that does not get back in in time puts the old one back", async () => {
+    const { exe, dataDir } = await upgraded();
+    const rolled: string[] = [];
+    settleUpgrade({
+      dataDir,
+      version: "v2",
+      execPath: exe,
+      settleMs: 10,
+      rollBack: (reason) => rolled.push(reason),
+    });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(rolled).toEqual(["did not get back in"]);
+    expect((await readFile(exe)).equals(script("v1"))).toBe(true);
+    expect(existsSync(join(dataDir, "upgrade.json"))).toBe(false);
+  });
+
+  it("one started again and again without getting in is put back at once", async () => {
+    const { exe, dataDir } = await upgraded();
+    const marker = JSON.parse(
+      await readFile(join(dataDir, "upgrade.json"), "utf8"),
+    );
+    await writeFile(
+      join(dataDir, "upgrade.json"),
+      JSON.stringify({ ...marker, starts: 3 }),
+    );
+    const rolled: string[] = [];
+    settleUpgrade({
+      dataDir,
+      version: "v2",
+      execPath: exe,
+      rollBack: (r) => rolled.push(r),
+    });
+    expect(rolled).toHaveLength(1);
+    expect((await readFile(exe)).equals(script("v1"))).toBe(true);
+  });
+
+  it("the old build, back after a roll-back, just clears the marker", async () => {
+    const { exe, dataDir } = await upgraded();
+    const rolled: string[] = [];
+    settleUpgrade({
+      dataDir,
+      version: "v1",
+      execPath: exe,
+      rollBack: (r) => rolled.push(r),
+    });
+    expect(rolled).toEqual([]);
+    expect(existsSync(join(dataDir, "upgrade.json"))).toBe(false);
+  });
+});

@@ -680,6 +680,7 @@ function show(view: View): void {
 const { ETA_DESKTOP_CONNECTION } = process.env;
 const decided = developing || ETA_DESKTOP_CONNECTION === "local";
 const connectionFile = join(Utils.paths.userData, "connection.json");
+
 const shell = createShell({
   read: async () =>
     decided ? { mode: "local" } : await readConnection(connectionFile),

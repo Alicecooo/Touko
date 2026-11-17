@@ -387,18 +387,20 @@ describe("the setting", () => {
     const r = await room();
     const task = await r.finished("Done");
     const now = lastAt(r.w, task.id) + 4 * DAY;
-    const sweep = () =>
-      new TaskArchiver({
+    const db = openDatabase(databasePath(r.w.host.dataDir));
+    try {
+      const archiver = new TaskArchiver({
         board: r.board,
-        settings: new SettingStore(
-          openDatabase(databasePath(r.w.host.dataDir)),
-        ),
+        settings: new SettingStore(db),
         timer: false,
         now: () => now,
-      }).sweep();
-    expect(sweep()).toEqual([]);
-    await r.w.client.call("tasks", "setSettings", { archiveAfterDays: 3 });
-    expect(sweep()).toEqual([task.id]);
+      });
+      expect(archiver.sweep()).toEqual([]);
+      await r.w.client.call("tasks", "setSettings", { archiveAfterDays: 3 });
+      expect(archiver.sweep()).toEqual([task.id]);
+    } finally {
+      db.close();
+    }
   });
 });
 

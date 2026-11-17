@@ -16,6 +16,7 @@ import { unzipSync } from "fflate";
 import { describe, expect, it } from "vitest";
 import { PRINT_LISTENER } from "../src/artifacts/print";
 import { until } from "./support/client";
+import { tempDir } from "./support/host";
 import { call, say, scriptedModels } from "./support/models";
 import { world } from "./support/world";
 
@@ -204,7 +205,13 @@ describe("publish_artifact", () => {
       "ok/index.html": "x",
       "file.txt": "x",
     });
-    await symlink("/etc/hostname", join(r.project.path, "linked", "link"));
+    const outside = await tempDir();
+    await writeFile(join(outside, "private.txt"), "private");
+    await symlink(
+      outside,
+      join(r.project.path, "linked", "link"),
+      process.platform === "win32" ? "junction" : "dir",
+    );
     const results = await r.play("Ada", [
       publish({ path: "linked", title: "a" }),
       publish({ path: "empty", title: "b" }),

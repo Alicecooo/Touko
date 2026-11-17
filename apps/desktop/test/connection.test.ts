@@ -47,30 +47,39 @@ describe("the saved connection", () => {
     await expect(readConnection(file)).resolves.toEqual({ mode: "local" });
   });
 
-  it("holds a token only its owner can read, whatever the umask would allow", async () => {
-    const umask = process.umask(0o022);
-    try {
+  it.skipIf(process.platform === "win32")(
+    "holds a token only its owner can read, whatever the umask would allow",
+    async () => {
+      const umask = process.umask(0o022);
+      try {
+        await writeConnection(file, remote);
+      } finally {
+        process.umask(umask);
+      }
+      expect(await modeOf(file)).toBe(0o600);
+      expect(await modeOf(dirname(file))).toBe(0o700);
+    },
+  );
+
+  it.skipIf(process.platform === "win32")(
+    "does not inherit the old file's permissions",
+    async () => {
+      await writeConnection(file, { mode: "local" });
+      await chmod(file, 0o644);
       await writeConnection(file, remote);
-    } finally {
-      process.umask(umask);
-    }
-    expect(await modeOf(file)).toBe(0o600);
-    expect(await modeOf(dirname(file))).toBe(0o700);
-  });
+      expect(await modeOf(file)).toBe(0o600);
+    },
+  );
 
-  it("does not inherit the old file's permissions", async () => {
-    await writeConnection(file, { mode: "local" });
-    await chmod(file, 0o644);
-    await writeConnection(file, remote);
-    expect(await modeOf(file)).toBe(0o600);
-  });
-
-  it("takes back a file that came back readable by others", async () => {
-    await writeConnection(file, remote);
-    await chmod(file, 0o644);
-    await readConnection(file);
-    expect(await modeOf(file)).toBe(0o600);
-  });
+  it.skipIf(process.platform === "win32")(
+    "takes back a file that came back readable by others",
+    async () => {
+      await writeConnection(file, remote);
+      await chmod(file, 0o644);
+      await readConnection(file);
+      expect(await modeOf(file)).toBe(0o600);
+    },
+  );
 
   it("leaves no temporary file with the token behind", async () => {
     await writeConnection(file, remote);

@@ -51,7 +51,7 @@ describe("the service definition", () => {
       name: "io.eta.host",
       description: "eta host",
       args: [],
-      env: installedEnv({ PATH: "/home/u/.local/bin:/usr/bin" }),
+      env: installedEnv({ PATH: "/home/u/.local/bin:/usr/bin" }, ":"),
     };
     const host = { program: "/opt/eta/eta-host", args: ["--port", "8790"] };
     const linux = serviceDefinition(host, "linux", "/home/u", unit);
@@ -67,9 +67,12 @@ describe("the service definition", () => {
     expect(installedEnv({})).toEqual({});
     // What `bun run` put in front is the checkout's, and a directory named twice is one.
     expect(
-      installedEnv({
-        PATH: "/repo/node_modules/.bin:/home/node_modules/.bin:/usr/bin:/bin:/usr/bin",
-      }),
+      installedEnv(
+        {
+          PATH: "/repo/node_modules/.bin:/home/node_modules/.bin:/usr/bin:/bin:/usr/bin",
+        },
+        ":",
+      ),
     ).toEqual({ PATH: "/usr/bin:/bin" });
   });
 
@@ -83,15 +86,15 @@ describe("the service definition", () => {
     const { content, path } = serviceDefinition(
       { program: "C:\\eta\\eta-host.exe", args: ["--port", "8790"] },
       "win32",
-      "/Users/u",
+      "C:\\Users\\u",
       host,
     );
-    expect(path).toBe("/Users/u/.touko/service/io.eta.host.json");
+    expect(path).toBe("C:\\Users\\u\\.touko\\service\\io.eta.host.json");
     expect(JSON.parse(content)).toEqual({
       argv: ["C:\\eta\\eta-host.exe", "--port", "8790"],
       env: host.env,
-      log: "/Users/u/.touko/service/io.eta.host.log",
-      state: "/Users/u/.touko/service/io.eta.host.state.json",
+      log: "C:\\Users\\u\\.touko\\service\\io.eta.host.log",
+      state: "C:\\Users\\u\\.touko\\service\\io.eta.host.state.json",
       once: false,
     });
   });

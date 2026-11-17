@@ -17,6 +17,11 @@ export class CaptainAudit {
     this.path = join(dataDir, "captain", "operations.jsonl");
   }
 
+  /** Finish queued writes before the host releases its data directory. */
+  flush(): Promise<void> {
+    return this.#tail;
+  }
+
   record(entry: Omit<CaptainAuditEntry, "at">): Promise<void> {
     const line = `${JSON.stringify({ at: Date.now(), ...entry })}\n`;
     const write = async (): Promise<void> => {

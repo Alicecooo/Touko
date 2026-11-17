@@ -308,6 +308,7 @@ describe("the update button's target", () => {
 
   const options = {
     compiled: true,
+    platform: "linux" as const,
     version: "1.0.0",
     execPath: exe,
     releases: latest("1.1.0"),

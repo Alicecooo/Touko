@@ -22,7 +22,7 @@
       "outputs": ["dist/**", "out/**", "lib/**"]
     },
     "typecheck": {
-      "inputs": ["$TURBO_DEFAULT$", "!**/*.md"],
+      "inputs": ["$TURBO_DEFAULT$", "!**/*.md", "$TURBO_ROOT$/test/support/**"],
       "dependsOn": ["build"],
       "outputs": []
     },
@@ -35,7 +35,7 @@
       "outputs": []
     },
     "test": {
-      "inputs": ["$TURBO_DEFAULT$", "!**/*.md"],
+      "inputs": ["$TURBO_DEFAULT$", "!**/*.md", "$TURBO_ROOT$/test/support/**"],
       "dependsOn": ["build", "^build"],
       "outputs": []
     },

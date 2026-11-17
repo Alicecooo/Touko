@@ -14,14 +14,21 @@ import {
 } from "node:fs";
 import { join, resolve } from "node:path";
 import process from "node:process";
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
+import { executableFixture } from "../../../test/support/executable";
 import {
   digestOf,
   embeddedModule,
   filesIn,
   writeEmbedded,
 } from "../scripts/embed";
+
 import { tempDir } from "./support/host";
+
+const programs = executableFixture();
+afterAll(() => programs.close());
+
+const RUN = process.platform === "win32" ? "run.exe" : "run";
 
 const RESOURCES = resolve(import.meta.dirname, "../src/resources.ts");
 
@@ -147,14 +154,14 @@ describe("a compiled executable", () => {
   async function compiled(): Promise<string> {
     const dir = await tempDir("eta-compile-");
     const page = await web();
-    const tool = join(dir, "run");
-    writeFileSync(tool, "#!/bin/sh\necho ran\n");
+    const tool = join(dir, RUN);
+    writeFileSync(tool, programs.build('console.log("ran");'));
     const big = "daemon build\n".repeat(200_000);
     const packed = join(dir, "build.zst");
     writeFileSync(packed, Bun.zstdCompressSync(Buffer.from(big)));
     const files = [
       ...filesIn(page, "web"),
-      { name: "tool/run", path: tool },
+      { name: `tool/${RUN}`, path: tool },
       { name: "tool/build.zst", path: packed },
     ];
     writeFileSync(
@@ -178,12 +185,15 @@ console.log(JSON.stringify({
   read: readFileSync(resource("web/index.html"), "utf8"),
   file: await Bun.file(resource("web/BUILD")).text(),
   web: Object.keys(embeddedFiles("web") ?? {}),
-  run: dataDir === undefined ? undefined : await unpack(dataDir, "tool/run"),
+  run: dataDir === undefined ? undefined : await unpack(dataDir, ${JSON.stringify(`tool/${RUN}`)}),
   build: dataDir === undefined ? undefined : await unpack(dataDir, "tool/build.zst", expected),
 }));
 `,
     );
-    const outfile = join(dir, "program");
+    const outfile = join(
+      dir,
+      process.platform === "win32" ? "program.exe" : "program",
+    );
     const build = Bun.spawnSync(
       [
         process.execPath,
@@ -247,11 +257,12 @@ console.log(JSON.stringify({
     );
     const dir = join(dataDir, "unpacked", "tool-cafe");
     for (const report of reports) {
-      expect(report.run).toBe(join(dir, "run"));
+      expect(report.run).toBe(join(dir, RUN));
       expect(report.build).toBe(join(dir, "build"));
     }
-    expect(readdirSync(dir).sort()).toEqual(["build", "run"]);
-    expect(statSync(join(dir, "run")).mode & 0o777).toBe(0o755);
-    expect(Bun.spawnSync([join(dir, "run")]).stdout.toString()).toBe("ran\n");
+    expect(readdirSync(dir).sort()).toEqual(["build", RUN]);
+    if (process.platform !== "win32")
+      expect(statSync(join(dir, RUN)).mode & 0o777).toBe(0o755);
+    expect(Bun.spawnSync([join(dir, RUN)]).stdout.toString()).toBe("ran\n");
   }, 60_000);
 });

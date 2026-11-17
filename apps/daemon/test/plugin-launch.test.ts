@@ -6,13 +6,14 @@ import {
   mkdir,
   mkdtemp,
   readFile,
-  readlink,
+  realpath,
   rm,
   writeFile,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import { directoryLinkType } from "../../../test/support/symlinks";
 import {
   loadPlugin,
   pluginDataDir,
@@ -136,21 +137,25 @@ describe("a stdio server", () => {
     );
   });
 
-  it("really runs in that directory, with its arguments intact", async () => {
-    const loaded = await plugin({
-      server: {
-        type: "stdio",
-        command: "printf",
-        args: ["%s|%s|%s", "a b", "$HOME", "'"],
-        cwd: "${PLUGIN_DATA}",
-      },
-    });
-    const { server, data } = await only(loaded);
-    const { command, args } = server as Stdio;
-    const child = Bun.spawn([command, ...args!], { stdout: "pipe" });
-    expect(await new Response(child.stdout).text()).toBe("a b|$HOME|'");
-    expect(argv(server)[0]).toBe(data);
-  });
+  // External runtimes currently use /bin/sh to apply cwd; this exercises that POSIX wrapper.
+  it.skipIf(process.platform === "win32")(
+    "runs the POSIX cwd wrapper with its arguments intact",
+    async () => {
+      const loaded = await plugin({
+        server: {
+          type: "stdio",
+          command: "printf",
+          args: ["%s|%s|%s", "a b", "$HOME", "'"],
+          cwd: "${PLUGIN_DATA}",
+        },
+      });
+      const { server, data } = await only(loaded);
+      const { command, args } = server as Stdio;
+      const child = Bun.spawn([command, ...args!], { stdout: "pipe" });
+      expect(await new Response(child.stdout).text()).toBe("a b|$HOME|'");
+      expect(argv(server)[0]).toBe(data);
+    },
+  );
 
   it("refuses a data cwd that a symlink takes outside, on this machine", async () => {
     const loaded = await plugin({
@@ -159,7 +164,7 @@ describe("a stdio server", () => {
     const dataDir = await temp();
     const data = pluginDataDir(dataDir, loaded.manifest.name);
     const { symlink } = await import("node:fs/promises");
-    await symlink(await temp(), join(data, "link"));
+    await symlink(await temp(), join(data, "link"), directoryLinkType);
     const warnings: string[] = [];
     const servers = await sessionServers(loaded, dataDir, {}, (warning) =>
       warnings.push(warning),
@@ -322,10 +327,10 @@ describe("skills on an external runtime", () => {
     expect(got.skills).toBeUndefined();
     expect(got.launchArgs?.[0]).toBe("--plugin-dir");
     const dir = got.launchArgs![1]!;
-    expect(dir.endsWith("/demo")).toBe(true);
+    expect(basename(dir)).toBe("demo");
     expect(readdirSync(dir)).toEqual(["skills"]);
     expect(readdirSync(join(dir, "skills"))).toEqual(["good"]);
-    expect(await readlink(join(dir, "skills", "good"))).toBe(
+    expect(await realpath(join(dir, "skills", "good"))).toBe(
       join(loaded.root, "skills", "good"),
     );
     expect(

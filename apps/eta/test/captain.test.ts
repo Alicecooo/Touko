@@ -11,6 +11,7 @@ import type {
   InboxResponse,
   InteractionView,
 } from "@eta/client-contracts";
+import { readFile } from "node:fs/promises";
 import { describe, expect, it, vi } from "vitest";
 import { taskKey } from "../src/session-owner";
 import { until } from "./support/client";
@@ -522,6 +523,19 @@ describe("captain controls", () => {
         conversationId: taskKey(task.id),
       }),
     ).toBe(false);
+
+    // Closing the host finishes the audit writes queued by these controls.
+    await w.host.close();
+    const entries = (await readFile(w.host.product.captain.audit.path, "utf8"))
+      .trim()
+      .split("\n")
+      .map((line) => JSON.parse(line));
+    expect(entries).toContainEqual(
+      expect.objectContaining({
+        action: "captain.memory.pause",
+        data: { scopeType: "task", scopeId: task.id, paused: true },
+      }),
+    );
   });
 
   it("versions prompts and settings, and protects the global and Captain prompts", async () => {

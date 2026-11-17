@@ -12,6 +12,7 @@ import { mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { directoryLinkType } from "../../../test/support/symlinks";
 import { formatSkillInvocation } from "../src/prompt-blocks";
 import { loadSkills, loadSourcedSkills } from "../src/skills";
 
@@ -149,7 +150,7 @@ Body.
       "real/pack/SKILL.md",
       "---\nname: pack\ndescription: through a link\n---\nBody.\n",
     );
-    await symlink(join(root, "real"), join(root, "linked"));
+    await symlink(join(root, "real"), join(root, "linked"), directoryLinkType);
     const loaded = await loadSkills(join(root, "linked"));
     expect(loaded.skills.map((skill) => skill.name)).toEqual(["pack"]);
   });
