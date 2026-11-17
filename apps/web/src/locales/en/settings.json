@@ -15,10 +15,10 @@
     "chatWidthStandard": "Standard",
     "chatWidthFull": "Full",
     "customFont": "Interface font",
-    "customFontHint": "The name of a font installed on this computer, used for everything in the app. Characters it lacks come from Eta Sans. Leave empty for Eta Sans. Saved in this browser only.",
+    "customFontHint": "The name of a font installed on this computer, used for everything in the app. Characters it lacks come from Touko Sans. Leave empty for Touko Sans. Saved in this browser only.",
     "customFontInvalid": "One font name only: letters, digits, spaces, - _ and . (up to 64 characters). Not saved.",
     "customMonoFont": "Monospace font",
-    "customMonoFontHint": "Used where the app lines things up: times, code, tool-call heads, labels. Characters it lacks come from the interface font, then Eta Sans. Leave empty to follow the interface font. Saved in this browser only.",
+    "customMonoFontHint": "Used where the app lines things up: times, code, tool-call heads, labels. Characters it lacks come from the interface font, then Touko Sans. Leave empty to follow the interface font. Saved in this browser only.",
     "customMonoFontPlaceholder": "Same as interface",
     "transcriptRail": "Conversation rail",
     "transcriptRailHint": "When on, the chat's right edge shows a rail of replies (squares) and your messages (circles); click one to jump to it."
@@ -118,9 +118,9 @@
     "busyRoutine": "Routine {{name}}",
     "busyReply": "A reply in {{name}}",
     "title": {
-      "server": "eta host · this server",
-      "computer": "eta host · this computer",
-      "remote": "eta host · connected at {{host}}"
+      "server": "Touko host · this server",
+      "computer": "Touko host · this computer",
+      "remote": "Touko host · connected at {{host}}"
     },
     "state": {
       "available": "Update available",
@@ -177,15 +177,15 @@
     "restart": "Restart to update to {{version}}",
     "applying": "Restarting into {{version}}",
     "confirmTitle": "Update the desktop app to {{version}}",
-    "confirm": "eta quits, swaps in the new version and opens again. The host on this computer restarts with it and is unreachable for some seconds. If it doesn't work, the old version opens as before.",
-    "confirmRemote": "eta quits, swaps in the new version and opens again. The connected host isn't touched. If it doesn't work, the old version opens as before.",
+    "confirm": "Touko quits, swaps in the new version and opens again. The host on this computer restarts with it and is unreachable for some seconds. If it doesn't work, the old version opens as before.",
+    "confirmRemote": "Touko quits, swaps in the new version and opens again. The connected host isn't touched. If it doesn't work, the old version opens as before.",
     "restartNow": "Restart now",
     "failed": {
       "check": "The check didn't work: {{error}}",
       "download": "The download didn't work: {{error}}",
       "apply": "The update didn't start; this is still the current version: {{error}}"
     },
-    "title": "eta desktop app · this computer",
+    "title": "Touko desktop app · this computer",
     "state": {
       "available": "Update available",
       "ready": "Downloaded; restart to switch to it",

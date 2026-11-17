@@ -11,7 +11,7 @@
     "count_one": "{{count}} 个",
     "count_other": "{{count}} 个",
     "offline": "{{name}} 重新上线后，这里会列出它上面的外部 Agent。",
-    "addHint": "eta 会在这台机器上、用会话的工作目录启动下面的命令，经 stdio 用 ACP 和它对话。",
+    "addHint": "Touko 会在这台机器上、用会话的工作目录启动下面的命令，经 stdio 用 ACP 和它对话。",
     "editHint": "编辑时不能换机器。要放到别的机器上，在那台机器上新添加一个。"
   },
   "empty": {

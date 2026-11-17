@@ -167,7 +167,7 @@
     "mayBeDeleted": "它可能已被删除。"
   },
   "updates": {
-    "available": "Eta 已更新"
+    "available": "Touko 已更新"
   },
   "window": {
     "close": "关闭窗口",
@@ -175,7 +175,7 @@
     "maximize": "最大化或还原窗口"
   },
   "desktop": {
-    "tooOld": "这个 host 需要 eta 桌面端 {{min}} 或更新的版本，当前是 {{current}}。部分功能可能无法使用，请更新桌面端。"
+    "tooOld": "这个 host 需要 Touko 桌面端 {{min}} 或更新的版本，当前是 {{current}}。部分功能可能无法使用，请更新桌面端。"
   },
   "run": {
     "kinds": {

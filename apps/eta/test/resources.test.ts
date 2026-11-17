@@ -39,10 +39,10 @@ describe("resource", () => {
     const name = "migrations/0001-agents.sql";
     expect(resourceNames("migrations")).toContain(name);
     expect(readFileSync(resource(name), "utf8")).toContain("CREATE TABLE");
-    expect(resource("Eta-Logo.png")).toMatch(
-      /apps\/web\/public\/Eta-Logo\.png$/,
+    expect(resource("Touko-Logo.png")).toMatch(
+      /apps\/web\/public\/Touko-Logo\.png$/,
     );
-    expect(statSync(resource("Eta-Logo.png")).size).toBeGreaterThan(0);
+    expect(statSync(resource("Touko-Logo.png")).size).toBeGreaterThan(0);
     expect(() => resource("nothing.txt")).toThrow(/no resource/);
   });
 
@@ -55,14 +55,14 @@ describe("resource", () => {
   it("is the table's path when embedded, by the original name", () => {
     embedResources({
       files: {
-        "Eta-Logo.png": "/$bunfs/root/Eta-Logo-1234.png",
+        "Touko-Logo.png": "/$bunfs/root/Touko-Logo-1234.png",
         "migrations/0002-b.sql": "/$bunfs/root/0002-b-5678.sql",
         "migrations/0001-a.sql": "/$bunfs/root/0001-a-9abc.sql",
         "web/assets/app.js": "/$bunfs/root/app-def0.js",
       },
       digests: {},
     });
-    expect(resource("Eta-Logo.png")).toBe("/$bunfs/root/Eta-Logo-1234.png");
+    expect(resource("Touko-Logo.png")).toBe("/$bunfs/root/Touko-Logo-1234.png");
     expect(resourceNames("migrations")).toEqual([
       "migrations/0001-a.sql",
       "migrations/0002-b.sql",

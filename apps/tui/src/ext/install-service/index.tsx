@@ -14,8 +14,8 @@ const installService: SlashCommand = {
     {
       input: "/install-service",
       summary: {
-        en: "Keep agents running after eta quits",
-        zh: "退出 eta 后 agent 继续运行",
+        en: "Keep agents running after Touko quits",
+        zh: "退出 Touko 后 agent 继续运行",
       },
     },
   ],

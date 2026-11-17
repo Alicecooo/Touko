@@ -5,7 +5,7 @@ import { LOGO_LINES, logoLineColors } from "./logo";
 import { LOGO_GAP, SPLASH_LOGO_ROWS, splashLogoFits } from "./splash-size";
 import { inkColor } from "./theme";
 
-/** The eta logo with the name, the version and `detail` beside it. */
+/** The Touko monogram with its name, version and `detail` beside it. */
 export function SplashLogo({
   version,
   detail,
@@ -29,7 +29,7 @@ export function SplashLogo({
       </Box>
       <Box flexDirection="column" justifyContent="center" marginLeft={LOGO_GAP}>
         <Text bold color={inkColor(theme.brand)}>
-          eta {version}
+          Touko {version}
         </Text>
         {detail}
       </Box>
@@ -37,7 +37,7 @@ export function SplashLogo({
   );
 }
 
-/** The splash in one line: `eta <version> · <detail>`, cut at the right edge. */
+/** The splash in one line: `Touko <version> · <detail>`, cut at the right edge. */
 export function SplashLine({
   version,
   detail,
@@ -49,7 +49,7 @@ export function SplashLine({
   return (
     <Text wrap="truncate-end">
       <Text bold color={inkColor(theme.brand)}>
-        eta {version}
+        Touko {version}
       </Text>
       <Text> · {detail}</Text>
     </Text>

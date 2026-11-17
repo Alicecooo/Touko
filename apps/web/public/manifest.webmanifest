@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Eta Agent",
-  "short_name": "Eta",
+  "name": "Touko",
+  "short_name": "Touko",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -9,17 +9,12 @@
   "theme_color": "#fafafa",
   "icons": [
     {
-      "src": "/Eta-Logo.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
-    },
-    {
-      "src": "/Eta-Logo.png",
+      "src": "/Touko-Logo.png",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "/Eta-Logo.png",
+      "src": "/Touko-Logo-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

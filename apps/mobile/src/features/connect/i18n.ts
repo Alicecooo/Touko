@@ -10,7 +10,7 @@ export const i18n = {
     "connect.connecting": "连接中",
     "connect.scan": "扫电脑上的二维码",
     "connect.scanUnavailable": "这台设备不能扫码，请粘贴连接链接或手动填写。",
-    "connect.scanInvalid": "这不是 Eta 的连接二维码。",
+    "connect.scanInvalid": "这不是 Touko 的连接二维码。",
     "connect.failed": "连不上这台主机",
     "connect.failure.token": "令牌不对。",
     "connect.failure.network": "网络连接失败。",
@@ -21,8 +21,8 @@ export const i18n = {
     "connect.switchHost": "换一台主机",
     "connect.notReady": "{host} 还没准备好",
     "connect.thisHost": "这台主机",
-    "connect.stepsLeft.2": "还差两步，在电脑上打开 Eta 完成。",
-    "connect.stepsLeft.1": "还差一步，在电脑上打开 Eta 完成。",
+    "connect.stepsLeft.2": "还差两步，在电脑上打开 Touko 完成。",
+    "connect.stepsLeft.1": "还差一步，在电脑上打开 Touko 完成。",
     "connect.step.model": "绑定模型",
     "connect.step.modelTodo": "还没有 provider。加一个，宿主才有东西可跑。",
     "connect.step.modelDone": "已经绑定了模型。",
@@ -44,7 +44,7 @@ export const i18n = {
     "connect.scan": "Scan the code on your computer",
     "connect.scanUnavailable":
       "This device can't scan. Paste the connect link or fill in the form.",
-    "connect.scanInvalid": "That isn't an Eta connect code.",
+    "connect.scanInvalid": "That isn't a Touko connect code.",
     "connect.failed": "Can't reach this host",
     "connect.failure.token": "The token is wrong.",
     "connect.failure.network": "The network connection failed.",
@@ -56,9 +56,9 @@ export const i18n = {
     "connect.notReady": "{host} isn't ready yet",
     "connect.thisHost": "This host",
     "connect.stepsLeft.2":
-      "Two steps left. Open Eta on your computer to finish them.",
+      "Two steps left. Open Touko on your computer to finish them.",
     "connect.stepsLeft.1":
-      "One step left. Open Eta on your computer to finish it.",
+      "One step left. Open Touko on your computer to finish it.",
     "connect.step.model": "Bind a model",
     "connect.step.modelTodo":
       "There is no provider yet. Add one so the host has something to run on.",

@@ -1,18 +1,15 @@
 import type { Theme } from "../config/types";
 
-/**
- * The eta mark in block characters: a tall stem, an arch that reads as `h` or `η`, a foot to the
- * right, and a square of its own at the top right, as in `public/Eta-Banner.png`.
- */
+/** Touko's T monogram in block characters. */
 export const LOGO_LINES: readonly string[] = [
-  "█████          █████",
-  "█████          ▀▀▀▀▀",
-  "███████████████     ",
-  "███████████████     ",
-  "█████     █████     ",
-  "█████     █████     ",
-  "█████     ██████████",
-  "█████     ██████████",
+  "████████",
+  "████████",
+  "   ██   ",
+  "   ██   ",
+  "   ██   ",
+  "   ██   ",
+  "   ██   ",
+  "   ██   ",
 ];
 
 const HEX6 = /^#[0-9a-f]{6}$/i;

@@ -2,7 +2,7 @@
   "title": "邮箱",
   "description": "独立收发的邮箱。邮件不会自动交给智能体；发送和回复都需要你确认。",
   "notification": {
-    "received": "收到新的 ETA 邮件",
+    "received": "收到新的 Touko 邮件",
     "description": "{{peer}} · {{subject}}",
     "open": "查看邮件"
   },
@@ -31,7 +31,7 @@
   },
   "removeConfirm": {
     "title": "解除绑定 {{name}}？",
-    "description": "Eta 会停止同步这个邮箱并删除已保存的凭据；邮件服务商中的邮件不受影响。"
+    "description": "Touko 会停止同步这个邮箱并删除已保存的凭据；邮件服务商中的邮件不受影响。"
   },
   "provider": "邮箱服务商",
   "providers": {
@@ -71,7 +71,7 @@
     "deleteTitle": "删除 {{count}} 封邮件？",
     "deleteTitle_one": "删除 {{count}} 封邮件？",
     "deleteTitle_other": "删除 {{count}} 封邮件？",
-    "deleteDescription": "只会从 Eta 删除本地邮件、处理关联和待确认提案，不会删除邮件服务商中的原始邮件。",
+    "deleteDescription": "只会从 Touko 删除本地邮件、处理关联和待确认提案，不会删除邮件服务商中的原始邮件。",
     "deleted": "已删除 {{count}} 封邮件",
     "deleted_one": "已删除 {{count}} 封邮件",
     "deleted_other": "已删除 {{count}} 封邮件"
@@ -82,7 +82,7 @@
     "messageId": "Message-ID",
     "inReplyTo": "In-Reply-To",
     "references": "References",
-    "etaMail": "ETA 邮件",
+    "etaMail": "Touko 邮件",
     "meta": "智能体通信上下文",
     "metaHint": "包含发送方 Agent、session 和邮件线程标识；把邮件交给 Agent 时会一并使用。",
     "metaProtocol": "协议",

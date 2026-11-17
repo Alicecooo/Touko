@@ -1,6 +1,7 @@
 {
-  "name": "Eta",
+  "name": "Touko",
   "id": "dev.eta.mobile",
+  "icon": "Touko-Logo.png",
   "version": "0.1.0",
   "build": 1,
   "theme": "theme.json",

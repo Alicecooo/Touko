@@ -431,7 +431,7 @@ describe("第二步：成员", () => {
     });
     await pickProject("eta");
     expect(memberRow("甲").textContent).toContain("Claude Code");
-    expect(memberRow("乙").textContent).toContain("eta 内置");
+    expect(memberRow("乙").textContent).toContain("Touko 内置");
   });
 
   it("智能体超过 8 位才有搜索", async () => {

@@ -12,7 +12,7 @@ describe("email message HTML", () => {
   it("renders the original mail frame with local CID assets", async () => {
     const view = await mount(
       <EmailMessageHtml
-        title="ETA mail"
+        title="Touko mail"
         text="Fallback"
         html={`<html><head></head><body><img src="cid:eta-logo@eta"><img src="cid:eta-data@demo"></body></html>`}
       />,
@@ -28,7 +28,7 @@ describe("email message HTML", () => {
       "img{max-width:100%!important;height:auto!important}",
     );
     expect(frame?.getAttribute("scrolling")).toBe("no");
-    expect(frame?.getAttribute("srcdoc")).toContain("/Eta-Logo.png");
+    expect(frame?.getAttribute("srcdoc")).toContain("/Touko-Logo.png");
     expect(frame?.getAttribute("srcdoc")).toContain("data:image/png;base64,");
   });
 

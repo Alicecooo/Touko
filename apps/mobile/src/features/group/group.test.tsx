@@ -138,7 +138,7 @@ test("basic info leads to 03h2, read-only", async () => {
   for (const text of [
     "工作中",
     "mac-studio",
-    "eta 内置",
+    "Touko 内置",
     "gpt-5.1-codex",
     "跟随模型默认",
     "项目默认",

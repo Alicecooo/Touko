@@ -137,8 +137,8 @@ export async function writeEmbedded(options: {
   const files = [
     ...filesIn(join(eta, "src", "migrations"), "migrations"),
     {
-      name: "Eta-Logo.png",
-      path: resolve(eta, "..", "web", "public", "Eta-Logo.png"),
+      name: "Touko-Logo.png",
+      path: resolve(eta, "..", "web", "public", "Touko-Logo.png"),
     },
     ...filesIn(options.web, "web"),
     ...cpa,

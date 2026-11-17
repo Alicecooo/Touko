@@ -77,7 +77,7 @@ function Wide(props: {
 function Mark() {
   return (
     <Text class="text-gauge leading-[64px] tracking-[0.14em] text-foreground">
-      ETA
+      Touko
     </Text>
   );
 }

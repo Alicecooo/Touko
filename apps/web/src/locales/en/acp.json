@@ -11,7 +11,7 @@
     "count_one": "{{count}} agent",
     "count_other": "{{count}} agents",
     "offline": "The external agents on {{name}} are listed here once it's back online.",
-    "addHint": "eta starts the command below on this machine, in the session's working directory, and talks ACP to it over stdio.",
+    "addHint": "Touko starts the command below on this machine, in the session's working directory, and talks ACP to it over stdio.",
     "editHint": "The machine can't be changed. To have it on another machine, add it there."
   },
   "empty": {

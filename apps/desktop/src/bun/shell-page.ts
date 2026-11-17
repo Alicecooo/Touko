@@ -12,7 +12,7 @@
  * `shell-server.ts` as JSON and lands through `textContent`, so an address or an error is text.
  */
 const zh = {
-  title: "eta 在哪里运行？",
+  title: "Touko 在哪里运行？",
   local: "在这台电脑上运行",
   localHint: "host 和数据都在这台电脑上。",
   remote: "连接到已有 host",
@@ -37,7 +37,7 @@ const zh = {
     "确认地址没写错、host 在运行、这台电脑能访问到它。",
   "failure.timeout.title": "host 没有及时回应",
   "failure.timeout.body": "确认 host 在运行、网络没有问题。",
-  "failure.not-eta.title": "这个地址上不是 eta host",
+  "failure.not-eta.title": "这个地址上不是 Touko host",
   "failure.not-eta.body": "检查地址和端口。",
   "failure.token.title": "令牌不对",
   "failure.token.body": "到 host 的设置 → 机器 → 连接手机重新拿一条链接。",
@@ -45,7 +45,7 @@ const zh = {
   "failure.no-page.body": "host 在运行，但没有页面可以显示。",
   "failure.lost.title": "与 host 的连接断开了",
   "failure.lost.body": "智能体还在 host 上继续运行。恢复后这里会自动回去。",
-  "failure.host.title": "eta 没能启动 host",
+  "failure.host.title": "Touko 没能启动 host",
   "failure.host.body": "修好后重试，或者连接到已有 host。",
   "download.title": "正在下载 host",
   "download.finding": "正在查找可用的版本",
@@ -77,7 +77,7 @@ const zh = {
 };
 
 const en: typeof zh = {
-  title: "Where should eta run?",
+  title: "Where should Touko run?",
   local: "Run on this computer",
   localHint: "The host and its data stay on this computer.",
   remote: "Connect to an existing host",
@@ -103,7 +103,7 @@ const en: typeof zh = {
   "failure.timeout.title": "The host didn't answer in time",
   "failure.timeout.body":
     "Check that the host is running and the network works.",
-  "failure.not-eta.title": "That isn't an eta host",
+  "failure.not-eta.title": "That isn't a Touko host",
   "failure.not-eta.body": "Check the address and the port.",
   "failure.token.title": "The token is wrong",
   "failure.token.body":
@@ -113,7 +113,7 @@ const en: typeof zh = {
   "failure.lost.title": "Lost the connection to the host",
   "failure.lost.body":
     "Agents keep running on the host. This window goes back by itself once it answers.",
-  "failure.host.title": "eta couldn't start the host",
+  "failure.host.title": "Touko couldn't start the host",
   "failure.host.body": "Fix it and retry, or connect to an existing host.",
   "download.title": "Downloading the host",
   "download.finding": "Looking for a version to use",
@@ -528,7 +528,7 @@ export function shellPage(): string {
 <html>
   <head>
     <meta charset="UTF-8" />
-    <title>eta</title>
+    <title>Touko</title>
     <style>${STYLE}</style>
   </head>
   <body>

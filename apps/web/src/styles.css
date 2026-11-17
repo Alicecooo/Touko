@@ -237,7 +237,7 @@
  * the interface font, ahead of this stack in --font-sans and --font-mono, and a monospace font,
  * ahead of the interface font in --font-mono only. Each is a single family installed on this
  * machine, stored in this browser only, and goes ahead of the stack rather than replacing it, so
- * whatever it lacks still comes from Eta Sans and then the system. With neither set, the rule
+ * whatever it lacks still comes from Touko Sans and then the system. With neither set, the rule
  * below holds: one face everywhere. An earlier build had a free-form font field and two people
  * ended up looking at two different products while reporting the same bug; so a custom font is
  * also named on <html> (data-custom-font, data-custom-mono-font), where devtools or a
@@ -249,14 +249,14 @@
  */
 @theme {
   --font-sans:
-    "Eta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "Touko Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
     "PingFang SC", sans-serif;
   /* One face for everything, including the surfaces that are "mono" in the layout sense — times,
      tool-card heads, rail numbers, chips, hints, code. No system mono stack: a typographic grid
      drawn in another typeface is a second typeface in the product, which is what the shipped face
      exists to avoid. Numbers that must line up say so per element (`tabular-nums`). Only a
      monospace font chosen in Appearance separates the two. */
-  --font-mono: "Eta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+  --font-mono: "Touko Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
     "Noto Sans SC", "PingFang SC", sans-serif;
 }
 

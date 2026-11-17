@@ -8,12 +8,12 @@ export const screenMessages = defineMessages({
     startingTemporary: "Starting a temporary host…",
     stopped: "Quitting…",
 
-    firstRunTitle: "How should eta reach a host?",
+    firstRunTitle: "How should Touko reach a host?",
     choiceResident: "Connect to a resident host",
     choiceResidentHint:
       "A host that runs on its own, here or on another machine",
     choiceTemporary: "Start a temporary host",
-    choiceTemporaryHint: "Runs only while eta is open",
+    choiceTemporaryHint: "Runs only while Touko is open",
     choiceInstall: "Install a resident host",
     choiceInstallHint: "Installs eta-host as a service on this computer",
     choicesHelp: "Press 1–{count}, or ↑↓ and Enter",
@@ -30,9 +30,9 @@ export const screenMessages = defineMessages({
 
     hostMissingTitle: "eta-host is not installed",
     hostMissingTemporary:
-      "eta needs eta-host to start a temporary host. Do one of these, then try again:",
+      "Touko needs eta-host to start a temporary host. Do one of these, then try again:",
     hostMissingInstall:
-      "eta needs eta-host to install a resident host. Do one of these, then try again:",
+      "Touko needs eta-host to install a resident host. Do one of these, then try again:",
     hostMissingEnv: "Set ETA_HOST_BIN to the path of eta-host",
     hostMissingPath: "Put eta-host on your PATH",
     hostMissingInstallPath: "Install it at {path}",
@@ -40,9 +40,9 @@ export const screenMessages = defineMessages({
 
     existingHostTitle: "A host is already running on this computer",
     existingHostNotTemporary:
-      "Two hosts cannot use the same ~/.eta at once, so eta did not start a temporary host.",
+      "Two hosts cannot use the same ~/.eta at once, so Touko did not start a temporary host.",
     existingHostNotInstall:
-      "Two hosts cannot use the same ~/.eta at once, so eta did not install a resident host.",
+      "Two hosts cannot use the same ~/.eta at once, so Touko did not install a resident host.",
     existingHostTokenUnreadable:
       "Its token could not be read from {file}. Paste the token if the host asks for one.",
     choiceConnectExisting: "Connect to it",
@@ -79,11 +79,11 @@ export const screenMessages = defineMessages({
     startingTemporary: "正在启动临时 host…",
     stopped: "正在退出…",
 
-    firstRunTitle: "eta 要怎么连到 host？",
+    firstRunTitle: "Touko 要怎么连到 host？",
     choiceResident: "连接常驻 host",
     choiceResidentHint: "自己在跑的 host，在本机或别的机器上",
     choiceTemporary: "启动临时 host",
-    choiceTemporaryHint: "只在 eta 开着时运行",
+    choiceTemporaryHint: "只在 Touko 开着时运行",
     choiceInstall: "安装常驻 host",
     choiceInstallHint: "把 eta-host 装成本机的系统服务",
     choicesHelp: "按 1–{count}，或用 ↑↓ 加回车",
@@ -109,9 +109,9 @@ export const screenMessages = defineMessages({
 
     existingHostTitle: "这台电脑上已经有一个 host 在跑",
     existingHostNotTemporary:
-      "两个 host 不能同时用同一个 ~/.eta，所以没有再起临时 host。",
+      "两个 host 不能同时用同一个 ~/.eta，所以 Touko 没有再起临时 host。",
     existingHostNotInstall:
-      "两个 host 不能同时用同一个 ~/.eta，所以没有再装常驻 host。",
+      "两个 host 不能同时用同一个 ~/.eta，所以 Touko 没有再装常驻 host。",
     existingHostTokenUnreadable: "读不到令牌文件 {file}。host 要令牌时请贴上。",
     choiceConnectExisting: "连接它",
     choiceBack: "返回",

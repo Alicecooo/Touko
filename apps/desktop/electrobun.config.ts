@@ -15,7 +15,7 @@ const updateUrl = process.env.ETA_DESKTOP_UPDATE_URL?.trim() ?? "";
 
 export default {
   app: {
-    name: "eta",
+    name: "Touko",
     identifier: "dev.eta.desktop",
     // From the `desktop-v*` tag in a release, package.json otherwise (`src/version.ts`).
     version: buildVersion(),
@@ -50,7 +50,7 @@ export default {
       // The Windows window icon: `win.icon` below is what Explorer and the taskbar shortcut wear,
       // but the HWND of a running window needs its own copy, and the shell loads it out of the
       // bundle (`src/bun/platform/windows/icon.ts`) — a packaged app has no checkout to read.
-      "Eta-Logo.ico": "views/mainview/Eta-Logo.ico",
+      "Touko-Logo.ico": "views/mainview/Touko-Logo.ico",
       // No host: a packaged app downloads one the first time it runs it (`src/bun/download.ts`).
     },
     mac: {
@@ -64,7 +64,7 @@ export default {
       bundleCEF: false,
       // Installer, shortcuts and taskbar. An ICO already carrying 16/32/48/256 needs no conversion;
       // a PNG here would be turned into one by hutch.
-      icon: "Eta-Logo.ico",
+      icon: "Touko-Logo.ico",
     },
   },
 } satisfies ElectrobunConfig;

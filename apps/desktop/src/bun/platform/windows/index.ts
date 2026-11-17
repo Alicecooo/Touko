@@ -29,11 +29,11 @@ import { enableResizeBorder } from "./resize";
  * Where `electrobun.config.ts` copies the ICO: beside the views, which is what a packaged app
  * has — there is no checkout to read it from.
  */
-const WINDOW_ICON = join(PATHS.VIEWS_FOLDER, "mainview", "Eta-Logo.ico");
+const WINDOW_ICON = join(PATHS.VIEWS_FOLDER, "mainview", "Touko-Logo.ico");
 
 function report(patch: string, error: unknown): void {
   const reason = error instanceof Error ? error.message : String(error);
-  console.error(`[eta-desktop] windows/${patch}: ${reason}`);
+  console.error(`[touko-desktop] windows/${patch}: ${reason}`);
 }
 
 export async function configureWindowsWindow(

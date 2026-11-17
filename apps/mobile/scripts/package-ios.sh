@@ -1,5 +1,5 @@
 #!/bin/sh
-# Package Eta for iOS. `nsh.json` has no key for Info.plist, and the app needs two entries there: why
+# Package Touko for iOS. `nsh.json` has no key for Info.plist, and the app needs two entries there: why
 # it wants the camera (scanning the desktop's code) and leave to speak plain http to a host on a
 # tailnet or LAN, where the WireGuard or the network is the encryption. So: package, add them, sign.
 #
@@ -29,16 +29,16 @@ add_keys() {
 case "$mode" in
   simulator)
     nsh package App.tsx --target ios-simulator
-    add_keys .nsh/out/Eta.app
-    codesign --force --sign - .nsh/out/Eta.app
-    xcrun simctl install booted .nsh/out/Eta.app
+    add_keys .nsh/out/Touko.app
+    codesign --force --sign - .nsh/out/Touko.app
+    xcrun simctl install booted .nsh/out/Touko.app
     xcrun simctl launch booted dev.eta.mobile
     ;;
   device)
     identity="$2"
     profile="$3"
     nsh package App.tsx --target ios
-    app=.nsh/out/Eta.app
+    app=.nsh/out/Touko.app
     add_keys "$app"
     cp "$profile" "$app/embedded.mobileprovision"
     entitlements="$(mktemp)"
@@ -48,8 +48,8 @@ case "$mode" in
     rm -rf .nsh/out/Payload
     mkdir .nsh/out/Payload
     cp -R "$app" .nsh/out/Payload/
-    (cd .nsh/out && zip -qr Eta.ipa Payload && rm -rf Payload)
-    echo ".nsh/out/Eta.ipa"
+    (cd .nsh/out && zip -qr Touko.ipa Payload && rm -rf Payload)
+    echo ".nsh/out/Touko.ipa"
     ;;
   *)
     echo "usage: $0 simulator | device <identity> <profile>" >&2

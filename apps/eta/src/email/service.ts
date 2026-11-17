@@ -663,12 +663,12 @@ export class EmailService {
           // Its bytes, not a path: nodemailer opens a path with `createReadStream`, which cannot
           // see into an executable.
           {
-            filename: "eta-logo.png",
-            content: readFileSync(resource("Eta-Logo.png")),
+            filename: "touko-logo.png",
+            content: readFileSync(resource("Touko-Logo.png")),
             cid: "eta-logo@eta",
           },
           {
-            filename: "eta-data.png",
+            filename: "touko-data.png",
             content: Buffer.from(PIXEL_PNG_BASE64, "base64"),
             cid: "eta-data@demo",
           },

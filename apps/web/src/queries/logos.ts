@@ -28,11 +28,8 @@ export const logoKey = {
   kind: (kind: ProviderKind) => `kind:${kind}`,
 };
 
-/**
- * Eta's own mark, for Eta Token Plan: models.dev has no entry for it. The blocks of
- * `public/Eta-Logo.svg` without its background, drawn as a mask like every other logo.
- */
-const ETA_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="300 300 1400 1400"><path d="M300 300h350v1400H300zM650 650h700v350H650zM1350 300h350v350h-350zM1000 1000h350v700h-350zM1350 1350h350v350h-350z"/></svg>`;
+/** Touko's monogram for its own model gateway, which has no models.dev entry. */
+const TOUKO_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M12 12h76v22H61v54H39V34H12z"/></svg>`;
 
 const NONE: Record<string, string> = {};
 
@@ -88,7 +85,7 @@ export function useSourceLogos(): Record<string, string> {
         ...logoOfKind(provider.kind, provider.baseUrl),
       })),
   ];
-  // Eta's own sources draw Eta's mark; the host is not asked for it.
+  // Touko's own sources draw its monogram; the host is not asked for it.
   const etaKeys = [
     logoKey.kind("eta"),
     ...(data?.providers ?? [])
@@ -120,7 +117,7 @@ export function useSourceLogos(): Record<string, string> {
     () => ({
       ...fetched,
       ...Object.fromEntries(
-        etaList.split("\n").map((key) => [key, ETA_LOGO_SVG]),
+        etaList.split("\n").map((key) => [key, TOUKO_LOGO_SVG]),
       ),
     }),
     [fetched, etaList],

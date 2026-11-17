@@ -109,11 +109,11 @@ const EXE = process.platform === "win32" ? ".exe" : "";
  */
 const APP_MENU: ApplicationMenuItemConfig[] = [
   {
-    label: "eta",
+    label: "Touko",
     submenu: [
-      { role: "about", label: "About eta", accelerator: "" },
+      { role: "about", label: "About Touko", accelerator: "" },
       { type: "divider" },
-      { role: "hide", label: "Hide eta", accelerator: "CommandOrControl+H" },
+      { role: "hide", label: "Hide Touko", accelerator: "CommandOrControl+H" },
       {
         role: "hideOthers",
         label: "Hide Others",
@@ -121,7 +121,7 @@ const APP_MENU: ApplicationMenuItemConfig[] = [
       },
       { role: "showAll", label: "Show All", accelerator: "" },
       { type: "divider" },
-      { role: "quit", label: "Quit eta", accelerator: "CommandOrControl+Q" },
+      { role: "quit", label: "Quit Touko", accelerator: "CommandOrControl+Q" },
     ],
   },
   {
@@ -597,7 +597,7 @@ const DEFAULT_FRAME = { width: 1280, height: 800 };
  * Rename the window and all three go looking for a window that is not there. Keep this string and
  * those patches in step.
  */
-const WINDOW_TITLE = "eta";
+const WINDOW_TITLE = "Touko";
 
 /**
  * Where the three lights sit inside our 40px band.

@@ -53,18 +53,18 @@ describe("the generated table", () => {
     const text = embeddedModule(
       [
         { name: "web/index.html", path: "/repo/web/index.html" },
-        { name: "Eta-Logo.png", path: "/repo/Eta-Logo.png" },
+        { name: "Touko-Logo.png", path: "/repo/Touko-Logo.png" },
       ],
       { cpa: "abcd" },
       "/repo/resources.ts",
     );
     expect(text).toContain(
-      'import file0 from "/repo/Eta-Logo.png" with { type: "file" };',
+      'import file0 from "/repo/Touko-Logo.png" with { type: "file" };',
     );
     expect(text).toContain(
       'import file1 from "/repo/web/index.html" with { type: "file" };',
     );
-    expect(text).toContain('"Eta-Logo.png": file0,');
+    expect(text).toContain('"Touko-Logo.png": file0,');
     expect(text).toContain('"web/index.html": file1,');
     expect(text).toContain('digests: {"cpa":"abcd"}');
     expect(text).toContain('from "/repo/resources.ts"');
@@ -111,7 +111,7 @@ describe("the generated table", () => {
 
     const text = readFileSync(join(out, "embedded.ts"), "utf8");
     expect(text).toContain('"migrations/0001-agents.sql"');
-    expect(text).toContain('"Eta-Logo.png"');
+    expect(text).toContain('"Touko-Logo.png"');
     expect(text).toContain('"web/index.html"');
     expect(text).toContain('"cpa/cli-proxy-api"');
     expect(text).toContain('"daemon/eta-daemon-linux-x64.zst"');

@@ -33,7 +33,7 @@ export const i18n = {
     "create.agent.running": "{count} 个运行中",
     "create.agent.wentOffline": "{machine} 已经离线，请换一台机器。",
     "create.agent.runtime": "运行方式",
-    "create.agent.runtimeEta": "eta 内置",
+    "create.agent.runtimeEta": "Touko 内置",
     "create.agent.runtimeLoading": "正在检测 Claude Code、Codex…",
     "create.agent.runtimeUnreachable":
       "这台机器现在连不上，查不到它装了哪些运行方式。",
@@ -121,7 +121,7 @@ export const i18n = {
     "create.agent.running": "{count} running",
     "create.agent.wentOffline": "{machine} went offline. Pick another machine.",
     "create.agent.runtime": "Runtime",
-    "create.agent.runtimeEta": "eta built-in",
+    "create.agent.runtimeEta": "Touko built-in",
     "create.agent.runtimeLoading": "Looking for Claude Code, Codex…",
     "create.agent.runtimeUnreachable":
       "This machine is out of reach, so its runtimes are unknown.",

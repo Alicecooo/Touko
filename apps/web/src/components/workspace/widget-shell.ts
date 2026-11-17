@@ -149,7 +149,7 @@ export const WIDGET_SHELL = `<!doctype html><html><head><meta charset="utf-8">
 
 /** The one face the app ships (declared in index.html), as `--font-sans` names it. */
 export const APP_FONT = {
-  family: "Eta Sans",
+  family: "Touko Sans",
   url: "AKRDWGSCNFM-Regular.woff2",
 } as const;
 

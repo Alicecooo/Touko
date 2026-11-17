@@ -6,7 +6,7 @@ export const mainMessages = defineMessages({
     usage: [
       "Usage: eta [--version | --help]",
       "",
-      "Opens the terminal interface of an eta host.",
+      "Opens the terminal interface of a Touko host.",
       "",
       "Options:",
       "  --version       Print the version",
@@ -27,7 +27,7 @@ export const mainMessages = defineMessages({
     usage: [
       "用法：eta [--version | --help]",
       "",
-      "打开 eta host 的终端界面。",
+      "打开 Touko host 的终端界面。",
       "",
       "选项：",
       "  --version       显示版本",

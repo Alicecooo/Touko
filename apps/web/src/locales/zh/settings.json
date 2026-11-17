@@ -15,10 +15,10 @@
     "chatWidthStandard": "标准",
     "chatWidthFull": "全宽",
     "customFont": "界面字体",
-    "customFontHint": "填本机已安装字体的名称，整个应用都用它；它缺的字由 Eta Sans 补上。留空即用 Eta Sans。只保存在这个浏览器里。",
+    "customFontHint": "填本机已安装字体的名称，整个应用都用它；它缺的字由 Touko Sans 补上。留空即用 Touko Sans。只保存在这个浏览器里。",
     "customFontInvalid": "只能填一个字体名：字母、数字、空格、- _ 和 .，最多 64 个字符。未保存。",
     "customMonoFont": "等宽字体",
-    "customMonoFontHint": "用在需要对齐的地方：时间、代码、工具调用标题、标签。它缺的字先用界面字体补，再用 Eta Sans 补。留空则跟随界面字体。只保存在这个浏览器里。",
+    "customMonoFontHint": "用在需要对齐的地方：时间、代码、工具调用标题、标签。它缺的字先用界面字体补，再用 Touko Sans 补。留空则跟随界面字体。只保存在这个浏览器里。",
     "customMonoFontPlaceholder": "跟随界面字体",
     "transcriptRail": "会话导航轨道",
     "transcriptRailHint": "打开后聊天区右边缘显示一列导航：方块是智能体的回复，圆点是你发的消息，点一下跳过去。"
@@ -118,9 +118,9 @@
     "busyRoutine": "定时 {{name}}",
     "busyReply": "{{name}} 里的回复",
     "title": {
-      "server": "eta host · 这台服务器",
-      "computer": "eta host · 这台电脑",
-      "remote": "eta host · 连接的 {{host}}"
+      "server": "Touko host · 这台服务器",
+      "computer": "Touko host · 这台电脑",
+      "remote": "Touko host · 连接的 {{host}}"
     },
     "state": {
       "available": "有新版本",
@@ -177,15 +177,15 @@
     "restart": "重启并更新到 {{version}}",
     "applying": "正在重启到 {{version}}",
     "confirmTitle": "更新桌面端到 {{version}}",
-    "confirm": "eta 会退出，换成新版本后重新打开。这台电脑上的 host 也会跟着重启，大约几十秒连不上。没成功的话旧版本照常打开。",
-    "confirmRemote": "eta 会退出，换成新版本后重新打开。连接的 host 不受影响。没成功的话旧版本照常打开。",
+    "confirm": "Touko 会退出，换成新版本后重新打开。这台电脑上的 host 也会跟着重启，大约几十秒连不上。没成功的话旧版本照常打开。",
+    "confirmRemote": "Touko 会退出，换成新版本后重新打开。连接的 host 不受影响。没成功的话旧版本照常打开。",
     "restartNow": "现在重启",
     "failed": {
       "check": "检查没有成功：{{error}}",
       "download": "下载没有成功：{{error}}",
       "apply": "没能开始更新，还是当前版本：{{error}}"
     },
-    "title": "eta 桌面应用 · 这台电脑",
+    "title": "Touko 桌面应用 · 这台电脑",
     "state": {
       "available": "有新版本",
       "ready": "已下载，重启后换成新版本",

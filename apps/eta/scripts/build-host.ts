@@ -8,7 +8,7 @@
  * `apps/eta/src/resources.ts` is how the host finds them:
  *
  *   migrations/     apps/eta/src/migrations
- *   Eta-Logo.png    the logo the mail template embeds
+ *   Touko-Logo.png  the logo the mail template embeds
  *   web/            apps/web/dist, the page (built first: `bun run --cwd apps/web build`), and
  *                   THIRD_PARTY_NOTICES.md, written here next to it
  *   cpa/            CLIProxyAPI for this platform, and `cpa-launcher` next to it

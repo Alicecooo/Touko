@@ -106,8 +106,8 @@ describe("applyCustomFont", () => {
     expect(mono()).toBe(customFontStack("Inter"));
   });
 
-  it("falls back to Eta Sans before the system faces", () => {
-    expect(defaultFontStack.startsWith('"Eta Sans", ')).toBe(true);
+  it("falls back to Touko Sans before the system faces", () => {
+    expect(defaultFontStack.startsWith('"Touko Sans", ')).toBe(true);
     // The stack here is the one styles.css declares, so a fallback is never a different product.
     const styles = readFileSync(
       new URL("../styles.css", import.meta.url),

@@ -1,77 +1,69 @@
 # Third-party notices
 
-eta's own code is under the [MIT License](LICENSE). The components below are not: each stays under
+Touko's own code is under the [MIT License](LICENSE). The components below are not: each stays under
 its own license, and the MIT License does not change or replace those terms.
 
 A compiled host also carries the full list of npm packages in its build, with their license texts. A
-running host serves it at `/THIRD_PARTY_NOTICES.md`; `apps/eta/scripts/notices.ts` writes it.
+running host serves it at `/THIRD_PARTY_NOTICES.md`; `apps/touko/scripts/notices.ts` writes it.
 
-## Eta Sans (font)
+## Touko Sans(font)
 
-`apps/web/public/AKRDWGSCNFM-Regular.woff2`, declared as "Eta Sans" in `apps/web/index.html`. It is in
-the web build and in every compiled host. It is **not** covered by eta's MIT License.
+`apps/web/public/AKRDWGSCNFM-Regular.woff2`，在 `apps/web/index.html` 内声明为 "Touko Sans"。
+该字体打包进 Web 产物以及所有编译后的宿主程序，**不受 Touko 的 MIT 许可证覆盖**。
 
-The file is a merge of two fonts, named "AKR DWG SC NFM" inside it:
+这个字体文件由两款字体合并而成，文件内部标识名称为 "AKR DWG SC NFM"：
 
-| Source                                                                                                                                                      | Copyright                                                    | License                                                                                                 |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| CaskaydiaCove Nerd Font Mono: [Cascadia Code](https://github.com/microsoft/cascadia-code), patched by [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) | Microsoft Corporation; the icon sets belong to their authors | [SIL Open Font License 1.1](https://openfontlicense.org); Nerd Fonts' icon sets have their own licenses |
-| [Alibaba PuHuiTi 3.0](https://fonts.alibabagroup.com)                                                                                                       | Alibaba Group                                                | Alibaba's own terms for the font, not an open source license                                            |
+| 来源                                                                                                                                                            | 版权方                                        | 许可证                                                                                  |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------- |
+| CaskaydiaCove Nerd Font Mono：基于 [Cascadia Code](https://github.com/microsoft/cascadia-code)，由 [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) 打补丁 | Microsoft Corporation；图标集版权归各自原作者 | [SIL Open Font License 1.1](https://openfontlicense.org)；Nerd Fonts 图标集拥有独立许可 |
+| [阿里巴巴普惠体 3.0](https://fonts.alibabagroup.com)                                                                                                            | Alibaba Group                                 | 阿里巴巴自有字体协议，不属于开源许可证                                                  |
 
-The license text inside the file came along with the merge and does not describe it. The merged file
-is not a release of either source. If you redistribute it, check both sets of terms first.
+文件内附带的许可文本是合并时随文件带入，**不能描述整体合并产物**。该合并文件不属于任意一款原始字体的官方发行版。分发此字体前，请同时遵守两套许可条款。
 
-## Programs in a compiled host
+## 编译宿主内嵌入程序
 
-`eta-host`, `eta-daemon` and the desktop app are compiled with Bun, and `eta-host` embeds the programs
-below.
+`touko-host`、`touko-daemon` 以及桌面端应用基于 Bun 编译；`touko-host` 内嵌下面这些程序：
 
-| Program                                                     | License           | Where it is                                                                               |
-| ----------------------------------------------------------- | ----------------- | ----------------------------------------------------------------------------------------- |
-| [Bun](https://github.com/oven-sh/bun)                       | MIT               | The runtime of every compiled file. Statically links JavaScriptCore and WebKit, see below |
-| [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) | MIT               | Embedded in `eta-host`, run as a child process (`@cpajs/*`)                               |
-| [SearXNG](https://github.com/searxng/searxng)               | AGPL-3.0-or-later | Embedded in `eta-host`, run as a child process (`@searxng-js/*`), see below               |
-| [Electrobun](https://github.com/blackboardsh/electrobun)    | MIT               | The desktop app's shell                                                                   |
+| 程序                                                        | 许可证            | 位置说明                                                            |
+| ----------------------------------------------------------- | ----------------- | ------------------------------------------------------------------- |
+| [Bun](https://github.com/oven-sh/bun)                       | MIT               | 所有编译产物的运行时。静态链接 JavaScriptCore 与 WebKit，见下方小节 |
+| [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) | MIT               | 内嵌于 `touko-host`，作为子进程运行（`@cpajs/*`）                   |
+| [SearXNG](https://github.com/searxng/searxng)               | AGPL-3.0-or-later | 内嵌于 `touko-host`，作为子进程运行（`@searxng-js/*`），见下方小节  |
+| [Electrobun](https://github.com/blackboardsh/electrobun)    | MIT               | 桌面应用外壳                                                        |
 
-### JavaScriptCore and WebKit
+### JavaScriptCore & WebKit
 
-Bun statically links JavaScriptCore and WebKit, which are under the LGPL 2. The source Bun builds them
-from, and how to relink, are at [oven-sh/WebKit](https://github.com/oven-sh/WebKit) and in
-[Bun's license notes](https://bun.com/docs/project/license).
+Bun 静态链接 JavaScriptCore 和 WebKit，二者采用 LGPL 2.1 协议。
+Bun 用于编译它们的源码、重链接指引：[oven-sh/WebKit](https://github.com/oven-sh/WebKit)，以及 Bun 官方文档 [https://bun.com/docs/project/license](https://bun.com/docs/project/license)。
 
 ### SearXNG
 
-SearXNG, with CPython and the Python packages it needs, is compiled with Nuitka into one executable
-published as `@searxng-js/<platform>`. It runs as a separate program: eta starts it on first search
-and talks to it over HTTP on loopback. The AGPL covers that program, and eta's MIT License covers eta's
-own code.
+SearXNG + CPython + 依赖 Python 包通过 Nuitka 打包为独立可执行文件，发布包路径 `@searxng-js/<platform>`。
+它作为独立程序运行：Touko 在首次搜索时拉起，通过本机回环 HTTP 与之通信。
+AGPL 协议约束该独立程序；Touko 自身代码依旧使用 MIT。
 
-Corresponding source: [searxng/searxng](https://github.com/searxng/searxng) and the build scripts in
-[AkaraChen/searxng](https://github.com/AkaraChen/searxng). The exact commits are in the package's
-`THIRD-PARTY-NOTICES.md`, which is reproduced in the list a compiled host serves. `--searxng-url`
-points eta at a SearXNG of your own instead.
+对应源码：[searxng/searxng](https://github.com/searxng/searxng)、构建脚本仓库 [AkaraChen/searxng](https://github.com/AkaraChen/searxng)。
+精确提交哈希记录在包内 `THIRD-PARTY-NOTICES.md`，宿主对外展示的第三方通知页面会复用这份内容。
+可通过 `--searxng-url` 参数让 Touko 对接你自行部署的 SearXNG 实例。
 
-## Adapted code
+## 衍生/改编代码
 
-### Gemini CLI (terminal rendering)
+### Gemini CLI（终端渲染模块）
 
-`apps/tui/src/ui/gemini/` holds markdown, code highlighting, table and diff rendering adapted from
-[Gemini CLI](https://github.com/google-gemini/gemini-cli) (`packages/cli/src/ui/`, commit
-`62bab5b`). It is in the TUI build and in every compiled `eta`.
+`apps/tui/src/ui/gemini/` 目录下，Markdown、代码高亮、表格、Diff 渲染逻辑改编自
+[Gemini CLI](https://github.com/google-gemini/gemini-cli)（源路径 `packages/cli/src/ui/`，commit `62bab5b`）。
+该模块会打包进 TUI 构建产物以及所有编译版 Touko。
 
-- Copyright 2025 Google LLC, under the [Apache License 2.0](apps/tui/src/ui/gemini/LICENSE), not
-  under eta's MIT License.
-- Each adapted file keeps its original license header and says how it was changed for eta.
+- 版权 2025 Google LLC，协议为 [Apache License 2.0](apps/tui/src/ui/gemini/LICENSE)，**不属于 Touko MIT 许可范围**
+- 每一个改编文件都保留原始许可头，并且标注了针对 Touko 的改动说明
 
-### pi-mcp-adapter and opencode (MCP)
+### pi-mcp-adapter / opencode（MCP 相关）
 
-`packages/eta-mcp` includes code adapted from
-[pi-mcp-adapter](https://github.com/nicobailon/pi-mcp-adapter) and
-[opencode](https://github.com/anomalyco/opencode), both MIT. The notice is in
-`packages/eta-mcp/NOTICE`.
+`packages/touko-mcp` 包含改编自 [pi-mcp-adapter](https://github.com/nicobailon/pi-mcp-adapter)、[opencode](https://github.com/anomalyco/opencode) 的代码，二者均为 MIT 许可。
+通知声明文件：`packages/touko-mcp/NOTICE`。
 
 ### TOBEREFR
 
-`packages/TOBEREFR` is not part of any build. It keeps its own notices:
+`packages/TOBEREFR` 不参与任何正式打包构建，内部独立维护许可声明：
 
-- `packages/TOBEREFR/eta-plugin-akhook/presets/omp/LICENSE`: MIT.
+- `packages/TOBEREFR/touko-plugin-akhook/presets/omp/LICENSE`：MIT

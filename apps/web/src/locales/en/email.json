@@ -2,7 +2,7 @@
   "title": "Email",
   "description": "A standalone mailbox. Emails never reach an agent automatically; every send and reply needs your confirmation.",
   "notification": {
-    "received": "New ETA email received",
+    "received": "New Touko email received",
     "description": "{{peer}} · {{subject}}",
     "open": "Open email"
   },
@@ -31,7 +31,7 @@
   },
   "removeConfirm": {
     "title": "Disconnect {{name}}?",
-    "description": "Eta stops syncing this mailbox and deletes its saved credentials. Mail at your provider is not affected."
+    "description": "Touko stops syncing this mailbox and deletes its saved credentials. Mail at your provider is not affected."
   },
   "provider": "Provider",
   "providers": {
@@ -71,7 +71,7 @@
     "deleteTitle": "Delete {{count}} emails?",
     "deleteTitle_one": "Delete {{count}} email?",
     "deleteTitle_other": "Delete {{count}} emails?",
-    "deleteDescription": "This removes the local Eta copy, processing links, and pending proposals. It does not delete the original messages from your mail provider.",
+    "deleteDescription": "This removes the local Touko copy, processing links, and pending proposals. It does not delete the original messages from your mail provider.",
     "deleted": "Deleted {{count}} emails",
     "deleted_one": "Deleted {{count}} email",
     "deleted_other": "Deleted {{count}} emails"
@@ -82,7 +82,7 @@
     "messageId": "Message-ID",
     "inReplyTo": "In-Reply-To",
     "references": "References",
-    "etaMail": "ETA mail",
+    "etaMail": "Touko mail",
     "meta": "Agent communication context",
     "metaHint": "Contains the sending agent, session, and mail-thread identity. It is included when the email is handed to an agent.",
     "metaProtocol": "Protocol",

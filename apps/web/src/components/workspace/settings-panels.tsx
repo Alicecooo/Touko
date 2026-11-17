@@ -125,7 +125,7 @@ function CustomFontSetting({
       ? {
           label: translateText("appearance.customFont"),
           hint: translateText("appearance.customFontHint"),
-          placeholder: "Eta Sans",
+          placeholder: "Touko Sans",
         }
       : {
           label: translateText("appearance.customMonoFont"),

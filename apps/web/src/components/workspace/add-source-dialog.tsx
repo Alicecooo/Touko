@@ -394,7 +394,7 @@ export function AddSourceDialog({
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  /** Opens on this preset's connect step (the empty list's way to Eta Token Plan). */
+  /** Opens on this preset's connect step (the empty list's way to Touko Token Plan). */
   initialPreset?: string;
 }) {
   const { t: translateText } = useTranslation(["providers", "common"] as const);

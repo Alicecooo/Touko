@@ -491,10 +491,10 @@ describe("choosing where a new agent runs", () => {
     expect(row("跟随项目")).toContain("在项目所在的机器上运行");
     expect(dialog()!.textContent).toContain("运行方式先按主机器列出");
     expect(row("主机（主机器）")).toContain("在线");
-    expect(row("主机（主机器）")).toContain("eta 内置 · Claude Code");
+    expect(row("主机（主机器）")).toContain("Touko 内置 · Claude Code");
     // A runtime the machine lacks is not one it runs.
     expect(row("主机（主机器）")).not.toContain("Codex");
-    expect(row("gpu-box")).toContain("eta 内置 · Claude Code · OpenCode");
+    expect(row("gpu-box")).toContain("Touko 内置 · Claude Code · OpenCode");
     // The offline one is shown and not asked: there is nothing to reach.
     expect(row("mac")).toContain("离线");
     expect(row("mac")).toContain("连不上，无法确认运行方式");
@@ -572,8 +572,8 @@ describe("choosing where a new agent runs", () => {
     await choose("agent-model", "Big");
 
     await press(radio("主机（主机器）"));
-    expect(trigger("agent-runtime").textContent).toBe("eta 内置");
-    expect(note()).toBe("主机 上没有 OpenCode，已换成 eta 内置");
+    expect(trigger("agent-runtime").textContent).toBe("Touko 内置");
+    expect(note()).toBe("主机 上没有 OpenCode，已换成 Touko 内置");
     // eta's first usable model, as for any new agent.
     expect(trigger("agent-model").textContent).toBe("M1");
 
@@ -581,7 +581,7 @@ describe("choosing where a new agent runs", () => {
     expect(note()).toBeUndefined();
     await choose("agent-runtime", "OpenCode");
     await press(radio("跟随项目"));
-    expect(note()).toBe("主机器 上没有 OpenCode，已换成 eta 内置");
+    expect(note()).toBe("主机器 上没有 OpenCode，已换成 Touko 内置");
     await choose("agent-runtime", "Claude Code");
     expect(note()).toBeUndefined();
   });
@@ -593,8 +593,8 @@ describe("choosing where a new agent runs", () => {
     });
     await choose("agent-runtime", "Claude Code");
     await press(radio("gpu-box"));
-    expect(trigger("agent-runtime").textContent).toBe("eta 内置");
-    expect(note()).toBe("无法确认 gpu-box 有哪些运行方式，已换成 eta 内置");
+    expect(trigger("agent-runtime").textContent).toBe("Touko 内置");
+    expect(note()).toBe("无法确认 gpu-box 有哪些运行方式，已换成 Touko 内置");
   });
 
   it("keeps the runtime and only lets go of a model the new machine lacks", async () => {
@@ -640,7 +640,7 @@ describe("choosing where a new agent runs", () => {
       }),
     );
     await settle();
-    expect(note()).toBe("gpu-box 上没有 Claude Code，已换成 eta 内置");
+    expect(note()).toBe("gpu-box 上没有 Claude Code，已换成 Touko 内置");
     expect(button("下一步").disabled).toBe(false);
   });
 

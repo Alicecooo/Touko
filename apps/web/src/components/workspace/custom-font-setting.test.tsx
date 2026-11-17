@@ -105,7 +105,7 @@ describe("界面字体", () => {
     await open("appearance");
     const input = field();
     expect(input.value).toBe("");
-    expect(input.placeholder).toBe("Eta Sans");
+    expect(input.placeholder).toBe("Touko Sans");
 
     await type(input, "  LXGW   WenKai ");
     await leave(input);

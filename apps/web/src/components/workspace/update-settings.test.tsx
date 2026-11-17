@@ -121,14 +121,14 @@ describe("Settings → 更新", () => {
 
   it("says it is this server in a browser", async () => {
     await open();
-    expect(text()).toContain("eta host · 这台服务器");
+    expect(text()).toContain("Touko host · 这台服务器");
     expect(text()).not.toContain("连接的");
   });
 
   it("says it is this computer in the app on a local host", async () => {
     window.__ETA_HOST__ = { native: true, connection: "local" };
     await open();
-    expect(text()).toContain("eta host · 这台电脑");
+    expect(text()).toContain("Touko host · 这台电脑");
     expect(text()).not.toContain("连接的");
     await click(button("更新到 1.1.0")!);
     expect(text()).toContain("服务器会重启");
@@ -141,7 +141,7 @@ describe("Settings → 更新", () => {
       address: "https://mac.ts.net",
     };
     const { start } = await open();
-    expect(text()).toContain("eta host · 连接的 https://mac.ts.net");
+    expect(text()).toContain("Touko host · 连接的 https://mac.ts.net");
     await click(button("更新到 1.1.0")!);
     expect(text()).toContain("这台电脑上的东西不变");
     await click(button("更新")!);

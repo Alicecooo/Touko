@@ -149,7 +149,12 @@ test("07c, 07d: an agent, then its private chat", async () => {
   const app = await start();
   await app.press("label:新建智能体");
   await app.waitFor("id:agent-name");
-  for (const text of ["跟随项目", "eta 内置", "gpt-5.1-codex", "跟随模型默认"])
+  for (const text of [
+    "跟随项目",
+    "Touko 内置",
+    "gpt-5.1-codex",
+    "跟随模型默认",
+  ])
     expect(app.texts()).toContain(text);
   await app.press("id:agent-next");
   await app.waitFor("请输入名称。");
@@ -186,7 +191,7 @@ test("07c: a runtime the machine lacks moves the draft to eta", async () => {
   await app.press("id:agent-machine");
   await app.waitFor("label:mb-air");
   await app.press("label:mb-air");
-  await app.waitFor("mb-air 上没有 Claude Code，已换成 eta 内置");
+  await app.waitFor("mb-air 上没有 Claude Code，已换成 Touko 内置");
   expect(app.texts()).toContain("gpt-5.1-codex");
 });
 

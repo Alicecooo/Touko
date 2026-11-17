@@ -1,9 +1,9 @@
 /**
  * The interface font a person chose in Settings → Appearance, put in front of the shipped one.
  *
- * The app ships one face, Eta Sans, and a custom font only goes ahead of it: `--font-sans`
+ * The app ships one face, Touko Sans, and a custom font only goes ahead of it: `--font-sans`
  * becomes `"<name>", <the default stack>`, so a glyph the chosen font lacks (or a font this
- * machine does not have) falls back to Eta Sans and then the system's. A mono font goes ahead of
+ * machine does not have) falls back to Touko Sans and then the system's. A mono font goes ahead of
  * that in `--font-mono`; without one, mono follows the interface font. Empty means the default,
  * with nothing set on the document.
  *
@@ -18,7 +18,7 @@ import { useWorkspaceStore } from "@/components/workspace/workspace-store";
 
 /** The shipped stack, as in styles.css: what a custom font falls back to. */
 export const defaultFontStack =
-  '"Eta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", sans-serif';
+  '"Touko Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", sans-serif';
 
 export const customFontMaxLength = 64;
 
@@ -57,7 +57,7 @@ function valid(stored: string | undefined): string | undefined {
 /**
  * Puts the fonts on the document, or takes them off for the default. The mono font goes in front
  * of whatever the interface is drawn in, so a glyph it lacks comes from the interface font, then
- * Eta Sans, then the system; with no mono font the mono surfaces follow the interface font, as
+ * Touko Sans, then the system; with no mono font the mono surfaces follow the interface font, as
  * they always have.
  */
 export function applyCustomFont({ sans, mono }: CustomFonts): void {
