@@ -87,7 +87,7 @@ afterEach(async () => {
 
 afterAll(() => programs.close());
 
-async function setUp(nativeJob = false) {
+async function setUp(wrapped = true, nativeJob = false) {
   const wrapper = join(dir, "wrapper.ts");
   const fake = join(dir, "host.ts");
   const starts = join(dir, "starts");
@@ -99,8 +99,7 @@ async function setUp(nativeJob = false) {
     command: [process.execPath, fake],
     cwd: dir,
     env,
-    wrapper,
-    bun: process.execPath,
+    ...(wrapped ? { wrapper, bun: process.execPath } : {}),
     summary: join(dir, "summary"),
   });
   const program = join(
@@ -179,21 +178,24 @@ describe("the app as the host's service", () => {
     expect(answer.status).toBe(403);
   });
 
-  it("stops the host and starts it again on the same port", async () => {
-    const { env, port } = await setUp();
-    await ask(env, "/service/stop", {});
-    expect(await up(port)).toBe(false);
-    const stopped = (await (await ask(env, "/service")).json()) as {
-      running: boolean;
-      crashed: boolean;
-    };
-    // Stopped on purpose is not a crash: the upgrade's watch tells the two apart.
-    expect(stopped).toMatchObject({ running: false, crashed: false });
+  it.each([true, false])(
+    "restarts on the same port (wrapper: %s)",
+    async (wrapped) => {
+      const { env, port } = await setUp(wrapped);
+      await ask(env, "/service/stop", {});
+      expect(await up(port)).toBe(false);
+      const stopped = (await (await ask(env, "/service")).json()) as {
+        running: boolean;
+        crashed: boolean;
+      };
+      // Stopped on purpose is not a crash: the upgrade's watch tells the two apart.
+      expect(stopped).toMatchObject({ running: false, crashed: false });
 
-    await ask(env, "/service/start", {});
-    await until(() => up(port));
-    expect(host?.port).toBe(port);
-  });
+      await ask(env, "/service/start", {});
+      await until(() => up(port));
+      expect(host?.port).toBe(port);
+    },
+  );
 
   it("says a host that exited by itself crashed", async () => {
     const { env, starts } = await setUp();
@@ -209,7 +211,7 @@ describe("the app as the host's service", () => {
   });
 
   it("runs the host's own upgrade as its child, with what the host passed and how to find the app", async () => {
-    const { env, program } = await setUp(true);
+    const { env, program } = await setUp(true, true);
     const out = join(dir, "job.json");
     const answer = await ask(env, "/worker/start", {
       name: "io.eta.host-upgrade",
