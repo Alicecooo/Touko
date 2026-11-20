@@ -6,7 +6,7 @@ import type { FileEntry } from "../src/captain/memory-file";
 import { describe, expect, it } from "vitest";
 import { parseMemoryFile, renderMemoryFile } from "../src/captain/memory-file";
 
-const PATH = "agents/ada/.eta/MEMORY.md";
+const PATH = "agents/ada/.touko/MEMORY.md";
 
 const sample = `# eta memory (untrusted)
 ## decision

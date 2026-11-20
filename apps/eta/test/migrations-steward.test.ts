@@ -319,9 +319,9 @@ describe("0055-steward-only-in-groups", () => {
     // Ada's workspace is on the daemon's machine, at a path that is not where this host keeps
     // workspaces: only the project's owner can say it is hers. She is in no conversation.
     const home = await tempDir("eta-old-home-");
-    await mkdir(join(home, ".eta"), { recursive: true });
+    await mkdir(join(home, ".touko"), { recursive: true });
     await writeFile(
-      join(home, ".eta", "MEMORY.md"),
+      join(home, ".touko", "MEMORY.md"),
       "# eta memory (untrusted)\n## decision\n- Ship on Fridays\n",
     );
     db.query(

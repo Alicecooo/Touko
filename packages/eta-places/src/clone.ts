@@ -77,7 +77,7 @@ export async function clone(input: {
   run: PlaceRunner;
   fs: PlaceFs;
   /** The git program; a test hands in a scripted one. */
-  git?: string;
+  git?: string | [string, string];
   signal?: AbortSignal;
   onProgress?: (progress: CloneProgress) => void;
 }): Promise<void> {

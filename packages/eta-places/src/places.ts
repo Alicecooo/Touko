@@ -103,7 +103,7 @@ export interface PlacesOptions {
   fs?: PlaceFs;
   run?: PlaceRunner;
   /** The git program clones run; a test hands in a scripted one. */
-  git?: string;
+  git?: string | [string, string];
   now?: () => number;
   /** How long a check of `git` and `gh` is reused. */
   capabilitiesMs?: number;
@@ -114,7 +114,7 @@ export class Places {
   readonly os: string;
   readonly #fs: PlaceFs;
   readonly #run: PlaceRunner;
-  readonly #git: string | undefined;
+  readonly #git: PlacesOptions["git"];
   readonly #now: () => number;
   readonly #capabilitiesMs: number;
   /** What each directory held, for a moment (`lru-cache`, bounded by count and age). */

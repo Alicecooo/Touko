@@ -7,7 +7,6 @@ import type { PlaceRunner, RunResult } from "../src";
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
 import {
-  chmod,
   mkdir,
   mkdtemp,
   readFile,
@@ -16,8 +15,9 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import process from "node:process";
+import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import { afterEach, describe, expect, it } from "vitest";
 import { classifyCloneFailure, Places } from "../src";
@@ -43,28 +43,43 @@ async function home(): Promise<string> {
  * by default it writes git's progress lines and makes the target, `hang` waits to be stopped,
  * `auth` fails the way an unauthenticated HTTPS clone does.
  */
-async function fakeGit(dir: string): Promise<{ binary: string; log: string }> {
-  const binary = join(dir, "fake-git");
+async function fakeGit(
+  dir: string,
+): Promise<{ binary: [string, string]; log: string }> {
+  const script = join(dir, "fake-git.cjs");
   const log = join(dir, "git.log");
   await writeFile(
-    binary,
-    `#!/bin/sh
-printf '%s\\n' "$@" > "${log}"
-printf 'PROMPT=%s\\n' "$GIT_TERMINAL_PROMPT" >> "${log}"
-eval target=\\$$#
-case "$FAKE_GIT_MODE" in
-  hang) printf 'Receiving objects:   5%% (1/20)\\r' >&2; mkdir -p "$target"; exec sleep 30 ;;
-  auth) echo "fatal: Authentication failed for 'https://github.com/a/b.git/'" >&2; exit 128 ;;
-  *) printf 'Cloning into %s...\\n' "$target" >&2; sleep 0.1
-     printf 'Receiving objects:  10%% (1/10)\\r' >&2; sleep 0.1
-     printf 'Receiving objects: 100%% (10/10)\\n' >&2; sleep 0.1
-     printf 'Resolving deltas:  50%% (1/2)\\r' >&2
-     mkdir -p "$target" ;;
-esac
+    script,
+    `const { mkdirSync, writeFileSync } = require('node:fs');
+const args = process.argv.slice(2);
+const target = args.at(-1);
+writeFileSync(${JSON.stringify(log)}, args.join('\\n') + '\\nPROMPT=' + process.env.GIT_TERMINAL_PROMPT + '\\n');
+async function run() {
+  if (process.env.FAKE_GIT_MODE === 'hang') {
+    mkdirSync(target, { recursive: true });
+    process.stderr.write('Receiving objects:   5% (1/20)\\r');
+    return new Promise((resolve) => setTimeout(resolve, 30_000));
+  }
+  if (process.env.FAKE_GIT_MODE === 'auth') {
+    console.error("fatal: Authentication failed for 'https://github.com/a/b.git/'");
+    process.exitCode = 128;
+    return;
+  }
+  for (const line of [
+    'Cloning into ' + target + '...\\n',
+    'Receiving objects:  10% (1/10)\\r',
+    'Receiving objects: 100% (10/10)\\n',
+    'Resolving deltas:  50% (1/2)\\r',
+  ]) {
+    process.stderr.write(line);
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  mkdirSync(target, { recursive: true });
+}
+run();
 `,
   );
-  await chmod(binary, 0o755);
-  return { binary, log };
+  return { binary: [process.execPath, script], log };
 }
 
 /** gh as asked: signed in and set to clone over `protocol`, or not there. */
@@ -86,7 +101,7 @@ describe("git's progress", () => {
     const { binary, log } = await fakeGit(at);
     const places = new Places({
       home: at,
-      os: "linux",
+      os: process.platform,
       run: gh(),
       git: binary,
     });
@@ -101,7 +116,7 @@ describe("git's progress", () => {
     );
     expect(done).toEqual({
       path: join(at, "Hello-World"),
-      display: "~/Hello-World",
+      display: `~${sep}Hello-World`,
     });
     expect(events).toContainEqual({ phase: "receiving", percent: 10 });
     expect(events).toContainEqual({ phase: "receiving", percent: 100 });
@@ -116,7 +131,12 @@ describe("what is cloned, and how", () => {
   it("takes owner/repo by HTTPS or SSH, and gh's protocol and login when gh found it", async () => {
     const at = await home();
     const { binary, log } = await fakeGit(at);
-    const typed = new Places({ home: at, os: "linux", run: gh(), git: binary });
+    const typed = new Places({
+      home: at,
+      os: process.platform,
+      run: gh(),
+      git: binary,
+    });
     await typed.clone({
       op: "clone",
       url: "octocat/Spoon-Knife",
@@ -137,7 +157,7 @@ describe("what is cloned, and how", () => {
     );
     const viaGh = new Places({
       home: at,
-      os: "linux",
+      os: process.platform,
       run: gh("https"),
       git: binary,
     });
@@ -151,7 +171,7 @@ describe("what is cloned, and how", () => {
     expect(asked).toContain("credential.helper=!gh auth git-credential");
     const viaGhSsh = new Places({
       home: at,
-      os: "linux",
+      os: process.platform,
       run: gh("ssh"),
       git: binary,
     });
@@ -171,7 +191,7 @@ describe("what is cloned, and how", () => {
     const { binary } = await fakeGit(at);
     const places = new Places({
       home: at,
-      os: "linux",
+      os: process.platform,
       run: gh(),
       git: binary,
     });
@@ -224,7 +244,7 @@ describe("a clone that does not finish", () => {
     process.env.FAKE_GIT_MODE = "hang";
     const places = new Places({
       home: at,
-      os: "linux",
+      os: process.platform,
       run: gh(),
       git: binary,
     });
@@ -282,7 +302,7 @@ describe("a clone that does not finish", () => {
     process.env.FAKE_GIT_MODE = "auth";
     const places = new Places({
       home: at,
-      os: "linux",
+      os: process.platform,
       run: gh(),
       git: binary,
     });
@@ -300,7 +320,7 @@ describe("a clone that does not finish", () => {
     const at = await home();
     const places = new Places({
       home: at,
-      os: "linux",
+      os: process.platform,
       run: gh(),
       git: join(at, "no-git"),
     });
@@ -336,20 +356,20 @@ describe("a real git", () => {
       "one",
     ]);
     await mkdir(join(at, "Developer"));
-    const places = new Places({ home: at, os: "linux" });
+    const places = new Places({ home: at, os: process.platform });
     const done = await places.clone({
       op: "clone",
-      url: `file://${origin}`,
+      url: pathToFileURL(origin).href,
       target: "~/Developer/copy",
     });
-    expect(done.display).toBe("~/Developer/copy");
+    expect(done.display).toBe(`~${sep}Developer${sep}copy`);
     expect(existsSync(join(at, "Developer/copy/README.md"))).toBe(true);
     expect((await places.list("~/Developer")).entries).toMatchObject([
       { name: "copy", git: true },
     ]);
     const failed = await places.serve({
       op: "clone",
-      url: `file://${join(at, "nope")}`,
+      url: pathToFileURL(join(at, "nope")).href,
       target: "~/Developer/nope",
     });
     expect(failed).toMatchObject({

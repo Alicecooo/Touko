@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL(".", import.meta.url))
 //
 // Vitest's own defaults say the same with `**/package.json/**`, matched against absolute paths,
 // and `**` does not cross a directory whose name starts with a dot. Task worktrees live under
-// ~/.eta/worktrees, so there a changed config selected no tests at all. Anchored at the
+// ~/.touko/worktrees, so there a changed config selected no tests at all. Anchored at the
 // repository, `**` only walks inside it.
 export const forceRerunTriggers = [
   `${root}/**/package.json`,
