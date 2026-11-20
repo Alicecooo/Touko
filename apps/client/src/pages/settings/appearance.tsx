@@ -163,7 +163,7 @@ function FontRow(props: {
     >
       <Field
         label={title()}
-        placeholder={mono() ? text("sameAsInterface") : "Eta Sans"}
+        placeholder={mono() ? text("sameAsInterface") : "Touko Sans"}
         value={draft()}
         maxLength={128}
         onChange={(value) => {

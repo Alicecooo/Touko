@@ -16,8 +16,8 @@ export const emailMessages = {
   dataPoints: ["Data points", "数据点"],
   deleteEmailThreads: ["Delete email threads?", "删除邮件会话？"],
   deleteTheSelectedThreadsFromEta: [
-    "Delete the selected threads from Eta?",
-    "要从 Eta 中删除选中的邮件会话吗？",
+    "Delete the selected threads from Touko?",
+    "要从 Touko 中删除选中的邮件会话吗？",
   ],
   discard: ["Discard", "丢弃"],
   emailActions: ["Email actions", "邮件操作"],

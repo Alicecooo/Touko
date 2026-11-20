@@ -34,8 +34,8 @@ export const onboardingMessages = {
     "已安装 {{length}} / {{total}} 个",
   ],
   oneStepLeftOpenEtaOn: [
-    "One step left. Open Eta on your computer to finish it.",
-    "还有一步。请在电脑上打开 Eta 完成设置。",
+    "One step left. Open Touko on your computer to finish it.",
+    "还有一步。请在电脑上打开 Touko 完成设置。",
   ],
   pickAFewToStart: ["Pick a few to start.", "先选择几个智能体。"],
   retryInstall: ["Retry install", "重试安装"],
@@ -44,7 +44,7 @@ export const onboardingMessages = {
     "Select a model from a connected source.",
     "从已连接的来源中选择一个模型。",
   ],
-  setUpEta: ["Set up eta", "设置 Eta"],
+  setUpEta: ["Set up Touko", "设置 Touko"],
   theHostDidntAnswerCheckYour: [
     "The host didn't answer. Check your connection to the host.",
     "主机没有响应，请检查与主机的连接。",
@@ -66,11 +66,11 @@ export const onboardingMessages = {
     "只需两步，即可让智能体开始工作。",
   ],
   twoStepsLeftOpenEtaOn: [
-    "Two steps left. Open Eta on your computer to finish them.",
-    "还有两步。请在电脑上打开 Eta 完成设置。",
+    "Two steps left. Open Touko on your computer to finish them.",
+    "还有两步。请在电脑上打开 Touko 完成设置。",
   ],
   unableToLoadAgents: ["Unable to load agents", "无法加载智能体"],
-  welcomeToEta: ["Welcome to eta", "欢迎使用 Eta"],
+  welcomeToEta: ["Welcome to Touko", "欢迎使用 Touko"],
   whichModelShouldYourAgentsUse: [
     "Which model should your agents use?",
     "智能体应该使用哪个模型？",

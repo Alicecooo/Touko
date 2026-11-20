@@ -63,11 +63,11 @@ export function Connection(props: {
     problem() === "token"
       ? "The token is wrong."
       : problem() === "not-eta"
-        ? "That address does not belong to an Eta host."
+        ? "That address does not belong to a Touko host."
         : "The network connection failed.";
   const scanNotice = () =>
     scanFailure() === "invalid"
-      ? "That isn't an Eta connect code."
+      ? "That isn't a Touko connect code."
       : unavailable();
   const connecting = () =>
     props.openingWeb || (!!host.address() && host.failures() === 0);

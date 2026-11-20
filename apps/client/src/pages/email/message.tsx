@@ -33,7 +33,7 @@ export function EmailBadge() {
       weight={600}
       style={{ backgroundColor: c().button, paddingHorizontal: 4 }}
     >
-      ETA
+      Touko
     </Label>
   );
 }

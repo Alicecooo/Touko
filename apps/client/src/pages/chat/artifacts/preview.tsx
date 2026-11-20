@@ -88,7 +88,7 @@ export function ArtifactPreview(props: {
   cleanup(() => exportController?.abort());
   function hostUrl(value: string, prefix: string): URL {
     const address = host.address();
-    if (!address) throw new Error("Connect to an Eta host first.");
+    if (!address) throw new Error("Connect to a Touko host first.");
     const link = new URL(value, address.origin);
     if (
       link.origin !== new URL(address.origin).origin ||

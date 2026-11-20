@@ -87,7 +87,7 @@ The workflow opens a draft, runs CI and builds on each target's own runner. It c
 | ------------------------------ | ----------- | ------------------------------- |
 | `eta-desktop-linux-x64.tar.gz` | Linux x64   | App directory and desktop entry |
 | `eta-desktop-darwin-arm64.dmg` | macOS arm64 | App bundle                      |
-| `eta-desktop-windows-x64.zip`  | Windows x64 | App directory with `Eta.exe`    |
+| `eta-desktop-windows-x64.zip`  | Windows x64 | App directory with `Touko.exe`  |
 | `SHA256SUMS`                   |             | Checksums for these files       |
 
 ### Local packages and store uploads
@@ -100,14 +100,14 @@ bun run client:package --target macos --out dist/macos
 
 The path passed to `--out` is relative to `apps/client`. The macOS build is ad hoc signed. For public distribution, sign it with a Developer ID and notarize it.
 
-Run the **Package Eta client** workflow to create downloadable CI artifacts for the web, the native desktop platforms, the iOS simulator and Android. For store builds, pass signing credentials to Native Shell when packaging, then use the corresponding upload command.
+Run the **Package Touko client** workflow to create downloadable CI artifacts for the web, the native desktop platforms, the iOS simulator and Android. For store builds, pass signing credentials to Native Shell when packaging, then use the corresponding upload command.
 
 ```sh
 bun run client:package --target ios --sign "Apple Distribution: Your Team" --profile /path/to/profile.mobileprovision
-bun run client:publish:ios .nsh/out/Eta.ipa
+bun run client:publish:ios .nsh/out/Touko.ipa
 
 bun run client:package --target android --format aab --keystore /path/to/release.jks --key-alias eta
-bun run client:publish:android .nsh/out/Eta.aab
+bun run client:publish:android .nsh/out/Touko.aab
 ```
 
 The upload commands read App Store Connect and Google Play credentials from the environment. Keep the credentials outside the repository. See the [Native Shell packaging guide](https://nsh.dev/docs/packaging/) for the supported flags and environment variables.

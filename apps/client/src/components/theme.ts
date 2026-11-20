@@ -1,5 +1,6 @@
 import type { ViewStyle } from "nsh";
 import { context } from "nsh";
+import toukoSans from "../../assets/AKRDWGSCNFM-Regular.woff2";
 import inter from "../../assets/InterVariable.woff2";
 
 export const light = {
@@ -71,7 +72,7 @@ export const fill: ViewStyle = {
   left: 0,
 };
 
-const defaultFont = `${inter}, system-ui, sans-serif`;
+const defaultFont = `${toukoSans}, ${inter}, system-ui, sans-serif`;
 
 export const Fonts = context<() => { interface: string; mono: string }>(() => ({
   interface: "",

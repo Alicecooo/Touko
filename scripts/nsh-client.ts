@@ -9,7 +9,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { createRequire } from "node:module";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import process from "node:process";
 import { thirdPartyNotices } from "../apps/eta/scripts/notices";
 
@@ -130,7 +130,7 @@ try {
       const entry = command.indexOf("App.tsx", 1);
       if (entry === -1)
         throw new Error(
-          "Use the Eta client App.tsx entry for desktop packages.",
+          "Use the Touko client App.tsx entry for desktop packages.",
         );
       command[entry] = join(staging, "App.tsx");
       if (!option("--out", "-o")) command.push("--out", out);
@@ -158,6 +158,20 @@ try {
 
 if (packaging && target === "web") {
   const site = join(out, name);
+  // Keep the installed Touko PWA's identity and original icon URLs across the frontend switch.
+  const publicDir = join(root, "apps", "web", "public");
+  const manifestPath = join(site, "manifest.webmanifest");
+  const manifest = await Bun.file(manifestPath).json();
+  const previous = await Bun.file(
+    join(publicDir, "manifest.webmanifest"),
+  ).json();
+  for (const icon of previous.icons) {
+    const filename = basename(icon.src);
+    copyFileSync(join(publicDir, filename), join(site, filename));
+  }
+  manifest.id = previous.id;
+  manifest.icons.push(...previous.icons);
+  await Bun.write(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
   const hash = new Bun.CryptoHasher("sha256")
     .update(await Bun.file(join(site, "index.html")).text())
     .digest("hex");

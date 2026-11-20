@@ -220,7 +220,7 @@ export function createHost() {
     action: string,
     args?: unknown,
   ): Promise<T> {
-    if (!wire) throw new Error("Connect to an Eta host first.");
+    if (!wire) throw new Error("Connect to a Touko host first.");
     return wire.call<T>(target, action, args);
   }
 
@@ -288,7 +288,7 @@ export const Host = context<ReturnType<typeof createHost> | undefined>(
 );
 export function useHost() {
   const host = Host();
-  if (!host) throw new Error("The Eta host context is missing.");
+  if (!host) throw new Error("The Touko host context is missing.");
   return host;
 }
 

@@ -41,9 +41,7 @@ function bootstrap(): LocalCommand[] {
     return [{ command: "eta-bootstrap.exe", args: [version] }];
   if (appInfo().development) return [];
   const launcher = packagedHostBootstrap();
-  return launcher
-    ? [{ command: "/usr/bin/env", args: [launcher, version] }]
-    : [];
+  return launcher ? [{ command: "env", args: [launcher, version] }] : [];
 }
 
 async function prepare(): Promise<HostAddress> {
@@ -69,7 +67,7 @@ async function prepare(): Promise<HostAddress> {
   }
   if (result) {
     if (result.code !== 0)
-      throw new Error("Couldn't check the installed Eta host.");
+      throw new Error("Couldn't check the installed Touko host.");
     const running = JSON.parse(result.stdout) as {
       address: string;
       token?: string;
@@ -87,7 +85,7 @@ async function prepare(): Promise<HostAddress> {
       args: ["--host", "127.0.0.1", "--port", "0"],
     });
   }
-  throw new Error("Install the Eta host for this computer, then retry.");
+  throw new Error("Install the Touko host for this computer, then retry.");
 }
 
 interface HostLine {

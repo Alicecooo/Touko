@@ -59,13 +59,13 @@ const messages = {
   full: ["Full", "占满"],
   interfaceFont: ["Interface font", "界面字体"],
   interfaceFontHint: [
-    "The name of a font installed on this computer, used for everything in the app. Characters it lacks come from Eta Sans. Leave empty for Eta Sans. Saved in this browser only.",
-    "输入本机已安装的字体名称。缺字时使用 Eta Sans。留空则使用 Eta Sans。仅保存在当前浏览器。",
+    "The name of a font installed on this computer, used for everything in the app. Characters it lacks come from Touko Sans. Leave empty for Touko Sans. Saved in this browser only.",
+    "输入本机已安装的字体名称。缺字时使用 Touko Sans。留空则使用 Touko Sans。仅保存在当前浏览器。",
   ],
   monoFont: ["Monospace font", "等宽字体"],
   monoFontHint: [
-    "Used where the app lines things up: times, code, tool-call heads, labels. Characters it lacks come from the interface font, then Eta Sans. Leave empty to follow the interface font. Saved in this browser only.",
-    "用于时间、代码、工具调用标题及其他需要对齐的标签。缺字时依次使用界面字体和 Eta Sans。留空则跟随界面字体。仅保存在当前浏览器。",
+    "Used where the app lines things up: times, code, tool-call heads, labels. Characters it lacks come from the interface font, then Touko Sans. Leave empty to follow the interface font. Saved in this browser only.",
+    "用于时间、代码、工具调用标题及其他需要对齐的标签。缺字时依次使用界面字体和 Touko Sans。留空则跟随界面字体。仅保存在当前浏览器。",
   ],
   sameAsInterface: ["Same as interface", "跟随界面字体"],
   invalidFont: [

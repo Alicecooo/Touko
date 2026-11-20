@@ -1,5 +1,6 @@
 {
-  "name": "Eta",
+  "name": "Touko",
+  "icon": "assets/Touko-Logo.png",
   "id": "dev.eta.client",
   "version": "0.1.0",
   "build": 1,
@@ -31,20 +32,15 @@
     },
     "statusBar": true,
     "process": {
-      "execute": [
-        "eta-host",
-        "eta-host.exe",
-        "eta-bootstrap.exe",
-        "/usr/bin/env"
-      ],
+      "execute": ["eta-host", "eta-host.exe", "eta-bootstrap.exe", "env"],
       "env": ["XDG_DATA_HOME", "ETA_RELEASES_URL", "ETA_HOST_ORIGIN"]
     },
     "application": true
   },
   "ios": {
     "infoPlist": {
-      "NSCameraUsageDescription": "Scan an Eta pairing code to connect to your host.",
-      "NSLocalNetworkUsageDescription": "Connect to the Eta host you choose on your local network.",
+      "NSCameraUsageDescription": "Scan a Touko pairing code to connect to your host.",
+      "NSLocalNetworkUsageDescription": "Connect to the Touko host you choose on your local network.",
       "NSAppTransportSecurity": {
         "NSAllowsLocalNetworking": true,
         "NSAllowsArbitraryLoads": true
@@ -56,7 +52,7 @@
   },
   "macos": {
     "infoPlist": {
-      "NSCameraUsageDescription": "Scan an Eta pairing code to connect to your host."
+      "NSCameraUsageDescription": "Scan a Touko pairing code to connect to your host."
     }
   }
 }

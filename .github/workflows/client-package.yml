@@ -1,4 +1,4 @@
-name: Package Eta client
+name: Package Touko client
 
 on:
   workflow_dispatch:
@@ -23,25 +23,25 @@ jobs:
         include:
           - target: web
             runner: ubuntu-latest
-            file: Eta
+            file: Touko
           - target: macos
             runner: macos-latest
-            file: Eta.zip
+            file: Touko.zip
           - target: linux
             runner: ubuntu-latest
-            file: Eta.tar.gz
+            file: Touko.tar.gz
           - target: windows
             runner: windows-latest
-            file: Eta.zip
+            file: Touko.zip
           - target: ios-simulator
             runner: macos-latest
-            file: Eta.app
+            file: Touko.app
           - target: android
             runner: ubuntu-latest
-            file: Eta.apk
+            file: Touko.apk
           - target: android
             runner: ubuntu-latest
-            file: Eta.aab
+            file: Touko.aab
             format: aab
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30

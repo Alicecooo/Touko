@@ -66,7 +66,7 @@ async function main() {
     [serviceFile, installed].find(existsSync) ??
     Bun.which(executable, { PATH: env.PATH });
   if (!program) {
-    const existing = await recordedHost(join(home, ".eta"));
+    const existing = await recordedHost(join(home, ".touko"));
     if (existing) {
       output(existing);
       return;

@@ -25,8 +25,8 @@ export const settingsMessages = {
   mcpOverrides: ["Overrides", "覆盖"],
   mcpYourServers: ["Your servers", "你的服务器"],
   mcpServersHint: [
-    "The tools agents reach through MCP, from their plugins, ~/.eta/mcp.json and project .mcp.json files. Servers start on first use.",
-    "智能体通过 MCP 使用插件、~/.eta/mcp.json 和项目 .mcp.json 文件中定义的工具。服务器在首次使用时启动。",
+    "The tools agents reach through MCP, from their plugins, ~/.touko/mcp.json and project .mcp.json files. Servers start on first use.",
+    "智能体通过 MCP 使用插件、~/.touko/mcp.json 和项目 .mcp.json 文件中定义的工具。服务器在首次使用时启动。",
   ],
   mcpSignInHint: [
     "Sign in to let agents use this server's tools. Once signed in, its tools are listed here and the button becomes Sign out.",
@@ -111,8 +111,8 @@ export const settingsMessages = {
   enable: ["Enable", "启用"],
   endpoint: ["Endpoint", "端点"],
   etasOwnGatewayOneKeyFor: [
-    "Eta’s own gateway, one key for many models.",
-    "Eta 自有网关，一个密钥即可使用多个模型。",
+    "Touko’s own gateway, one key for many models.",
+    "Touko 自有网关，一个密钥即可使用多个模型。",
   ],
   finishSignIn: ["Finish sign-in", "完成登录"],
   followProject: ["Follow project", "跟随项目"],

@@ -9,7 +9,7 @@
  *
  *   migrations/     apps/eta/src/migrations
  *   Touko-Logo.png    the logo the mail template embeds
- *   web/            apps/client/dist/Eta, the page (built first: `bun run --cwd apps/client package:web`), and
+ *   web/            apps/client/dist/Touko, the page (built first: `bun run --cwd apps/client package:web`), and
  *                   THIRD_PARTY_NOTICES.md, written here next to it
  *   cpa/            CLIProxyAPI for this platform, and `cpa-launcher` next to it
  *   daemon/         eta-daemon for every platform, compressed, with its manifest
@@ -44,7 +44,7 @@ const out = resolve(process.argv[2] ?? join(app, "out", "host"));
 const selectedWeb = process.env.ETA_WEB_DIR?.trim();
 const web = selectedWeb
   ? resolve(root, selectedWeb)
-  : join(root, "apps", "client", "dist", "Eta");
+  : join(root, "apps", "client", "dist", "Touko");
 if (!existsSync(join(web, "index.html"))) {
   console.error(
     selectedWeb

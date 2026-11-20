@@ -63,7 +63,7 @@ export function HostRelease(props: { update: HostUpdate; phone: boolean }) {
     const address = host.address();
     if (address?.local) return uiText("updateLocalHost");
     return canStartHost && address
-      ? `eta host · ${address.origin}`
+      ? `Touko host · ${address.origin}`
       : uiText("updateServerHost");
   };
   const statusTone = () => {

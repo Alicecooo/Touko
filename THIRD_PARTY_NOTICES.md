@@ -8,7 +8,7 @@ running host serves it at `/THIRD_PARTY_NOTICES.md`; `apps/eta/scripts/notices.t
 
 ## Touko Sans (font)
 
-`apps/web/public/AKRDWGSCNFM-Regular.woff2`，在 `apps/web/index.html` 内声明为 "Touko Sans"。
+`apps/web/public/AKRDWGSCNFM-Regular.woff2`，NSH 客户端使用 `apps/client/assets/AKRDWGSCNFM-Regular.woff2` 中的同一份字体。
 该字体打包进 Web 产物以及所有编译后的宿主程序，**不受 Touko 的 MIT 许可证覆盖**。
 
 这个字体文件由两款字体合并而成，文件内部标识名称为 "AKR DWG SC NFM"：

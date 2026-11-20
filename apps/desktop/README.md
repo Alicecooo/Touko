@@ -11,7 +11,7 @@ eta 的桌面壳。host 跑在哪里由用户决定：首次打开时在壳自�
 
 两种模式的数据互相独立，切换不迁移，本机数据一直留在 `~/.touko`。
 
-前端打过包（`apps/web/dist` 存在）时，host 用 `--web-dir` 自己托管页面，窗口打开的就是
+前端打过包（`apps/client/dist/Touko` 存在）时，host 用 `--web-dir` 自己托管页面，窗口打开的就是
 产品本身。没打包时 host 只提供 socket，窗口提示先构建，页面仍由 `bun run dev` 的 vite
 在 `http://127.0.0.1:3000` 提供。
 

@@ -9,7 +9,7 @@
  * `installed.ts`), and this process is its service: the host's own upgrade stops it, replaces the
  * file and has it started again through `service.ts`. A host already serving `~/.touko` (the command
  * line's service) is opened instead of starting a second. With
- * no built page (`apps/client/dist/Eta`) the host serves the socket only and the window says so. In
+ * no built page (`apps/client/dist/Touko`) the host serves the socket only and the window says so. In
  * **remote** mode no host runs here and the window loads the remote one's page; nothing of the two
  * modes' data is shared or moved.
  *
@@ -345,11 +345,11 @@ async function startHost(
       return { ready: false, reason: reasonOf(error) };
     }
     built = existsSync(
-      join(root, "apps", "client", "dist", "Eta", "index.html"),
+      join(root, "apps", "client", "dist", "Touko", "index.html"),
     );
     program = [bunBinary(), "apps/eta/src/main.ts"];
     flags = built
-      ? ["--web-dir", "apps/client/dist/Eta"]
+      ? ["--web-dir", "apps/client/dist/Touko"]
       : ["--allow-origin", "http://127.0.0.1:3000"];
     cwd = root;
   }
@@ -475,7 +475,6 @@ const pages = startShellServer({
 
 /** The origin a view's page will have. */
 const originOf = (view: View): string | undefined =>
-  // eslint-disable-next-line ts/no-use-before-define -- Called after the shell server is initialized.
   view.screen === "page" ? httpOrigin(view.page) : pages.origin;
 
 /**
@@ -506,7 +505,6 @@ const shellUpdate = updates
       },
       afterFailedApply: async () => {
         stopping = false;
-        // eslint-disable-next-line ts/no-use-before-define -- The update callback runs after shell initialization.
         await shell.restartLocal();
       },
     })
@@ -566,7 +564,6 @@ const bridge = startNativeBridge({
     },
     windowAction({ action, language }) {
       if (action === "connection") {
-        // eslint-disable-next-line ts/no-use-before-define -- The window callback runs after shell initialization.
         shell.openChooser(language);
         return;
       }
@@ -631,7 +628,6 @@ function preloadFor(view: View): string {
         ? { error: view.failure.detail }
         : {}),
     },
-    // eslint-disable-next-line ts/no-use-before-define -- Called after the shell server is initialized.
     ...(view.screen === "page" ? {} : { shellToken: pages.token }),
   });
 }
@@ -678,7 +674,6 @@ const lightInsetY = (): number => {
 function open(view: View, frame = DEFAULT_FRAME): BrowserWindow {
   const created = new BrowserWindow({
     title: WINDOW_TITLE,
-    // eslint-disable-next-line ts/no-use-before-define -- Windows open after the shell server is initialized.
     url: view.screen === "page" ? view.page : pages.origin,
     frame,
     preload: preloadFor(view),

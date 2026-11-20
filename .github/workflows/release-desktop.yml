@@ -123,19 +123,19 @@ jobs:
             --app-version "$ETA_DESKTOP_VERSION" --out "$out"
           case "$ETA_DESKTOP_TARGET" in
             macos)
-              codesign --verify --deep "$out/Eta.app"
-              test -x "$out/Eta.app/Contents/Resources/nsh/eta-bootstrap"
+              codesign --verify --deep "$out/Touko.app"
+              test -x "$out/Touko.app/Contents/Resources/nsh/eta-bootstrap"
               mkdir -p "$RUNNER_TEMP/eta-dmg"
-              ditto "$out/Eta.app" "$RUNNER_TEMP/eta-dmg/Eta.app"
-              hdiutil create -volname Eta -srcfolder "$RUNNER_TEMP/eta-dmg" -format UDZO "$RUNNER_TEMP/try/$DESKTOP"
+              ditto "$out/Touko.app" "$RUNNER_TEMP/eta-dmg/Touko.app"
+              hdiutil create -volname Touko -srcfolder "$RUNNER_TEMP/eta-dmg" -format UDZO "$RUNNER_TEMP/try/$DESKTOP"
               ;;
             linux)
-              test -x "$out/Eta/nsh/eta-bootstrap"
-              cp "$out/Eta.tar.gz" "$RUNNER_TEMP/try/$DESKTOP"
+              test -x "$out/Touko/nsh/eta-bootstrap"
+              cp "$out/Touko.tar.gz" "$RUNNER_TEMP/try/$DESKTOP"
               ;;
             windows)
-              test -f "$out/Eta/eta-bootstrap.exe"
-              cp "$out/Eta.zip" "$RUNNER_TEMP/try/$DESKTOP"
+              test -f "$out/Touko/eta-bootstrap.exe"
+              cp "$out/Touko.zip" "$RUNNER_TEMP/try/$DESKTOP"
               ;;
           esac
 
@@ -154,7 +154,7 @@ jobs:
         run: |
           gh release upload "$TAG" "$RUNNER_TEMP/try/$DESKTOP" --clobber
           if [[ -n "$ETA_CLIENT_UPDATE_URL" ]]; then
-            gh release upload "$TAG" "$RUNNER_TEMP/eta-desktop"/Eta-"$ETA_DESKTOP_VERSION"-"$ETA_DESKTOP_TARGET"-* --clobber
+            gh release upload "$TAG" "$RUNNER_TEMP/eta-desktop"/Touko-"$ETA_DESKTOP_VERSION"-"$ETA_DESKTOP_TARGET"-* --clobber
           fi
 
   publish:

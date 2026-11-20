@@ -35,7 +35,7 @@ RUN apt-get update \
 WORKDIR /repo
 COPY . .
 RUN bun install --frozen-lockfile --production --ignore-scripts
-COPY --from=web /repo/apps/client/dist/Eta /srv/web
+COPY --from=web /repo/apps/client/dist/Touko /srv/web
 
 # The host and the sessions' bash run as the image's unprivileged `bun` user (uid 1000). /data is
 # created and owned by it *before* the VOLUME line, so a fresh named volume inherits that

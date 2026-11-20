@@ -89,7 +89,7 @@ export function McpSettings(props: { layout: Layout; onBack: () => void }) {
                       }}
                     >
                       <Label weight={600}>
-                        {group()[1][0]?.source === "~/.eta/mcp.json"
+                        {group()[1][0]?.source === "~/.touko/mcp.json"
                           ? uiText("mcpYourServers")
                           : group()[1][0]?.agentName}
                       </Label>

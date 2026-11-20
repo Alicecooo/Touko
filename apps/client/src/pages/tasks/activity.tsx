@@ -50,7 +50,7 @@ export function TaskActivity(props: {
             <Label size={11} tone="muted">
               {`${
                 host.agent(entry().actor.agentId)?.name ??
-                (entry().actor.kind === "user" ? "You" : "Eta")
+                (entry().actor.kind === "user" ? "You" : "Touko")
               } · ${taskActivityLabel(entry())} · ${relativeTime(entry().createdAt)}`}
             </Label>
             <If when={entry().body}>

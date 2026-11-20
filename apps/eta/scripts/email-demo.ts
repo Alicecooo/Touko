@@ -10,7 +10,7 @@ import { connect } from "../test/support/client";
 import { call, say, scriptedModels } from "../test/support/models";
 
 const root = resolve(import.meta.dir, "../../..");
-const webDir = resolve(root, "apps/client/dist/Eta");
+const webDir = resolve(root, "apps/client/dist/Touko");
 if (!existsSync(join(webDir, "index.html"))) {
   throw new Error(
     "The web build is missing. Run `bun run --cwd apps/client package:web` first.",
