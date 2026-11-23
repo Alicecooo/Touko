@@ -163,8 +163,8 @@ export function EmailMetaPanel({ meta }: { meta: EmailMetaView }) {
   return (
     <details className="group mt-3 border bg-muted/10">
       <summary className="flex cursor-pointer list-none items-center gap-3 px-3 py-3 [&::-webkit-details-marker]:hidden">
-        <span className="grid size-8 shrink-0 place-items-center border bg-background font-mono text-[10px] font-semibold tracking-tight">
-          ETA
+        <span className="grid h-8 shrink-0 place-items-center border bg-background px-1.5 font-mono text-[10px] font-semibold">
+          Touko
         </span>
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-x-2 gap-y-1">

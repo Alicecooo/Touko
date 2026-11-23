@@ -374,7 +374,7 @@ describe("左栏的页眉", () => {
     const container = await render(<Sidebar />);
     const header = container.querySelector('[data-sidebar="header"]')!;
     // BR1's wordmark: the letters, uppercase and tracked out, not a wordmark image.
-    expect(header.textContent).toContain("ETA");
+    expect(header.textContent).toContain("Touko");
     // BR1's wordmark: the letters, uppercase and tracked out, not a wordmark image. 设置 is not
     // here any more — it is its own group at the foot of the rail — so the band holds the wordmark
     // and the fold and nothing else.
@@ -590,7 +590,7 @@ describe("折叠成图标栏", () => {
     const band = container.querySelector('[data-sidebar="header"]')!;
     const slot = band.querySelector(".lights-slot")!;
     // 槽位在字标之前，而且本身就是空的：红绿灯是窗口画的，这块地方只管把宽度留出来。
-    expect(slot.nextElementSibling?.textContent).toBe("ETA");
+    expect(slot.nextElementSibling?.textContent).toBe("Touko");
     expect(slot.querySelectorAll("button, a")).toHaveLength(0);
     expect(band.getAttribute("data-rail")).toBe("false");
     // 折叠时也一样，只是那里由 CSS 把字标让开（4rem 的栏没有灯旁边的位置）。

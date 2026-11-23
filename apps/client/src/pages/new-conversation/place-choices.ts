@@ -100,8 +100,8 @@ export function placeChoices(context: {
           detail:
             closed === "ssh"
               ? localizedText(
-                  "Directory browsing requires the Eta daemon",
-                  "浏览目录需要 Eta 守护进程",
+                  "Directory browsing requires the Touko daemon",
+                  "浏览目录需要 Touko 守护进程",
                 )
               : closed === "offline"
                 ? localizedText("Offline", "离线")
@@ -162,8 +162,8 @@ export function placeChoices(context: {
                 ? failureText({ code: "no_git" })
                 : note === "update"
                   ? localizedText(
-                      "Update the Eta daemon to create directories",
-                      "更新 Eta 守护进程后可创建目录",
+                      "Update the Touko daemon to create directories",
+                      "更新 Touko 守护进程后可创建目录",
                     )
                   : note === "paste_only"
                     ? localizedText(

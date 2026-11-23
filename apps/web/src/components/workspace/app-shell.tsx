@@ -216,7 +216,7 @@ export function Sidebar({
                 : "text-base tracking-[0.18em]",
             )}
           >
-            ETA
+            Touko
           </Link>
         </div>
         {rail ? null : (

@@ -1,10 +1,10 @@
 import type { ChatWidth, Theme } from "../pages/settings/appearance";
 import { setColorScheme, signal, Storage } from "nsh";
-const themeKey = "eta.appearance";
+const themeKey = "touko.appearance";
 
-const chatWidthKey = "eta.chat.width";
+const chatWidthKey = "touko.chat.width";
 
-const chatRailKey = "eta.chat.rail";
+const chatRailKey = "touko.chat.rail";
 
 const fontsKey = "touko.appearance.fonts";
 

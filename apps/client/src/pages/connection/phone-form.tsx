@@ -38,8 +38,8 @@ export function PhoneConnectionForm(props: {
           when={props.remoteFailure}
           else={
             <>
-              <Label size={64} line={64} style={{ letterSpacing: -1.28 }}>
-                ETA
+              <Label size={64} line={64}>
+                Touko
               </Label>
               <ConnectionIntro phone />
             </>

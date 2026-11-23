@@ -135,9 +135,8 @@ export function DesktopSidebar(
           size={props.collapsed ? 10 : 16}
           line={props.collapsed ? 14 : 20}
           tone={props.collapsed ? "muted" : "ink"}
-          style={{ letterSpacing: props.collapsed ? 0.8 : 3.2 }}
         >
-          ETA
+          Touko
         </Label>
         <If when={!props.collapsed}>
           <RailButton

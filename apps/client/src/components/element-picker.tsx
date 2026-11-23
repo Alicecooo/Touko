@@ -16,7 +16,7 @@ import {
 } from "nsh";
 import { useText } from "../i18n";
 
-const storageKey = "eta.appearance.element-picker";
+const storageKey = "touko.appearance.element-picker";
 
 interface Target {
   component: string;

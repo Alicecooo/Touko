@@ -18,7 +18,7 @@ test("01: gauges, questions oldest first, tasks", async () => {
   const app = await start();
   await app.waitFor("确认请求 3");
   const texts = app.texts();
-  expect(texts).toContain("ETA");
+  expect(texts).toContain("Touko");
   expect(texts).toContain("3 台机器在线");
   expect(texts).toContain("6");
   expect(texts).toContain("等你");

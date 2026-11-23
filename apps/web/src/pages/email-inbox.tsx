@@ -160,7 +160,7 @@ function ThreadRow({
                 className="shrink-0 bg-foreground px-1 py-0.5 font-mono text-[9px] leading-none text-background"
                 aria-label={t("thread.etaMail")}
               >
-                ETA
+                Touko
               </span>
             ) : null}
             <span className="truncate">{subject}</span>
@@ -542,7 +542,7 @@ export function EmailInboxPage() {
                     <div className="flex min-w-0 items-center gap-2">
                       {etaMail(detail.thread.subject) ? (
                         <span className="shrink-0 bg-foreground px-1.5 py-0.5 font-mono text-[10px] leading-none text-background">
-                          ETA
+                          Touko
                         </span>
                       ) : null}
                       <h1

@@ -99,8 +99,8 @@ export function LostPhoneConnection(
           paddingBottom: 32,
         }}
       >
-        <Label size={64} line={64} style={{ letterSpacing: -1.28 }}>
-          ETA
+        <Label size={64} line={64}>
+          Touko
         </Label>
         <Label size={24} line={32}>
           {uiText("lostTheConnectionToTheHost")}

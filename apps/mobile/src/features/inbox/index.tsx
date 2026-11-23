@@ -129,7 +129,7 @@ export function InboxTab() {
     <View class="flex-1 bg-background">
       <View class="h-11 shrink-0 flex-row items-center justify-between px-4">
         <Text class="text-md leading-4 tracking-[0.14em] text-foreground">
-          ETA
+          Touko
         </Text>
         <View
           role="button"
