@@ -1,22 +1,22 @@
 import type { ElectrobunConfig } from "electrobun";
 import process from "node:process";
-import { parseUpstream } from "@eta/releases";
+import { parseUpstream } from "@touko/releases";
 import { buildVersion } from "./src/version";
 
 // The repository the app downloads its host from (`src/bun/download.ts`), as the host's own build
 // names the one it upgrades from: `release-desktop.yml` names its own, so a fork's app follows the
 // fork. Read now: an app that cannot find a host would only find out on someone's computer.
-const upstream = process.env.ETA_HOST_UPSTREAM?.trim();
+const upstream = process.env.TOUKO_HOST_UPSTREAM?.trim();
 
 // Where the app updates itself from (`src/bun/update.ts`): a static address Electrobun's Updater
 // reads `<channel>-<os>-<arch>-update.json` and the bundles from, without credentials. Not chosen
 // yet; a build without it has no update entry. Patches are made against what is already there.
-const updateUrl = process.env.ETA_DESKTOP_UPDATE_URL?.trim() ?? "";
+const updateUrl = process.env.TOUKO_DESKTOP_UPDATE_URL?.trim() ?? "";
 
 export default {
   app: {
     name: "Touko",
-    identifier: "dev.eta.desktop",
+    identifier: "dev.touko.desktop",
     // From the `desktop-v*` tag in a release, package.json otherwise (`src/version.ts`).
     version: buildVersion(),
   },
@@ -35,7 +35,7 @@ export default {
       ...(upstream
         ? {
             define: {
-              ETA_HOST_UPSTREAM: JSON.stringify(parseUpstream(upstream).api),
+              TOUKO_HOST_UPSTREAM: JSON.stringify(parseUpstream(upstream).api),
             },
           }
         : {}),

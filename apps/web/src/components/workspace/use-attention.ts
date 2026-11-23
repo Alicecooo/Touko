@@ -1,7 +1,7 @@
 import type { RoutineSummary } from "@/queries/routines";
 
 import type { Task } from "@/queries/tasks";
-import { runningFirst } from "@eta/client-contracts";
+import { runningFirst } from "@touko/client-contracts";
 import { ROUTINES_VISIBLE } from "@/lib/features";
 import { listSeparator, translate } from "@/lib/i18n";
 import { usePendingInteractions } from "@/queries/inbox";

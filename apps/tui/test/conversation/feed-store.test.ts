@@ -8,7 +8,7 @@ import type {
   ConversationSections,
   MemberView,
   MessageView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type {
   TargetState,
   WireClient,

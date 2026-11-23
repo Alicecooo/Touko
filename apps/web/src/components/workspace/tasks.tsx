@@ -1,4 +1,4 @@
-import type { TaskDraftStatus } from "@eta/client-contracts";
+import type { TaskDraftStatus } from "@touko/client-contracts";
 import type {
   RunStatus,
   Task,
@@ -7,12 +7,6 @@ import type {
   TaskRun,
   TaskStatus,
 } from "@/queries/tasks";
-import {
-  dependencyEntry,
-  parentEntry,
-  runningFirst,
-  subtaskEntry,
-} from "@eta/client-contracts";
 import { AppWindowIcon } from "@phosphor-icons/react/AppWindow";
 import { ArrowClockwiseIcon } from "@phosphor-icons/react/ArrowClockwise";
 import { ArrowCounterClockwiseIcon } from "@phosphor-icons/react/ArrowCounterClockwise";
@@ -34,6 +28,12 @@ import { SpinnerIcon } from "@phosphor-icons/react/Spinner";
 import { StopIcon } from "@phosphor-icons/react/Stop";
 import { UserIcon } from "@phosphor-icons/react/User";
 import { WarningIcon } from "@phosphor-icons/react/Warning";
+import {
+  dependencyEntry,
+  parentEntry,
+  runningFirst,
+  subtaskEntry,
+} from "@touko/client-contracts";
 import {
   useEffect,
   useId,
@@ -578,7 +578,7 @@ export function TaskProperties({
   const queueMachine = useMachineName(latest?.machineId);
   // The base the host derives from the one task it waits for: "starts from <its> branch".
   const from = (task.dependsOn ?? []).find(
-    (edge) => task.workspace.base === `eta/task-${edge.number}`,
+    (edge) => task.workspace.base === `touko/task-${edge.number}`,
   );
   const queued =
     latest?.status === "queued" && latest.queueReason !== null

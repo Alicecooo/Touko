@@ -1,4 +1,4 @@
-import type { PluginAuditView, PluginView } from "@eta/client-contracts";
+import type { PluginAuditView, PluginView } from "@touko/client-contracts";
 import { Clipboard, Scroll, signal, View } from "nsh";
 import {
   Button,

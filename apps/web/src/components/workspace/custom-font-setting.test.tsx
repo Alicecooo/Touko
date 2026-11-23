@@ -108,7 +108,7 @@ describe("界面字体", () => {
     expect(input.value).toBe("LXGW WenKai");
     expect(sans()).toBe(customFontStack("LXGW WenKai"));
     expect(
-      JSON.parse(localStorage.getItem("eta.workspace.v1") ?? "{}"),
+      JSON.parse(localStorage.getItem("touko.workspace.v1") ?? "{}"),
     ).toMatchObject({ customFont: "LXGW WenKai" });
 
     await type(input, "");
@@ -158,7 +158,7 @@ describe("界面字体", () => {
     expect(sans()).toBe(customFontStack("Inter"));
     expect(mono()).toBe(`"Fira Code", ${customFontStack("Inter")}`);
     expect(
-      JSON.parse(localStorage.getItem("eta.workspace.v1") ?? "{}"),
+      JSON.parse(localStorage.getItem("touko.workspace.v1") ?? "{}"),
     ).toMatchObject({ customFont: "Inter", customMonoFont: "Fira Code" });
 
     await type(input, "Fira Code; color: red");

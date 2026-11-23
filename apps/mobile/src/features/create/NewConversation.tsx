@@ -1,4 +1,4 @@
-import type { ConversationResults } from "@eta/client-contracts";
+import type { ConversationResults } from "@touko/client-contracts";
 import { signal, Text, View } from "nsh";
 import { agents } from "../../app/lists";
 import { t } from "../../i18n";

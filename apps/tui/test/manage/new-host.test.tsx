@@ -4,14 +4,16 @@
  * first when there is none, then the conversation, the new tab opened). The primary's places are
  * answered by the real host from a temporary home; the projects and conversations are the host's.
  */
-import type { ProjectView } from "@eta/client-contracts";
+import type { ProjectView } from "@touko/client-contracts";
 import type { RenderedApp } from "../ui-support/app";
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
 import { chmod, mkdir, realpath, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import process from "node:process";
+import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
-import { Places } from "@eta/places";
+import { Places } from "@touko/places";
 import { describe, expect, it } from "vitest";
 import { screenShows } from "../conversation/view-host-world";
 import { tempDir, until } from "../support/temp";
@@ -20,6 +22,7 @@ import { askedStarting, enter, manageWorld, statusLine, tabBar } from "./world";
 
 const TITLE = "New conversation";
 const exec = promisify(execFile);
+const homePath = (...parts: string[]) => join("~", ...parts);
 
 /** Whether the layer's title line shows; the home screen's `/new` hint carries the same words. */
 function showsLayer(screen: string): boolean {
@@ -65,12 +68,12 @@ function cursorRow(r: RenderedApp): string {
  * repository), `lib`, `.secret` (hidden) and `proj` (a project on the host already).
  */
 async function placesWorld() {
-  const home = await realpath(await tempDir("eta-tui-home-"));
+  const home = await realpath(await tempDir("touko-tui-home-"));
   const work = join(home, "work");
   for (const dir of ["app/.git", "lib", ".secret", "proj"])
     await mkdir(join(work, dir), { recursive: true });
   const w = await manageWorld(undefined, {
-    places: new Places({ home, os: "linux" }),
+    places: new Places({ home, os: process.platform }),
   });
   const proj = (
     await w.raw.call<{ project: ProjectView }>("projects", "create", {
@@ -196,7 +199,7 @@ describe("/new, the ways", () => {
     const before = w.conversations().length;
     await enter(r, "/new");
     await way(r, "Search directories");
-    await search(r, "proj", "~/work/proj");
+    await search(r, "proj", homePath("work", "proj"));
     await r.press(KEYS.enter); // into the second step
     await screenShows(r, "steward");
     await r.press(KEYS.escape); // back to the first, as it was
@@ -222,8 +225,8 @@ describe("/new, searching", () => {
     const before = w.conversations().length;
     await enter(r, "/new");
     await way(r, "Search directories");
-    await screenShows(r, "~/work/proj");
-    expect(lineWith(r, "~/work/proj")).toContain("project");
+    await screenShows(r, homePath("work", "proj"));
+    expect(lineWith(r, homePath("work", "proj"))).toContain("project");
     await r.press(KEYS.enter);
     await until(
       () => newConversations(w, before).length === 1,
@@ -251,7 +254,7 @@ describe("/new, searching", () => {
     await w.agentsArrived(1);
     await enter(r, "/new");
     await way(r, "Search directories");
-    await search(r, "lib", "~/work/lib");
+    await search(r, "lib", homePath("work", "lib"));
     await r.press(KEYS.enter);
     await until(
       () => askedStarting(w.wire, "conversations.create").length === 1,
@@ -302,7 +305,7 @@ describe("/new, browsing", () => {
     await screenShows(r, "work");
     await r.press(KEYS.down);
     await r.press(KEYS.enter);
-    await screenShows(r, "~/work");
+    await screenShows(r, homePath("work"));
     await screenShows(r, "lib");
     expect(lineWith(r, "app")).toContain("git");
     expect(lineWith(r, "proj")).toContain("project");
@@ -313,7 +316,7 @@ describe("/new, browsing", () => {
     await screenShows(r, (screen) => !screen.includes(" lib"));
   }, 60_000);
 
-  it.skipIf(process.getuid?.() === 0)(
+  it.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
     "says why a directory cannot be read, and ← goes back to the one that could",
     async () => {
       const { w, work } = await placesWorld();
@@ -338,7 +341,7 @@ describe("/new, browsing", () => {
         // Back in work/, as it was left: filtered to `lo`.
         await screenShows(r, (screen) => !screen.includes("No permission"));
         expect(lineWith(r, "› lo")).toBe("› lo");
-        await screenShows(r, "~/work");
+        await screenShows(r, homePath("work"));
       } finally {
         await chmod(join(work, "locked"), 0o755);
       }
@@ -362,7 +365,7 @@ describe("/new, browsing", () => {
     await screenShows(r, (screen) => !screen.includes("proj"));
     await r.press(KEYS.down); // lib, past "Use this directory"
     await r.press(KEYS.enter);
-    await screenShows(r, "~/work/lib");
+    await screenShows(r, homePath("work", "lib"));
     await r.press(KEYS.enter); // use it
     await until(
       () => newConversations(w, before).length === 1,
@@ -473,12 +476,12 @@ describe("/new, a new directory", () => {
     await enter(r, "/new");
     await way(r, "New directory");
     await screenShows(r, "Where should the new directory go?");
-    await search(r, "~/wo", "~/work");
-    while (cursorRow(r) !== "~/work") await r.press(KEYS.down);
+    await search(r, "~/wo", homePath("work"));
+    expect(cursorRow(r)).toBe(homePath("work"));
     await r.press(KEYS.enter);
-    await screenShows(r, "Name of the new directory in ~/work");
+    await screenShows(r, `Name of the new directory in ${homePath("work")}`);
     await r.type("fresh");
-    await screenShows(r, "Create ~/work/fresh");
+    await screenShows(r, `Create ${homePath("work", "fresh")}`);
     await r.press(KEYS.enter);
     await until(
       () => askedStarting(w.wire, "conversations.create").length === 1,
@@ -494,7 +497,7 @@ describe("/new, a new directory", () => {
 
 describe("/new, cloning", () => {
   it("lists the account's repositories before anything is typed when gh is signed in there", async () => {
-    const home = await realpath(await tempDir("eta-tui-home-"));
+    const home = await realpath(await tempDir("touko-tui-home-"));
     const run = async (command: string, args: readonly string[]) => {
       if (command === "git")
         return { code: 0, stdout: "git version 2", stderr: "" };
@@ -514,7 +517,7 @@ describe("/new, cloning", () => {
       return { code: 0, stdout: "", stderr: "" };
     };
     const w = await manageWorld(undefined, {
-      places: new Places({ home, os: "linux", run }),
+      places: new Places({ home, os: process.platform, run }),
     });
     await w.agent("Ada");
     const r = await w.showHome();
@@ -551,13 +554,13 @@ describe("/new, cloning", () => {
     await enter(r, "/new");
     await way(r, "Clone from GitHub");
     await screenShows(r, "Search repositories, or paste a URL or owner/repo");
-    await r.type(`file://${origin}`);
+    await r.type(pathToFileURL(origin).href);
     await screenShows(r, "origin-repo");
     await r.press(KEYS.enter);
     await screenShows(r, "Clone origin-repo into…");
     // Where the last clone went, or ~/Developer the first time: the first line.
-    await screenShows(r, "~/Developer/origin-repo");
-    expect(cursorRow(r)).toBe("~/Developer/origin-repo");
+    await screenShows(r, homePath("Developer", "origin-repo"));
+    expect(cursorRow(r)).toBe(homePath("Developer", "origin-repo"));
     await r.press(KEYS.enter);
     await until(
       () => askedStarting(w.wire, "conversations.create").length === 1,
@@ -758,7 +761,7 @@ describe("/new, starting", () => {
     expect(tabBar(r)).not.toContain("1:");
     // Chosen again: the project made the first time is the one used.
     await way(r, "Search directories");
-    await search(r, "~/work/lib", "~/work/lib");
+    await search(r, "~/work/lib", homePath("work", "lib"));
     await r.press(KEYS.enter);
     await until(
       () => newConversations(w, before).length === 1,
@@ -854,7 +857,8 @@ describe("/new, an agent's own workspace", () => {
     await w.agentsArrived(2);
     await enter(r, "/new");
     await way(r, "Search directories");
-    await search(r, ada.home, `Open ${ada.home}`);
+    // The row can truncate the absolute path when the OS puts the temp dir deep in the user profile.
+    await search(r, ada.home, `Open ${ada.home.slice(0, 30)}`);
     await r.press(KEYS.enter);
     await screenShows(r, REFUSAL);
     expect(plain(r)).not.toContain("Space add or drop");

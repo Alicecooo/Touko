@@ -2,7 +2,7 @@ import type {
   AcpAgentView,
   AcpTestResult,
   MachineView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { signal, View } from "nsh";
 import { Button, colors, grow, Label, Modal, row } from "../../components";
 import { StatusDot } from "../../components/status-dot";

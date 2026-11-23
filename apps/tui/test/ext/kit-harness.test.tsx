@@ -14,7 +14,7 @@ describe("renderWithHost guards", () => {
   it("keeps the settings in the temporary directory whatever env the caller passes", async () => {
     // Where a caller's env would point; a directory of the test's own, so a regression writes
     // nowhere that matters.
-    const elsewhere = await tempDir("eta-tui-kit-elsewhere-");
+    const elsewhere = await tempDir("touko-tui-kit-elsewhere-");
     const r = await renderWithHost({
       extensions: [],
       env: {
@@ -23,7 +23,7 @@ describe("renderWithHost guards", () => {
         USERPROFILE: elsewhere,
         APPDATA: elsewhere,
         XDG_CONFIG_HOME: elsewhere,
-        ETA_TUI_CONFIG: join(elsewhere, "tui.json"),
+        TOUKO_TUI_CONFIG: join(elsewhere, "tui.json"),
         EDITOR: "kept-editor",
       },
     });
@@ -33,7 +33,7 @@ describe("renderWithHost guards", () => {
     expect(r.env.USERPROFILE).toBe(r.home);
     expect(r.env.APPDATA?.startsWith(r.home)).toBe(true);
     expect(r.env.XDG_CONFIG_HOME?.startsWith(r.home)).toBe(true);
-    expect(r.env.ETA_TUI_CONFIG?.startsWith(r.home)).toBe(true);
+    expect(r.env.TOUKO_TUI_CONFIG?.startsWith(r.home)).toBe(true);
     // What the caller set and the harness does not own still gets through.
     expect(r.env.EDITOR).toBe("kept-editor");
     expect(readdirSync(elsewhere)).toEqual([]);

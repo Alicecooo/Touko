@@ -1,20 +1,20 @@
-# eta on one machine: `docker compose -f deploy/compose.yaml up -d --build`.
+# touko on one machine: `docker compose -f deploy/compose.yaml up -d --build`.
 #
 # The host listens on :8787 (put your proxy in front of it; behind a proxy set
-# ETA_ALLOW_ORIGIN to the page's origin, e.g. https://eta.example.com). The token is in
+# TOUKO_ALLOW_ORIGIN to the page's origin, e.g. https://touko.example.com). The token is in
 # the data volume (`HOME` is /data, so the files are under /data/.touko):
-# `docker compose -f deploy/compose.yaml exec eta cat /data/.touko/access-token`,
+# `docker compose -f deploy/compose.yaml exec touko cat /data/.touko/access-token`,
 # then open http://<host>:8787/?token=<token> once.
 #
 # The host runs as the image's non-root `bun` user (uid 1000) and so do the sessions' bash. A fresh
-# eta-data volume is owned by it; a volume from an older (root) image needs one chown:
-#   docker compose -f deploy/compose.yaml run --rm -u 0 --entrypoint chown eta -R 1000:1000 /data
+# touko-data volume is owned by it; a volume from an older (root) image needs one chown:
+#   docker compose -f deploy/compose.yaml run --rm -u 0 --entrypoint chown touko -R 1000:1000 /data
 #
 # Memory is optional. Turn it on with the profile and the model that extracts facts:
 #   MEMORY_LLM_BASE_URL=https://api.openai.com/v1 MEMORY_LLM_API_KEY=... MEMORY_LLM_MODEL=gpt-5-mini \
-#   ETA_MEMORY_URL=http://memory:8320 docker compose -f deploy/compose.yaml --profile memory up -d --build
+#   TOUKO_MEMORY_URL=http://memory:8320 docker compose -f deploy/compose.yaml --profile memory up -d --build
 services:
-  eta:
+  touko:
     build:
       context: ..
       dockerfile: deploy/Dockerfile
@@ -22,11 +22,11 @@ services:
     ports:
       - "8787:8787"
     volumes:
-      - eta-data:/data
+      - touko-data:/data
     environment:
       # Empty means no memory; the host reads it when --memory-url is not given.
-      ETA_MEMORY_URL: ${ETA_MEMORY_URL:-}
-    command: ["--allow-origin", "${ETA_ALLOW_ORIGIN:-http://localhost:8787}"]
+      TOUKO_MEMORY_URL: ${TOUKO_MEMORY_URL:-}
+    command: ["--allow-origin", "${TOUKO_ALLOW_ORIGIN:-http://localhost:8787}"]
 
   memory:
     profiles: [memory]
@@ -38,7 +38,7 @@ services:
       memory-db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://eta:eta@memory-db:5432/eta_memory
+      DATABASE_URL: postgresql://touko:touko@memory-db:5432/touko_memory
       MEMORY_HOST: 0.0.0.0
       MEMORY_LLM_BASE_URL: ${MEMORY_LLM_BASE_URL:-}
       MEMORY_LLM_API_KEY: ${MEMORY_LLM_API_KEY:-}
@@ -49,16 +49,16 @@ services:
     image: pgvector/pgvector:pg17
     restart: unless-stopped
     environment:
-      POSTGRES_USER: eta
-      POSTGRES_PASSWORD: eta
-      POSTGRES_DB: eta_memory
+      POSTGRES_USER: touko
+      POSTGRES_PASSWORD: touko
+      POSTGRES_DB: touko_memory
     volumes:
       - memory-db:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U eta -d eta_memory"]
+      test: ["CMD-SHELL", "pg_isready -U touko -d touko_memory"]
       interval: 5s
       retries: 10
 
 volumes:
-  eta-data:
+  touko-data:
   memory-db:

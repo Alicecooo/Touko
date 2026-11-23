@@ -1,4 +1,4 @@
-import type { CallFrame } from "@eta/client-wire-proto";
+import type { CallFrame } from "@touko/client-wire-proto";
 
 export type EmailAccountStatus = "unverified" | "ready" | "error";
 export type EmailThreadStatus = "new" | "assigned" | "archived";
@@ -65,7 +65,7 @@ export interface EmailAccountInput {
  * send. The payload is the superset of it — `read_email` gives the peer this, not the body.
  */
 export interface EtaMailPayload {
-  protocol: "eta-mp/1";
+  protocol: "touko-mp/1";
   v: 1;
   createdAt: string;
   from: EtaMailPayloadFrom;

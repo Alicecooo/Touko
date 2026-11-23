@@ -2,7 +2,7 @@ import type {
   AcpAgentView,
   AcpMachineList,
   MachineView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { act } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { setWire } from "@/lib/wire";

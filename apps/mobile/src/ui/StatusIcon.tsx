@@ -1,4 +1,4 @@
-import type { BoardTaskStatus } from "@eta/client-contracts";
+import type { BoardTaskStatus } from "@touko/client-contracts";
 import type { Tokens } from "nsh";
 import { Image, Text, token, View } from "nsh";
 import { statusInk, TINTS, TONES } from "./status-tone";

@@ -46,7 +46,7 @@
     "upstreamFrom": {
       "build": "Default",
       "setting": "Set here",
-      "env": "Set by ETA_RELEASES_URL on the server"
+      "env": "Set by TOUKO_RELEASES_URL on the server"
     },
     "upstreamChange": "Change",
     "upstreamTitle": "Change where updates come from",
@@ -77,8 +77,8 @@
     "checkFailed": "Could not find the latest version: {{error}}",
     "blocked": {
       "source": "This server runs from source. Update the code instead.",
-      "noService": "The server is not running as a service, so it could not restart after updating. Run eta-host upgrade on it.",
-      "noWindowsService": "The server is not running as a Windows service, so it could not restart after updating. Run eta-host install-service in an Administrator terminal on it, or eta-host upgrade to only replace the file.",
+      "noService": "The server is not running as a service, so it could not restart after updating. Run touko-host upgrade on it.",
+      "noWindowsService": "The server is not running as a Windows service, so it could not restart after updating. Run touko-host install-service in an Administrator terminal on it, or touko-host upgrade to only replace the file.",
       "otherFile": "The service runs a different file. Update from that one."
     },
     "confirmTitle": "Update to {{version}}",
@@ -112,7 +112,7 @@
       "rolledBack": "The update did not work",
       "rolledBackDetail": "Back on {{version}}, with your data restored.",
       "broken": "The update failed and the server needs a hand",
-      "help": "Run journalctl --user -u io.eta.host-upgrade on the server to see what happened.",
+      "help": "Run journalctl --user -u io.touko.host-upgrade on the server to see what happened.",
       "dismiss": "OK"
     },
     "busy": "The restart would stop:",

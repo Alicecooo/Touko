@@ -1,4 +1,4 @@
-import type { AgentView } from "@eta/client-contracts";
+import type { AgentView } from "@touko/client-contracts";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -36,8 +36,8 @@ export function AgentPickRow({
         <AgentAvatar agent={{ id: agent.id }} className="size-4 shrink-0" />
         <span className="truncate">{agent.name}</span>
         <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
-          {agent.runtime === "eta"
-            ? translateText("agents:runtime.eta")
+          {agent.runtime === "touko"
+            ? translateText("agents:runtime.touko")
             : runtimeName(agent.runtime)}
         </span>
         {away === undefined ? null : <Tag warn>{away}</Tag>}

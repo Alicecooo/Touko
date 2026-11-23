@@ -1,4 +1,4 @@
-import type { RunImage, SessionImage } from "@eta/client-contracts";
+import type { RunImage, SessionImage } from "@touko/client-contracts";
 import { Image, signal, Text, View } from "nsh";
 import { t } from "../../i18n";
 import { call } from "../../wire/target";

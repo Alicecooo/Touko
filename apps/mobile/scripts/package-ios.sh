@@ -32,7 +32,7 @@ case "$mode" in
     add_keys .nsh/out/Touko.app
     codesign --force --sign - .nsh/out/Touko.app
     xcrun simctl install booted .nsh/out/Touko.app
-    xcrun simctl launch booted dev.eta.mobile
+    xcrun simctl launch booted dev.touko.mobile
     ;;
   device)
     identity="$2"

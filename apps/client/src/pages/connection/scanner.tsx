@@ -4,7 +4,7 @@ import decoder from "../../../assets/qr-decoder.txt?url";
 import { fill, grow } from "../../components";
 import { scannerDocument } from "./scanner-document";
 
-const cameraOrigin = "https://eta-camera.invalid/";
+const cameraOrigin = "https://touko-camera.invalid/";
 
 export function Scanner(props: {
   onCode: (text: string) => void;

@@ -1,4 +1,4 @@
-import type { AttachmentView, RunImage } from "@eta/client-contracts";
+import type { AttachmentView, RunImage } from "@touko/client-contracts";
 import type { ReactNode } from "react";
 import type { PasteRange, TranscriptItem } from "../contract";
 import type { DrawContext, DrawnItem } from "./context";

@@ -1,6 +1,6 @@
 // The rows of `/model`'s two lists. The offered thinking levels are apps/web/src/lib/thinking.ts's.
 
-import type { AgentRuntimeInfo, ThinkingLevel } from "@eta/client-contracts";
+import type { AgentRuntimeInfo, ThinkingLevel } from "@touko/client-contracts";
 import type { Translate } from "../../i18n/messages";
 import type { Model } from "../kit/models";
 import type { PickItem } from "../kit/pick-list";

@@ -1,4 +1,4 @@
-import type { UpgradePhase } from "@eta/client-contracts";
+import type { UpgradePhase } from "@touko/client-contracts";
 import type { HostUpdate } from "./host-update";
 import { openUrl, View } from "nsh";
 import {

@@ -9,9 +9,9 @@
  * wait that grows to a ceiling and starts over after a connection that got in. Nothing is
  * replayed: what was in flight on the old connection is the primary's to fail.
  */
-import type { CtlMessage } from "@eta/client-contracts";
+import type { CtlMessage } from "@touko/client-contracts";
 import type { Identity } from "./identity";
-import { LINK_CLOSE, LINK_LIMITS, LINK_PATH } from "@eta/client-contracts";
+import { LINK_CLOSE, LINK_LIMITS, LINK_PATH } from "@touko/client-contracts";
 import { Peer } from "./link/peer";
 
 /** What serves a link once the machine is let in. */

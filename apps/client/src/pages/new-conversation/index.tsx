@@ -1,9 +1,9 @@
 import type {
   ConversationResults,
   ProjectResults,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { Layout } from "../../components";
-import { back } from "@eta/client-contracts";
+import { back } from "@touko/client-contracts";
 import { Scroll, signal, View, windowSize } from "nsh";
 import { Button, colors, grow, Label, Modal, row } from "../../components";
 import { StatusDot } from "../../components/status-dot";

@@ -1,9 +1,9 @@
-# The eta host and its web, in one image.
+# The touko host and its web, in one image.
 #
-# docker build -f deploy/Dockerfile -t eta .
-# docker run -d --name eta -p 8787:8787 -v eta-data:/data eta
+# docker build -f deploy/Dockerfile -t touko .
+# docker run -d --name touko -p 8787:8787 -v touko-data:/data touko
 #
-# Build context: the repository root. The host runs from source (nothing in apps/eta is
+# Build context: the repository root. The host runs from source (nothing in apps/touko is
 # compiled) and the web is built. The LLM gateway's CLIProxyAPI binary comes with
 # `bun install`, as the platform package of `@cpajs/cpa`.
 ARG BUN_VERSION=1.4.3
@@ -40,14 +40,14 @@ COPY --from=web /repo/apps/client/dist/Touko /srv/web
 # The host and the sessions' bash run as the image's unprivileged `bun` user (uid 1000). /data is
 # created and owned by it *before* the VOLUME line, so a fresh named volume inherits that
 # ownership; a bind mount or a volume made by an older (root) image has to be chowned once:
-# `docker run --rm -u 0 --entrypoint chown -v eta-data:/data eta -R 1000:1000 /data`.
+# `docker run --rm -u 0 --entrypoint chown -v touko-data:/data touko -R 1000:1000 /data`.
 RUN mkdir /data && chown bun:bun /data
 
 # The one volume: the database, the session files, the agents' workspaces, the artifacts, the
 # provider config, the LLM gateway's credentials and the access token all live under it, inside
 # `.touko` — the host writes to `$HOME/.touko` and HOME is /data here, so the volume's contents are
 # `/data/.touko/…`. A volume from before this (files straight in /data) needs one move:
-# `docker run --rm -v eta-data:/data alpine sh -c 'mkdir -p /data/.touko && mv /data/* /data/.touko'`
+# `docker run --rm -v touko-data:/data alpine sh -c 'mkdir -p /data/.touko && mv /data/* /data/.touko'`
 VOLUME /data
 USER bun
 ENV HOME=/data
@@ -56,6 +56,6 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=10s \
   CMD curl -fsS http://127.0.0.1:8787/up || exit 1
 
 # Listening beyond loopback turns the token gate on; the token is created in the data directory
-# on first start (`docker exec eta cat /data/access-token`). Flags after the image name are
-# appended: `docker run eta --allow-origin https://eta.example.com --memory-url http://memory:8320`.
-ENTRYPOINT ["bun", "apps/eta/src/main.ts", "--web-dir", "/srv/web", "--host", "0.0.0.0", "--port", "8787"]
+# on first start (`docker exec touko cat /data/.touko/access-token`). Flags after the image name are
+# appended: `docker run touko --allow-origin https://touko.example.com --memory-url http://memory:8320`.
+ENTRYPOINT ["bun", "apps/touko/src/main.ts", "--web-dir", "/srv/web", "--host", "0.0.0.0", "--port", "8787"]

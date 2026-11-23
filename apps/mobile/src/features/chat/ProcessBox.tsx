@@ -1,4 +1,4 @@
-import type { RunBlock } from "@eta/client-contracts";
+import type { RunBlock } from "@touko/client-contracts";
 import { computed, signal, Text, View } from "nsh";
 import { t } from "../../i18n";
 import { Icon } from "../../ui/Icon";

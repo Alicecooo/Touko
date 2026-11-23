@@ -6,7 +6,7 @@ session (journal, bus, inbox, a place in every list), and the runtime is what an
 
 ## The seam
 
-`packages/eta-server/src/runtimes.ts`. A host is given `SessionRuntimes`: `open(input)` answers a
+`packages/touko-server/src/runtimes.ts`. A host is given `SessionRuntimes`: `open(input)` answers a
 `SessionRuntime` (`models`, `delegate`, optional `compact`, `dispose`) or `undefined` for "not
 mine". `composeRuntimes([...])` makes several sets one: each is asked in turn, and the catalog
 (`catalog.list(fresh)`, what `agents.runtimes` returns) is every set's, one after another.
@@ -26,7 +26,7 @@ A session on an external runtime gets the host's tool middleware (`toolMiddlewar
 other: the approval list on the primary and redaction on a daemon hold when the runtime calls one
 of the host's tools.
 
-Both adapters serve the host's tools the same way, through `HostTools` in `@eta/runtime-kit`: an
+Both adapters serve the host's tools the same way, through `HostTools` in `@touko/runtime-kit`: an
 HTTP MCP server on 127.0.0.1 named `eta`, one for the life of the session's delegate. A tool's
 name, description and parameters go to the runtime unchanged, and a call runs through the
 session's middleware under the run in flight. At the start of every run the list is read again
@@ -35,15 +35,15 @@ served on the same server, which sends `notifications/tools/list_changed`, so th
 again without a restart. A runtime opened when the session had no host tools was given no server,
 and hears of later ones only when it is opened again.
 
-Two adapters implement the seam, and `apps/eta/src/host.ts` and `apps/daemon/src/node.ts` compose
+Two adapters implement the seam, and `apps/touko/src/host.ts` and `apps/daemon/src/node.ts` compose
 them:
 
-| Package            | Runtime ids                         | Reached through                            |
-| ------------------ | ----------------------------------- | ------------------------------------------ |
-| `@eta/runtime-oar` | `claude`, `codex`, `opencode`, `pi` | `@botiverse/oar`                           |
-| `@eta/runtime-acp` | `acp.<id>`                          | `@agentclientprotocol/sdk` (ACP v1), stdio |
+| Package              | Runtime ids                         | Reached through                            |
+| -------------------- | ----------------------------------- | ------------------------------------------ |
+| `@touko/runtime-oar` | `claude`, `codex`, `opencode`, `pi` | `@botiverse/oar`                           |
+| `@touko/runtime-acp` | `acp.<id>`                          | `@agentclientprotocol/sdk` (ACP v1), stdio |
 
-What both share lives in `@eta/runtime-kit`; neither adapter depends on the other.
+What both share lives in `@touko/runtime-kit`; neither adapter depends on the other.
 
 ## ACP agents
 
@@ -56,7 +56,7 @@ the session's working directory, and every permission request is answered yes. A
 
 The `acp` wire target edits one machine at a time: `refresh`, `save`, `delete` and `test` each
 take a `machineId` (the primary when absent), and its one section, `machines`, holds each known
-machine's list by id. The edits themselves are `AcpAdmin` (`@eta/runtime-acp`), the same code on
+machine's list by id. The edits themselves are `AcpAdmin` (`@touko/runtime-acp`), the same code on
 the primary and on every daemon: the primary calls it in process, and a daemon runs it on its own
 file behind four link calls (`acpList`, `acpSave`, `acpDelete`, `acpTest`). A daemon that is not
 online is an error; nothing falls back to the primary. A daemon's list is in `machines` once

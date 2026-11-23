@@ -4,7 +4,7 @@ Three product plugins, all built on conversations and sessions: tasks are a boar
 
 ## Tasks
 
-Board (`tasks` / `tasks.<id>`, `apps/eta/src/tasks`): an agent proposes a task, the user confirms it, the proposing agent executes it in its own session and hands it back for acceptance when done; a comment on the task wakes it once more in the same session. The full description (drafts and cards, workspace, run queue, `finish_task`, runs on the daemon) is in [Tasks](tasks.md).
+Board (`tasks` / `tasks.<id>`, `apps/touko/src/tasks`): an agent proposes a task, the user confirms it, the proposing agent executes it in its own session and hands it back for acceptance when done; a comment on the task wakes it once more in the same session. The full description (drafts and cards, workspace, run queue, `finish_task`, runs on the daemon) is in [Tasks](tasks.md).
 
 ## Artifacts
 
@@ -14,7 +14,7 @@ An agent publishes a static site with `publish_artifact` (a directory with an `i
 - Files are read through **the session's own execution environment**, so a session on another machine publishes the directory on that machine.
 - **Versions**: publishing again with an `artifactId` makes a new version of the same artifact, not a new artifact. Each version is a ZIP plus the unpacked site, under `<data directory>/artifacts/<artifact>/<version>/`; files are written first and the row second, so a row always means the files exist, and a directory with no row is debris left by a crash, replaced the next time the same number is published. A version can be linked to a task (listed on the card).
 - **Preview** uses a signed URL valid for one hour; **share** is a public token bound to a specific version, at most one share per version at a time, and revoking it invalidates it permanently. See [Access control](access.md).
-- **Kinds**: each version has a `kind` and a `manifest` (JSON), fixed after publishing. The kinds in `apps/eta/src/artifacts/kinds/` decide how to validate (`prepare`), where to open (`entry`), how to answer a request (`respond`), and how the frontend opens it (`viewer`); currently only `site`. Authorization, path and size limits, and sandbox response headers live in the core, and kinds and manifests cannot loosen them. A kind the host machine doesn't recognize is offered only as a ZIP.
+- **Kinds**: each version has a `kind` and a `manifest` (JSON), fixed after publishing. The kinds in `apps/touko/src/artifacts/kinds/` decide how to validate (`prepare`), where to open (`entry`), how to answer a request (`respond`), and how the frontend opens it (`viewer`); currently only `site`. Authorization, path and size limits, and sandbox response headers live in the core, and kinds and manifests cannot loosen them. A kind the host machine doesn't recognize is offered only as a ZIP.
 - target: `artifacts` (list), actions `share`, `unshare`, `delete`, `preview`.
 
 ## Routines

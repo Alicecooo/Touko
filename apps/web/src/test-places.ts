@@ -5,7 +5,7 @@ import type {
   PlaceProblem,
   RecentPlace,
   RepoChoice,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { FakeHost } from "@/test-wire";
 
 /**

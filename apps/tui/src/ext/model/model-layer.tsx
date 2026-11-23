@@ -2,7 +2,7 @@ import type {
   AgentRuntimeInfo,
   AgentView,
   ThinkingLevel,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { LayerHandle } from "../../extensions/types";
 import type { ModelChoice } from "./choices";
 import { Box, Text, useInput } from "ink";
@@ -174,7 +174,7 @@ function useRuntimeChoices(
   | { error: string }
   | { info: AgentRuntimeInfo | undefined } {
   const { wire, locale } = useShell();
-  const external = agent.runtime !== "eta";
+  const external = agent.runtime !== "touko";
   const [answer, setAnswer] = useState<
     { error: string } | { info: AgentRuntimeInfo | undefined } | undefined
   >();
@@ -223,7 +223,7 @@ function ModelStep({
 
   let choices: ModelChoice[] = [];
   let notice: string | undefined;
-  if (agent.runtime === "eta") {
+  if (agent.runtime === "touko") {
     if (models === undefined) notice = "…";
     else {
       choices = choicesOfModels(usableModels(models));
@@ -240,7 +240,7 @@ function ModelStep({
     });
   else choices = choicesOfRuntime(runtime.info);
 
-  const rows = modelRows(choices, agent.model, t, agent.runtime !== "eta");
+  const rows = modelRows(choices, agent.model, t, agent.runtime !== "touko");
   return (
     <LayerFrame
       title={t("modelFor", { name: agent.name })}

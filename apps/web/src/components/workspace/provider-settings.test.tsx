@@ -11,9 +11,9 @@ import type {
   ProviderRefreshResult,
   ProviderSummary,
   ProvidersView,
-} from "@eta/client-contracts";
-import { MODEL_SOURCES } from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { QueryClient } from "@tanstack/react-query";
+import { MODEL_SOURCES } from "@touko/client-contracts";
 import { act } from "react";
 import { toast } from "sonner";
 import {

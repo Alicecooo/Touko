@@ -2,7 +2,7 @@
  * `/approvals` against a real host: the list of tools that ask first, read from the `inbox` target
  * and replaced whole through `inbox.setApprovals`.
  */
-import type { ApprovalList } from "@eta/client-contracts";
+import type { ApprovalList } from "@touko/client-contracts";
 import { describe, expect, it } from "vitest";
 import approvals from "../../src/ext/approvals";
 import { observeHost } from "../ext-support/host-observer";

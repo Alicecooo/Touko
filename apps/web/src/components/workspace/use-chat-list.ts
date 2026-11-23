@@ -1,4 +1,4 @@
-import type { AgentView, ConversationSummary } from "@eta/client-contracts";
+import type { AgentView, ConversationSummary } from "@touko/client-contracts";
 import { useMemo } from "react";
 import { projectPlace } from "@/lib/projects";
 import { useAgentList } from "@/queries/agents";

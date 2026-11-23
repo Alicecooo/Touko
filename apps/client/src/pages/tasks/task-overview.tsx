@@ -1,7 +1,7 @@
-import type { BoardTaskDetail } from "@eta/client-contracts";
+import type { BoardTaskDetail } from "@touko/client-contracts";
 import type { Layout } from "../../components";
 import type { TaskDetailState } from "./task-detail-state";
-import { TASK_STATUSES } from "@eta/client-contracts";
+import { TASK_STATUSES } from "@touko/client-contracts";
 import { Scroll, View } from "nsh";
 import {
   ActionItem,

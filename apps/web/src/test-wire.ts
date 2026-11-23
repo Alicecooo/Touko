@@ -2,14 +2,14 @@
 // small stand-in for the pipe on its other end that answers the way the real one does (a snapshot
 // for a subscription, a patch when a section moved, a reply for a call).
 
-import type { MountedPlugin, ServerFrame } from "@eta/client-contracts";
+import type { MountedPlugin, ServerFrame } from "@touko/client-contracts";
 import type {
   CallFrame,
   ClientFrame,
   ErrorProblem,
-} from "@eta/client-wire-proto";
+} from "@touko/client-wire-proto";
 import type { WireOptions, WireSocket } from "@/lib/wire";
-import { TARGET_MISSING } from "@eta/client-wire-proto";
+import { TARGET_MISSING } from "@touko/client-wire-proto";
 import { setWire, Wire } from "@/lib/wire";
 
 type Listener = (event: { data?: unknown }) => void;

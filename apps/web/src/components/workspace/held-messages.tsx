@@ -1,4 +1,4 @@
-import type { AgentView, MessageView } from "@eta/client-contracts";
+import type { AgentView, MessageView } from "@touko/client-contracts";
 import type { KeyboardEvent } from "react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

@@ -1,4 +1,7 @@
-import type { MemberStatus, SessionViewSections } from "@eta/client-contracts";
+import type {
+  MemberStatus,
+  SessionViewSections,
+} from "@touko/client-contracts";
 import type { JSX } from "nsh";
 import { cleanup, effect, Text, View } from "nsh";
 import { agentById } from "../../app/lists";

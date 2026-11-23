@@ -1,4 +1,4 @@
-import type { ArtifactResults, ArtifactView } from "@eta/client-contracts";
+import type { ArtifactResults, ArtifactView } from "@touko/client-contracts";
 import type { ConnectionController } from "../../connection/types";
 import type { LayerHandle } from "../../extensions/types";
 import { Box, Text, useInput } from "ink";

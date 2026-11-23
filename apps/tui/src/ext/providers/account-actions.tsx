@@ -1,4 +1,4 @@
-import type { LlmConnection, LlmConnector } from "@eta/client-contracts";
+import type { LlmConnection, LlmConnector } from "@touko/client-contracts";
 import type { PickItem } from "../kit/pick-list";
 import { Box, Text, useInput } from "ink";
 import { useRef, useState } from "react";

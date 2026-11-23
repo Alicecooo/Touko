@@ -3,7 +3,7 @@ import type {
   PluginAgentLevel,
   PluginFieldView,
   PluginView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { ReactNode } from "react";
 import type { FieldDraft, PluginDraft } from "./plugin-form";
 import { ArrowsClockwiseIcon } from "@phosphor-icons/react/ArrowsClockwise";

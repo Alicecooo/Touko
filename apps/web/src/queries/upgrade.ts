@@ -4,13 +4,13 @@ import type {
   UpgradePhase,
   UpgradeResults,
   UpgradeStatusView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   UPGRADE_BUSY_KINDS,
   UPGRADE_PHASES,
   UPGRADE_STATES,
-} from "@eta/client-contracts";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+} from "@touko/client-contracts";
 import { useEffect } from "react";
 import { z } from "zod";
 import { translate } from "@/lib/i18n";

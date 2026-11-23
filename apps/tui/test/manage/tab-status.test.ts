@@ -7,7 +7,7 @@ import type {
   ConversationSummary,
   MemberView,
   MessageView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { WireState } from "../../src/connection/types";
 import { describe, expect, it } from "vitest";
 import { conversationTabStatus } from "../../src/ext/conversation/facts";

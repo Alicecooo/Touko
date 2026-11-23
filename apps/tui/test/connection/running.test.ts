@@ -1,5 +1,5 @@
 /**
- * Asking `eta-host running`: scripts for the answers the real one gives and the ways it can fail,
+ * Asking `touko-host running`: scripts for the answers the real one gives and the ways it can fail,
  * a script that refuses `running` the way a build from before it does, and the real host from
  * source over a temp home that one of its own temporary hosts serves.
  */
@@ -33,7 +33,7 @@ function alive(pid: number): boolean {
 /** The other processes on this computer whose command line contains `text`. */
 async function processesMentioning(text: string): Promise<number[]> {
   // The text goes in through the environment so that the listing's own command line lacks it.
-  const env = { ...process.env, ETA_TEST_MENTION: text };
+  const env = { ...process.env, TOUKO_TEST_MENTION: text };
   if (process.platform === "win32") {
     const { stdout } = await promisify(execFile)(
       "powershell.exe",
@@ -41,7 +41,7 @@ async function processesMentioning(text: string): Promise<number[]> {
         "-NoProfile",
         "-NonInteractive",
         "-Command",
-        "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -and $_.CommandLine.Contains($env:ETA_TEST_MENTION) } | ForEach-Object { $_.ProcessId }",
+        "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -and $_.CommandLine.Contains($env:TOUKO_TEST_MENTION) } | ForEach-Object { $_.ProcessId }",
       ],
       { env },
     );
@@ -153,10 +153,10 @@ describe("askRunning", () => {
     expect(answer.result).toBe("unknown");
   });
 
-  // What every eta-host before `running` does with it: the run's strict flag parsing refuses a
-  // positional argument (`apps/eta/src/main.ts`), so it ends without starting a host.
+  // What every touko-host before `running` does with it: the run's strict flag parsing refuses a
+  // positional argument (`apps/touko/src/main.ts`), so it ends without starting a host.
   it("cannot say for a build that takes `running` for an argument of the run", async () => {
-    const dir = await tempDir("eta-tui-old-");
+    const dir = await tempDir("touko-tui-old-");
     const started = join(dir, "started");
     const program = await script(`
 import { parseArgs } from "node:util";
@@ -176,13 +176,16 @@ await Bun.write(${JSON.stringify(started)}, "a host started");
   });
 
   it("cannot say when the program is not there", async () => {
-    const dir = await tempDir("eta-tui-gone-");
-    const answer = await ask({ command: join(dir, "eta-host"), args: [] }, {});
+    const dir = await tempDir("touko-tui-gone-");
+    const answer = await ask(
+      { command: join(dir, "touko-host"), args: [] },
+      {},
+    );
     expect(answer.result).toBe("unknown");
   });
 
   it("kills a command that does not answer in time and cannot say", async () => {
-    const dir = await tempDir("eta-tui-hang-");
+    const dir = await tempDir("touko-tui-hang-");
     const pidFile = join(dir, "pid");
     const program = await script(`
 await Bun.write(${JSON.stringify(pidFile)}, String(process.pid));
@@ -207,7 +210,7 @@ setInterval(() => undefined, 1_000);
   it("does not wait on a process the command left behind holding its output", async () => {
     // Not `tempDir`: its directory goes in an `afterEach`, which vitest runs before
     // `onTestFinished`, and with it the pid files that say what to kill.
-    const dir = await mkdtemp(join(tmpdir(), "eta-tui-orphan-"));
+    const dir = await mkdtemp(join(tmpdir(), "touko-tui-orphan-"));
     const pidFiles = [join(dir, "orphan-1"), join(dir, "orphan-2")];
     const pids = async () =>
       (
@@ -247,7 +250,7 @@ setInterval(() => undefined, 1_000);
     );
     let program: HostProgram;
     if (process.platform === "win32") {
-      const batch = join(dir, "eta-host.cmd");
+      const batch = join(dir, "touko-host.cmd");
       await writeFile(
         batch,
         [
@@ -281,7 +284,7 @@ setInterval(() => undefined, 1_000);
   });
 
   it("names the real host's own temporary host, over the home it serves", async () => {
-    const home = await tempDir("eta-tui-running-home-");
+    const home = await tempDir("touko-tui-running-home-");
     await mkdir(join(home, ".touko"), { recursive: true });
     const env = childEnv(home);
     const launched = await launchTemporaryHost({
@@ -294,7 +297,7 @@ setInterval(() => undefined, 1_000);
       // The host from source with no flags before the subcommand, as `findHostProgram` gives it.
       const program: HostProgram = {
         command: process.execPath,
-        args: [resolve(import.meta.dirname, "../../../eta/src/main.ts")],
+        args: [resolve(import.meta.dirname, "../../../touko/src/main.ts")],
       };
       const answer = await ask(program, env, 20_000);
       expect(answer).toEqual({

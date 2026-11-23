@@ -4,15 +4,15 @@
 
 ## Connection
 
-The phone is just a screen: connect once to a host machine, and you can use all the machines behind it. Like the Web, it uses only a single `/ws` connection; for the rules on frames, subscriptions, and reconnection, see [wire protocol](wire-protocol.md). `src/wire/wire.ts` is the shared client (`@eta/client-contracts/wire`) with its state mirrored into signals, one per target.
+The phone is just a screen: connect once to a host machine, and you can use all the machines behind it. Like the Web, it uses only a single `/ws` connection; for the rules on frames, subscriptions, and reconnection, see [wire protocol](wire-protocol.md). `src/wire/wire.ts` is the shared client (`@touko/client-contracts/wire`) with its state mirrored into signals, one per target.
 
-- The token goes in the `X-Eta-Token` handshake header ([access control](access.md)): nsh's WebSocket does not allow the handshake to carry `Authorization`. When `--host` is not loopback, the token gate opens automatically.
-- Scan code: in Web, Settings → Machines → Connect phone uses `machines.phoneLink` to generate `eta://connect?address=…&token=…`; the phone connects directly after scanning it. Pasting this link into the address bar also works.
+- The token goes in the `X-Touko-Token` handshake header ([access control](access.md)): nsh's WebSocket does not allow the handshake to carry `Authorization`. When `--host` is not loopback, the token gate opens automatically.
+- Scan code: in Web, Settings → Machines → Connect phone uses `machines.phoneLink` to generate `touko://connect?address=…&token=…`; the phone connects directly after scanning it. Pasting this link into the address bar also works.
 - `hello` carries a snapshot of eager targets only once; the phone subscribes to them as soon as the connection is established, otherwise it will not receive later pushes.
 
 ## Native modules
 
-`apps/mobile/native` is a Rust crate (`eta/native`) for things TSX cannot touch: camera scanning (`Scanner`) and the system share sheet (`Sharing`, used for downloading private artifacts; on iOS, only Rust can write files).
+`apps/mobile/native` is a Rust crate (`touko/native`) for things TSX cannot touch: camera scanning (`Scanner`) and the system share sheet (`Sharing`, used for downloading private artifacts; on iOS, only Rust can write files).
 
 It depends on `longbridge/nsh` `v0.4.0` on GitHub, not crates.io: `nsh-platform-ios 0.4.0` on crates.io references files outside the package with `#[path]`, so it does not compile.
 

@@ -16,9 +16,9 @@ export type BaseChoice =
 /** A choice the form offers, picked or derived: a prerequisite's branch, or HEAD. */
 export type BaseTarget = { kind: "task"; task: Task } | { kind: "head" };
 
-/** Its own `eta/task-<N>` branch, as the host names it. */
+/** Its own `touko/task-<N>` branch, as the host names it. */
 export const branchOf = (task: Pick<Task, "number">) =>
-  `eta/task-${task.number}`;
+  `touko/task-${task.number}`;
 
 /**
  * The prerequisites whose branch the new task could start from: in its project (when both are

@@ -39,7 +39,7 @@ describe("an agent's runtime", () => {
   });
   it("takes eta, the built-in runtimes, and any ACP agent the host names", () => {
     for (const runtime of [
-      "eta",
+      "touko",
       "claude",
       "codex",
       "opencode",

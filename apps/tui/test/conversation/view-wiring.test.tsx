@@ -9,7 +9,7 @@ import type {
   ConversationInfo,
   MemberView,
   MessageView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { TuiConfig } from "../../src/config/types";
 import type { WireClient, WireState } from "../../src/connection/types";
 import { Buffer } from "node:buffer";

@@ -1,4 +1,4 @@
-import type { EmailMessageView } from "@eta/client-contracts";
+import type { EmailMessageView } from "@touko/client-contracts";
 import { signal, View } from "nsh";
 import { TextView } from "nsh/base";
 import {
@@ -16,11 +16,11 @@ import { relativeTime } from "../../services/host";
 import { EmailInfo } from "./thread-context";
 
 export function isAgentMail(subject: string): boolean {
-  return /^\[eta-mp\]/i.test(subject);
+  return /^\[touko-mp\]/i.test(subject);
 }
 
 export function mailSubject(subject: string): string {
-  return subject.replace(/^\[eta-mp\]\s*/i, "").trim() || "(No subject)";
+  return subject.replace(/^\[touko-mp\]\s*/i, "").trim() || "(No subject)";
 }
 
 export function EmailBadge() {

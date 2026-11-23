@@ -3,12 +3,12 @@ import type {
   ConversationResults,
   MemberView,
   MessageView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import {
   ATTACH_CHUNK_BYTES,
   MAX_ATTACHMENT_BYTES,
   MAX_ATTACHMENTS,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { effect, Picker, signal, View } from "nsh";
 import { Button, Caption, colors, Field, Label, row } from "../../components";
 import { AgentFace } from "../../components/agent-face";

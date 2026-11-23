@@ -4,17 +4,17 @@
  * It is a string because nothing else survives the bundle: a file import is inlined, and
  * `build.copy` does not land files in the dev bundle. The Electrobun launcher owns the shell's
  * stdout, so the shell cannot read the host's summary off a pipe; this script keeps the host's
- * first stdout line — its JSON summary (`apps/eta/src/main.ts`) — in the file named by
- * `ETA_DESKTOP_SUMMARY` and forwards the rest.
+ * first stdout line — its JSON summary (`apps/touko/src/main.ts`) — in the file named by
+ * `TOUKO_DESKTOP_SUMMARY` and forwards the rest.
  *
  * It also keeps the host from outliving the shell. A shell that is killed outright sends nothing,
  * and a host left behind holds the database and the port the next launch wants, so this looks for
  * the shell every second and stops the host once it has gone. Stopping is a signal, or on Windows,
- * which has none, a line on the pipe the host listens to (`ETA_STOP_PIPE`, `apps/eta/src/stop.ts`).
+ * which has none, a line on the pipe the host listens to (`TOUKO_STOP_PIPE`, `apps/touko/src/stop.ts`).
  */
-export const HOST_WRAPPER = String.raw`const summary = process.env.ETA_DESKTOP_SUMMARY;
+export const HOST_WRAPPER = String.raw`const summary = process.env.TOUKO_DESKTOP_SUMMARY;
 if (summary === undefined) {
-  console.error("ETA_DESKTOP_SUMMARY is not set");
+  console.error("TOUKO_DESKTOP_SUMMARY is not set");
   process.exit(1);
 }
 
@@ -24,7 +24,7 @@ const child = Bun.spawn(process.argv.slice(2), {
   stderr: "inherit",
 });
 
-const stopPipe = process.env.ETA_STOP_PIPE;
+const stopPipe = process.env.TOUKO_STOP_PIPE;
 const stopHost = (signal = "SIGTERM") => {
   if (stopPipe === undefined || stopPipe === "") {
     child.kill(signal);

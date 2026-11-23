@@ -1,4 +1,4 @@
-import type { SkillFileContent } from "@eta/client-contracts";
+import type { SkillFileContent } from "@touko/client-contracts";
 import type { ViewRef } from "nsh";
 import type { TextViewBlock, TextViewInline } from "nsh/base";
 import { cleanup, computed, effect, Image, signal, View } from "nsh";

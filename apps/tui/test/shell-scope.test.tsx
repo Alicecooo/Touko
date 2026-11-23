@@ -3,7 +3,7 @@
  * its shell went away (or on a context kept from an earlier shell) opens nothing, also when a new
  * shell shows by then.
  */
-import type { UpgradeBusy } from "@eta/client-contracts";
+import type { UpgradeBusy } from "@touko/client-contracts";
 import type { ConnectionPhase } from "../src/connection/types";
 import type { Extension, ShellContext } from "../src/extensions/types";
 import { Text } from "ink";
@@ -154,7 +154,11 @@ describe("a layer opened after its shell went away", () => {
         }),
       loadConfig: async () =>
         loaded(testConfig(), [
-          { file: "/test/eta/tui.json", key: "colour", reason: "unknown-key" },
+          {
+            file: "/test/touko/tui.json",
+            key: "colour",
+            reason: "unknown-key",
+          },
         ]),
     });
     await run(r, "/config");

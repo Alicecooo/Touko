@@ -1,7 +1,7 @@
 /**
  * The page inside the desktop shell, and nothing else.
  *
- * There is exactly one way to know where we are: the shell's preload puts `window.__ETA_HOST__`
+ * There is exactly one way to know where we are: the shell's preload puts `window.__TOUKO_HOST__`
  * on the page before any of its own code runs. A browser tab has no such object, so every function
  * here answers "not a shell" and does nothing — no attribute, no request, no throw. That is the
  * whole degradation story, and it is why callers may call unconditionally.
@@ -10,7 +10,7 @@
  * came from and not over the wire. It is not product state: a window button belongs to one window,
  * so it lives in the process that owns that window, behind a token generated for that window only.
  *
- * What the shell tells us (`__ETA_HOST__`):
+ * What the shell tells us (`__TOUKO_HOST__`):
  *
  * - `apiBase` — the host. No page gets its token: a remote host trades it for a cookie, and a
  *   loopback host has no token gate.
@@ -19,7 +19,7 @@
  * - `native`, `nativeApiBase`, `nativeToken` — this window's capabilities.
  * - `platform`, `appVersion`, `role` — what the shell is and which page it meant to show.
  * - `capabilities` — what the bridge answers, by name. The shell and this page are released apart
- *   (`@eta/client-contracts/desktop`): ask `hasCapability`, never compare `appVersion`. A shell
+ *   (`@touko/client-contracts/desktop`): ask `hasCapability`, never compare `appVersion`. A shell
  *   from before the list says nothing, and has the 0.1.0 set.
  * - `error` — why it could not start the host. A page served by a host will not see this: with no
  *   host there is no page, and the shell shows its own.
@@ -28,8 +28,8 @@
 import type {
   DesktopCapability,
   ShellUpdateView,
-} from "@eta/client-contracts/desktop";
-import { BASELINE_CAPABILITIES } from "@eta/client-contracts/desktop";
+} from "@touko/client-contracts/desktop";
+import { BASELINE_CAPABILITIES } from "@touko/client-contracts/desktop";
 
 /** Which of the two places this page is open in. */
 type HostKind = "desktop" | "browser";
@@ -66,7 +66,7 @@ interface EtaHost {
 
 declare global {
   interface Window {
-    __ETA_HOST__?: EtaHost;
+    __TOUKO_HOST__?: EtaHost;
   }
 }
 
@@ -78,7 +78,7 @@ const connectionOf = (value: unknown): HostConnection | undefined =>
 
 /** Where this page is running, and what the shell said about itself. */
 export function host(): Host {
-  const injected = window.__ETA_HOST__;
+  const injected = window.__TOUKO_HOST__;
   const shell =
     typeof injected === "object" &&
     injected !== null &&
@@ -96,7 +96,7 @@ export function host(): Host {
 
 /** Whether the shell around this page can do `capability`. A browser can do none of it. */
 export function hasCapability(capability: DesktopCapability): boolean {
-  const injected = window.__ETA_HOST__;
+  const injected = window.__TOUKO_HOST__;
   if (injected?.native !== true) return false;
   const listed = injected.capabilities;
   return Array.isArray(listed)
@@ -117,7 +117,7 @@ export function markHost(): Host {
 
 /** This window's capability bridge, or nothing when there is no shell around the page. */
 function bridge(): { apiBase: string; token: string } | undefined {
-  const injected: EtaHost | undefined = window.__ETA_HOST__;
+  const injected: EtaHost | undefined = window.__TOUKO_HOST__;
   if (injected?.native !== true) return undefined;
   const apiBase = text(injected.nativeApiBase);
   const token = text(injected.nativeToken);

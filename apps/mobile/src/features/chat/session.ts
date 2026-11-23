@@ -8,8 +8,8 @@ import type {
   TranscriptSection,
   ViewCore,
   ViewMessageRow,
-} from "@eta/client-contracts";
-import { logBlocks, runBlocks } from "@eta/client-contracts";
+} from "@touko/client-contracts";
+import { logBlocks, runBlocks } from "@touko/client-contracts";
 import { cleanup, effect, signal } from "nsh";
 import { wire } from "../../app/session";
 

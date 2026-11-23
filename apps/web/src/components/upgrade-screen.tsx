@@ -1,4 +1,4 @@
-import type { UpgradePhase } from "@eta/client-contracts";
+import type { UpgradePhase } from "@touko/client-contracts";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Skeleton } from "@/components/states";

@@ -1,21 +1,21 @@
 /**
  * A host release, from finding one to a checked file on disk. The host's own upgrade
- * (`apps/eta/src/upgrade/upgrade.ts`) and the desktop app's first download
+ * (`apps/touko/src/upgrade/upgrade.ts`) and the desktop app's first download
  * (`apps/desktop/src/bun/download.ts`) both go through here.
  *
  * Which release the app may take is the host's to say: each release since the contract carries
- * `eta-host.json` with the oldest desktop app its page works in (`@eta/client-contracts/desktop`),
+ * `touko-host.json` with the oldest desktop app its page works in (`@touko/client-contracts/desktop`),
  * so the app reads that and not the 390MB beside it. A release without one is older than the app
  * running hosts it downloads, and is not offered.
  */
 import type { Release, ReleaseAsset, Releases } from "./releases";
 import { rm } from "node:fs/promises";
 import process from "node:process";
-import { desktopTooOld } from "@eta/client-contracts/desktop";
+import { desktopTooOld } from "@touko/client-contracts/desktop";
 import { parseSums, ReleaseError } from "./releases";
 
 const SUMS_FILE = "SHA256SUMS";
-const MANIFEST_FILE = "eta-host.json";
+const MANIFEST_FILE = "touko-host.json";
 /** Host releases looked at for one this app can run, newest first. */
 const CANDIDATES = 10;
 
@@ -25,8 +25,12 @@ export const hostAsset = (
   arch: string = process.arch,
 ): string =>
   platform === "win32"
-    ? `eta-host-windows-${arch}.exe`
-    : `eta-host-${platform}-${arch}`;
+    ? `touko-host-windows-${arch}.exe`
+    : `touko-host-${platform}-${arch}`;
+
+export function hostVersionFromOutput(output: string): string | undefined {
+  return /^touko-host (\S+)/.exec(output)?.[1];
+}
 
 /** A release's file for this computer, and the sum it was published with. */
 export interface HostFile {
@@ -86,7 +90,7 @@ export async function downloadChecked(
   }
 }
 
-/** What `eta-host --version --json` says, as a release publishes it. */
+/** What `touko-host --version --json` says, as a release publishes it. */
 interface HostManifest {
   version: string;
   minDesktop: string;

@@ -1,4 +1,4 @@
-import type { AgentView } from "@eta/client-contracts";
+import type { AgentView } from "@touko/client-contracts";
 import { ordinaryAgents } from "./captain";
 import { useTarget } from "./wire-hooks";
 

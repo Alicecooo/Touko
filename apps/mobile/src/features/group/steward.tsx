@@ -1,6 +1,6 @@
 // 03l Choose steward. A steward is the group's own: one of its members, or none at all.
 
-import type { MemberView } from "@eta/client-contracts";
+import type { MemberView } from "@touko/client-contracts";
 import { Scroll, View } from "nsh";
 import { t } from "../../i18n";
 import { AgentAvatar } from "../../ui/AgentAvatar";

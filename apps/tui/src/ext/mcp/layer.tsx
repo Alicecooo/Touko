@@ -4,7 +4,7 @@ import type {
   McpResults,
   McpServerRef,
   McpServerView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { LayerHandle } from "../../extensions/types";
 import type { Translate } from "../../i18n/messages";
 import { Box, Text } from "ink";

@@ -12,7 +12,7 @@
  * Times are epoch milliseconds. A schedule is one of the four shapes the page offers, read in the
  * routine's own time zone; the next run is computed from it, never stored.
  */
-import type { CallFrame } from "@eta/client-wire-proto";
+import type { CallFrame } from "@touko/client-wire-proto";
 
 /* ------------------------------------------------------------------ views */
 

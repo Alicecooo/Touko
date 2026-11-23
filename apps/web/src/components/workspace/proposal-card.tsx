@@ -1,9 +1,9 @@
+import type { Icon } from "@phosphor-icons/react";
 import type {
   CaptainOperationStatus,
   CaptainProposalRow,
   MessageView,
-} from "@eta/client-contracts";
-import type { Icon } from "@phosphor-icons/react";
+} from "@touko/client-contracts";
 import type { ComponentType, ReactNode } from "react";
 import { ClockIcon } from "@phosphor-icons/react/Clock";
 import { RobotIcon } from "@phosphor-icons/react/Robot";

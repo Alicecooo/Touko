@@ -11,7 +11,7 @@ import type {
   ProjectView,
   TaskRunStatus,
   TaskRunView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { FakeHost } from "../fake-host";
 import { CONVERSATIONS, minutesAgo, PROJECTS } from "./base";
 

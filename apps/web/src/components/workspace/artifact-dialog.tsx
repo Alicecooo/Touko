@@ -46,7 +46,7 @@ const opensInFrame = (version: ArtifactVersion): boolean =>
  * The host ends every page it previews with a listener for this message, and the page prints
  * itself as it is now: the frame is an opaque origin, so its `print()` is out of the app's reach.
  */
-const PRINT_MESSAGE = { type: "eta:print" } as const;
+const PRINT_MESSAGE = { type: "touko:print" } as const;
 
 /** A phone or tablet: printing from a frame there is hit and miss, so the button is not offered. */
 const printsUnreliably = (): boolean =>

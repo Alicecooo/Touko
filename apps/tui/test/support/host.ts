@@ -2,13 +2,13 @@
  * Real hosts for the connection tests: an in-process host on a free loopback port in a temp
  * directory, and the command line that runs the host from source as a child process.
  */
-import type { Host, HostOptions } from "@eta/app/src/host";
+import type { Host, HostOptions } from "@touko/app/src/host";
 import type { HostProgram } from "../../src/connection/types";
 import { writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import process from "node:process";
-import { startHost } from "@eta/app/src/host";
-import { assistantMessage, fakeModels } from "@eta/core/testing";
+import { startHost } from "@touko/app/src/host";
+import { assistantMessage, fakeModels } from "@touko/core/testing";
 import { afterEach } from "vitest";
 import { tempDir } from "./temp";
 
@@ -51,7 +51,7 @@ export function offlineGateway(llm: HostOptions["llm"]): HostOptions["llm"] {
 }
 
 export async function testHost(options: TestHostOptions = {}): Promise<Host> {
-  const dataDir = options.dataDir ?? (await tempDir("eta-tui-host-"));
+  const dataDir = options.dataDir ?? (await tempDir("touko-tui-host-"));
   let tokenFile: string | undefined;
   if (options.token !== undefined) {
     tokenFile = join(dataDir, "test-token");
@@ -96,7 +96,7 @@ export function baseUrl(host: Host): string {
 export const SOURCE_HOST: HostProgram = {
   command: process.execPath,
   args: [
-    resolve(import.meta.dirname, "../../../eta/src/main.ts"),
+    resolve(import.meta.dirname, "../../../touko/src/main.ts"),
     "--no-llm",
     "--no-web",
   ],
@@ -111,8 +111,8 @@ export function childEnv(home: string): NodeJS.ProcessEnv {
     ...process.env,
     HOME: home,
     USERPROFILE: home,
-    ETA_RELEASES_URL: "http://127.0.0.1:9/releases",
-    ETA_TOKEN: "",
+    TOUKO_RELEASES_URL: "http://127.0.0.1:9/releases",
+    TOUKO_TOKEN: "",
   };
 }
 

@@ -2,7 +2,7 @@ import type {
   CaptainGroupProposal,
   CaptainOperationView,
   MessageView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import {
   createMemoryHistory,
   createRootRoute,

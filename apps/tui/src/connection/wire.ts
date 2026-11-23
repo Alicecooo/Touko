@@ -1,21 +1,21 @@
-// The TUI's one connection to a host: the shared wire (@eta/client-contracts/wire) over Bun's
+// The TUI's one connection to a host: the shared wire (@touko/client-contracts/wire) over Bun's
 // WebSocket, which can send the token as a bearer header, with its state in a zustand store.
 
 import type {
   WebSocketLike,
   WireObserver,
   WireState,
-} from "@eta/client-contracts/wire";
+} from "@touko/client-contracts/wire";
 import type { StoreApi } from "zustand/vanilla";
 import {
   fromWebSocket,
   initialWireState,
   Wire as SharedWire,
-} from "@eta/client-contracts/wire";
+} from "@touko/client-contracts/wire";
 import { createStore } from "zustand/vanilla";
 
-export { WireError } from "@eta/client-contracts/wire";
-export type { WireObserver } from "@eta/client-contracts/wire";
+export { WireError } from "@touko/client-contracts/wire";
+export type { WireObserver } from "@touko/client-contracts/wire";
 
 /** The part of a WebSocket the client uses; tests supply their own. */
 export type WireSocket = WebSocketLike;

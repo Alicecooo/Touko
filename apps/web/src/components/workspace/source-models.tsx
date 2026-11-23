@@ -3,12 +3,12 @@ import type {
   LlmConnector,
   ProviderRefreshResult,
   ProviderSummary,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { ReactNode } from "react";
-import { providerLabel } from "@eta/client-contracts";
 import { ArrowClockwiseIcon } from "@phosphor-icons/react/ArrowClockwise";
 import { CaretDownIcon } from "@phosphor-icons/react/CaretDown";
 import { CaretRightIcon } from "@phosphor-icons/react/CaretRight";
+import { providerLabel } from "@touko/client-contracts";
 import { Fragment, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";

@@ -3,7 +3,7 @@ import type {
   CaptainIdentityView,
   ConversationSummary,
   EmailAccountView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { QueryClient } from "@tanstack/react-query";
 import { act } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -770,7 +770,7 @@ describe("拖左栏右缘调宽", () => {
   };
 
   it("拖动把宽度写到 --sidebar-width，松手才存下", async () => {
-    localStorage.setItem("eta.sidebar.width", "300");
+    localStorage.setItem("touko.sidebar.width", "300");
     const container = await shell();
     const line = capturable(divider(container)!);
     expect(line.getAttribute("aria-label")).toBe("调整左栏宽度");
@@ -782,17 +782,17 @@ describe("拖左栏右缘调宽", () => {
     );
     // The column follows the pointer for as long as the drag lasts, and only that long.
     expect(wrapper(container).hasAttribute("data-sidebar-dragging")).toBe(true);
-    expect(localStorage.getItem("eta.sidebar.width")).toBe("300");
+    expect(localStorage.getItem("touko.sidebar.width")).toBe("300");
 
     await gesture(line, "pointerup", 340);
-    expect(localStorage.getItem("eta.sidebar.width")).toBe("340");
+    expect(localStorage.getItem("touko.sidebar.width")).toBe("340");
     expect(wrapper(container).hasAttribute("data-sidebar-dragging")).toBe(
       false,
     );
   });
 
   it("拖不出 260–420，存下的旧值也夹回这个范围", async () => {
-    localStorage.setItem("eta.sidebar.width", "300");
+    localStorage.setItem("touko.sidebar.width", "300");
     const container = await shell();
     const line = capturable(divider(container)!);
     const width = () =>
@@ -804,9 +804,9 @@ describe("拖左栏右缘调宽", () => {
     await gesture(line, "pointermove", 0);
     expect(width()).toBe("260px");
     await gesture(line, "pointerup", 0);
-    expect(localStorage.getItem("eta.sidebar.width")).toBe("260");
+    expect(localStorage.getItem("touko.sidebar.width")).toBe("260");
 
-    localStorage.setItem("eta.sidebar.width", "9000");
+    localStorage.setItem("touko.sidebar.width", "9000");
     const again = await shell();
     expect(wrapper(again).style.getPropertyValue("--sidebar-width")).toBe(
       "420px",
@@ -826,11 +826,11 @@ describe("拖左栏右缘调宽", () => {
     await gesture(line, "pointerdown", 288);
     await gesture(line, "pointerup", 288);
     expect(wrapper(container).hasAttribute("data-sidebar-sized")).toBe(false);
-    expect(localStorage.getItem("eta.sidebar.width")).toBeNull();
+    expect(localStorage.getItem("touko.sidebar.width")).toBeNull();
   });
 
   it("键盘也能调，每按一下都存下", async () => {
-    localStorage.setItem("eta.sidebar.width", "300");
+    localStorage.setItem("touko.sidebar.width", "300");
     const container = await shell();
     await act(async () => {
       divider(container)!.dispatchEvent(
@@ -840,11 +840,11 @@ describe("拖左栏右缘调宽", () => {
     expect(wrapper(container).style.getPropertyValue("--sidebar-width")).toBe(
       "316px",
     );
-    expect(localStorage.getItem("eta.sidebar.width")).toBe("316");
+    expect(localStorage.getItem("touko.sidebar.width")).toBe("316");
   });
 
   it("折叠成图标栏时没有分隔线，展开回到存下的宽度", async () => {
-    localStorage.setItem("eta.sidebar.width", "340");
+    localStorage.setItem("touko.sidebar.width", "340");
     const container = await shell();
     expect(divider(container)).not.toBeNull();
     await press(container.querySelector('[data-slot="sidebar-trigger"]')!);

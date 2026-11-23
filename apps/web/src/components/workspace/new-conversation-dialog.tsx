@@ -1,4 +1,4 @@
-import type { AgentView, ProjectView } from "@eta/client-contracts";
+import type { AgentView, ProjectView } from "@touko/client-contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

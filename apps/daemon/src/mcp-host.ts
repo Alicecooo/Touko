@@ -5,7 +5,7 @@
  * One `McpManager` per machine: connections, the metadata cache and launch resolutions under
  * `<dataDir>/mcp/`. Every session gets a scope of it keyed by its agent, so the sessions of one
  * agent share that agent's connections and two agents never do. What a session's realm sees is
- * `createMcpRealmAdapter(scope)`: `import "mcp:<server>"` and `eta.mcp`.
+ * `createMcpRealmAdapter(scope)`: `import "mcp:<server>"` and `touko.mcp`.
  *
  * Where servers are declared, later overriding earlier by name: the agent's plugins (a source
  * `plugin:<plugin>` each, servers named `<plugin>-<server>`, given by `pluginSources`), then the
@@ -22,11 +22,11 @@ import type {
   McpConfigSource,
   McpManagerOptions,
   McpScope,
-} from "@eta/mcp";
-import type { SessionMcpWiring, SessionMeta } from "@eta/server";
+} from "@touko/mcp";
+import type { SessionMcpWiring, SessionMeta } from "@touko/server";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { createMcpRealmAdapter, McpManager, parseMcpServers } from "@eta/mcp";
+import { createMcpRealmAdapter, McpManager, parseMcpServers } from "@touko/mcp";
 
 /** Whose plugins a session gets. */
 export interface PluginOwner {
@@ -71,15 +71,15 @@ function readSource(
     text = readFileSync(path, "utf8");
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT")
-      warn(`[eta] ${path}: ${messageOf(error)}`);
+      warn(`[touko] ${path}: ${messageOf(error)}`);
     return undefined;
   }
   try {
     const { servers, issues } = parseMcpServers(JSON.parse(text));
-    for (const issue of issues) warn(`[eta] ${path}: ${issue}`);
+    for (const issue of issues) warn(`[touko] ${path}: ${issue}`);
     return { name, servers };
   } catch (error) {
-    warn(`[eta] ${path}: ${messageOf(error)}`);
+    warn(`[touko] ${path}: ${messageOf(error)}`);
     return undefined;
   }
 }
@@ -143,7 +143,7 @@ export class McpHost {
         plugins = this.#options.pluginSources(owner);
       } catch (error) {
         this.#options.warn(
-          `[eta] MCP servers of ${owner.agentId}'s plugins: ${messageOf(error)}`,
+          `[touko] MCP servers of ${owner.agentId}'s plugins: ${messageOf(error)}`,
         );
       }
     return [
@@ -199,7 +199,7 @@ export class McpHost {
       .then(() => (closed ? undefined : scope.warmUp()))
       .catch((error: unknown) =>
         this.#options.warn(
-          `[eta] MCP warm-up for ${owner}: ${messageOf(error)}`,
+          `[touko] MCP warm-up for ${owner}: ${messageOf(error)}`,
         ),
       )
       .finally(() => {

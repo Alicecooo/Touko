@@ -1,4 +1,4 @@
-import type { RoutineInfo, RunView } from "@eta/client-contracts";
+import type { RoutineInfo, RunView } from "@touko/client-contracts";
 import { Scroll, View } from "nsh";
 import {
   ActionItem,

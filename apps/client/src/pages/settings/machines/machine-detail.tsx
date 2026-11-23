@@ -1,4 +1,4 @@
-import type { BoardTaskDetail, MachineView } from "@eta/client-contracts";
+import type { BoardTaskDetail, MachineView } from "@touko/client-contracts";
 import { Scroll, signal, View } from "nsh";
 import {
   Button,

@@ -5,9 +5,9 @@
  *   bun apps/desktop/scripts/try-app.ts <installer>
  *
  * A first launch asks where the host should run, and nobody is at this window, so the app is told
- * (`ETA_DESKTOP_CONNECTION`). It then downloads a host from the repository it was built for
+ * (`TOUKO_DESKTOP_CONNECTION`). It then downloads a host from the repository it was built for
  * (`src/bun/download.ts`; `GH_TOKEN` reads a private one), starts it, and the host names its port
- * in `<tmp>/eta-desktop/host.json` (`src/bun/index.ts`). The app has started when the host answers
+ * in `<tmp>/touko-desktop/host.json` (`src/bun/index.ts`). The app has started when the host answers
  * on that port. That proves the installer, the launcher, the runtime, the download and a host it
  * can run; it says nothing about what the window shows.
  */
@@ -26,8 +26,8 @@ if (installer === undefined) {
   process.exit(2);
 }
 
-const work = mkdtempSync(join(tmpdir(), "eta-try-app-"));
-const summary = join(tmpdir(), "eta-desktop", "host.json");
+const work = mkdtempSync(join(tmpdir(), "touko-try-app-"));
+const summary = join(tmpdir(), "touko-desktop", "host.json");
 const log = join(work, "app.log");
 rmSync(summary, { force: true });
 
@@ -43,7 +43,7 @@ async function installCommand(file: string): Promise<string[]> {
   if (process.platform === "darwin") {
     const mount = join(work, "image");
     await $`hdiutil attach -nobrowse -readonly -mountpoint ${mount} ${file}`.quiet();
-    const app = join(work, "eta.app");
+    const app = join(work, "Touko.app");
     await $`ditto ${onlyEntry(mount, (name) => name.endsWith(".app"))} ${app}`;
     await $`hdiutil detach ${mount}`.quiet();
     return [join(app, "Contents", "MacOS", "launcher")];
@@ -68,7 +68,7 @@ const app = spawn(await installCommand(resolve(installer)), {
   env: {
     ...process.env,
     ELECTROBUN_INSTALLER_UI_AUTOCLOSE: "1",
-    ETA_DESKTOP_CONNECTION: "local",
+    TOUKO_DESKTOP_CONNECTION: "local",
   },
   stdin: "ignore",
   stdout: out,

@@ -5,13 +5,13 @@ import type {
   LlmQuota,
   ProviderCheck,
   ProviderSummary,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import {
   isCustomKind,
   keyMissing,
   providerLabel,
   signsIn,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { useMemo } from "react";
 import { useLlm } from "@/queries/llm";
 import { useProviderChecks, useProviders } from "@/queries/providers";

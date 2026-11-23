@@ -14,7 +14,7 @@
  */
 
 interface PreloadOptions {
-  /** `window.__ETA_HOST__`; `nativeApiBase` and `nativeToken` are the bridge's. */
+  /** `window.__TOUKO_HOST__`; `nativeApiBase` and `nativeToken` are the bridge's. */
   facts: { nativeApiBase: string; nativeToken: string } & Record<
     string,
     unknown
@@ -32,8 +32,8 @@ export function pagePreload({ facts, origin, shellToken }: PreloadOptions) {
       : `window === window.top && location.origin === ${JSON.stringify(origin)}`;
   return `if (${ours}) {
   const facts = ${JSON.stringify(facts)};
-  window.__ETA_HOST__ = facts;
-  ${shellToken === undefined ? "" : `window.__ETA_SHELL__ = ${JSON.stringify({ token: shellToken })};`}
+  window.__TOUKO_HOST__ = facts;
+  ${shellToken === undefined ? "" : `window.__TOUKO_SHELL__ = ${JSON.stringify({ token: shellToken })};`}
   if (location.protocol === "https:") {
     const base = facts.nativeApiBase + "/";
     const direct = window.fetch.bind(window);

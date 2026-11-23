@@ -2,8 +2,8 @@
  * The connection as the interface sees it: the wire to the host, and the controller that decides
  * which host that is and walks through finding, starting, losing and regaining it.
  */
-import type { UpgradeBusy } from "@eta/client-contracts";
-import type { Wire, WireState } from "@eta/client-contracts/wire";
+import type { UpgradeBusy } from "@touko/client-contracts";
+import type { Wire, WireState } from "@touko/client-contracts/wire";
 import type { StoreApi } from "zustand/vanilla";
 import type { ConnectionSetting, SaveProblem } from "../config/types";
 
@@ -12,7 +12,7 @@ export type {
   WireEvent,
   WireState,
   WireStatus,
-} from "@eta/client-contracts/wire";
+} from "@touko/client-contracts/wire";
 
 /** One connection to one host's `/ws`, kept open across drops until it is closed. */
 export type WireClient = Pick<
@@ -33,14 +33,14 @@ export type UnreachableReason =
 export type ConnectionPhase =
   | { name: "idle" }
   /**
-   * No connection in the settings: the three choices. `suggestedUrl` is the host `eta-host running`
+   * No connection in the settings: the three choices. `suggestedUrl` is the host `touko-host running`
    * names, else a host that answered `/up` at the local address.
    */
   | { name: "first-run"; suggestedUrl: string | undefined }
-  /** `eta-host` was needed and is nowhere: how to install it. */
+  /** `touko-host` was needed and is nowhere: how to install it. */
   | { name: "host-missing"; wanted: "temporary" | "install" }
   /**
-   * The user asked for a host on this computer (`wanted`), and `eta-host running` named one that
+   * The user asked for a host on this computer (`wanted`), and `touko-host running` named one that
    * already serves its `~/.touko`: none is started over it, and the user may connect to that one.
    */
   | {
@@ -73,7 +73,7 @@ export type ConnectionPhase =
     }
   | { name: "stopped" };
 
-/** The token of a host `eta-host running` named. */
+/** The token of a host `touko-host running` named. */
 export type ExistingHostToken =
   /** It names no token file. */
   | { kind: "none" }
@@ -93,19 +93,19 @@ export interface ConnectionState {
   wire: WireClient | undefined;
   /** The setting in use, which may differ from the file (a one-off temporary host). */
   setting: ConnectionSetting | undefined;
-  /** The token comes from `ETA_TOKEN`, so the settings' token is not the one in use. */
+  /** The token comes from `TOUKO_TOKEN`, so the settings' token is not the one in use. */
   tokenFromEnv: boolean;
   versionWarning: VersionWarning | undefined;
   /** The last choice could not be saved to the settings file. */
   saveProblem: SaveProblem | undefined;
   /**
    * The resident address in the settings (`configured`) did not answer, and the connection is to
-   * the host `eta-host running` named (`url`) instead, for this run; the settings are unchanged.
+   * the host `touko-host running` named (`url`) instead, for this run; the settings are unchanged.
    */
   fallback: { configured: string; url: string } | undefined;
 }
 
-/** How to run `eta-host`: the program, and the arguments that come before the host's own. */
+/** How to run `touko-host`: the program, and the arguments that come before the host's own. */
 export interface HostProgram {
   command: string;
   args: string[];

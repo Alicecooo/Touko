@@ -11,7 +11,7 @@ import {
 // What the one picker of tasks offers, for a dependency (what the task waits for) or a parent
 // (what it belongs to): found by title or number, the tasks of the same piece of work first, those
 // that cannot be picked greyed with why, and those of another project marked. The rules are the
-// host's (`apps/eta/src/tasks/graph.ts`); this only reads them off the list first, so the user
+// host's (`apps/touko/src/tasks/graph.ts`); this only reads them off the list first, so the user
 // sees why before choosing, and the host still decides.
 
 /** The id a task being made has here, before the host gives it one. */

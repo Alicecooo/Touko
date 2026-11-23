@@ -1,12 +1,12 @@
 //! What the app needs of the phone that TSX cannot reach: the camera, to scan the code the desktop
-//! shows. Imported as `eta/native`.
+//! shows. Imported as `touko/native`.
 
 use nsh_core::prelude::*;
 
 #[cfg(target_os = "ios")]
 mod ios;
 
-#[native_module("eta/native")]
+#[native_module("touko/native")]
 fn native(registry: &mut Registry) {
     registry.module::<Scanner>().module::<Sharing>();
 }
@@ -52,7 +52,7 @@ impl Sharing {
     ) -> Result<(), String> {
         let mut request = HttpRequest::get(url);
         if let Some(token) = token {
-            request = request.header("X-Eta-Token", token);
+            request = request.header("X-Touko-Token", token);
         }
         let response = fetch(request).await?;
         if !response.ok() {

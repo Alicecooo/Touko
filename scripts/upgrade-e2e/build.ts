@@ -24,11 +24,11 @@ import { $ } from "bun";
 
 const root = resolve(import.meta.dir, "..", "..");
 const out = resolve(process.argv[2] ?? "builds");
-const main = join(root, "apps", "eta", "src", "main.ts");
+const main = join(root, "apps", "touko", "src", "main.ts");
 const migration = join(
   root,
   "apps",
-  "eta",
+  "touko",
   "src",
   "migrations",
   "9001-e2e.sql",
@@ -37,19 +37,19 @@ const original = readFileSync(main, "utf8");
 
 const asset =
   process.platform === "win32"
-    ? `eta-host-windows-${process.arch}.exe`
-    : `eta-host-${process.platform}-${process.arch}`;
-const staged = process.platform === "win32" ? "eta-host.exe" : "eta-host";
+    ? `touko-host-windows-${process.arch}.exe`
+    : `touko-host-${process.platform}-${process.arch}`;
+const staged = process.platform === "win32" ? "touko-host.exe" : "touko-host";
 
 async function stage(version: string): Promise<void> {
-  await $`${process.execPath} ${join(root, "apps", "eta", "scripts", "build-host.ts")}`
+  await $`${process.execPath} ${join(root, "apps", "touko", "scripts", "build-host.ts")}`
     .cwd(root)
-    .env({ ...process.env, ETA_DAEMON_VERSION: version })
+    .env({ ...process.env, TOUKO_DAEMON_VERSION: version })
     .quiet();
   const dir = join(out, version);
   mkdirSync(dir, { recursive: true });
   const file = join(dir, asset);
-  cpSync(join(root, "apps", "eta", "out", "host", staged), file);
+  cpSync(join(root, "apps", "touko", "out", "host", staged), file);
   const sha256 = new Bun.CryptoHasher("sha256")
     .update(readFileSync(file))
     .digest("hex");

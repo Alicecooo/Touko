@@ -1,4 +1,4 @@
-import type { EmailThreadView } from "@eta/client-contracts";
+import type { EmailThreadView } from "@touko/client-contracts";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { setWire } from "@/lib/wire";
 import { buildProductHost } from "@/test-product";
@@ -21,7 +21,7 @@ const thread = (
 ): EmailThreadView => ({
   accountId: "mail-1",
   peer: "sender@example.com",
-  subject: "[eta-mp] Test",
+  subject: "[touko-mp] Test",
   status: "new",
   unread: true,
   messageCount: 1,
@@ -87,14 +87,14 @@ describe("ETA mail notifications", () => {
     await set([
       thread({
         id: "existing",
-        subject: "[eta-mp] Updated",
+        subject: "[touko-mp] Updated",
         incomingCount: 2,
         messageCount: 2,
         lastMessageAt: 2,
       }),
       thread({ id: "ordinary", subject: "Ordinary mail", lastMessageAt: 3 }),
     ]);
-    expect(announced()).toEqual(["sender@example.com · [eta-mp] Updated"]);
+    expect(announced()).toEqual(["sender@example.com · [touko-mp] Updated"]);
   });
 
   it("ignores outgoing ETA activity", async () => {
@@ -114,11 +114,11 @@ describe("ETA mail notifications", () => {
 
   it("shows a toast when a new ETA mail arrives", async () => {
     const set = await watch([]);
-    await set([thread({ id: "eta-1", subject: "[eta-mp] New mail" })]);
+    await set([thread({ id: "eta-1", subject: "[touko-mp] New mail" })]);
     expect(mocks.toast).toHaveBeenCalledWith(
       "收到新的 Touko 邮件",
       expect.objectContaining({
-        description: "sender@example.com · [eta-mp] New mail",
+        description: "sender@example.com · [touko-mp] New mail",
       }),
     );
   });

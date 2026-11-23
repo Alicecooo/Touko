@@ -225,15 +225,15 @@ describe("first-run", () => {
 });
 
 describe("host-missing", () => {
-  it("gives the three ways to provide eta-host, with the Unix install path", async () => {
+  it("gives the three ways to provide touko-host, with the Unix install path", async () => {
     const r = await app({
       phase: { name: "host-missing", wanted: "temporary" },
       platform: "linux",
     });
     const text = plain(r);
-    expect(text).toContain("ETA_HOST_BIN");
+    expect(text).toContain("TOUKO_HOST_BIN");
     expect(text).toContain("PATH");
-    expect(text).toContain("~/.touko/bin/eta-host");
+    expect(text).toContain("~/.touko/bin/touko-host");
   });
 
   it("gives the Windows install path on Windows", async () => {
@@ -241,7 +241,7 @@ describe("host-missing", () => {
       phase: { name: "host-missing", wanted: "install" },
       platform: "win32",
     });
-    expect(plain(r)).toContain("%USERPROFILE%\\.touko\\bin\\eta-host.exe");
+    expect(plain(r)).toContain("%USERPROFILE%\\.touko\\bin\\touko-host.exe");
   });
 
   it("any key goes back", async () => {
@@ -381,7 +381,7 @@ describe("existing-host", () => {
 describe("installing", () => {
   it("says it is installing, then that it waits for the service", async () => {
     const r = await app({ phase: { name: "installing", step: "running" } });
-    expect(plain(r)).toContain("Installing eta-host as a service");
+    expect(plain(r)).toContain("Installing touko-host as a service");
     r.controller.setPhase({ name: "installing", step: "waiting-up" });
     await flush();
     expect(plain(r)).toContain("Waiting for the service to start");
@@ -404,7 +404,7 @@ describe("install-failed", () => {
     expect(text).toContain("out line 30");
     expect(text).not.toMatch(/out line 10\b/);
     expect(text).toContain(
-      "Run eta-host yourself in another terminal or tmux, then choose “Connect to a resident host”.",
+      "Run touko-host yourself in another terminal or tmux, then choose “Connect to a resident host”.",
     );
   });
 
@@ -413,7 +413,7 @@ describe("install-failed", () => {
       phase: { name: "install-failed", output: "x", step: "running" },
     });
     expect(plain(running)).toContain(
-      "eta-host install-service did not succeed",
+      "touko-host install-service did not succeed",
     );
     expect(plain(running)).not.toContain("never started answering");
     const waiting = await app({

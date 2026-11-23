@@ -1,5 +1,5 @@
-import type { EmailProposalView, RunBlock } from "@eta/client-contracts";
-import { commandOf } from "@eta/client-contracts";
+import type { EmailProposalView, RunBlock } from "@touko/client-contracts";
+import { commandOf } from "@touko/client-contracts";
 import { signal, View } from "nsh";
 import { Caption, colors, Label, Markdown, row } from "../../components";
 import { uiText } from "../../i18n";

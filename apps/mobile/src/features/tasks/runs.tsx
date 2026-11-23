@@ -1,4 +1,4 @@
-import type { TaskDetailSections, TaskRunView } from "@eta/client-contracts";
+import type { TaskDetailSections, TaskRunView } from "@touko/client-contracts";
 import type { TaskDetail } from "./format";
 import { Text, View } from "nsh";
 import { t } from "../../i18n";

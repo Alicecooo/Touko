@@ -8,7 +8,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import process from "node:process";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { call, say } from "../../../eta/test/support/models";
+import { call, say } from "../../../touko/test/support/models";
 import { screenShows } from "../conversation/view-host-world";
 import { askedStarting, enter, manageWorld } from "../manage/world";
 import { baseUrl } from "../support/host";

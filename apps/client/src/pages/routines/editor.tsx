@@ -3,8 +3,8 @@ import type {
   RoutineInfo,
   RoutineResults,
   RoutineSchedule,
-} from "@eta/client-contracts";
-import { HOURLY_STEPS } from "@eta/client-contracts";
+} from "@touko/client-contracts";
+import { HOURLY_STEPS } from "@touko/client-contracts";
 import { Scroll, signal, View } from "nsh";
 import {
   ActionItem,

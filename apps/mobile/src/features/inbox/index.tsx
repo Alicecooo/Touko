@@ -1,5 +1,5 @@
-import type { BoardTaskView } from "@eta/client-contracts";
-import { runningFirst } from "@eta/client-contracts";
+import type { BoardTaskView } from "@touko/client-contracts";
+import { runningFirst } from "@touko/client-contracts";
 import { Scroll, Text, View } from "nsh";
 import {
   agentById,

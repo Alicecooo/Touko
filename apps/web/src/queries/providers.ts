@@ -9,13 +9,13 @@ import type {
   ProviderRefreshResult,
   ProvidersView,
   ThinkingLevel,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
+import { useMutation } from "@tanstack/react-query";
 import {
   keyMissing,
   LLM_PROVIDER_ID,
   providerLabel,
-} from "@eta/client-contracts";
-import { useMutation } from "@tanstack/react-query";
+} from "@touko/client-contracts";
 import { useMemo } from "react";
 import { translate } from "@/lib/i18n";
 import { llmProblemText } from "@/lib/llm-problem";

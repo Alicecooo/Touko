@@ -1,4 +1,4 @@
-import type { SkillDirectory, SkillFileContent } from "@eta/client-contracts";
+import type { SkillDirectory, SkillFileContent } from "@touko/client-contracts";
 import type { SkillResources } from "./skill-resources";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useState } from "react";

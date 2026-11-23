@@ -1,4 +1,4 @@
-import type { ConversationSummary } from "@eta/client-contracts";
+import type { ConversationSummary } from "@touko/client-contracts";
 import { act } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { setWire } from "@/lib/wire";

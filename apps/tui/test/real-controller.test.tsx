@@ -36,8 +36,8 @@ function alive(pid: number): boolean {
 }
 
 it("goes from the first start to a temporary host, loses it, starts another and stops it on quit", async () => {
-  const home = await tempDir("eta-tui-real-home-");
-  const dir = await tempDir("eta-tui-real-conf-");
+  const home = await tempDir("touko-tui-real-home-");
+  const dir = await tempDir("touko-tui-real-conf-");
   const pidFile = join(dir, "host.pid");
   const program: HostProgram = {
     command: process.execPath,

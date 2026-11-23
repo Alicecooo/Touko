@@ -3,7 +3,7 @@ import { applyCustomFont, watchCustomFont } from "@/lib/custom-font";
 import { storageKey, useWorkspaceStore } from "./workspace-store";
 
 /**
- * `eta.workspace.v1` across the upgrade: what a v0.3.0 build left in a browser, read by this one.
+ * `touko.workspace.v1` across the upgrade: what a v0.3.0 build left in a browser, read by this one.
  *
  * The persisted state is the browser's, not the host's, so it only changes when a page starts
  * keeping something new. What has to hold then, and holds now, is that a state written before a

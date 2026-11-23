@@ -8,8 +8,8 @@
  * and returns what it returned. The model cannot tell the difference, and nothing that decides
  * what a tool does is on this machine.
  */
-import type { ToolSpec } from "@eta/client-contracts";
-import type { KernelTool, ToolCallInfo } from "@eta/core";
+import type { ToolSpec } from "@touko/client-contracts";
+import type { KernelTool, ToolCallInfo } from "@touko/core";
 import type { Peer } from "./link/peer";
 
 /** A product tool's call may include its own work on this machine (reading files to publish). */

@@ -1,5 +1,5 @@
 {
-  "name": "@eta/desktop",
+  "name": "@touko/desktop",
   "version": "0.1.0",
   "private": true,
   "description": "The Touko desktop shell: an Electrobun window on a host of its own or a remote one.",
@@ -14,8 +14,8 @@
     "package": "hutch run build"
   },
   "dependencies": {
-    "@eta/client-contracts": "*",
-    "@eta/releases": "*"
+    "@touko/client-contracts": "*",
+    "@touko/releases": "*"
   },
   "devDependencies": {
     "@types/bun": "1.4.0",

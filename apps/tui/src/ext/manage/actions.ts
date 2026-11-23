@@ -2,7 +2,7 @@
  * What the management commands ask of the host, each followed by a line in the status area.
  * Each rejects with the host's error and says nothing then.
  */
-import type { ConversationSummary } from "@eta/client-contracts";
+import type { ConversationSummary } from "@touko/client-contracts";
 import type { ShellContext } from "../../extensions/types";
 import type { NamedAgent } from "./facts";
 import { translatorFor } from "../../i18n/messages";

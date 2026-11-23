@@ -1,5 +1,5 @@
 /**
- * The app stopping a real host (`apps/eta/src/main.ts`, from source), the way it does on each
+ * The app stopping a real host (`apps/touko/src/main.ts`, from source), the way it does on each
  * platform: a signal, or on Windows, which has none, a line on the host's stop pipe. A host that
  * stops the polite way takes its `running-host.json` with it; one that is killed leaves it, which
  * is how these tell the two apart.
@@ -13,7 +13,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { HOST_WRAPPER } from "../src/bun/host";
 import { LocalHost } from "../src/bun/service";
 
-const MAIN = fileURLToPath(new URL("../../eta/src/main.ts", import.meta.url));
+const MAIN = fileURLToPath(new URL("../../touko/src/main.ts", import.meta.url));
 const FLAGS = ["--no-llm", "--no-web"];
 
 let dir: string;
@@ -99,7 +99,7 @@ describe("a real host", () => {
     await writeFile(
       shell,
       `Bun.spawn(${JSON.stringify([process.execPath, wrapper, process.execPath, MAIN, ...FLAGS, "--port", "0"])}, {
-         env: { ...process.env, ETA_DESKTOP_SUMMARY: ${JSON.stringify(summary)}, ETA_STOP_PIPE: ${JSON.stringify(pipe)} },
+         env: { ...process.env, TOUKO_DESKTOP_SUMMARY: ${JSON.stringify(summary)}, TOUKO_STOP_PIPE: ${JSON.stringify(pipe)} },
          stdout: "ignore", stderr: "ignore",
        });
        setInterval(() => {}, 1000);`,

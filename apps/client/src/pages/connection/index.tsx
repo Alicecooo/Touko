@@ -1,7 +1,7 @@
 import type { Layout } from "../../components";
 import type { HostAddress } from "../../services/host";
 import type { ConnectionFailure } from "./diagnostics";
-import { parseConnectLink } from "@eta/client-contracts/connect-link";
+import { parseConnectLink } from "@touko/client-contracts/connect-link";
 import { effect, platform, signal, View } from "nsh";
 import { Button, colors, grow, Header, Label, row } from "../../components";
 import { uiText } from "../../i18n";
@@ -24,7 +24,7 @@ export { WorkspaceSkeleton } from "./workspace-skeleton";
 
 const failureText = {
   address: ["connectCannotReach", "connectCheckAddress"],
-  "not-eta": ["connectWrongHost", "connectCheckPort"],
+  "not-touko": ["connectWrongHost", "connectCheckPort"],
   local: ["connectStartFailed", "connectFixOrSwitch"],
   offline: ["connectDownloadOffline", "connectRetryNetwork"],
   checksum: ["connectChecksumFailure", "connectChecksumDetails"],
@@ -58,11 +58,11 @@ export function Connection(props: {
   const desktop = () => props.layout === "desktop" || canStartHost;
   const tablet = () => !phone() && !desktop();
   const remoteFailure = () =>
-    !desktop() && ["token", "address", "not-eta"].includes(problem() ?? "");
+    !desktop() && ["token", "address", "not-touko"].includes(problem() ?? "");
   const remoteReason = () =>
     problem() === "token"
       ? "The token is wrong."
-      : problem() === "not-eta"
+      : problem() === "not-touko"
         ? "That address does not belong to a Touko host."
         : "The network connection failed.";
   const scanNotice = () =>

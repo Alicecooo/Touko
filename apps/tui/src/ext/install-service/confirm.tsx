@@ -1,4 +1,4 @@
-import type { UpgradeBusy } from "@eta/client-contracts";
+import type { UpgradeBusy } from "@touko/client-contracts";
 import type { LayerHandle } from "../../extensions/types";
 import { Box, Text, useInput } from "ink";
 import { useInputActive } from "../../extensions/react";

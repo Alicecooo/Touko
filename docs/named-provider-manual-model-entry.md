@@ -20,16 +20,16 @@
 - Web 针对性：provider-editor、provider-settings、providers queries 共 83 项通过（其中 editor 56 项）。覆盖四种具名服务商、两种自定义接入的无匹配 → 手加/编辑 → 重取/改 Key → 保存/重开；取消不保存；具名服务商资料补全不覆盖手动值。
 - Server 针对性：providers-store、providers-runtime、providers-plugin、providers-hot-reload、providers-metadata 共 94 项通过。真实临时配置文件保存/重读、刷新不丢模型和 overrides、wire discover/save/refresh/reload，以及保存后热更新到执行模型层均覆盖。
 - Runtime 使用本地 HTTP 模拟端点：确认请求发送原始未知 ID，并把上游 404/model_not_found 信息正常报告；不是对真实服务商可用性的承诺。
-- 整仓 `bun run check`：52/53 个任务通过；Web 全量 964 项、Server 全量 377 项（2 项真实账号 smoke 跳过），build、typecheck、ESLint、dprint、Knip 通过。唯一失败为 @eta/app#test 的 8 项既有环境故障：MCP OAuth 5 项网络错误，plugins 3 项 macOS /tmp 与 /private/tmp 路径差异。
+- 整仓 `bun run check`：52/53 个任务通过；Web 全量 964 项、Server 全量 377 项（2 项真实账号 smoke 跳过），build、typecheck、ESLint、dprint、Knip 通过。唯一失败为 @touko/app#test 的 8 项既有环境故障：MCP OAuth 5 项网络错误，plugins 3 项 macOS /tmp 与 /private/tmp 路径差异。
 - 正常 pre-commit 已运行，fix/format 通过，verify 仍被相同 8 项基线故障阻塞。提交仅排除 verify（`LEFTHOOK_EXCLUDE=verify`），保留 ESLint/dprint；未声称全仓全绿。
-- 在独立干净 `b83a82a1` 工作树与本次工作树分别重跑 `apps/eta/test/mcp-oauth.test.ts`、`plugins.test.ts`，均为相同 8 项失败、37 项通过。未修改无关代码掩盖问题。
+- 在独立干净 `b83a82a1` 工作树与本次工作树分别重跑 `apps/touko/test/mcp-oauth.test.ts`、`plugins.test.ts`，均为相同 8 项失败、37 项通过。未修改无关代码掩盖问题。
 
 复跑命令：
 
 ```sh
 cd apps/web
 bun run test src/components/workspace/provider-editor.test.tsx src/components/workspace/provider-settings.test.tsx src/queries/providers.test.ts
-cd ../../packages/eta-server
+cd ../../packages/touko-server
 bun run test test/providers-store.test.ts test/providers-runtime.test.ts test/providers-plugin.test.ts test/providers-hot-reload.test.ts test/providers-metadata.test.ts
 cd ../..
 bun run check

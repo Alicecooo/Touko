@@ -1,17 +1,17 @@
-// The page's one connection to the host: the shared wire (@eta/client-contracts/wire) over the
+// The page's one connection to the host: the shared wire (@touko/client-contracts/wire) over the
 // browser's WebSocket, with its state in a zustand store the components select from.
 
-import type { WebSocketLike, WireState } from "@eta/client-contracts/wire";
+import type { WebSocketLike, WireState } from "@touko/client-contracts/wire";
 import type { StoreApi } from "zustand/vanilla";
 import {
   fromWebSocket,
   initialWireState,
   Wire as SharedWire,
-} from "@eta/client-contracts/wire";
+} from "@touko/client-contracts/wire";
 import { createStore } from "zustand/vanilla";
 
-export { applyState, WireError } from "@eta/client-contracts/wire";
-export type { TargetState, WireState } from "@eta/client-contracts/wire";
+export { applyState, WireError } from "@touko/client-contracts/wire";
+export type { TargetState, WireState } from "@touko/client-contracts/wire";
 
 /** The part of a browser WebSocket the client uses; tests supply their own. */
 export type WireSocket = WebSocketLike;

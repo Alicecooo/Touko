@@ -1,12 +1,12 @@
 # Plugins
 
-Plugins give agents skills and MCP servers, in the format [Agent Plugins 1.0.0](https://agent-plugins.org): a `plugin.json` at the root, with `skills/<name>/SKILL.md` and `mcp.json` in fixed locations. eta's private data lives in `extensions["tech.0xfe.eta"]`; clients that do not recognize this extension load it as an ordinary plugin.
+Plugins give agents skills and MCP servers, in the format [Agent Plugins 1.0.0](https://agent-plugins.org): a `plugin.json` at the root, with `skills/<name>/SKILL.md` and `mcp.json` in fixed locations. eta's private data lives in `extensions["tech.0xfe.touko"]`; clients that do not recognize this extension load it as an ordinary plugin.
 
-The code is in `apps/daemon/src/plugin-*.ts` (reading, startup, and file sync shared by the main node and the daemon) and `apps/eta/src/plugins/` (sources, configuration, tools, wire). Field validation is a pure function in `packages/client-contracts/src/plugin-fields.ts`, shared by the host and the frontend; the host's result is authoritative.
+The code is in `apps/daemon/src/plugin-*.ts` (reading, startup, and file sync shared by the main node and the daemon) and `apps/touko/src/plugins/` (sources, configuration, tools, wire). Field validation is a pure function in `packages/client-contracts/src/plugin-fields.ts`, shared by the host and the frontend; the host's result is authoritative.
 
 ## Where they come from
 
-- **Local**: `~/.touko/plugins/<directory>/`; re-read on change. The main node compares file signatures (path, size, modification time) every 2 seconds, and again before opening a session. The directory name `data` is reserved by `PLUGIN_DATA` and is not treated as a plugin. This directory is also where eta-server user plugins live: those with `plugin.json` belong here, those whose `package.json` includes `eta-plugin` belong there; they do not interfere with each other.
+- **Local**: `~/.touko/plugins/<directory>/`; re-read on change. The main node compares file signatures (path, size, modification time) every 2 seconds, and again before opening a session. The directory name `data` is reserved by `PLUGIN_DATA` and is not treated as a plugin. This directory is also where eta-server user plugins live: those with `plugin.json` belong here, those whose `package.json` includes `touko-plugin` belong there; they do not interfere with each other.
 - **git**: `{ repo, rev, path }`. Once `rev` resolves to a commit it is pinned and only moves when the user manually selects "Update". Files are in `<dataDir>/plugin-sources/`.
 
 A plugin's identity is the manifest's `name`. Plugins rejected by the spec are also listed, displayed by directory name, with the reason.
@@ -28,7 +28,7 @@ Reports are shown under the plugin entry on the settings page. Only direct subdi
 
 ## Configuration
 
-`extensions["tech.0xfe.eta"]`：
+`extensions["tech.0xfe.touko"]`：
 
 ```json
 {
@@ -80,7 +80,7 @@ Claude Code cannot use the plugin directory directly: `--plugin-dir` treats it a
 Both go through one resolution, `resolvePluginServers` in `apps/daemon/src/plugin-launch.ts`: placeholders expanded, cwd (default: the plugin root) checked to stay in the plugin or its data directory, the extension's env and headers added, names made and claimed. Then each gets its own shape:
 
 - **External runtime** (`toSessionServers`, oar's `SessionMcpServer`): the runtime does not accept a working directory, so a stdio server is started via `/bin/sh -c 'cd "$0" && exec "$@"'`; sse is skipped with a warning. This shape is locked by `apps/daemon/test/plugin-mcp-shapes.test.ts`.
-- **Built-in kernel** (`toMcpEntries`, `@eta/mcp`'s `McpServerEntry`): stdio keeps its `cwd` with no wrapper; sse is taken; a remote server's `auth` is the extension's `mcp.<server>.auth`, else `"oauth"` unless an `Authorization` header is sent (from the extension, or the file). Its secrets are in the entry's `env`/`headers`, which stay in memory; see [MCP](mcp.md#configuration-sources) for what is written under `mcp/`.
+- **Built-in kernel** (`toMcpEntries`, `@touko/mcp`'s `McpServerEntry`): stdio keeps its `cwd` with no wrapper; sse is taken; a remote server's `auth` is the extension's `mcp.<server>.auth`, else `"oauth"` unless an `Authorization` header is sent (from the extension, or the file). Its secrets are in the entry's `env`/`headers`, which stay in memory; see [MCP](mcp.md#configuration-sources) for what is written under `mcp/`.
 
 The server name is `<plugin>-<server>`; invalid characters are replaced with `_`. Two servers can end up with one name (`a-b` + `c` and `a` + `b-c`, or two that differ only where `_` replaced something): in a session of an agent that has both enabled, the first in plugin-name order keeps it and the later is left out, with a warning. The settings page checks the installed plugins against each other and puts the clash in the later one's `reports`, saying it is skipped where both are enabled.
 
@@ -96,7 +96,7 @@ When a session is opened on a daemon, `RemotePlace` first uses `machine.pluginHa
 
 ## Agent reads config
 
-`get_plugin_config({ plugin, fields? })` is a host tool that enters the realm with the tool table (`eta.platform.get_plugin_config`). It can only read plugins that this agent has enabled and that are in an enabled state.
+`get_plugin_config({ plugin, fields? })` is a host tool that enters the realm with the tool table (`touko.platform.get_plugin_config`). It can only read plugins that this agent has enabled and that are in an enabled state.
 
 | Level   | Used for   | Returns                                                                     |
 | ------- | ---------- | --------------------------------------------------------------------------- |

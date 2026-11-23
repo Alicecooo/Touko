@@ -4,7 +4,7 @@
  * pastes, the read mark.
  */
 import { describe, expect, it, vi } from "vitest";
-import { HANG, say } from "../../../eta/test/support/models";
+import { HANG, say } from "../../../touko/test/support/models";
 import { until } from "../support/temp";
 import { flush, KEYS, plain, realDelay } from "../ui-support/render";
 import {
@@ -75,7 +75,7 @@ describe("sending", () => {
   }, 60_000);
 
   it("names the members it mentions and gives every message its own client id", async () => {
-    const world = await withAda(() => say("ok"));
+    const world = await withAda(({ index }) => say(`reply ${index + 1}`));
     const r = await world.showConversation(world.group.id);
     await screenShows(r, HINT);
     await r.type("@Ada one");
@@ -96,6 +96,7 @@ describe("sending", () => {
     expect(first).toMatchObject({ text: "@Ada one", mentions: [world.ada.id] });
     expect(second).toMatchObject({ text: "two", mentions: [] });
     expect(first!.clientId).not.toBe(second!.clientId);
+    await screenShows(r, "reply 2");
   }, 60_000);
 
   it("warns when nobody took the message", async () => {

@@ -1,5 +1,5 @@
-import type { SkillFileContent, SkillTarget } from "@eta/client-contracts";
-import { SKILL_FILE_LIMITS } from "@eta/client-contracts";
+import type { SkillFileContent, SkillTarget } from "@touko/client-contracts";
+import { SKILL_FILE_LIMITS } from "@touko/client-contracts";
 import { skillCall } from "@/queries/skills";
 
 /** Browser URLs are never interpreted as local FS paths. Relative links stay inside this skill. */

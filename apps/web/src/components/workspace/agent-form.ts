@@ -2,8 +2,8 @@ import type {
   AgentFields,
   AgentRuntime,
   ThinkingLevel,
-} from "@eta/client-contracts";
-import { isAgentRuntime } from "@eta/client-contracts";
+} from "@touko/client-contracts";
+import { isAgentRuntime } from "@touko/client-contracts";
 import { z } from "zod";
 import { formatLocale, translate } from "@/lib/i18n";
 

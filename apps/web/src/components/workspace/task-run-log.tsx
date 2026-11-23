@@ -1,8 +1,8 @@
-import type { LogBlock, ToolGroup } from "@eta/client-contracts";
+import type { LogBlock, ToolGroup } from "@touko/client-contracts";
 import type { RefObject } from "react";
 import type { SessionLog } from "@/queries/sessions";
 import type { TaskRun } from "@/queries/tasks";
-import { groupBlocks } from "@eta/client-contracts";
+import { groupBlocks } from "@touko/client-contracts";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Markdown } from "@/components/markdown";

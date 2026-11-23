@@ -4,7 +4,7 @@
  * does not take (and says so), a model whose levels are unknown keeps what was chosen, and a saved
  * level the model does not take is shown with a note rather than changed.
  */
-import type { AgentView } from "@eta/client-contracts";
+import type { AgentView } from "@touko/client-contracts";
 import { act } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setWire } from "@/lib/wire";

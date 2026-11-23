@@ -3,7 +3,7 @@ import type {
   AgentView,
   MachineView,
   ProjectView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { WireState } from "../connection/types";
 
 /** One empty list for every missing one, so a store selector returns the same value each time. */

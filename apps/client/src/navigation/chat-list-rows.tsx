@@ -1,4 +1,4 @@
-import type { AgentView, ConversationSummary } from "@eta/client-contracts";
+import type { AgentView, ConversationSummary } from "@touko/client-contracts";
 import type { Layout } from "../components";
 import { View } from "nsh";
 import { colors, Icon, Label, row } from "../components";

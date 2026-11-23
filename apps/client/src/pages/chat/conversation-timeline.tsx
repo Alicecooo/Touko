@@ -2,7 +2,7 @@ import type {
   ArtifactView,
   MemberView,
   MessageView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { ListRef } from "nsh";
 import { List, signal, View } from "nsh";
 import { Button, Empty, grow, Label } from "../../components";

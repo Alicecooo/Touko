@@ -11,7 +11,7 @@ import type {
   MessageView,
   RoutineSummary,
   TimelineSection,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { FakeHost } from "../fake-host";
 import { effect, Storage, untracked } from "nsh";
 import { agents } from "../../app/lists";
@@ -19,8 +19,8 @@ import { phase, wire } from "../../app/session";
 import { go } from "../../nav/links";
 import { minutesAgo } from "./base";
 
-/** `eta.fake.route` (`group:wire`, `agent:agent-xiaoman`, `artifact:reconnect`) starts on that screen. */
-const ROUTE_KEY = "eta.fake.route";
+/** `touko.fake.route` (`group:wire`, `agent:agent-xiaoman`, `artifact:reconnect`) starts on that screen. */
+const ROUTE_KEY = "touko.fake.route";
 
 async function followRoute(): Promise<void> {
   const route = await Storage.getItem(ROUTE_KEY);

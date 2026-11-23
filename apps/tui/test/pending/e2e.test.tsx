@@ -8,11 +8,11 @@ import type {
   ConversationSummary,
   InteractionView,
   ProjectView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { TuiState as SavedState } from "../../src/config/types";
 import process from "node:process";
 import { afterEach, expect, it } from "vitest";
-import { call, say, scriptedModels } from "../../../eta/test/support/models";
+import { call, say, scriptedModels } from "../../../touko/test/support/models";
 import { wireUrl } from "../../src/connection/address";
 import { createConnectionController } from "../../src/connection/controller";
 import { Wire } from "../../src/connection/wire";
@@ -66,7 +66,7 @@ it("answers a question from another conversation without leaving the one in fron
     const { project } = await ask<{ project: ProjectView }>(
       "projects",
       "create",
-      { path: await tempDir("eta-tui-project-") },
+      { path: await tempDir("touko-tui-project-") },
     );
     const { conversation } = await ask<{ conversation: ConversationSummary }>(
       "conversations",
@@ -78,8 +78,8 @@ it("answers a question from another conversation without leaving the one in fron
   await makeRoom("Ada", "First room");
   const second = await makeRoom("Ben", "Second room");
 
-  const home = await tempDir("eta-tui-e2e-home-");
-  const dir = await tempDir("eta-tui-e2e-conf-");
+  const home = await tempDir("touko-tui-e2e-home-");
+  const dir = await tempDir("touko-tui-e2e-conf-");
   const paths = { config: `${dir}/tui.json`, state: `${dir}/tui-state.json` };
   const setting = { mode: "resident" as const, url };
   const controller = createConnectionController({

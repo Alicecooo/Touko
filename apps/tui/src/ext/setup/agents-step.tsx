@@ -1,4 +1,4 @@
-import type { AgentView } from "@eta/client-contracts";
+import type { AgentView } from "@touko/client-contracts";
 import type { Model } from "../kit/models";
 import type { PersonaCardSummary } from "./first-run";
 import { Box, Text, useInput } from "ink";

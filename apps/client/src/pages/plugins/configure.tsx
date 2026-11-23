@@ -4,7 +4,7 @@ import type {
   PluginResults,
   PluginValue,
   PluginView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { Scroll, signal, View } from "nsh";
 import { Dialog } from "nsh/base";
 import {

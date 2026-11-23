@@ -1,4 +1,4 @@
-import type { LlmConnector, LlmLogin } from "@eta/client-contracts";
+import type { LlmConnector, LlmLogin } from "@touko/client-contracts";
 import { Box, Text } from "ink";
 import { useState } from "react";
 import { useShell, useTheme } from "../../extensions/react";
@@ -11,7 +11,7 @@ import { providersMessages } from "./messages";
 
 /**
  * The host gives the provider 30 seconds to answer a key check and then writes the key into the
- * gateway (`apps/eta/src/llm/gemini.ts`); the wire's default limit is also 30 seconds and would
+ * gateway (`apps/touko/src/llm/gemini.ts`); the wire's default limit is also 30 seconds and would
  * give up on a slow check that still succeeds.
  */
 const SUBMIT_TIMEOUT_MS = 60_000;

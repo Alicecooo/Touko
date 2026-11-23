@@ -2,7 +2,7 @@ import type {
   CaptainOperationView,
   InboxResponse,
   InteractionView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { Scroll, signal, View } from "nsh";
 import {
   Button,

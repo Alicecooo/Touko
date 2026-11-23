@@ -2,7 +2,7 @@ import type {
   UpgradePhase,
   UpgradeTokenView,
   UpgradeUpstreamView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { TFunction } from "i18next";
 import type { ReactNode } from "react";
 import type { UpdateTone } from "./update-status";
@@ -57,7 +57,7 @@ import {
 
 // Settings → Update: which version this host is, whether there is a newer one, and the button,
 // in one bar at the top (`update-status.tsx`); under it, what goes wrong or how far an update has
-// got, then which versions to take and where they come from. The work happens in a process of its own (`apps/eta/src/upgrade/worker.ts`); from the moment the
+// got, then which versions to take and where they come from. The work happens in a process of its own (`apps/touko/src/upgrade/worker.ts`); from the moment the
 // service stops this page is under `UpgradeScreen`. In a window connected to a remote host all of
 // this is that host's, so it says which one: the button does not touch the computer it is on.
 

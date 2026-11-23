@@ -118,7 +118,7 @@ describe("parseConfig: connection", () => {
       parse({
         connection: {
           mode: "resident",
-          url: " wss://Eta.Example.com:9443/ws?x=1#y ",
+          url: " wss://Touko.Example.com:9443/ws?x=1#y ",
           token: "t",
         },
       }),
@@ -127,7 +127,7 @@ describe("parseConfig: connection", () => {
         ...defaults(),
         connection: {
           mode: "resident",
-          url: "https://eta.example.com:9443",
+          url: "https://touko.example.com:9443",
           token: "t",
         },
       },

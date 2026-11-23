@@ -6,7 +6,7 @@ import type {
   MachineView,
   ProjectResults,
   ProjectView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { signal } from "nsh";
 import { machineById, machines, projects } from "../../app/lists";
 import { nav, open } from "../../nav/stack";

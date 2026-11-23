@@ -2,8 +2,8 @@ import type {
   LlmAccounts,
   LlmLogin,
   ProviderKind,
-} from "@eta/client-contracts";
-import { modelSource } from "@eta/client-contracts";
+} from "@touko/client-contracts";
+import { modelSource } from "@touko/client-contracts";
 import { cleanup, Clipboard, effect, openUrl, Scroll, signal, View } from "nsh";
 import {
   Button,

@@ -10,7 +10,7 @@ import type {
   AttachmentView,
   RunImage,
   ToolBlock,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { Locale, Theme } from "../../config/types";
 
 /** A folded paste in a user's text: `[start, end)` in UTF-16 offsets, as `send` takes them. */

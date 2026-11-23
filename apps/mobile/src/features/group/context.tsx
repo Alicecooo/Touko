@@ -8,7 +8,7 @@ import type {
   CompactResult,
   ViewDiagnostics,
   ViewMessageRow,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { signal, Text, View } from "nsh";
 import { t } from "../../i18n";
 import { Button } from "../../ui/Button";

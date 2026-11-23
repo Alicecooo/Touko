@@ -1,6 +1,6 @@
 import { setColorScheme, signal, Storage } from "nsh";
 
-const SCHEME_KEY = "eta.scheme";
+const SCHEME_KEY = "touko.scheme";
 
 export type Scheme = "system" | "light" | "dark";
 export const scheme = signal<Scheme>("system");

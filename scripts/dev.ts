@@ -23,18 +23,18 @@ function port(name: string, fallback: number): string {
   return String(value);
 }
 
-const hostPort = port("ETA_PORT", 8787);
-const webPort = port("ETA_WEB_PORT", 3000);
+const hostPort = port("TOUKO_PORT", 8787);
+const webPort = port("TOUKO_WEB_PORT", 3000);
 const hostOrigin =
-  process.env.ETA_HOST_ORIGIN?.trim() || `http://127.0.0.1:${hostPort}`;
+  process.env.TOUKO_HOST_ORIGIN?.trim() || `http://127.0.0.1:${hostPort}`;
 const webOrigin = `http://127.0.0.1:${webPort}`;
 const webUrl = new URL(webOrigin);
 webUrl.searchParams.set("host", hostOrigin);
 const env = {
   ...process.env,
-  ETA_HOST_ORIGIN: hostOrigin,
-  ETA_PORT: hostPort,
-  ETA_WEB_PORT: webPort,
+  TOUKO_HOST_ORIGIN: hostOrigin,
+  TOUKO_PORT: hostPort,
+  TOUKO_WEB_PORT: webPort,
 };
 const shared = {
   cwd: root,
@@ -52,7 +52,7 @@ const host = Bun.spawn(
   [
     process.execPath,
     "--watch",
-    "apps/eta/src/main.ts",
+    "apps/touko/src/main.ts",
     "--port",
     hostPort,
     "--allow-origin",

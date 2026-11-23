@@ -2,7 +2,7 @@ import type {
   AgentResults,
   CaptainResults,
   ProvidersView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { Layout } from "../components";
 import type { Page } from "../navigation/routes";
 import type { ChatWidth, Theme } from "../pages/settings/appearance";

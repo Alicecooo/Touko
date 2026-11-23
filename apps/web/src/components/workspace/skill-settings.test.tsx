@@ -2,7 +2,7 @@ import type {
   MachineView,
   SkillFileContent,
   SkillTarget,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import {
   createMemoryHistory,
   createRouter,

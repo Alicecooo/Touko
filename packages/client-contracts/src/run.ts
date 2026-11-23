@@ -436,7 +436,7 @@ export function commandOf(input: unknown): string | undefined {
 }
 
 /**
- * The host tools a script called through `eta.platform`, as the blocks a direct call would have
+ * The host tools a script called through `touko.platform`, as the blocks a direct call would have
  * left: an artifact published from code is still an artifact.
  */
 export function withRealmCalls(blocks: readonly RunBlock[]): RunBlock[] {

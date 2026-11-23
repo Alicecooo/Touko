@@ -302,7 +302,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "eta-mobile-native"
+name = "touko-mobile-native"
 version = "0.1.0"
 dependencies = [
  "block2",

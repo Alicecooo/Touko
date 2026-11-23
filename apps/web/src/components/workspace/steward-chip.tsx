@@ -1,4 +1,4 @@
-import type { ConversationInfo } from "@eta/client-contracts";
+import type { ConversationInfo } from "@touko/client-contracts";
 import { CaretDownIcon } from "@phosphor-icons/react/CaretDown";
 import { CheckIcon } from "@phosphor-icons/react/Check";
 import { useTranslation } from "react-i18next";

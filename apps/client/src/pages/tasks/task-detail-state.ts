@@ -4,7 +4,7 @@ import type {
   BoardTaskView,
   TaskActivityView,
   TaskRunView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { Layout } from "../../components";
 import { signal } from "nsh";
 import { follow, useHost } from "../../services/host";

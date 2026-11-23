@@ -21,13 +21,13 @@ Vite + React + React Compiler. The UI reads and writes only through one host Web
 
 ## Data layer
 
-`src/lib/wire.ts` is the page's only connection: the client shared with the TUI and the phone (`@eta/client-contracts/wire`) over the browser's WebSocket. It handles `hello`, `reply`, `state`, and `event`, reconnects with increasing intervals after disconnection, resubscribes to targets still in use on reconnect, and calls that get no reply end with an error. Connection state and each target's section / revision live in a zustand store. Types come from `@eta/client-contracts`. See [Wire protocol and target](../../docs/architecture/wire-protocol.md) for the protocol.
+`src/lib/wire.ts` is the page's only connection: the client shared with the TUI and the phone (`@touko/client-contracts/wire`) over the browser's WebSocket. It handles `hello`, `reply`, `state`, and `event`, reconnects with increasing intervals after disconnection, resubscribes to targets still in use on reconnect, and calls that get no reply end with an error. Connection state and each target's section / revision live in a zustand store. Types come from `@touko/client-contracts`. See [Wire protocol and target](../../docs/architecture/wire-protocol.md) for the protocol.
 
 `src/queries/wire.ts` wires it into hooks (`useTarget`, `useConnectionLost`, and a mutation for calls); one `src/queries/<target>.ts` per target (agents, machines, projects, conversations, sessions, providers, inbox, tasks, artifacts, routines, memory, usage, personas), with signatures close to react-query conventions. Reads are host-pushed state; no polling.
 
 For plugins not present in `hello.mounted`, hide the corresponding entry point instead of erroring (e.g. the memory page when there is no memory sidecar; see `queries/memory.ts`).
 
-During development, vite only proxies `/ws` (target `ETA_HOST_ORIGIN`, default `http://127.0.0.1:8787`); the browser sends vite's origin, so the host allows it with `--allow-origin` (the root `dev` script already does this). `/up` and `/version` are answered by the server serving the page: vite in development and the host in production; based on this, the page (`src/lib/update.ts`) indicates "a new version is available".
+During development, vite only proxies `/ws` (target `TOUKO_HOST_ORIGIN`, default `http://127.0.0.1:8787`); the browser sends vite's origin, so the host allows it with `--allow-origin` (the root `dev` script already does this). `/up` and `/version` are answered by the server serving the page: vite in development and the host in production; based on this, the page (`src/lib/update.ts`) indicates "a new version is available".
 
 ## Internationalization
 
@@ -35,7 +35,7 @@ Uses `react-i18next`; Simplified Chinese and English resources are organized by 
 
 All UI text, accessibility labels, notifications, and validation messages are read from resources; user content, product names, code, and commands remain as-is. Keys use stable English semantic paths, such as `tasks:status.todo`; Chinese keys or whole-sentence copy keys are forbidden. Interpolation parameters are named by meaning; English quantity copy maintains `_one` / `_other`.
 
-By default, Chinese or English is selected based on `navigator.languages`; Chinese locale variants all use Simplified Chinese, and other languages fall back to English. Settings → Appearance → Language can be set to Follow system, Chinese, or English, and is saved in `eta.language.v1`, switching instantly and syncing across tabs. React components explicitly declare namespaces, such as `useTranslation(["tasks", "common"] as const)`; outside components, `translate("tasks:status.todo")` from `src/lib/i18n.ts` reads the language at call time. `src/@types/i18next.d.ts` derives key types from the English resources, so misspelled keys or namespaces fail type checking. `i18n.test.ts` checks namespace/key consistency, English semantic keys, interpolation variables, and source call coverage.
+By default, Chinese or English is selected based on `navigator.languages`; Chinese locale variants all use Simplified Chinese, and other languages fall back to English. Settings → Appearance → Language can be set to Follow system, Chinese, or English, and is saved in `touko.language.v1`, switching instantly and syncing across tabs. React components explicitly declare namespaces, such as `useTranslation(["tasks", "common"] as const)`; outside components, `translate("tasks:status.todo")` from `src/lib/i18n.ts` reads the language at call time. `src/@types/i18next.d.ts` derives key types from the English resources, so misspelled keys or namespaces fail type checking. `i18n.test.ts` checks namespace/key consistency, English semantic keys, interpolation variables, and source call coverage.
 
 ## Query
 
@@ -76,7 +76,7 @@ File routes live in `src/routes/`.
 
 The entire app has only one keyboard shortcut: ⌘, (Ctrl+, on Windows / Linux) opens Settings, implemented by a single `window` listener mounted by the root component (`src/lib/settings-shortcut.ts`), so it works on any page and regardless of focus—it also opens when focus is in an input (⌘ plus comma is not a printable character), but yields during IME composition. On wide windows it opens the Settings modal; on phones there is no modal semantics, so go to the `/settings` page and close the covering layer. A registry is only needed when adding a second shortcut; there is only one now.
 
-`localStorage` only stores things belonging to this browser, all validated with Zod: `eta.workspace.v1` is UI state (layout, font, last-used model, task page filters, etc.), `eta.groups.v1` is drafts and undelivered messages, and `eta.language.v1` is the language.
+`localStorage` only stores things belonging to this browser, all validated with Zod: `touko.workspace.v1` is UI state (layout, font, last-used model, task page filters, etc.), `touko.groups.v1` is drafts and undelivered messages, and `touko.language.v1` is the language.
 
 ## React Grab (Element Picker)
 

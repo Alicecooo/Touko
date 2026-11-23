@@ -1,5 +1,5 @@
-import type { LlmCode, LlmParams } from "@eta/client-contracts";
-import { LLM_CODES } from "@eta/client-contracts";
+import type { LlmCode, LlmParams } from "@touko/client-contracts";
+import { LLM_CODES } from "@touko/client-contracts";
 import { translate } from "@/lib/i18n";
 
 /** What the gateway says is wrong: a code and its values. `message` is a diagnostic for logs. */

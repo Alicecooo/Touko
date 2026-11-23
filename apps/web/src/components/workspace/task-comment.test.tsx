@@ -1,4 +1,4 @@
-import type { BoardTaskDetail } from "@eta/client-contracts";
+import type { BoardTaskDetail } from "@touko/client-contracts";
 import { act } from "react";
 import { toast } from "sonner";
 import { afterEach, describe, expect, it, vi } from "vitest";

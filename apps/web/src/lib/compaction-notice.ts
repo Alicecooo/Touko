@@ -1,4 +1,4 @@
-import type { RuntimeCompaction } from "@eta/client-contracts";
+import type { RuntimeCompaction } from "@touko/client-contracts";
 import { translate } from "@/lib/i18n";
 
 export interface CompactionNotice {

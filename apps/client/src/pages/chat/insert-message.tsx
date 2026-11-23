@@ -1,4 +1,4 @@
-import type { ConversationResults, MessageView } from "@eta/client-contracts";
+import type { ConversationResults, MessageView } from "@touko/client-contracts";
 import { effect, signal, View } from "nsh";
 import { Button, Field, Label, Modal, row } from "../../components";
 import { uiText } from "../../i18n";

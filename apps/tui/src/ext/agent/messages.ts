@@ -13,7 +13,7 @@ export const agentMessages = defineMessages({
     uncheckedTitle:
       "{name} was not changed: the host could not be asked for its current settings",
     shellGone:
-      "Nothing was sent: the connection ended while you edited {name}. What you wrote is kept; the files are listed when eta connects again",
+      "Nothing was sent: the connection ended while you edited {name}. What you wrote is kept; the files are listed when Touko connects again",
     shellGoneBefore:
       "Nothing was opened: the connection to the host changed before {name} was ready to edit",
     keptTitle:
@@ -51,8 +51,8 @@ export const agentMessages = defineMessages({
       'persona: a persona card, or "" for the default card. Cards: {list}',
     guideRuntime: "runtime: one of {list}.",
     guideModel:
-      "model: provider:modelId; an agent on eta needs one. On an external runtime it is runtime:modelId, and null is that runtime's default.",
-    guideEtaModels: "  eta models: {list}",
+      "model: provider:modelId; an agent on Touko needs one. On an external runtime it is runtime:modelId, and null is that runtime's default.",
+    guideEtaModels: "  Touko models: {list}",
     guideRuntimeModels: "  {runtime} models: {list}",
     guideRuntimesFailed:
       "  The external runtimes' models could not be listed: {reason}",
@@ -113,8 +113,8 @@ export const agentMessages = defineMessages({
     guidePersona: 'persona：persona 卡片，"" 表示默认卡片。可选：{list}',
     guideRuntime: "runtime：{list} 之一。",
     guideModel:
-      "model：provider:modelId；eta 运行时的智能体必须写一个。外部运行时写 runtime:modelId，null 表示该运行时的默认模型。",
-    guideEtaModels: "  eta 的模型：{list}",
+      "model：provider:modelId；Touko 运行时的智能体必须写一个。外部运行时写 runtime:modelId，null 表示该运行时的默认模型。",
+    guideEtaModels: "  Touko 的模型：{list}",
     guideRuntimeModels: "  {runtime} 的模型：{list}",
     guideRuntimesFailed: "  没能列出外部运行时的模型：{reason}",
     guideThinking: "thinkingLevel：{list} 之一，null 表示用默认档。",

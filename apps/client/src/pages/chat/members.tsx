@@ -1,4 +1,4 @@
-import type { MemberView } from "@eta/client-contracts";
+import type { MemberView } from "@touko/client-contracts";
 import type { Layout } from "../../components";
 import { Scroll, signal, View, windowSize } from "nsh";
 import { Dialog, Menu, MenuItem, MenuSeparator } from "nsh/base";
@@ -225,7 +225,7 @@ export function InviteAgents(props: {
                   {agent().name}
                 </Label>
                 <Label size={10} tone="muted">
-                  {agent().runtime === "eta"
+                  {agent().runtime === "touko"
                     ? uiText("etaBuiltIn")
                     : agent().runtime}
                 </Label>

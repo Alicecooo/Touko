@@ -1,4 +1,4 @@
-import type { EmailMetaView } from "@eta/client-contracts";
+import type { EmailMetaView } from "@touko/client-contracts";
 import { CaretDownIcon } from "@phosphor-icons/react/CaretDown";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";

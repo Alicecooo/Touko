@@ -112,7 +112,7 @@ describe("the shell's page", () => {
   it("splits a pasted link", async () => {
     start();
     const answer = await call("link", {
-      text: "eta://connect?address=https%3A%2F%2Fh&token=t",
+      text: "touko://connect?address=https%3A%2F%2Fh&token=t",
     });
     await expect(answer.json()).resolves.toEqual({
       address: "https://h",

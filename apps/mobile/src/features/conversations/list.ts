@@ -7,7 +7,7 @@ import type {
   ConversationSummary,
   MemberStatus,
   MemberView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { TextKey } from "../../i18n";
 import {
   agentById,

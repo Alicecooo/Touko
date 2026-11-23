@@ -1,7 +1,7 @@
 import type { HostAddress } from "../../app/session";
-import { parseConnectLink } from "@eta/client-contracts/connect-link";
-import { Scanner } from "eta/native";
+import { parseConnectLink } from "@touko/client-contracts/connect-link";
 import { signal } from "nsh";
+import { Scanner } from "touko/native";
 import { connectTo } from "../../app/session";
 import { t } from "../../i18n";
 import { toast } from "../../ui/toast";

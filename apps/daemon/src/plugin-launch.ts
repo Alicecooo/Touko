@@ -10,7 +10,7 @@
  * One resolution (`resolvePluginServers`), two shapes. An external runtime takes a stdio server as a
  * command, arguments and an environment, with no working directory, so one that must start in the
  * plugin's directory is started through `sh`, and it has no sse (`toSessionServers`). eta's own
- * loop takes `@eta/mcp`'s entries, which keep their working directory and do speak sse, and a
+ * loop takes `@touko/mcp`'s entries, which keep their working directory and do speak sse, and a
  * remote server there signs in with OAuth unless the extension sends `Authorization`
  * (`toMcpEntries`). Names are `<plugin>-<server>`; one that two servers would share goes to the
  * first, and the other is left out and reported.
@@ -25,15 +25,15 @@ import type {
   PluginField,
   PluginValue,
   SessionMcpServer,
-} from "@eta/client-contracts";
-import type { McpConfigSource, McpServerEntry } from "@eta/mcp";
-import type { RuntimeExtras } from "@eta/server";
+} from "@touko/client-contracts";
+import type { McpConfigSource, McpServerEntry } from "@touko/mcp";
+import type { RuntimeExtras } from "@touko/server";
 import type { PluginPackage, PluginServer } from "./plugin-package";
 import { mkdirSync, realpathSync, symlinkSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import process from "node:process";
-import { effectiveValue } from "@eta/client-contracts/plugin-fields";
-import { renderSkillDirs } from "@eta/server";
+import { effectiveValue } from "@touko/client-contracts/plugin-fields";
+import { renderSkillDirs } from "@touko/server";
 import { fillTemplate, isWithin } from "./plugin-package";
 
 /** The values one server gets, by name: resolved on the primary, kept in memory everywhere. */
@@ -242,7 +242,7 @@ export function resolvePluginServers(
     plugins.map(({ plugin }) => plugin),
   );
   for (const clash of clashes)
-    warn(`[eta] plugin ${clash.plugin}: ${clashReport(clash)}`);
+    warn(`[touko] plugin ${clash.plugin}: ${clashReport(clash)}`);
   const resolved: ResolvedServer[] = [];
   for (const { plugin, config } of plugins) {
     const data = pluginDataDir(dataDir, plugin.manifest.name);
@@ -255,7 +255,7 @@ export function resolvePluginServers(
           );
         } catch (error) {
           warn(
-            `[eta] plugin ${plugin.manifest.name}: ${error instanceof Error ? error.message : String(error)}; skipped`,
+            `[touko] plugin ${plugin.manifest.name}: ${error instanceof Error ? error.message : String(error)}; skipped`,
           );
         }
         continue;
@@ -294,7 +294,7 @@ export function toSessionServers(
     if (server.type !== "stdio") {
       if (server.type === "sse") {
         warn(
-          `[eta] plugin ${server.plugin}: server ${server.server} uses sse, which no runtime takes; skipped`,
+          `[touko] plugin ${server.plugin}: server ${server.server} uses sse, which no runtime takes; skipped`,
         );
         return [];
       }
@@ -342,7 +342,7 @@ function authOf(server: {
 }
 
 /**
- * The shape eta's own loop takes (`@eta/mcp`'s `McpServerEntry`), by name. A stdio server keeps
+ * The shape eta's own loop takes (`@touko/mcp`'s `McpServerEntry`), by name. A stdio server keeps
  * its working directory, sse is taken as it is, and a remote server's sign-in is `authOf`'s: one
  * that needs no sign-in never asks, and one declared `auth: false` never does.
  */

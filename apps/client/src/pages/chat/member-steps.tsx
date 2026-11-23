@@ -1,4 +1,4 @@
-import type { StoredTask, TaskStatus } from "@eta/client-contracts";
+import type { StoredTask, TaskStatus } from "@touko/client-contracts";
 import { signal, View } from "nsh";
 import { Button, colors, Field, Label, Modal, row } from "../../components";
 import { uiText } from "../../i18n";

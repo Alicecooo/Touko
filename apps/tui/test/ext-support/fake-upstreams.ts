@@ -1,6 +1,6 @@
 /**
  * Stand-ins for the providers the model gateway logs in to, written after `fakeGoogle` and
- * `fakeOpenAI` in apps/eta/test/llm-gateway.test.ts: Google's model list that checks an API key,
+ * `fakeOpenAI` in apps/touko/test/llm-gateway.test.ts: Google's model list that checks an API key,
  * and OpenAI's device authorization. The gateway (CLIProxyAPI) itself is real.
  */
 import { Buffer } from "node:buffer";

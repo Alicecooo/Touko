@@ -6,7 +6,7 @@
  * the sessions plugin) and nothing else: no providers, no settings, no database, no product
  * plugins. The primary reaches it over the link as the client of an ordinary eta pipe, so
  * `sessions.*` means here what it means anywhere, and `machine.*` is the little that a machine
- * adds: facts, its directories (`@eta/places`), a script runner, and the two calls that bring a session in line
+ * adds: facts, its directories (`@touko/places`), a script runner, and the two calls that bring a session in line
  * with an agent and run it.
  *
  * Sessions belong to this machine, not to the link. A link that drops leaves them (and their
@@ -24,19 +24,19 @@ import type {
   Redaction,
   RunOutcome,
   ToolSpec,
-} from "@eta/client-contracts";
-import type { CallFrame, ServerFrame } from "@eta/client-wire-proto";
-import type { KernelTool, PersonaCard, ThinkingLevel } from "@eta/core";
-import type { AskObserver } from "@eta/harness";
-import type { McpManagerOptions } from "@eta/mcp";
-import type { AcpRuntimes } from "@eta/runtime-acp";
+} from "@touko/client-contracts";
+import type { CallFrame, ServerFrame } from "@touko/client-wire-proto";
+import type { KernelTool, PersonaCard, ThinkingLevel } from "@touko/core";
+import type { AskObserver } from "@touko/harness";
+import type { McpManagerOptions } from "@touko/mcp";
+import type { AcpRuntimes } from "@touko/runtime-acp";
 import type {
   ListedRuntimes,
   ManagedSession,
   SessionMeta,
   SessionsService,
   Socket,
-} from "@eta/server";
+} from "@touko/server";
 import type { Peer } from "./link/peer";
 import type { ActivePlugin } from "./plugin-launch";
 import { Buffer } from "node:buffer";
@@ -44,12 +44,12 @@ import { existsSync, mkdirSync } from "node:fs";
 import { homedir, hostname, platform } from "node:os";
 import { join } from "node:path";
 import process from "node:process";
-import { LINK_PROTOCOL } from "@eta/client-contracts";
-import { kernelOn } from "@eta/core";
-import { createRefreshDedupingFetch } from "@eta/mcp";
-import { Places } from "@eta/places";
-import { AcpAdmin, createAcpRuntimes } from "@eta/runtime-acp";
-import { createOarRuntimes } from "@eta/runtime-oar";
+import { LINK_PROTOCOL } from "@touko/client-contracts";
+import { kernelOn } from "@touko/core";
+import { createRefreshDedupingFetch } from "@touko/mcp";
+import { Places } from "@touko/places";
+import { AcpAdmin, createAcpRuntimes } from "@touko/runtime-acp";
+import { createOarRuntimes } from "@touko/runtime-oar";
 import {
   composeRuntimes,
   createConnection,
@@ -62,8 +62,8 @@ import {
   sessionsPlugin,
   SkillFiles,
   WireService,
-} from "@eta/server";
-import { LocalTransport } from "@eta/ssh";
+} from "@touko/server";
+import { LocalTransport } from "@touko/ssh";
 import { Context } from "cordis";
 import { relayAuthProviderFor } from "./mcp-auth";
 import { McpHost } from "./mcp-host";
@@ -161,7 +161,7 @@ export class DaemonNode {
   readonly #mcp: McpHost;
   /** The plugins the primary sent, by contents. */
   readonly #plugins: PluginStore;
-  /** This machine's directories, answered here (`@eta/places`), as the primary answers its own. */
+  /** This machine's directories, answered here (`@touko/places`), as the primary answers its own. */
   readonly #places: Places;
   /** The openings the primary sent, by `conversation:agent`; read when a session opens. */
   readonly #openings = new Map<string, Opening>();
@@ -233,7 +233,7 @@ export class DaemonNode {
           peer: () => this.#peer,
         }),
       // The realm and the platform briefing of eta's own loop, as the primary gives its own
-      // sessions (`@eta/server`'s `platformFor`): scripts run on this machine, in the session's
+      // sessions (`@touko/server`'s `platformFor`): scripts run on this machine, in the session's
       // directory here. The config line is left out: the providers are the primary's.
       platformFor: (meta) => {
         if (meta.runtime !== undefined) return undefined;
@@ -522,7 +522,7 @@ export class DaemonNode {
         });
       } catch (error) {
         this.#warn(
-          `[eta-daemon] plugin ${name} is not usable: ${messageOf(error)}`,
+          `[touko-daemon] plugin ${name} is not usable: ${messageOf(error)}`,
         );
       }
     }
@@ -623,7 +623,7 @@ export class DaemonNode {
               fallback: true,
             })
             .catch((error: unknown) =>
-              this.#warn(`[eta-daemon] ${messageOf(error)}`),
+              this.#warn(`[touko-daemon] ${messageOf(error)}`),
             );
 
     if (args.session !== undefined) {
@@ -631,8 +631,10 @@ export class DaemonNode {
       try {
         const { managed } = await sessions.open(id);
         // A conversation is one runtime's: an agent that moved to another starts over.
-        if ((managed.meta.runtime ?? "eta") !== (args.runtime ?? "eta"))
-          throw new Error(`no such session on ${args.runtime ?? "eta"}: ${id}`);
+        if ((managed.meta.runtime ?? "touko") !== (args.runtime ?? "touko"))
+          throw new Error(
+            `no such session on ${args.runtime ?? "touko"}: ${id}`,
+          );
         if (this.#opened.get(id) !== args.stamp) {
           await sessions.setMeta(id, {
             persona: args.persona === undefined ? undefined : args.persona,
@@ -645,7 +647,7 @@ export class DaemonNode {
         // The row outlived its journal: start over rather than failing every wake.
         if (!messageOf(error).startsWith("no such session")) throw error;
         this.#warn(
-          `[eta-daemon] session ${id} (agent ${args.agentId} in ${args.conversationId}) is gone; starting a new one`,
+          `[touko-daemon] session ${id} (agent ${args.agentId} in ${args.conversationId}) is gone; starting a new one`,
         );
       }
     }

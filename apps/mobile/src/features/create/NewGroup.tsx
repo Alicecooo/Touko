@@ -1,7 +1,7 @@
 import type {
   ConversationArgs,
   ConversationResults,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { SelectOption } from "../../ui/SelectSheet";
 import { signal, Text, View } from "nsh";
 import { agents, machineById } from "../../app/lists";

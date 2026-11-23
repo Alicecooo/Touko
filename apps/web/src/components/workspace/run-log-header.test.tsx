@@ -1,4 +1,4 @@
-import type { TaskRunView } from "@eta/client-contracts";
+import type { TaskRunView } from "@touko/client-contracts";
 import { act } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { setWire } from "@/lib/wire";
@@ -132,7 +132,7 @@ function host(runs: TaskRunView[], messages: readonly unknown[] = transcript) {
             mode: "worktree",
             base: null,
             path: "/data/worktrees/p1/task-12",
-            branch: "eta/task-12",
+            branch: "touko/task-12",
           },
           runs,
         }),

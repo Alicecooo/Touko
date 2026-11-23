@@ -1,4 +1,4 @@
-import type { LlmAccounts } from "@eta/client-contracts";
+import type { LlmAccounts } from "@touko/client-contracts";
 import { View } from "nsh";
 import { Button, colors, Label, row } from "../../../components";
 import { uiText } from "../../../i18n";

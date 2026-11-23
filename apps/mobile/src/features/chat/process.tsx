@@ -4,10 +4,10 @@ import type {
   SessionHistoryResult,
   ToolBlock,
   ViewMessageRow,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { Chat } from "./conversation";
 import type { Step } from "./steps";
-import { shapeOf, withoutAnsi } from "@eta/client-contracts/tool-shape";
+import { shapeOf, withoutAnsi } from "@touko/client-contracts/tool-shape";
 import { computed, List, signal, Text, untracked, View } from "nsh";
 import { t } from "../../i18n";
 import { open } from "../../nav/stack";

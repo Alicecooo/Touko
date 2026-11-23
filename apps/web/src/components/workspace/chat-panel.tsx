@@ -5,7 +5,7 @@ import type {
   MessageView,
   RunBlock,
   ToolBlock,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { CSSProperties } from "react";
 import type { SlashRow } from "./transcript/slash-menu";
 import type { WorkspaceState } from "./workspace-store";
@@ -14,6 +14,9 @@ import type { ComposerTarget, StickyTarget } from "@/lib/mentions";
 import type { Outgoing, SendMode } from "@/queries/outbox";
 import type { AnsweringQuestion, Question } from "@/queries/questions";
 import type { TaskStatus } from "@/queries/tasks";
+import { ArrowDownIcon } from "@phosphor-icons/react/ArrowDown";
+import { CaretDownIcon } from "@phosphor-icons/react/CaretDown";
+import { PaperclipIcon } from "@phosphor-icons/react/Paperclip";
 import {
   MAX_ATTACHMENTS,
   publishedRefs,
@@ -21,10 +24,7 @@ import {
   savedSteps,
   savedTools,
   withRealmCalls,
-} from "@eta/client-contracts";
-import { ArrowDownIcon } from "@phosphor-icons/react/ArrowDown";
-import { CaretDownIcon } from "@phosphor-icons/react/CaretDown";
-import { PaperclipIcon } from "@phosphor-icons/react/Paperclip";
+} from "@touko/client-contracts";
 import {
   memo,
   useEffect,

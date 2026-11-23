@@ -13,7 +13,7 @@
  *
  * Windows keeps a running program's file open: it can be given another name, but not be deleted or
  * replaced, and that holds for every name it has. So there the file is always moved aside, whoever
- * is still running it (`eta-host upgrade` following a worker is), and a `.prev` something still
+ * is still running it (`touko-host upgrade` following a worker is), and a `.prev` something still
  * runs is moved out of the way to go when that process has (`sweepPrevious`). The same goes for a
  * build being rolled back.
  */

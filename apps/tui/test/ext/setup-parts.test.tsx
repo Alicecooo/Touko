@@ -5,7 +5,7 @@
  * providers plugin (`startHost` always mounts it), and an `agents.create` held unanswered for as
  * long as a test needs (the real host answers before a key can land in between).
  */
-import type { AgentView, LlmAccounts, LlmModel } from "@eta/client-contracts";
+import type { AgentView, LlmAccounts, LlmModel } from "@touko/client-contracts";
 import type { TargetState, WireState } from "../../src/connection/types";
 import type { ShellContext } from "../../src/extensions/types";
 import { describe, expect, it, vi } from "vitest";

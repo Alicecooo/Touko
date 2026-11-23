@@ -1,4 +1,4 @@
-import type { TaskResults } from "@eta/client-contracts";
+import type { TaskResults } from "@touko/client-contracts";
 import type { InputRef } from "nsh";
 import type { TaskDetail } from "./format";
 import {

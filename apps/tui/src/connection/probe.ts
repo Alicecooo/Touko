@@ -1,6 +1,6 @@
 /**
  * Quick looks at an address over HTTP. The host's gate leaves `/up` open and guards `/ws`
- * (`apps/eta/src/access.ts`), so `/up` says whether a host is there and a plain GET of `/ws`
+ * (`apps/touko/src/access.ts`), so `/up` says whether a host is there and a plain GET of `/ws`
  * says whether the token gets past the gate: 401 if not, anything else (a refused upgrade,
  * typically 400) if so.
  */

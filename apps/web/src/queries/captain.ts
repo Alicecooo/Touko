@@ -3,7 +3,7 @@ import type {
   CaptainIdentityView,
   CaptainResults,
   CaptainSections,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { useTarget, useWireMutation } from "@/queries/wire";
 
 const EMPTY: CaptainSections = {

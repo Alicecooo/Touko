@@ -25,8 +25,8 @@ import { fakeWire } from "./fake-wire";
 import { flush, renderInk } from "./render";
 
 export const TEST_PATHS = {
-  config: "/test/eta/tui.json",
-  state: "/test/eta/tui-state.json",
+  config: "/test/touko/tui.json",
+  state: "/test/touko/tui-state.json",
 };
 
 export const TEST_URL = "http://127.0.0.1:9999";

@@ -6,7 +6,7 @@ import type {
   MachineView,
   MemberView,
   ProjectView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { FakeHost } from "../fake-host";
 
 const now = Date.now();

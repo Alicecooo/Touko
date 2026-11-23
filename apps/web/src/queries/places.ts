@@ -8,7 +8,7 @@ import type {
   PlacesResults,
   RecentPlace,
   ReposResult,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { queryOptions } from "@tanstack/react-query";
 import { getWire } from "@/lib/wire";
 import { useTarget } from "@/queries/wire";

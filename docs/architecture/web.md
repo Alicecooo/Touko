@@ -1,6 +1,6 @@
 # Reading web pages and searching
 
-Two product tools: `web_fetch` reads a web page and returns Markdown; `web_search` searches the web and returns ranked results. Both call libraries directly in the main node's process (`@searxng-js/sex-scrape`, `sex-search`, `sex-searxng`, `sex-page`, 0.1.1), without starting a separate service. The code is in `apps/eta/src/web/`.
+Two product tools: `web_fetch` reads a web page and returns Markdown; `web_search` searches the web and returns ranked results. Both call libraries directly in the main node's process (`@searxng-js/sex-scrape`, `sex-search`, `sex-searxng`, `sex-page`, 0.1.1), without starting a separate service. The code is in `apps/touko/src/web/`.
 
 ## Why session tools
 
@@ -12,11 +12,11 @@ Like the email tools, these are tools that `sessionTools` hands to each session,
 
 ## Switches and configuration
 
-| Main node parameter   | Meaning                                                                                                                 |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| (Default)             | Both tools are present; `web_search` uses the main node-hosted SearXNG                                                  |
-| `--searxng-url <url>` | Use an external SearXNG (the `json` format must be enabled). `ETA_SEARXNG_URL` is synonymous; the flag takes precedence |
-| `--no-web`            | Neither tool is loaded                                                                                                  |
+| Main node parameter   | Meaning                                                                                                                   |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| (Default)             | Both tools are present; `web_search` uses the main node-hosted SearXNG                                                    |
+| `--searxng-url <url>` | Use an external SearXNG (the `json` format must be enabled). `TOUKO_SEARXNG_URL` is synonymous; the flag takes precedence |
+| `--no-web`            | Neither tool is loaded                                                                                                    |
 
 `startHost` does not load them by default (the host started by tests does not have these two tools); `main.ts` enables them, the same way as the LLM gateway.
 
@@ -51,21 +51,21 @@ The zod schema descriptions in sex-scrape / sex-search 0.1.1 are already neutral
 
 ## Proxy
 
-eta's network setup (`initializeNetwork` in `@eta/server`) writes the proxy into environment variables. Scraping reads `HTTPS_PROXY` / `HTTP_PROXY` on each call and passes it to the library as `proxyUrl`; the managed SearXNG is created on the first search and receives the same proxy (written to its temporary settings.yml, mode 0600, deleted once it starts). When going through a proxy, requests can no longer be pinned to the validated address; the hostname is still resolved and validated first, and rebinding protection is left to the proxy.
+eta's network setup (`initializeNetwork` in `@touko/server`) writes the proxy into environment variables. Scraping reads `HTTPS_PROXY` / `HTTP_PROXY` on each call and passes it to the library as `proxyUrl`; the managed SearXNG is created on the first search and receives the same proxy (written to its temporary settings.yml, mode 0600, deleted once it starts). When going through a proxy, requests can no longer be pinned to the validated address; the hostname is still resolved and validated first, and rebinding protection is left to the proxy.
 
 ## Runtime
 
-These packages declare `node >= 24` in `engines`, while the repository root's `engines` is `node >= 22.12`. In practice they only run in the main node, which is always Bun (`bun apps/eta/src/main.ts`, the same for Docker and the desktop shell), and tests use `bun --bun vitest`; the daemon does not load them. So:
+These packages declare `node >= 24` in `engines`, while the repository root's `engines` is `node >= 22.12`. In practice they only run in the main node, which is always Bun (`bun apps/touko/src/main.ts`, the same for Docker and the desktop shell), and tests use `bun --bun vitest`; the daemon does not load them. So:
 
 - No Node 24 required, and the root `engines` is not changed (that's for the toolchain running on Node, e.g. eslint, knip).
-- On Bun, none of the library's optional peer dependencies are used: requests use Bun's `fetch` (not `undici`), Markdown to HTML uses `Bun.markdown` (not `marked`), and SearXNG's proxy config uses `Bun.YAML` (not `yaml`). So `apps/eta` does not declare them. To run the main node on Node in the future, these three must be added first.
+- On Bun, none of the library's optional peer dependencies are used: requests use Bun's `fetch` (not `undici`), Markdown to HTML uses `Bun.markdown` (not `marked`), and SearXNG's proxy config uses `Bun.YAML` (not `yaml`). So `apps/touko` does not declare them. To run the main node on Node in the future, these three must be added first.
 
 ## Errors and logging
 
 - Library errors are `AppError` (imported from `@searxng-js/sex-scrape`); the main node's own rejections (offset out of bounds, no SearXNG) use it too, so tools have only one kind of failure to describe. Check with `AppError.isInstance(e)`, not `instanceof`: each published package bundles its own copy of this class. The model sees `CODE: message` (e.g. `PRIVATE_NETWORK_BLOCKED: ...`, `SEARCH_BACKEND_UNAVAILABLE: ...`) as a tool error.
 - Cancellation and timeouts: tools pass the session's `AbortSignal` to the library. While `search()` waits for the managed SearXNG to start, it also watches this signal and the request's `timeout` (since sex-search 0.1.1); cancellation or timeout immediately yields `TIMEOUT` ("... while waiting for SearXNG to start"), SearXNG continues starting in the background, and the next search uses it directly.
-- Logging: the library does not write to stdout/stderr itself; it publishes to `searxng-js:sex:{scrape,search,searxng,page}` on `node:diagnostics_channel`. The main node subscribes to these channels; `warn` and `error` go to the main node's `warn` (`[eta] web: <package>: <message> k=v`), while `debug` and `info` (every scrape, SearXNG's own output) are not logged.
+- Logging: the library does not write to stdout/stderr itself; it publishes to `searxng-js:sex:{scrape,search,searxng,page}` on `node:diagnostics_channel`. The main node subscribes to these channels; `warn` and `error` go to the main node's `warn` (`[touko] web: <package>: <message> k=v`), while `debug` and `info` (every scrape, SearXNG's own output) are not logged.
 
 ## Testing
 
-`apps/eta/test/web.test.ts`: scraping uses a loopback fixture site started by the test itself (`allowPrivateNetwork` is enabled only in tests, and verifies that it is rejected by default), search uses a fake SearXNG, plus one call through the scripted model to both tools in a real session. The two tests that access the external network and managed SearXNG are skipped by default and only run with `ETA_WEB_LIVE=1`.
+`apps/touko/test/web.test.ts`: scraping uses a loopback fixture site started by the test itself (`allowPrivateNetwork` is enabled only in tests, and verifies that it is rejected by default), search uses a fake SearXNG, plus one call through the scripted model to both tools in a real session. The two tests that access the external network and managed SearXNG are skipped by default and only run with `TOUKO_WEB_LIVE=1`.

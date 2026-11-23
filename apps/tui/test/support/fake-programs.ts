@@ -1,5 +1,5 @@
 /**
- * Small Bun scripts that stand in for `eta-host` where the real one must not run (installing a
+ * Small Bun scripts that stand in for `touko-host` where the real one must not run (installing a
  * service) or cannot be made to misbehave on demand (never ready, ignoring the stop request).
  */
 import type { HostProgram } from "../../src/connection/types";
@@ -10,7 +10,7 @@ import { tempDir } from "./temp";
 
 /** Writes `source` to a script in a temp directory and returns how to run it with this Bun. */
 export async function script(source: string): Promise<HostProgram> {
-  const path = join(await tempDir("eta-tui-fake-"), "fake.ts");
+  const path = join(await tempDir("touko-tui-fake-"), "fake.ts");
   await writeFile(path, source);
   return { command: process.execPath, args: [path] };
 }

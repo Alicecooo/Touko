@@ -1,6 +1,6 @@
 # The memory sidecar (apps/memory): mem0 over PostgreSQL with pgvector.
 #
-#   docker build -f deploy/memory.Dockerfile -t eta-memory .
+#   docker build -f deploy/memory.Dockerfile -t touko-memory .
 #
 # Build context: the repository root. The embedding model is downloaded at build time, so the
 # service never reaches the network for it. Configuration is environment (see apps/memory/axp_memory/__main__.py).

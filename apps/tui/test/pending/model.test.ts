@@ -10,7 +10,7 @@ import type {
   ConversationSummary,
   InteractionStatus,
   InteractionView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { WireState } from "../../src/connection/types";
 import { describe, expect, it } from "vitest";
 import {

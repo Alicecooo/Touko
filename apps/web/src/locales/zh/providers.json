@@ -75,7 +75,7 @@
     "sources": {
       "commandcode": {
         "getKey": "去 Studio 创建 key",
-        "note": "Go 计划没有 API 权限；GOAT、Pro、Max、Team 和 Provider 计划可以用。Claude 模型只走 Anthropic 协议，eta 暂不支持。"
+        "note": "Go 计划没有 API 权限；GOAT、Pro、Max、Team 和 Provider 计划可以用。Claude 模型只走 Anthropic 协议，Touko 暂不支持。"
       }
     }
   },

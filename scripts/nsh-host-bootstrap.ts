@@ -1,4 +1,4 @@
-import type { RunningHost } from "../apps/eta/src/running";
+import type { RunningHost } from "../apps/touko/src/running";
 import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
@@ -8,11 +8,12 @@ import { hostHome, recordedHost } from "../apps/desktop/src/bun/installed";
 import { LocalHost, startServiceServer } from "../apps/desktop/src/bun/service";
 import { DownloadError, downloadHost } from "../packages/releases/src/install";
 
-const executable = process.platform === "win32" ? "eta-host.exe" : "eta-host";
+const executable =
+  process.platform === "win32" ? "touko-host.exe" : "touko-host";
 const home = homedir();
 const serviceFile = join(
   process.env.XDG_DATA_HOME ?? join(home, ".local", "share"),
-  "eta",
+  "touko",
   "host",
   executable,
 );
@@ -84,7 +85,7 @@ async function main() {
   }
   if (await openRunning(program)) return;
   output({ phase: "start" });
-  const runtime = await mkdtemp(join(tmpdir(), "eta-nsh-host-"));
+  const runtime = await mkdtemp(join(tmpdir(), "touko-nsh-host-"));
   const host = new LocalHost({
     command: [program, "--host", "127.0.0.1"],
     cwd: home,

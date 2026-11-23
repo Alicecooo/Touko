@@ -1,9 +1,9 @@
 /**
- * `eta`: the terminal interface of an eta host.
+ * `touko`: the terminal interface of a Touko host.
  *
- *   eta              open the interface
- *   eta --version    print the version
- *   eta --help       print the usage
+ *   touko              open the interface
+ *   touko --version    print the version
+ *   touko --help       print the usage
  */
 import type { Locale } from "./config/types";
 import os from "node:os";
@@ -48,7 +48,7 @@ function answerArguments(
   const [first] = args;
   if (first === undefined) return undefined;
   if (args.length === 1 && first === "--version") {
-    process.stdout.write(`eta ${TUI_VERSION}\n`);
+    process.stdout.write(`touko ${TUI_VERSION}\n`);
     return EXIT_OK;
   }
   if (args.length === 1 && (first === "--help" || first === "-h")) {

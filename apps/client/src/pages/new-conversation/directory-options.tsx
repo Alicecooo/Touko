@@ -1,4 +1,4 @@
-import type { FlowPage } from "@eta/client-contracts";
+import type { FlowPage } from "@touko/client-contracts";
 import type { Layout } from "../../components";
 import type { usePlaceFlow } from "./use-place-flow";
 import {
@@ -8,7 +8,7 @@ import {
   setActive,
   setQuery,
   setShowHidden,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { keymap, View } from "nsh";
 import { Input } from "nsh/base";
 import { Button, colors, grow, Icon, Label, row } from "../../components";

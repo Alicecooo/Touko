@@ -10,7 +10,7 @@ import type {
   PlacesArgs,
   PlacesResults,
   RecentPlace,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { IconName } from "../../components/icons";
 import type { useHost } from "../../services/host";
 import {
@@ -26,7 +26,7 @@ import {
   parentsOf,
   repoName,
   repoOptions,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { localizedText, uiText } from "../../i18n";
 import { failureText } from "./place-errors";
 

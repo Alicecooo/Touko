@@ -67,9 +67,9 @@ describe("saveConnection", () => {
     "makes new directories 0700 and the file 0600",
     async () => {
       const root = await tempDir();
-      const file = join(root, "eta", "tui.json");
+      const file = join(root, "touko", "tui.json");
       await saveConnection(file, { mode: "temporary" });
-      expect(await mode(join(root, "eta"))).toBe(0o700);
+      expect(await mode(join(root, "touko"))).toBe(0o700);
       expect(await mode(file)).toBe(0o600);
     },
   );

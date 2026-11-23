@@ -1,5 +1,5 @@
 /** The conversation tab: the transcript, the messages waiting their turn, the reply status, the input. */
-import type { MessageView } from "@eta/client-contracts";
+import type { MessageView } from "@touko/client-contracts";
 import type { DOMElement } from "ink";
 import type { TabRef } from "../../config/types";
 import type { ComposerState } from "./composer";

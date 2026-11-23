@@ -1,4 +1,4 @@
-import type { AgentMessage, ViewMessageRow } from "@eta/client-contracts";
+import type { AgentMessage, ViewMessageRow } from "@touko/client-contracts";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -261,7 +261,7 @@ export function MemberContext({
   function run() {
     // A runtime's compaction leaves nothing in the transcript, so a toast tells how it went.
     const waiting =
-      runtime !== undefined && runtime !== "eta"
+      runtime !== undefined && runtime !== "touko"
         ? toast.loading(translateText("compaction.running"))
         : undefined;
     compact.mutateAsync({ session: sessionId }).then(

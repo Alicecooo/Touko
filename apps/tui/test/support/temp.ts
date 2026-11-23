@@ -19,7 +19,7 @@ afterEach(async () => {
 });
 
 /** A fresh empty directory, removed after the test. */
-export async function tempDir(prefix = "eta-tui-"): Promise<string> {
+export async function tempDir(prefix = "touko-tui-"): Promise<string> {
   const root = await mkdtemp(join(tmpdir(), prefix));
   roots.push(root);
   return root;

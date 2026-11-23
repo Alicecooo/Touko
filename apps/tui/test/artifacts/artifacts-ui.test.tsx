@@ -2,7 +2,7 @@
  * `/artifacts` against a wire the test fills: kinds the host here cannot publish (a `download`
  * version), a publisher that is gone, the order by update time, and the empty list.
  */
-import type { AgentView, ArtifactView } from "@eta/client-contracts";
+import type { AgentView, ArtifactView } from "@touko/client-contracts";
 import type { WireClient } from "../../src/connection/types";
 import type { RenderedApp } from "../ui-support/app";
 import { afterEach, describe, expect, it } from "vitest";

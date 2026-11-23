@@ -3,7 +3,7 @@ import type {
   AcpAgentView,
   AcpMachineList,
   AcpTestResult,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { useEffect } from "react";
 import { getWire } from "@/lib/wire";
 import { usePluginError, useTarget, useWireMutation } from "@/queries/wire";

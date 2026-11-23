@@ -3,7 +3,7 @@ import type {
   PlaceFailure,
   PlaceResolved,
   ProjectView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { WireState } from "../../../connection/types";
 import type { LayerHandle } from "../../../extensions/types";
 import type { Translate as TranslateOf } from "../../../i18n/messages";

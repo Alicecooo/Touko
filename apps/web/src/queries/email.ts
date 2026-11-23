@@ -4,7 +4,7 @@ import type {
   EmailProposalView,
   EmailResults,
   EmailThreadSections,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { useTarget, useWireMutation, useWireState } from "./wire";
 
 const EMPTY_PROPOSALS: readonly EmailProposalView[] = [];

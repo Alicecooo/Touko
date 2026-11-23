@@ -1,5 +1,5 @@
 {
-  "name": "@eta/mobile",
+  "name": "@touko/mobile",
   "type": "module",
   "version": "0.1.0",
   "private": true,
@@ -13,8 +13,8 @@
     "mobile:test": "nsh test"
   },
   "dependencies": {
-    "@eta/client-contracts": "*",
-    "@eta/client-wire-proto": "*",
+    "@touko/client-contracts": "*",
+    "@touko/client-wire-proto": "*",
     "blobatar": "^2.7.0"
   }
 }

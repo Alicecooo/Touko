@@ -3,12 +3,12 @@
 // message has its id from the moment it is sent, every try carries it as `clientId`, so trying
 // again is the same message and never a second one.
 
-import type { AttachmentView, SendResult } from "@eta/client-contracts";
+import type { AttachmentView, SendResult } from "@touko/client-contracts";
 import type { StickyTarget } from "./mentions";
 import {
   ATTACH_CHUNK_BYTES,
   MAX_ATTACHMENT_BYTES,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { signal, Storage, untracked } from "nsh";
 import { wire } from "../../app/session";
 import { t } from "../../i18n";
@@ -38,7 +38,7 @@ export interface Upload {
   error?: string | undefined;
 }
 
-const STORAGE_KEY = "eta.outbox.v1";
+const STORAGE_KEY = "touko.outbox.v1";
 /** Tries a request makes before the message shows as not delivered. */
 const TRIES = 4;
 const TRY_TIMEOUT = 20_000;

@@ -1,0 +1,173 @@
+import { mkdirSync, readdirSync, readFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
+/**
+ * The product's database: `<dataDir>/touko.sqlite`, as `bun:sqlite` in this process.
+ *
+ * No server and no layer over it. Sessions stay files (the upstream store); what lives here is
+ * the bookkeeping the product adds on top of them. The database is not a contract — the wire
+ * protocol is — so the schema may change as long as a migration says how.
+ *
+ * Migrations are one flat numbered sequence of plain SQL, `src/migrations/NNNN-<name>.sql`,
+ * applied in number order. A feature that needs a table adds the next number; there is no
+ * per-feature directory to keep in step, and two branches that pick the same number collide
+ * when they merge, not at runtime on somebody's data.
+ */
+import { Database } from "bun:sqlite";
+import { resource, resourceNames } from "./resources";
+
+export interface Migration {
+  /** The file name without `.sql`: `0001-agents`. The number orders it, the whole name identifies it. */
+  id: string;
+  sql: string;
+}
+
+/** The runner's own bookkeeping; it is not part of the product's schema. */
+const MIGRATION_TABLE = "touko_migrations";
+
+const WAL_WAIT_MS = 5000;
+const WAL_RETRY_MS = 10;
+
+const MIGRATION_FILE = /^(\d{4})-[a-z0-9-]+\.sql$/;
+
+/** Where a data directory keeps its database. */
+export function databasePath(dataDir: string): string {
+  return join(dataDir, "touko.sqlite");
+}
+
+/**
+ * Open (creating if needed) the database at `path`, with the pragmas this process wants: WAL so
+ * a reader does not block the writer, foreign keys on because they are the point of having
+ * them, and a busy timeout so a second process (a migration run by hand, a test) waits rather
+ * than failing outright.
+ */
+export function openDatabase(path: string): Database {
+  // `:memory:` is a connection, not a file. `dirname(":memory:")` is "." on
+  // Windows, and asking mkdir to create "." fails with EEXIST instead of
+  // opening the in-memory database tests use.
+  if (path !== ":memory:") mkdirSync(dirname(path), { recursive: true });
+  const db = new Database(path, { create: true, strict: true });
+  db.exec("PRAGMA busy_timeout = 5000");
+  moveToWal(db);
+  db.exec("PRAGMA foreign_keys = ON");
+  return db;
+}
+
+/** Moving a new database to WAL takes a lock SQLite does not wait for, whatever the timeout. */
+function moveToWal(db: Database): void {
+  for (const until = Date.now() + WAL_WAIT_MS; ; ) {
+    try {
+      db.exec("PRAGMA journal_mode = WAL");
+      return;
+    } catch (error) {
+      if ((error as { code?: string }).code !== "SQLITE_BUSY") throw error;
+      if (Date.now() >= until) throw error;
+      Bun.sleepSync(WAL_RETRY_MS);
+    }
+  }
+}
+
+/**
+ * Every migration the host carries, or those in a directory, in the order they have to run. A
+ * `.sql` file that is not named `NNNN-<name>.sql`, or a number used twice, is an error: a migration
+ * the runner skips silently is a table that is missing in production only. The file name is the
+ * migration's id, so it is the original name, whatever the file is called inside an executable.
+ */
+export function loadMigrations(dir?: string): Migration[] {
+  const paths =
+    dir === undefined
+      ? resourceNames("migrations").map((name) => ({
+          file: basename(name),
+          path: resource(name),
+        }))
+      : readdirSync(dir)
+          .sort()
+          .map((file) => ({ file, path: join(dir, file) }));
+  const migrations: Migration[] = [];
+  const numbers = new Set<string>();
+  for (const { file, path } of paths) {
+    if (!file.endsWith(".sql")) continue;
+    const match = MIGRATION_FILE.exec(file);
+    if (match === null) {
+      throw new Error(`migration ${file} is not named NNNN-<name>.sql`);
+    }
+    const number = match[1] as string;
+    if (numbers.has(number)) {
+      throw new Error(`migration number ${number} is used more than once`);
+    }
+    numbers.add(number);
+    migrations.push({
+      id: file.replace(/\.sql$/, ""),
+      sql: readFileSync(path, "utf8"),
+    });
+  }
+  return migrations;
+}
+
+/**
+ * A migration's statements, each with the comments before it. `Database.exec` takes a whole text,
+ * but in Bun 1.4.3 a statement that fails while it runs is only reported if nothing follows it,
+ * not even the newline that ends a file. The rest then runs, and the migration is recorded as done
+ * with its work undone: a UNIQUE index over rows that are not, on a database with real data.
+ *
+ * A `;` in a string, a quoted name or a comment ends nothing. A trigger's body would be cut at its
+ * first `;`, which stops the migration on the spot instead of passing unnoticed.
+ */
+export function statementsOf(sql: string): string[] {
+  const statements: string[] = [];
+  let start = 0;
+  let index = 0;
+  let empty = true;
+  const skipPast = (end: string): void => {
+    const at = sql.indexOf(end, index);
+    index = at === -1 ? sql.length : at + end.length;
+  };
+  while (index < sql.length) {
+    const char = sql[index]!;
+    if (sql.startsWith("--", index)) skipPast("\n");
+    else if (sql.startsWith("/*", index)) skipPast("*/");
+    else if (char === ";") {
+      if (!empty) statements.push(sql.slice(start, index + 1));
+      index += 1;
+      start = index;
+      empty = true;
+    } else {
+      index += 1;
+      if (/\s/.test(char)) continue;
+      empty = false;
+      // A doubled quote closes the text and opens it again, which comes to the same.
+      if (char === "[") skipPast("]");
+      else if (`'"\``.includes(char)) skipPast(char);
+    }
+  }
+  if (!empty) statements.push(sql.slice(start));
+  return statements;
+}
+
+/** Apply what has not run yet. Returns the ids it applied, which is empty on a second run. */
+export function applyMigrations(
+  db: Database,
+  migrations: readonly Migration[],
+): string[] {
+  db.exec(
+    `CREATE TABLE IF NOT EXISTS ${MIGRATION_TABLE} (id TEXT PRIMARY KEY, applied_at TEXT NOT NULL)`,
+  );
+  const isDone = db.query<{ id: string }, [string]>(
+    `SELECT id FROM ${MIGRATION_TABLE} WHERE id = ?`,
+  );
+  const applied: string[] = [];
+  for (const migration of migrations) {
+    // One transaction per migration: a half-applied migration is a database nobody can reason
+    // about, so the statements and the record of having run them land together or not at all.
+    // Immediate, and asked inside it: two hosts starting on a new database take turns, and the
+    // second finds the first's work done.
+    db.transaction(() => {
+      if (isDone.get(migration.id) !== null) return;
+      for (const statement of statementsOf(migration.sql)) db.exec(statement);
+      db.query(
+        `INSERT INTO ${MIGRATION_TABLE} (id, applied_at) VALUES (?, ?)`,
+      ).run(migration.id, new Date().toISOString());
+      applied.push(migration.id);
+    }).immediate();
+  }
+  return applied;
+}

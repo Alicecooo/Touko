@@ -1,4 +1,4 @@
-import type { MachineView } from "@eta/client-contracts";
+import type { MachineView } from "@touko/client-contracts";
 import type { Layout } from "../../../components";
 import { Scroll, signal, View } from "nsh";
 import {

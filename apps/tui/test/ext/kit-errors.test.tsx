@@ -3,10 +3,10 @@
  * codes in the words the web page uses, the host's message for everything else, and one real
  * failure from a real host.
  */
-import type { LlmCode } from "@eta/client-contracts";
+import type { LlmCode } from "@touko/client-contracts";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { LLM_CODES } from "@eta/client-contracts";
+import { LLM_CODES } from "@touko/client-contracts";
 import { describe, expect, it } from "vitest";
 import { WireError } from "../../src/connection/wire";
 import { callErrorText } from "../../src/ext/kit/errors";

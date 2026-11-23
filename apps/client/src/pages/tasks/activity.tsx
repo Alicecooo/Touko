@@ -1,5 +1,8 @@
-import type { BoardTaskStatus, TaskActivityView } from "@eta/client-contracts";
-import { dependencyEntry } from "@eta/client-contracts";
+import type {
+  BoardTaskStatus,
+  TaskActivityView,
+} from "@touko/client-contracts";
+import { dependencyEntry } from "@touko/client-contracts";
 import { View } from "nsh";
 import { Caption, Label, Markdown } from "../../components";
 import { uiText } from "../../i18n";

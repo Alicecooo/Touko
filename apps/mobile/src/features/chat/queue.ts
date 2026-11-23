@@ -1,6 +1,6 @@
 // Who is waiting, said near the composer and never as a row of the transcript (03, 03a, 03g).
 
-import type { MemberStatus, MessageView } from "@eta/client-contracts";
+import type { MemberStatus, MessageView } from "@touko/client-contracts";
 import { conversations } from "../../app/lists";
 import { t } from "../../i18n";
 import { agentName } from "./conversation";

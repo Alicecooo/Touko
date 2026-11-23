@@ -3,7 +3,7 @@
  * sends, the two kinds of task and what they send, a call in flight, a failure, an item handled
  * elsewhere, going to its conversation, and leaving.
  */
-import type { InteractionView } from "@eta/client-contracts";
+import type { InteractionView } from "@touko/client-contracts";
 import type { KeyBinding } from "../../src/config/types";
 import type { RenderedApp } from "../ui-support/app";
 import type { PendingWorld } from "./world";

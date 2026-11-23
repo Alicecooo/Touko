@@ -6,35 +6,35 @@ The main node hosts the Web, product data, model credentials, and the memory sid
 
 `kind` in the `machine` table:
 
-| kind      | Meaning                                                                                                                                                                                        |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `primary` | The computer hosting the deployment, created automatically at startup (a unique index guarantees only one). Sessions run in-process                                                            |
-| `daemon`  | A machine running `eta-daemon`. Status `pending` (registered, awaiting user approval), `online`, `offline`, `revoked`                                                                          |
-| `ssh`     | The schema retains this value; `packages/eta-ssh` only keeps the SSH transport (the SSH execution environment was deleted); currently there is no corresponding add entry point in the product |
+| kind      | Meaning                                                                                                                                                                                          |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `primary` | The computer hosting the deployment, created automatically at startup (a unique index guarantees only one). Sessions run in-process                                                              |
+| `daemon`  | A machine running `touko-daemon`. Status `pending` (registered, awaiting user approval), `online`, `offline`, `revoked`                                                                          |
+| `ssh`     | The schema retains this value; `packages/touko-ssh` only keeps the SSH transport (the SSH execution environment was deleted); currently there is no corresponding add entry point in the product |
 
 A project points to a machine (`project.machine_id`); the session in the conversation runs on the machine where the project is located, with the project's directory as cwd.
 
 ## What the daemon is
 
-`apps/daemon` is built with `bun build --compile` into the single-file `eta-daemon` (`bun run --cwd apps/daemon build` → `out/eta-daemon`). It contains only the kernel, harness, execution, session storage, and the upstream server's SessionManager and sessions plugin: **no Web, no SQLite, no product plugins, no providers configuration**. A session's kernel and journal are both on this machine; the data directory, like the host's, is determined by `$HOME`: `~/.touko/daemon` (one root; the host occupies the top level, the daemon occupies `daemon/`; `~/.touko/mcp.json` and the persona card live in the same root, no borrowing across trees). There is no `--data-dir`, and no `ETA_DAEMON_DIR`.
+`apps/daemon` is built with `bun build --compile` into the single-file `touko-daemon` (`bun run --cwd apps/daemon build` → `out/touko-daemon`). It contains only the kernel, harness, execution, session storage, and the upstream server's SessionManager and sessions plugin: **no Web, no SQLite, no product plugins, no providers configuration**. A session's kernel and journal are both on this machine; the data directory, like the host's, is determined by `$HOME`: `~/.touko/daemon` (one root; the host occupies the top level, the daemon occupies `daemon/`; `~/.touko/mcp.json` and the persona card live in the same root, no borrowing across trees). There is no `--data-dir`, and no `TOUKO_DAEMON_DIR`.
 
 ```text
-eta-daemon setup <primary-url> <code> [--no-wait]   Exchange the install code for a slot and wait for approval (--no-wait returns immediately after registering)
-eta-daemon run                           Connect to the main node and serve (default command)
-eta-daemon install-service               Register as a systemd user service (Linux) or launchd agent (macOS)
-eta-daemon uninstall-service
-eta-daemon version                       Print the build version
+touko-daemon setup <primary-url> <code> [--no-wait]   Exchange the install code for a slot and wait for approval (--no-wait returns immediately after registering)
+touko-daemon run                           Connect to the main node and serve (default command)
+touko-daemon install-service               Register as a systemd user service (Linux) or launchd agent (macOS)
+touko-daemon uninstall-service
+touko-daemon version                       Print the build version
 ```
 
 The first release supports Linux and macOS; Windows goes through WSL. It registers a user-level service, requires no root, and the daemon runs as the same user that the session needs to read and write files as; the service unit does not specify a data directory—the `HOME` of a user service is that user's home directory, so the location is stated in exactly one place.
 
-Versions before this change stored data in `~/.eta-daemon`. When the new version finds the old directory still present and the new directory absent, it **refuses to start** and prints a migration command; it does not treat it as an empty directory: that would mean the sessions are still on disk but are all gone on the main node side. If an old service was already registered, first run `uninstall-service` with the old version, then `mkdir -p "$HOME/.touko" && mv "$HOME/.eta-daemon" "$HOME/.touko/daemon"`, and then run `install-service` again with the new version.
+Versions before this change stored data in `~/.touko-daemon`. When the new version finds the old directory still present and the new directory absent, it **refuses to start** and prints a migration command; it does not treat it as an empty directory: that would mean the sessions are still on disk but are all gone on the main node side. If an old service was already registered, first run `uninstall-service` with the old version, then `mkdir -p "$HOME/.touko" && mv "$HOME/.touko-daemon" "$HOME/.touko/daemon"`, and then run `install-service` again with the new version.
 
 ## Pairing
 
 Onboarding follows "a single command with a one-time install code":
 
-1. The settings page (`machines.enroll`) generates an install code, **valid for 24 hours, one-time**; the main node stores only its digest (`machine_enrollment`). The UI gives the full command: `eta-daemon setup <main node address> <code>`.
+1. The settings page (`machines.enroll`) generates an install code, **valid for 24 hours, one-time**; the main node stores only its digest (`machine_enrollment`). The UI gives the full command: `touko-daemon setup <main node address> <code>`.
 2. Run it on the new machine. The daemon **generates locally** a 32-byte key (`identity.json`, directory 0700, file 0600), uses the key's SHA-256 as the "fingerprint", and along with the hostname, home, and OS, calls `POST /machines/enroll`. The main node verifies the install code, creates a `pending` machine, and stores only the fingerprint (the key itself never leaves the daemon).
 3. The daemon's terminal displays the fingerprint (in groups of eight characters), and the settings page displays the same fingerprint; the user **clicks approve after verifying they match** (`machines.approve`).
 4. After the daemon connects, it receives the approval and becomes `online`.
@@ -43,7 +43,7 @@ Wrong install code attempts are rate-limited (too many errors within 10 minutes 
 
 ### tailnet
 
-When the main node is on the tailnet (`main.ts` reads the `tailscale` command by default; there is no JS SDK, and the output of `status --json` and `whois --json` is stable), three things become simpler (`apps/eta/src/machines/tailscale.ts`):
+When the main node is on the tailnet (`main.ts` reads the `tailscale` command by default; there is no JS SDK, and the output of `status --json` and `whois --json` is stable), three things become simpler (`apps/touko/src/machines/tailscale.ts`):
 
 - **Address**: `--host tailscale` listens on the machine's tailnet address; new machines default to dialing the main node's MagicDNS name (when listening on the tailnet address or all interfaces).
 - **Approval-free**: On `POST /machines/enroll`, use the TCP peer address for `whois` (the address recorded by the transport layer, trusting no headers). If the logged-in user is the same as the main node itself and it is not a tagged node (tagged nodes do not belong to any user), let it through directly and record its node id (`machine.tailnet_node`). For other people's nodes, tagged nodes, and nodes not on the tailnet, verify the fingerprint as usual.
@@ -51,7 +51,7 @@ When the main node is on the tailnet (`main.ts` reads the `tailscale` command by
 
 ### One-step install over SSH
 
-`machines.install { host }` (`apps/eta/src/machines/install.ts`) uses the user's own `ssh` (OpenSSH or Tailscale SSH, `BatchMode`, never asks for a password) to do what a person would do by hand: `uname` to determine platform → transfer the build for that platform that the main node carries to `~/.touko/bin/eta-daemon` → use the new install code `setup --no-wait` → `install-service`, and on Linux also try `loginctl enable-linger` (so the user service survives the SSH session; a refusal is not a failure). If any step fails, the error says which step and what the other side said. Afterward it dials in like any other daemon; the user's own nodes on the tailnet are let through directly.
+`machines.install { host }` (`apps/touko/src/machines/install.ts`) uses the user's own `ssh` (OpenSSH or Tailscale SSH, `BatchMode`, never asks for a password) to do what a person would do by hand: `uname` to determine platform → transfer the build for that platform that the main node carries to `~/.touko/bin/touko-daemon` → use the new install code `setup --no-wait` → `install-service`, and on Linux also try `loginctl enable-linger` (so the user service survives the SSH session; a refusal is not a failure). If any step fails, the error says which step and what the other side said. Afterward it dials in like any other daemon; the user's own nodes on the tailnet are let through directly.
 
 ## One WSS, three kinds of traffic
 
@@ -67,7 +67,7 @@ Therefore **model credentials, OAuth tokens (including subscription accounts in 
 
 ## Version: the daemon follows the main node
 
-The daemon is part of the main node. The build script (`apps/daemon/scripts/build.ts`; `build:all` is four platforms) writes the version into the binary with `--define` (`ETA_DAEMON_VERSION`, determined by the tag at release time, defaulting to the commit, with a timestamp added when the working tree has changes), and writes `out/dist/manifest.json`. The main node carries these builds: when running from source it reads the checkout's `apps/daemon/out/dist`; the packaged host embeds the four-platform builds compressed with zstd in the executable (`apps/eta/scripts/build-host.ts`), carrying `manifest.json` as-is, where `sha256` and `size` refer to the decompressed files. Only when a particular build needs to be served is it decompressed to `~/.touko/unpacked/daemon-<hash>/`, verified against sha256, and used; asking only for the version does not decompress.
+The daemon is part of the main node. The build script (`apps/daemon/scripts/build.ts`; `build:all` is four platforms) writes the version into the binary with `--define` (`TOUKO_DAEMON_VERSION`, determined by the tag at release time, defaulting to the commit, with a timestamp added when the working tree has changes), and writes `out/dist/manifest.json`. The main node carries these builds: when running from source it reads the checkout's `apps/daemon/out/dist`; the packaged host embeds the four-platform builds compressed with zstd in the executable (`apps/touko/scripts/build-host.ts`), carrying `manifest.json` as-is, where `sha256` and `size` refer to the decompressed files. Only when a particular build needs to be served is it decompressed to `~/.touko/unpacked/daemon-<hash>/`, verified against sha256, and used; asking only for the version does not decompress.
 
 - The daemon reports `version`, `platform` (`linux-x64`), `install` (`service` / `binary` / `source`, based on systemd's `INVOCATION_ID` and launchd's `XPC_SERVICE_NAME`), and link protocol `protocol` (`LINK_PROTOCOL`; an old daemon that does not report it counts as 1) in `machine.info`. The main node stores them in the `machine` row.
 - **When the version on connect differs from the one carried**, make it switch before letting it do anything (`upgrade` over `svc`): the daemon uses its own credentials to `GET /machines/daemon/<platform>` for the build, verifies sha256, writes it next to the executable, first runs `version` once to check it starts and the version matches; then renames the old file to `.prev`, puts the new file in place, leaves a marker in the data directory, and exits with 75. systemd's `Restart=on-failure` and launchd's `KeepAlive.SuccessfulExit=false` both restart it on a non-zero exit. Signing is unnecessary: the link is authenticated, and the main node can already `exec` on the daemon.
@@ -88,7 +88,7 @@ An agent can have a `machine_id` (null means follow the project). A pinned agent
 - **Every connection is a new epoch** (monotonically increasing on the main node). A new connection from the same device replaces the old one (close code 4001), and in-flight calls on the old connection fail as "result unknown".
 - **Reconnection after a disconnect does not replay in-flight calls**. The daemon reconnects with increasing intervals (starting at 1 second, capped at 30 seconds, reset after a successful connection); when the link drops, the main node marks in-flight calls as unknown and does not resend them, to avoid duplicate execution.
 - Everything is bounded: a single frame is at most 8 MiB (exceeding it closes with code 1009), up to 64 in-flight calls per side, 30 seconds for a normal call, a run lasts at most 2 hours, heartbeat every 15 seconds, and 45 seconds of silence is treated as a disconnect.
-- **Large files**: the per-frame limit is unchanged, but file reads are split into windows: when the execution environment (`packages/eta-ssh`) reads a whole file, it pulls at most 3 MiB per window (about 4 MiB after base64), and the first window also reports the file size; small files still take only one round trip. Binary and text (including UTF-8 multibyte characters spanning windows) are concatenated as bytes and then decoded. The same applies to SSH transfers.
+- **Large files**: the per-frame limit is unchanged, but file reads are split into windows: when the execution environment (`packages/touko-ssh`) reads a whole file, it pulls at most 3 MiB per window (about 4 MiB after base64), and the first window also reports the file size; small files still take only one round trip. Binary and text (including UTF-8 multibyte characters spanning windows) are concatenated as bytes and then decoded. The same applies to SSH transfers.
 
 ## Sessions on the remote side
 

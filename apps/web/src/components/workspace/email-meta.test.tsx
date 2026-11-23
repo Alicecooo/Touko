@@ -1,10 +1,10 @@
-import type { EmailMetaView } from "@eta/client-contracts";
+import type { EmailMetaView } from "@touko/client-contracts";
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, click, mount } from "@/test-render";
 import { EmailMetaPanel } from "./email-meta";
 
 const meta: EmailMetaView = {
-  protocol: "eta-mp/1",
+  protocol: "touko-mp/1",
   agentId: "agent-1",
   agentName: "Executor",
   sessionId: "session-1",
@@ -17,7 +17,7 @@ const meta: EmailMetaView = {
   signatureValid: null,
   decodeError: null,
   payload: {
-    protocol: "eta-mp/1",
+    protocol: "touko-mp/1",
     v: 1,
     createdAt: "2025-01-01T00:00:00.000Z",
     from: {
@@ -33,7 +33,7 @@ const meta: EmailMetaView = {
       doing: "重做 mail 载荷",
       repo: "eta",
       branch: "feat/email-payload",
-      paths: ["apps/eta/src/email"],
+      paths: ["apps/touko/src/email"],
     },
     ask: { question: "这个设计好不好", needed: "看一眼 schema", by: null },
     decided: [{ text: "payload 是正文的超集", source: "message 12" }],

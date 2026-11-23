@@ -1,4 +1,4 @@
-import type { UpgradeArgs, UpgradeResults } from "@eta/client-contracts";
+import type { UpgradeArgs, UpgradeResults } from "@touko/client-contracts";
 import { cleanup, effect, signal } from "nsh";
 import { uiText } from "../../../i18n";
 import { useHost } from "../../../services/host";

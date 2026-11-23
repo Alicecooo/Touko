@@ -1,6 +1,6 @@
 /** Bundled operation vocabulary. The generic wire package accepts arbitrary plugin actions. */
 
-import type { CallFrame } from "@eta/client-wire-proto";
+import type { CallFrame } from "@touko/client-wire-proto";
 import type { JsonValue, Task, TaskStatus, ThinkingLevel } from "./data";
 
 /** The actions this target has. One list, so the wire and the plugin cannot disagree. */

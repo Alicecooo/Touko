@@ -14,7 +14,7 @@ import {
 const ADA: AgentFields = {
   name: "Ada",
   persona: "",
-  runtime: "eta",
+  runtime: "touko",
   model: "a:m1",
   thinkingLevel: "low",
   machineId: null,
@@ -166,7 +166,7 @@ describe("reading the saved file", () => {
     });
   });
 
-  it("lets an eta agent name any provider's model, and null clear it", () => {
+  it("lets a Touko agent name any provider's model, and null clear it", () => {
     expect(
       readAgentFile(edited({ model: "model: claude:opus" }), BASE),
     ).toEqual({
@@ -210,13 +210,13 @@ describe("what changed", () => {
       runtime: "claude",
       model: "claude:opus",
     };
-    expect(changedFields({ ...onClaude, runtime: "eta" }, onClaude)).toEqual({
-      runtime: "eta",
+    expect(changedFields({ ...onClaude, runtime: "touko" }, onClaude)).toEqual({
+      runtime: "touko",
       model: "claude:opus",
     });
     expect(
-      changedFields({ ...onClaude, runtime: "eta", model: null }, onClaude),
-    ).toEqual({ runtime: "eta", model: null });
+      changedFields({ ...onClaude, runtime: "touko", model: null }, onClaude),
+    ).toEqual({ runtime: "touko", model: null });
     expect(changedFields({ ...ADA, thinkingLevel: "high" }, ADA)).toEqual({
       thinkingLevel: "high",
     });

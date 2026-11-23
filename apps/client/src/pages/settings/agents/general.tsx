@@ -1,4 +1,4 @@
-import type { ThinkingLevel } from "@eta/client-contracts";
+import type { ThinkingLevel } from "@touko/client-contracts";
 import type { AgentForm } from "./form";
 import { View } from "nsh";
 import {
@@ -119,7 +119,7 @@ export function AgentGeneral(props: {
         hint={modelWarning()}
       >
         <If
-          when={runtime() === "eta"}
+          when={runtime() === "touko"}
           else={
             <If
               when={external()?.models.length}

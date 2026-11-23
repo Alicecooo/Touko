@@ -31,7 +31,7 @@
   "install": {
     "permissionsNotice": "智能体会在那台机器上以完全权限运行，请只接入专门用来干活的机器。",
     "generateCommand": "生成安装命令",
-    "runCommand": "在那台机器的终端里运行。它会下载 eta-daemon 并装成服务（Linux、macOS），对方不用预先安装任何东西。",
+    "runCommand": "在那台机器的终端里运行。它会下载 touko-daemon 并装成服务（Linux、macOS），对方不用预先安装任何东西。",
     "copyCommand": "复制安装命令",
     "commandExpiry": "命令只能用一次，{{time}} 前有效。",
     "waitingForCommand": "等待那台机器运行命令…"

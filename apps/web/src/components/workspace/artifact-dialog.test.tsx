@@ -176,7 +176,7 @@ describe("an artifact's dialog", () => {
     expect(print?.getAttribute("title")).toContain("另存为 PDF");
     await click(print);
     // An opaque origin has no name to address it by, hence "*"; the message carries nothing.
-    expect(sent).toEqual([[{ type: "eta:print" }, "*"]]);
+    expect(sent).toEqual([[{ type: "touko:print" }, "*"]]);
   });
 
   it("offers no print button on a touch screen", async () => {

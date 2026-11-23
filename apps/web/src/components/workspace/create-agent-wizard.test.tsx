@@ -189,7 +189,7 @@ describe("creating an agent step by step", () => {
         name: "审查",
         instructions: "只看会出错的地方",
         persona: "",
-        runtime: "eta",
+        runtime: "touko",
         model: "c:m1",
         thinkingLevel: null,
         machineId: null,
@@ -258,7 +258,7 @@ describe("creating an agent step by step", () => {
     await type("agent-name", "审查");
     await click("下一步");
     await click("创建");
-    expect(created).toMatchObject([{ runtime: "eta", model: "c:m2" }]);
+    expect(created).toMatchObject([{ runtime: "touko", model: "c:m2" }]);
     await act(async () =>
       useWorkspaceStore
         .getState()
@@ -415,7 +415,7 @@ describe("a new agent's persona", () => {
     await click("下一步");
   };
 
-  it("is chosen on eta's own runtime, left out on an external one, and kept for the way back", async () => {
+  it("is chosen on Touko's own runtime, left out on an external one, and kept for the way back", async () => {
     host.set("personas", {
       cards: [
         { id: "terse", name: "简短", description: "话少", custom: false },
@@ -432,11 +432,11 @@ describe("a new agent's persona", () => {
     expect(persona()).toBeNull();
     expect(dialog()?.textContent).not.toContain("人格");
 
-    await runOn("eta 内置");
+    await runOn("Touko 内置");
     expect(persona().textContent).toContain("简短");
     await choose("agent-persona", "温和");
     await click("创建");
-    expect(created).toMatchObject([{ runtime: "eta", persona: "warm" }]);
+    expect(created).toMatchObject([{ runtime: "touko", persona: "warm" }]);
   });
 });
 
@@ -535,7 +535,7 @@ describe("choosing where a new agent runs", () => {
     await type("agent-name", "审查");
     await click("下一步");
     await click("创建");
-    expect(created).toMatchObject([{ machineId: null, runtime: "eta" }]);
+    expect(created).toMatchObject([{ machineId: null, runtime: "touko" }]);
   });
 
   it("does not show a machine still being asked as having nothing, and keeps one that fails choosable", async () => {

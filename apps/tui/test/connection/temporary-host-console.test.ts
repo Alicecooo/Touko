@@ -83,7 +83,7 @@ process.exit(0);
 async function runHelper(signal: "SIGINT" | "SIGHUP"): Promise<HelperReport> {
   const helper = await script(HELPER);
   const env = {
-    ...childEnv(await tempDir("eta-tui-home-")),
+    ...childEnv(await tempDir("touko-tui-home-")),
     HELPER_SIGNAL: signal,
     HELPER_PROGRAM: JSON.stringify(SOURCE_HOST),
   };

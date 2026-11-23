@@ -34,7 +34,7 @@ async function launch(
 ) {
   const result = await launchTemporaryHost({
     program,
-    env: options.env ?? childEnv(await tempDir("eta-tui-home-")),
+    env: options.env ?? childEnv(await tempDir("touko-tui-home-")),
     startMs: options.startMs ?? 60_000,
   });
   if (result.ok) launched.push(result.host);
@@ -53,7 +53,7 @@ describe("a real temporary host", () => {
   }, 90_000);
 
   it("starts on a free port, answers /up, keeps its data under the given home, and stops cleanly", async () => {
-    const home = await tempDir("eta-tui-home-");
+    const home = await tempDir("touko-tui-home-");
     const result = await launch(SOURCE_HOST, { env: childEnv(home) });
     expect(result.ok).toBe(true);
     if (!result.ok) return;
@@ -103,12 +103,12 @@ await new Promise((resolve) => setTimeout(resolve, 60_000));
     "keeps asking on the stop pipe until the host listens on it",
     async () => {
       // Ready first, listening on the stop pipe half a second later: the order the host has
-      // (`apps/eta/src/main.ts` prints its summary, then calls `listenForStop`), drawn out.
+      // (`apps/touko/src/main.ts` prints its summary, then calls `listenForStop`), drawn out.
       const program = await script(`
 console.log(JSON.stringify({ port: 4321 }));
 await new Promise((resolve) => setTimeout(resolve, 500));
 const { createServer } = await import("node:net");
-createServer((socket) => socket.on("data", () => process.exit(0))).listen(process.env.ETA_STOP_PIPE);
+createServer((socket) => socket.on("data", () => process.exit(0))).listen(process.env.TOUKO_STOP_PIPE);
 setInterval(() => undefined, 1_000);
 `);
       const result = await launch(program);
@@ -176,7 +176,7 @@ ${
   WIN
     ? `
 const { createServer } = await import("node:net");
-createServer((socket) => socket.on("data", () => console.log("ignoring the pipe"))).listen(process.env.ETA_STOP_PIPE);
+createServer((socket) => socket.on("data", () => console.log("ignoring the pipe"))).listen(process.env.TOUKO_STOP_PIPE);
 `
     : ""
 }

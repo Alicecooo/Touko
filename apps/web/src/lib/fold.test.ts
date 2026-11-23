@@ -5,7 +5,7 @@ import { useFold } from "./fold";
 
 // What the reader left open, and how long the page remembers it — through the hook the cards use.
 
-const KEY = "eta.card-folds.v1";
+const KEY = "touko.card-folds.v1";
 
 /** One card's fold, drawn; `open()` reads it and `fold()` is the reader's click. */
 async function card(id: string, defaultOpen: boolean) {

@@ -22,8 +22,8 @@
 - 新增四个具名服务商的选择 → Key → 发现 → 勾选 → 保存覆盖，代理地址编辑、Responses/API Key 覆盖与重复入口不存在的断言。
 - 第一轮弹窗内新建/编辑 × 鼠标/键盘四组夹具均保留，只按语义调整文案断言；预览不落盘、放弃、过期响应、编辑保留等原测试均通过。未复现的下拉框问题不算已修复。
 - Web build、typecheck、ESLint、dprint、Knip 通过。ESLint 保留原有 set-state-in-effect / array-index-key 警告；build 保留原有字体和大 chunk 警告。
-- 整仓 bun run check：52/53 个任务成功，唯一失败为 @eta/app#test：MCP OAuth 5 项网络错误（mcp.test ENOTFOUND / ECONNRESET），plugins 3 项 macOS /private 路径差异。Web 全量 939 项通过，原生 Codex 模拟登录、网关、生成测试通过。
-- 在本轮与独立干净基线 f3687cdf 分别重跑 apps/eta 的 mcp-oauth.test.ts、plugins.test.ts，两边同样 8 项失败、37 项通过，未改无关代码规避失败。
+- 整仓 bun run check：52/53 个任务成功，唯一失败为 @touko/app#test：MCP OAuth 5 项网络错误（mcp.test ENOTFOUND / ECONNRESET），plugins 3 项 macOS /private 路径差异。Web 全量 939 项通过，原生 Codex 模拟登录、网关、生成测试通过。
+- 在本轮与独立干净基线 f3687cdf 分别重跑 apps/touko 的 mcp-oauth.test.ts、plugins.test.ts，两边同样 8 项失败、37 项通过，未改无关代码规避失败。
 - 首次独立 typecheck 因缺少未跟踪 routeTree.gen.ts 失败，执行 Web build 生成路由后通过。
 - 正常 pre-commit 已执行：ESLint 自动修复、dprint 通过，verify 仍由同样的 8 项基线故障阻塞。交付提交仅排除 verify 步骤（LEFTHOOK_EXCLUDE=verify），保留 fix/format；不声称全仓检查全绿，未推送。
 

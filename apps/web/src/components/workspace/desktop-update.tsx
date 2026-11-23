@@ -1,5 +1,5 @@
-import type { UpgradeBusy } from "@eta/client-contracts";
-import type { ShellUpdateView } from "@eta/client-contracts/desktop";
+import type { UpgradeBusy } from "@touko/client-contracts";
+import type { ShellUpdateView } from "@touko/client-contracts/desktop";
 import type { ReactNode } from "react";
 import type { UpdateTone } from "./update-status";
 import { useCallback, useEffect, useState } from "react";

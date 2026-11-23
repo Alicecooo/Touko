@@ -4,12 +4,12 @@
  * A host is kept running by a systemd unit, a launchd agent or a Windows service, or by this app:
  * the fourth kind, and the only one an upgrade has to ask over a port. `LocalHost` starts the host,
  * stops it, starts it again on the port it had, and says how it is; `startServiceServer` puts that
- * on a loopback port, behind a token, for `apps/eta/src/upgrade/desktop.ts`. The host is told both
- * in its environment (`ETA_DESKTOP_SERVICE`, `ETA_DESKTOP_SERVICE_TOKEN`), and the upgrade then
+ * on a loopback port, behind a token, for `apps/touko/src/upgrade/desktop.ts`. The host is told both
+ * in its environment (`TOUKO_DESKTOP_SERVICE`, `TOUKO_DESKTOP_SERVICE_TOKEN`), and the upgrade then
  * runs the way it does under any service: download, check, back up the database, stop, swap the
  * file, start, watch, and go back if the new build does not hold.
  *
- * The upgrade itself is the host's code, in a process of its own (`eta-host upgrade --worker`). It
+ * The upgrade itself is the host's code, in a process of its own (`touko-host upgrade --worker`). It
  * cannot be the host's child, since it stops the host, so the host asks this app to start it, and it
  * is this app's child: it lives through the host's restart and ends with it. Only that command is
  * started: argv has to be the host's own file and `upgrade`.
@@ -27,9 +27,9 @@ import { connect } from "node:net";
 import { join } from "node:path";
 import process from "node:process";
 
-/** What `ETA_DESKTOP_SERVICE` and its token are called in the host's environment. */
-export const SERVICE_ENV = "ETA_DESKTOP_SERVICE";
-export const SERVICE_TOKEN_ENV = "ETA_DESKTOP_SERVICE_TOKEN";
+/** What `TOUKO_DESKTOP_SERVICE` and its token are called in the host's environment. */
+export const SERVICE_ENV = "TOUKO_DESKTOP_SERVICE";
+export const SERVICE_TOKEN_ENV = "TOUKO_DESKTOP_SERVICE_TOKEN";
 
 /** The host has this long to close its sessions and database before it is killed. */
 const STOP_GRACE_MS = 10_000;
@@ -92,7 +92,7 @@ async function stopProcess(
 /** A name for a stop pipe on Windows; elsewhere a signal does it. */
 const stopPipe = (): string | undefined =>
   isWindows
-    ? `\\\\.\\pipe\\eta-desktop-stop-${randomBytes(16).toString("hex")}`
+    ? `\\\\.\\pipe\\touko-desktop-stop-${randomBytes(16).toString("hex")}`
     : undefined;
 
 export class LocalHost {
@@ -125,8 +125,8 @@ export class LocalHost {
       cwd,
       env: {
         ...env,
-        ETA_DESKTOP_SUMMARY: summary,
-        ...(this.#pipe === undefined ? {} : { ETA_STOP_PIPE: this.#pipe }),
+        TOUKO_DESKTOP_SUMMARY: summary,
+        ...(this.#pipe === undefined ? {} : { TOUKO_STOP_PIPE: this.#pipe }),
       },
       stdout: wrapped ? "inherit" : "pipe",
       stderr: "inherit",
@@ -305,7 +305,7 @@ export function startServiceServer(
         ...env,
         [SERVICE_ENV]: address,
         [SERVICE_TOKEN_ENV]: token,
-        ...(pipe === undefined ? {} : { ETA_STOP_PIPE: pipe }),
+        ...(pipe === undefined ? {} : { TOUKO_STOP_PIPE: pipe }),
       },
       stdin: "ignore",
       stdout: "inherit",

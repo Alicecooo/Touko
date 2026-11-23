@@ -1,4 +1,4 @@
-/** Installing the local host as the user's service: `eta-host install-service`, then its `/up`. */
+/** Installing the local host as the user's service: `touko-host install-service`, then its `/up`. */
 import type { Subprocess } from "bun";
 import type { HostProgram } from "./types";
 import { collect, sleep } from "./output";

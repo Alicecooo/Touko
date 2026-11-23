@@ -1,4 +1,4 @@
-import type { ConversationSummary } from "@eta/client-contracts";
+import type { ConversationSummary } from "@touko/client-contracts";
 import { act } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SidebarProvider } from "@/components/ui/sidebar";
@@ -931,7 +931,7 @@ describe("拖动智能体区域的上边缘", () => {
     expect(shelfBody(container).className).toContain("max-h-[40dvh]");
   });
 
-  it("从 eta.workspace.v1 读回高度，坏的值不认", async () => {
+  it("从 touko.workspace.v1 读回高度，坏的值不认", async () => {
     laidOut();
     localStorage.setItem(storageKey, JSON.stringify({ agentsHeight: 250 }));
     await useWorkspaceStore.persist.rehydrate();

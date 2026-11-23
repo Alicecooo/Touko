@@ -1,4 +1,4 @@
-import type { BoardTaskStatus, BoardTaskView } from "@eta/client-contracts";
+import type { BoardTaskStatus, BoardTaskView } from "@touko/client-contracts";
 import type { Theme } from "../../config/types";
 import type { PendingMessageKey } from "./messages";
 import { inkColor } from "../../ui/theme";

@@ -4,7 +4,7 @@ import type {
   AgentRuntimeInfo,
   AgentView,
   MachineView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { Model } from "@/queries/providers";
 import { queryOptions, useQueries, useQuery } from "@tanstack/react-query";
 import { translate } from "@/lib/i18n";
@@ -148,7 +148,7 @@ export function useAgentRuntimeChoices(
       ),
     ),
   );
-  if (runtime === "eta") return { runtimes, models: providerModels };
+  if (runtime === "touko") return { runtimes, models: providerModels };
   // An external runtime's models come with the machine's list: loading or unknown with it.
   if (!runtimes) return { runtimes, models: runtimes };
   const info = runtimes.find((entry) => entry.id === runtime);

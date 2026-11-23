@@ -145,7 +145,7 @@ describe("layers belong to the shell", () => {
     const r = await app({
       phase: { name: "first-run", suggestedUrl: undefined },
       problems: [
-        { file: "/test/eta/tui.json", key: "colour", reason: "unknown-key" },
+        { file: "/test/touko/tui.json", key: "colour", reason: "unknown-key" },
       ],
       columns: 160,
     });

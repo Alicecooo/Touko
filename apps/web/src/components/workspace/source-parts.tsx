@@ -1,4 +1,4 @@
-import type { LlmQuota } from "@eta/client-contracts";
+import type { LlmQuota } from "@touko/client-contracts";
 import type { ReactNode } from "react";
 import type { SourceStatus } from "@/queries/sources";
 import { useTranslation } from "react-i18next";

@@ -2,9 +2,9 @@ import type {
   LlmAccounts,
   LlmConnection,
   LlmConnector,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { PickItem } from "../kit/pick-list";
-import { LLM_PROVIDER_ID } from "@eta/client-contracts";
+import { LLM_PROVIDER_ID } from "@touko/client-contracts";
 import { Box, Text, useInput } from "ink";
 import { useState } from "react";
 import { useInputActive, useShell, useTheme } from "../../extensions/react";

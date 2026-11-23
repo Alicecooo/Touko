@@ -3,13 +3,13 @@ import { cleanup, click, mount } from "@/test-render";
 import { DesktopTooOld } from "./desktop-too-old";
 
 function shell(appVersion: string | undefined) {
-  const global = globalThis as { __ETA_HOST__?: unknown };
-  global.__ETA_HOST__ = { native: true, appVersion };
+  const global = globalThis as { __TOUKO_HOST__?: unknown };
+  global.__TOUKO_HOST__ = { native: true, appVersion };
 }
 
 afterEach(async () => {
   await cleanup();
-  delete (globalThis as { __ETA_HOST__?: unknown }).__ETA_HOST__;
+  delete (globalThis as { __TOUKO_HOST__?: unknown }).__TOUKO_HOST__;
 });
 
 describe("an app older than its host allows", () => {

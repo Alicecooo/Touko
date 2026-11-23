@@ -17,7 +17,7 @@ const fileSymlinks = canSymlinkFiles();
 
 const PLUGIN = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json";
 const MCP = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json";
-const ETA = "tech.0xfe.eta";
+const ETA = "tech.0xfe.touko";
 
 const dirs: string[] = [];
 afterEach(async () => {
@@ -26,7 +26,7 @@ afterEach(async () => {
 });
 
 async function temp(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), "eta-plugin-"));
+  const dir = await mkdtemp(join(tmpdir(), "touko-plugin-"));
   dirs.push(dir);
   return dir;
 }

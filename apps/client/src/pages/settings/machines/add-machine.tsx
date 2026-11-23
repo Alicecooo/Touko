@@ -1,4 +1,7 @@
-import type { MachineInstallView, MachineResults } from "@eta/client-contracts";
+import type {
+  MachineInstallView,
+  MachineResults,
+} from "@touko/client-contracts";
 import { Clipboard, Scroll, signal, View } from "nsh";
 import {
   ActionItem,

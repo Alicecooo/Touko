@@ -6,18 +6,18 @@ import type {
   InteractionView,
   ProjectView,
   UpgradeCheckView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type {
   WireSocket,
   WireSocketEvents,
   WireState,
-} from "@eta/client-contracts/wire";
+} from "@touko/client-contracts/wire";
 import type { WebSocketConnection } from "websocket";
 import {
   fromWebSocket,
   initialWireState,
   Wire,
-} from "@eta/client-contracts/wire";
+} from "@touko/client-contracts/wire";
 import {
   appInfo,
   cleanup,
@@ -60,7 +60,7 @@ export function defaultAddress(): HostAddress | null {
     if (!appInfo().development) return null;
     // NSH exposes environment metadata on the VM global.
     // eslint-disable-next-line node/prefer-global/process
-    const devHost = globalThis.process?.env?.ETA_HOST_ORIGIN;
+    const devHost = globalThis.process?.env?.TOUKO_HOST_ORIGIN;
     if (!devHost) return null;
     try {
       return { origin: addressFrom(devHost) };

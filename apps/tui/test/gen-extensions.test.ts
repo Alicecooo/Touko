@@ -17,7 +17,7 @@ const script = resolve(import.meta.dirname, "../scripts/gen-extensions.ts");
 const roots: string[] = [];
 
 function makeApp(files: Record<string, string>): string {
-  const root = mkdtempSync(join(tmpdir(), "eta-tui-gen-"));
+  const root = mkdtempSync(join(tmpdir(), "touko-tui-gen-"));
   roots.push(root);
   for (const [path, text] of Object.entries(files)) {
     const full = join(root, "src", "ext", path);

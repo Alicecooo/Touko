@@ -2,12 +2,12 @@ import type {
   MessageView,
   TaskCardData,
   TaskDraftData,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { Progress } from "./task-plan";
 import type { Task } from "@/queries/tasks";
-import { draftStatus } from "@eta/client-contracts";
 import { LockSimpleIcon } from "@phosphor-icons/react/LockSimple";
 import { Link } from "@tanstack/react-router";
+import { draftStatus } from "@touko/client-contracts";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Markdown } from "@/components/markdown";

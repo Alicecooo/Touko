@@ -1,4 +1,4 @@
-import type { MachineView } from "@eta/client-contracts";
+import type { MachineView } from "@touko/client-contracts";
 import { DesktopIcon } from "@phosphor-icons/react/Desktop";
 import { DotsThreeIcon } from "@phosphor-icons/react/DotsThree";
 import { PlusIcon } from "@phosphor-icons/react/Plus";

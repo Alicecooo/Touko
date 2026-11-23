@@ -1,7 +1,7 @@
 /**
  * Whose releases this host takes, which decides whose code it runs next.
  *
- * In order: `--repo` on the command line, `ETA_RELEASES_URL`, what was saved in the settings, and
+ * In order: `--repo` on the command line, `TOUKO_RELEASES_URL`, what was saved in the settings, and
  * what the build says. `release.yml` puts its own repository in the build, so a fork that cuts a
  * release gets binaries that follow the fork, with nothing to configure.
  *
@@ -12,13 +12,13 @@
  */
 import process from "node:process";
 
-declare const ETA_HOST_UPSTREAM: string | undefined;
+declare const TOUKO_HOST_UPSTREAM: string | undefined;
 
 /** What this build follows when nothing else is said. */
 export const BUILT_UPSTREAM: string =
-  typeof ETA_HOST_UPSTREAM === "string"
-    ? ETA_HOST_UPSTREAM
-    : "0xfe-project/eta";
+  typeof TOUKO_HOST_UPSTREAM === "string"
+    ? TOUKO_HOST_UPSTREAM
+    : "Alicecooo/Touko";
 
 /** Under this key in the `setting` table, as the text given (`settings/store.ts`). */
 export const UPSTREAM_SETTING = "upgrade.upstream";
@@ -88,7 +88,7 @@ export function parseUpstream(given: string): Upstream {
     throw notARepository(text);
   if (url.username !== "" || url.password !== "")
     throw new Error(
-      "an upstream address cannot carry a login. It is shown and logged: use ETA_RELEASES_TOKEN.",
+      "an upstream address cannot carry a login. It is shown and logged: use TOUKO_RELEASES_TOKEN.",
     );
   if (url.search !== "" || url.hash !== "") throw notARepository(text);
 
@@ -138,7 +138,7 @@ export function upstreamLabel(text: string): string {
 
 export interface ChosenUpstream {
   text: string;
-  /** `UpgradeUpstreamSource` in `@eta/client-contracts`, or the command line's. */
+  /** `UpgradeUpstreamSource` in `@touko/client-contracts`, or the command line's. */
   source: "env" | "setting" | "build" | "flag";
 }
 
@@ -151,7 +151,7 @@ export function chooseUpstream(given: {
   const { flag, saved, env = process.env } = given;
   if (flag !== undefined) return { text: flag, source: "flag" };
   // Destructured: the desktop app compiles this without index-signature dot access.
-  const { ETA_RELEASES_URL: url } = env;
+  const { TOUKO_RELEASES_URL: url } = env;
   if (url) return { text: url, source: "env" };
   if (saved !== undefined) return { text: saved, source: "setting" };
   return { text: BUILT_UPSTREAM, source: "build" };

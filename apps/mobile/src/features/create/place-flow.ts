@@ -1,4 +1,4 @@
-// Choosing a directory on a machine, as the shared flow (`@eta/client-contracts` places/flow)
+// Choosing a directory on a machine, as the shared flow (`@touko/client-contracts` places/flow)
 // says, with the host's `places.*` behind it. The page (PlacePicker.tsx) only draws what this
 // gives it: the machine's own answers (display paths, crumbs, git and project marks) as they come.
 
@@ -16,7 +16,7 @@ import type {
   RecentPlace,
   RepoChoice,
   ReposResult,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import {
   back,
   buildSuggestions,
@@ -40,7 +40,7 @@ import {
   setMachines,
   setQuery,
   setShowHidden,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { computed, effect, signal, untracked } from "nsh";
 import { machines } from "../../app/lists";
 import { t } from "../../i18n";

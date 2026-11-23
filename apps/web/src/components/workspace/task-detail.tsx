@@ -1,4 +1,4 @@
-import type { TaskDependencyView } from "@eta/client-contracts";
+import type { TaskDependencyView } from "@touko/client-contracts";
 import type { QueueMachine } from "./task-words";
 import type { Task, TaskDetail } from "@/queries/tasks";
 import { ArrowRightIcon } from "@phosphor-icons/react/ArrowRight";

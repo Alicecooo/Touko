@@ -1,4 +1,4 @@
-import type { AgentUsage } from "@eta/client-contracts";
+import type { AgentUsage } from "@touko/client-contracts";
 import { useTarget } from "@/queries/wire";
 
 // What the models were used for, as the host counts it: the `usage` target's `agents` section,

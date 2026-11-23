@@ -10,7 +10,7 @@ import type {
   SessionViewSections,
   TaskRunView,
   ViewMessageRow,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { cleanup, computed, effect, Text, View } from "nsh";
 import {
   agentById,

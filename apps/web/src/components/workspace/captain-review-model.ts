@@ -1,4 +1,4 @@
-import type { MessageView } from "@eta/client-contracts";
+import type { MessageView } from "@touko/client-contracts";
 
 export interface CaptainReviewItem {
   id: string;

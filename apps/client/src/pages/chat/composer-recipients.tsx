@@ -1,4 +1,4 @@
-import type { MemberView } from "@eta/client-contracts";
+import type { MemberView } from "@touko/client-contracts";
 import { View } from "nsh";
 import { colors, Icon, Label, row } from "../../components";
 import { AgentFace } from "../../components/agent-face";

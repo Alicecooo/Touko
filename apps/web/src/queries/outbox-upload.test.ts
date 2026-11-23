@@ -1,5 +1,5 @@
 import type { FakeHost } from "@/test-wire";
-import { ATTACH_CHUNK_BYTES } from "@eta/client-contracts";
+import { ATTACH_CHUNK_BYTES } from "@touko/client-contracts";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { setWire } from "@/lib/wire";
 import { productHost } from "@/test-product";

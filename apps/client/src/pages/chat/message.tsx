@@ -6,14 +6,14 @@ import type {
   MessageView,
   TranscriptSection,
   ViewCore,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import {
   captainProposalOf,
   publishedRefs,
   runBlocks,
   runFromOf,
   savedSteps,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { effect, signal, View } from "nsh";
 import {
   Button,
@@ -133,7 +133,7 @@ export function Message(props: {
   const task = () =>
     [
       ...host.tasks(),
-      ...host.list<import("@eta/client-contracts").BoardTaskView>(
+      ...host.list<import("@touko/client-contracts").BoardTaskView>(
         "tasks",
         "archived",
       ),

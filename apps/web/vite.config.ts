@@ -28,14 +28,14 @@ const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
 
 // One per build, shared by the browser bundle and GET /version.
 // The config is evaluated once per environment, so it is kept in the process.
-const build = (process.env.ETA_WEB_BUILD ||= Date.now().toString(36));
+const build = (process.env.TOUKO_WEB_BUILD ||= Date.now().toString(36));
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   // Where the host answers in development, for everything vite does not own.
-  const hostOrigin = env.ETA_HOST_ORIGIN || "http://127.0.0.1:8787";
+  const hostOrigin = env.TOUKO_HOST_ORIGIN || "http://127.0.0.1:8787";
   return {
-    define: { __ETA_BUILD__: JSON.stringify(build) },
+    define: { __TOUKO_BUILD__: JSON.stringify(build) },
     resolve: {
       alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
     },
@@ -49,7 +49,7 @@ export default defineConfig(({ mode }) => {
       react(),
       babel({ presets: [reactCompilerPreset()] }),
       {
-        name: "eta-web-api",
+        name: "touko-web-api",
         generateBundle() {
           this.emitFile({ type: "asset", fileName: "BUILD", source: build });
         },
@@ -86,8 +86,8 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       // Loopback by name, so the address vite prints is the address that answers.
-      host: env.ETA_WEB_HOST || "127.0.0.1",
-      port: Number(env.ETA_WEB_PORT || 3000),
+      host: env.TOUKO_WEB_HOST || "127.0.0.1",
+      port: Number(env.TOUKO_WEB_PORT || 3000),
       strictPort: true,
       // Development is two processes: this one owns the page and its HMR, the host
       // owns the data. The page talks to the host over exactly one WebSocket, at
@@ -97,7 +97,7 @@ export default defineConfig(({ mode }) => {
       //
       // The artifacts' HTTP routes cross over too. A preview address, a share and a
       // download are all relative (`artifacts.preview` answers
-      // `/preview/<capability>/…`, see apps/eta/src/artifacts/service.ts) because
+      // `/preview/<capability>/…`, see apps/touko/src/artifacts/service.ts) because
       // in production one server has both the page and the product. Here vite has
       // the page, and its fallback answers every unknown path with the app's own
       // index.html: without these the dialog's iframe loads the app shell instead
@@ -125,7 +125,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     preview: {
-      port: Number(env.ETA_WEB_PORT || 3000),
+      port: Number(env.TOUKO_WEB_PORT || 3000),
       strictPort: true,
     },
   };

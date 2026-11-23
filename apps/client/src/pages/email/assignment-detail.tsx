@@ -1,7 +1,7 @@
 import type {
   EmailAssignmentView,
   EmailMessageView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { Scroll, View } from "nsh";
 import { Button, Modal } from "../../components";
 import { formatLocale, uiText } from "../../i18n";

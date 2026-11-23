@@ -13,7 +13,7 @@ import { i18n as settings } from "../features/settings/i18n";
 import { i18n as tasks } from "../features/tasks/i18n";
 import { common } from "./common";
 
-const LANGUAGE_KEY = "eta.language";
+const LANGUAGE_KEY = "touko.language";
 
 export type Language = "zh" | "en";
 

@@ -1,5 +1,5 @@
-import type { AgentView } from "@eta/client-contracts";
 import type { Icon } from "@phosphor-icons/react";
+import type { AgentView } from "@touko/client-contracts";
 import type { AgentForm } from "./agent-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PuzzlePieceIcon } from "@phosphor-icons/react/PuzzlePiece";
@@ -213,7 +213,7 @@ function AgentEditorForm({
     (values) => {
       // An agent on eta's own loop runs on the model it names; there is no default to fall back
       // to. An external runtime runs its own default when none is chosen.
-      if (values.runtime === "eta" && !values.model) {
+      if (values.runtime === "touko" && !values.model) {
         form.setError("model", {
           message: translateText("validation:modelRequired"),
         });
@@ -233,7 +233,7 @@ function AgentEditorForm({
         showError("name");
         return;
       }
-      if (values.model && values.runtime === "eta") {
+      if (values.model && values.runtime === "touko") {
         setWorkspace((state) => ({ ...state, lastModel: values.model }));
       }
       updateAgent.mutate(
@@ -285,12 +285,12 @@ function AgentEditorForm({
                 form={form}
                 models={models}
                 onOpenProviders={openProviders}
-                external={runtime !== "eta"}
+                external={runtime !== "touko"}
               />
               <ThinkingField form={form} models={models} />
               {/* A persona card only reaches eta's own runtime: an external one keeps its own identity, so
                   the row is left out there. The value stays in the form for the way back. */}
-              {runtime === "eta" ? <PersonaField form={form} /> : null}
+              {runtime === "touko" ? <PersonaField form={form} /> : null}
             </>
           ) : tab === "instructions" ? (
             <InstructionsField form={form} />

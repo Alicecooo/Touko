@@ -4,7 +4,7 @@
  * `node:http`, not `fetch`: Bun's `fetch` honours `http_proxy` for anything but loopback, and a
  * proxy cannot reach a tailnet address, which would read as a host that is not there.
  *
- * The token travels in `X-Eta-Token`, the header the phone uses, and only the shell sees it. The
+ * The token travels in `X-Touko-Token`, the header the phone uses, and only the shell sees it. The
  * page is let in with `/?token=…`, which the host trades for a cookie and redirects away from, so
  * the token is not in the address the page ends up on. Every launch goes through it, so a cookie
  * that expired or a cleared webview does not ask the user to log in again.
@@ -19,7 +19,7 @@ export type RemoteFailure =
   | "address"
   | "unreachable"
   | "timeout"
-  | "not-eta"
+  | "not-touko"
   | "token"
   | "no-page";
 
@@ -62,7 +62,7 @@ function ask(url: string, token: string, timeoutMs: number): Promise<Answer> {
       {
         method: "GET",
         timeout: timeoutMs,
-        headers: token === "" ? {} : { "x-eta-token": token },
+        headers: token === "" ? {} : { "x-touko-token": token },
       },
       (answer) => {
         const chunks: Uint8Array[] = [];
@@ -130,7 +130,7 @@ export async function probeRemote(
     const { origin, answer } = await askUp(given, timeoutMs);
     // Anything may answer on a port; `/up` saying `ok` is what a host says.
     if (answer.status !== 200 || answer.body.trim() !== "ok")
-      return { ok: false, failure: "not-eta" };
+      return { ok: false, failure: "not-touko" };
     const page = await ask(`${origin}/`, target.token, timeoutMs);
     if (page.status === 401 || page.status === 403)
       return { ok: false, failure: "token" };

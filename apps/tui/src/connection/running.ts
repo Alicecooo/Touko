@@ -1,6 +1,6 @@
 /**
- * Which host already serves this computer's `~/.touko`, asked of `eta-host running`
- * (`apps/eta/src/running.ts`) before the TUI starts one: two hosts must not run over the same
+ * Which host already serves this computer's `~/.touko`, asked of `touko-host running`
+ * (`apps/touko/src/running.ts`) before the TUI starts one: two hosts must not run over the same
  * data directory. The host checks its own record (a live pid, an answering `/up`) and the
  * computer's service, and prints one line of JSON, `{ address, tokenFile, from }` or `null`.
  *
@@ -16,7 +16,7 @@ import { collect, sleep } from "./output";
 /** How long to wait for the rest of the output once the command has ended or been killed. */
 const DRAIN_AFTER_EXIT_MS = 500;
 
-/** A host `eta-host running` names. */
+/** A host `touko-host running` names. */
 export interface RunningHost {
   /** Its HTTP base, normalised. */
   url: string;

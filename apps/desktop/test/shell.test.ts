@@ -1,4 +1,4 @@
-import type { DownloadProgress } from "@eta/releases/install";
+import type { DownloadProgress } from "@touko/releases/install";
 import type { Connection } from "../src/bun/connection";
 import type { Failure, HostLaunch, View } from "../src/bun/shell";
 import { describe, expect, it, vi } from "vitest";
@@ -214,7 +214,7 @@ describe("changing the connection", () => {
     await shell.choose({
       mode: "remote",
       address:
-        "eta://connect?address=https%3A%2F%2Fmac.ts.net&token=from-the-link",
+        "touko://connect?address=https%3A%2F%2Fmac.ts.net&token=from-the-link",
       token: "",
     });
     expect(saved()).toEqual({

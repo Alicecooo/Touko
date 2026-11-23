@@ -2,7 +2,7 @@ import type {
   AgentView,
   ConversationSummary,
   MemberView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { translate } from "@/lib/i18n";
 import { setWire } from "@/lib/wire";

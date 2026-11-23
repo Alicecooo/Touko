@@ -1,6 +1,6 @@
 import type { Locale } from "../../config/types";
 import type { ExpectedType, FileProblem } from "./agent-file";
-import { AGENT_RUNTIMES } from "@eta/client-contracts";
+import { AGENT_RUNTIMES } from "@touko/client-contracts";
 import { translatorFor } from "../../i18n/messages";
 import { THINKING_LEVELS } from "./agent-file";
 import { agentMessages } from "./messages";

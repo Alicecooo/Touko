@@ -2,7 +2,7 @@
  * One edit of an agent: its file out to the editor, back as fields, and what changed to the
  * host, until it is applied, has nothing to apply, or the user gives up.
  */
-import type { AgentView } from "@eta/client-contracts";
+import type { AgentView } from "@touko/client-contracts";
 import type { LayerHandle, ShellContext } from "../../extensions/types";
 import type { AgentFields } from "./agent-file";
 import type { ProblemsAnswer } from "./problems-layer";

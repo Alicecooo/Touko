@@ -1,5 +1,5 @@
 /** The files of a conversation's project, for the composer's `@` menu. */
-import type { ProjectResults } from "@eta/client-contracts";
+import type { ProjectResults } from "@touko/client-contracts";
 import type { WireClient } from "../../connection/types";
 
 /** One list per conversation and wire, kept from the first answer that came. */

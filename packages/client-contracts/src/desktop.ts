@@ -6,13 +6,13 @@
  * and an app connected to a remote host shows whatever page that host has. So:
  *
  * - The app's bridge only grows. A capability, once shipped, keeps its name and its answer; a new
- *   one gets a new name. The app lists what it has (`capabilities` in `window.__ETA_HOST__`), and a
+ *   one gets a new name. The app lists what it has (`capabilities` in `window.__TOUKO_HOST__`), and a
  *   page asks for a capability by name (`hasCapability` in `apps/web/src/lib/native.ts`), never by
  *   the app's version. An app from before the list has `BASELINE_CAPABILITIES`.
  * - When a host cannot work with an older app at all, it raises `MIN_DESKTOP` and the page tells
  *   the user to update the app. That is the only place a version is compared, and it should stay
- *   rare: a capability check is nearly always enough. Every release carries it in `eta-host.json`
- *   (`eta-host --version --json`), so the app can pick a host it can run without downloading one.
+ *   rare: a capability check is nearly always enough. Every release carries it in `touko-host.json`
+ *   (`touko-host --version --json`), so the app can pick a host it can run without downloading one.
  */
 
 /** The oldest desktop app this host's page works in. */

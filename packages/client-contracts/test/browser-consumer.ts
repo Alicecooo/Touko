@@ -5,10 +5,10 @@ import type {
   SessionCall,
   SessionViewBtwThread,
   SessionViewSubagent,
-} from "@eta/client-contracts";
-import type { CallFrame } from "@eta/client-wire-proto";
-import { SESSION_ACTIONS, stateSection } from "@eta/client-contracts";
-import { encodeFrame, stateDiff } from "@eta/client-wire-proto";
+} from "@touko/client-contracts";
+import type { CallFrame } from "@touko/client-wire-proto";
+import { SESSION_ACTIONS, stateSection } from "@touko/client-contracts";
+import { encodeFrame, stateDiff } from "@touko/client-wire-proto";
 
 const prompt: SessionCall = {
   op: "call",
@@ -78,7 +78,7 @@ const message: AgentMessage = {
 };
 void [bad, runtime, message];
 
-const provider: import("@eta/client-contracts").ProviderCall = {
+const provider: import("@touko/client-contracts").ProviderCall = {
   op: "call",
   target: "providers",
   action: "save",

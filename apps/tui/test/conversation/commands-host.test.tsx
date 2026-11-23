@@ -7,13 +7,13 @@ import type {
   HistoryResult,
   MessageView,
   SendResult,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { describe, expect, it } from "vitest";
 import {
   holdNextDelivery,
   uploadNote,
-} from "../../../eta/test/support/briefing";
-import { gate, HANG, say } from "../../../eta/test/support/models";
+} from "../../../touko/test/support/briefing";
+import { gate, HANG, say } from "../../../touko/test/support/models";
 import { wireUrl } from "../../src/connection/address";
 import { Wire } from "../../src/connection/wire";
 import { conversationList } from "../../src/ext/conversation/facts";

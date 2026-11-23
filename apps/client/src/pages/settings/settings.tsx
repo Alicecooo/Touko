@@ -2,7 +2,7 @@ import type {
   EmailAccountView,
   LlmAccounts,
   ProviderSummary,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { Layout } from "../../components";
 import type { AppearanceProps } from "./appearance";
 import type { SourceChoice } from "./models/sources";

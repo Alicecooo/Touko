@@ -1,4 +1,4 @@
-import type { AgentRuntimeInfo, MachineView } from "@eta/client-contracts";
+import type { AgentRuntimeInfo, MachineView } from "@touko/client-contracts";
 import type { UseFormReturn } from "react-hook-form";
 import type { AgentForm } from "./agent-form";
 import { useFormState, useWatch } from "react-hook-form";
@@ -153,7 +153,7 @@ export function MachinePicker({
         </>
       );
     if (answer === null) return translateText("agents:machine.runtimesUnknown");
-    return runtimeNames(answer, translateText("agents:runtime.eta"));
+    return runtimeNames(answer, translateText("agents:runtime.touko"));
   };
 
   return (

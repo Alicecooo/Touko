@@ -1,5 +1,9 @@
-import type { LogBlock, SessionImage, ToolBlock } from "@eta/client-contracts";
-import { fullOutputOf } from "@eta/client-contracts/tool-shape";
+import type {
+  LogBlock,
+  SessionImage,
+  ToolBlock,
+} from "@touko/client-contracts";
+import { fullOutputOf } from "@touko/client-contracts/tool-shape";
 import { cleanup, effect, Image, signal, View } from "nsh";
 import { Caption, colors, Label, Markdown, row } from "../../../components";
 import { uiText } from "../../../i18n";

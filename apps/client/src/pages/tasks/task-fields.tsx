@@ -1,6 +1,6 @@
-import type { BoardTaskDetail } from "@eta/client-contracts";
+import type { BoardTaskDetail } from "@touko/client-contracts";
 import type { TaskDetailState } from "./task-detail-state";
-import { TASK_STATUSES } from "@eta/client-contracts";
+import { TASK_STATUSES } from "@touko/client-contracts";
 import { View } from "nsh";
 import { Button, colors, Field, Icon, Label, row } from "../../components";
 import { uiText } from "../../i18n";

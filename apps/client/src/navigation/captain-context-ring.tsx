@@ -4,7 +4,7 @@ import type {
   LlmModel,
   ProvidersView,
   SessionViewSections,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { computed, Image } from "nsh";
 import { colors, fill } from "../components";
 import { follow, useHost } from "../services/host";

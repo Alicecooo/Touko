@@ -2,7 +2,7 @@ import type {
   AgentView,
   ConversationSummary,
   MemberView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { ReactNode } from "react";
 import type { DirectoryGroup } from "./use-chat-list";
 import { CaretDownIcon } from "@phosphor-icons/react/CaretDown";

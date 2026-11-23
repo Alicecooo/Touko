@@ -4,7 +4,7 @@ Touko's own code is under the [MIT License](LICENSE). The components below are n
 its own license, and the MIT License does not change or replace those terms.
 
 A compiled host also carries the full list of npm packages in its build, with their license texts. A
-running host serves it at `/THIRD_PARTY_NOTICES.md`; `apps/eta/scripts/notices.ts` writes it.
+running host serves it at `/THIRD_PARTY_NOTICES.md`; `apps/touko/scripts/notices.ts` writes it.
 
 ## Touko Sans (font)
 
@@ -59,8 +59,8 @@ AGPL 协议约束该独立程序；Touko 自身代码依旧使用 MIT。
 
 ### pi-mcp-adapter / opencode（MCP 相关）
 
-`packages/eta-mcp` 包含改编自 [pi-mcp-adapter](https://github.com/nicobailon/pi-mcp-adapter)、[opencode](https://github.com/anomalyco/opencode) 的代码，二者均为 MIT 许可。
-通知声明文件：`packages/eta-mcp/NOTICE`。
+`packages/touko-mcp` 包含改编自 [pi-mcp-adapter](https://github.com/nicobailon/pi-mcp-adapter)、[opencode](https://github.com/anomalyco/opencode) 的代码，二者均为 MIT 许可。
+通知声明文件：`packages/touko-mcp/NOTICE`。
 
 ### TOBEREFR
 

@@ -8,7 +8,7 @@ import type {
   AgentView,
   ConversationInfo,
   MessageView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { WireClient, WireState } from "../../src/connection/types";
 import { stripVTControlCharacters } from "node:util";
 import stringWidth from "string-width";

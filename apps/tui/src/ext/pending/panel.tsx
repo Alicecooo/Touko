@@ -1,5 +1,5 @@
 /** The panel: what waits, then the conversations, one line each. */
-import type { ConversationSummary } from "@eta/client-contracts";
+import type { ConversationSummary } from "@touko/client-contracts";
 import type { PendingItem } from "./model";
 import type { ListLine } from "./scroll-list";
 import { Text } from "ink";

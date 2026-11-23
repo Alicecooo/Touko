@@ -1,7 +1,7 @@
 import type {
   BoardTaskStatus,
   TaskDependencyState,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { Task } from "@/queries/tasks";
 
 // A board as the host lists it: each task's own edges (`dependsOn`) with where they stand, and

@@ -1,4 +1,4 @@
-import type { ProvidersView } from "@eta/client-contracts";
+import type { ProvidersView } from "@touko/client-contracts";
 import type { SourceChoice } from "../settings/models/sources";
 import type { Persona } from "./persona-step";
 import { Scroll, signal, View } from "nsh";

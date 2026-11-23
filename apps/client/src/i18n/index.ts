@@ -97,7 +97,7 @@ function systemLanguage(): Language {
   return "en";
 }
 
-const languageKey = "eta.language.v1";
+const languageKey = "touko.language.v1";
 const preference = signal<LanguagePreference>("system");
 function selectedLanguage(): Language {
   const value = preference();

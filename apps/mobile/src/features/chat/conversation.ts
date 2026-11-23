@@ -9,8 +9,8 @@ import type {
   MessageView,
   RunBlock,
   TimelineSection,
-} from "@eta/client-contracts";
-import { runFromOf, savedSteps } from "@eta/client-contracts";
+} from "@touko/client-contracts";
+import { runFromOf, savedSteps } from "@touko/client-contracts";
 import { computed, effect, signal, untracked } from "nsh";
 import {
   agentById,

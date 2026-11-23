@@ -1,4 +1,4 @@
-import type { EmailThreadView } from "@eta/client-contracts";
+import type { EmailThreadView } from "@touko/client-contracts";
 import { View } from "nsh";
 import { colors, Icon, Label, row } from "../../components";
 import { CheckControl } from "../../components/check-control";

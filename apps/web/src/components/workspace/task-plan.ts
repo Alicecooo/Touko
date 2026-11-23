@@ -1,10 +1,10 @@
-import type { TaskWaitView } from "@eta/client-contracts";
+import type { TaskWaitView } from "@touko/client-contracts";
 import type { Task, TaskStatus } from "@/queries/tasks";
 
 // The board's graph as the page reads it: the steps a set of tasks falls into, the longest chain
 // through them, whether a new edge would close a cycle, a parent's progress, and what a task waits
 // for. All of it from the list the host sends (`dependsOn`, `waitingOn`, `parentId`), nothing
-// stored: the host's own rules are in `apps/eta/src/tasks/graph.ts`, and this follows them.
+// stored: the host's own rules are in `apps/touko/src/tasks/graph.ts`, and this follows them.
 
 /** Who executes a task: the agent it was assigned to, else the agent that made it. */
 export const executorOf = (task: Task): string | null =>

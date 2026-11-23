@@ -1,18 +1,18 @@
 # Development
 
-For working on eta itself: the layout, the tools, running it from a checkout. Installing a release is in
+For working on Touko itself: the layout, the tools, running it from a checkout. Installing a release is in
 the [README](../README.md#install); running one is in [Self-hosting](self-hosting.md).
 
 ## Layout
 
 ```text
 apps/
-  eta/       host: one Bun process — WebSocket pipe, cordis plugins, SQLite (main node)
-  daemon/    eta-daemon: a slim node on another machine, dials back to the main node, runs sessions only
+  touko/     host: one Bun process — WebSocket pipe, cordis plugins, SQLite (main node)
+  daemon/    touko-daemon: a slim node on another machine, dials back to the main node, runs sessions only
   web/       React UI, reads and writes over that same WebSocket
-  tui/       eta: terminal UI, a client of the host over that same WebSocket
+  tui/       touko: terminal UI, a client of the host over that same WebSocket
 packages/
-  eta-*        kernel, harness, server floor, SSH and git plugins of upstream eta
+  touko-*      kernel, harness, server floor, SSH and git plugins adapted from Eta
   client-wire-proto, client-contracts   wire frames and product target types
 docs/architecture/   design notes
 ```
@@ -49,8 +49,8 @@ bun run check     # everything CI runs
 
 `bun run dev` starts the host and vite together:
 
-- Web: http://127.0.0.1:3000 (`ETA_WEB_PORT` changes the port)
-- host: http://127.0.0.1:8787 (`ETA_PORT` changes the port), data in `~/.touko/` — the same directory an
+- Web: http://127.0.0.1:3000 (`TOUKO_WEB_PORT` changes the port)
+- host: http://127.0.0.1:8787 (`TOUKO_PORT` changes the port), data in `~/.touko/` — the same directory an
   installed instance uses; vite proxies `/ws` to it and the host allow-lists vite's origin
 
 In the web UI, add a model service under Settings → Model services first (an API key, or a device-code
@@ -69,24 +69,24 @@ bun run host:install -- --host tailscale --port 8790
 ```
 
 This builds the web, stages the compiled host the way the desktop app carries it (page, migrations,
-CLIProxyAPI and the daemon for every platform), puts it in `~/.local/share/eta/host`, and runs
-`eta-host install-service <flags>`: a systemd user unit (`io.eta.host`) or launchd agent that starts at
+CLIProxyAPI and the daemon for every platform), puts it in `~/.local/share/touko/host`, and runs
+`touko-host install-service <flags>`: a systemd user unit (`io.touko.host`) or launchd agent that starts at
 login and restarts on failure, with the PATH you installed from (so agents find git, gh, Claude Code,
 Codex). Running it again after `git pull` is one way to upgrade; the daemons follow on their next connect.
 On a headless Linux box, `loginctl enable-linger` keeps user services up without a login.
-`~/.local/share/eta/host/eta-host uninstall-service` removes the service; the data stays in `~/.touko`.
+`~/.local/share/touko/host/touko-host uninstall-service` removes the service; the data stays in `~/.touko`.
 
 Or run the host by hand:
 
 ```sh
 bun run --cwd apps/web build
-HOME=/var/lib/eta bun apps/eta/src/main.ts --web-dir apps/web/dist --host 0.0.0.0 --port 8787
+HOME=/var/lib/eta bun apps/touko/src/main.ts --web-dir apps/web/dist --host 0.0.0.0 --port 8787
 ```
 
 To build the daemon on its own:
 
 ```sh
-bun run --cwd apps/daemon build           # produces apps/daemon/out/eta-daemon
+bun run --cwd apps/daemon build           # produces apps/daemon/out/touko-daemon
 ```
 
 ## Releases

@@ -1,4 +1,4 @@
-import type { PluginView } from "@eta/client-contracts";
+import type { PluginView } from "@touko/client-contracts";
 import { View } from "nsh";
 import { colors, Icon, Label } from "../../components";
 import { uiText } from "../../i18n";

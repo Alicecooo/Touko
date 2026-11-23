@@ -40,7 +40,7 @@ export function ConnectionError(
         <If
           when={
             (props.problem === "address" ||
-              props.problem === "not-eta" ||
+              props.problem === "not-touko" ||
               props.problem === "lost") &&
             props.address
           }

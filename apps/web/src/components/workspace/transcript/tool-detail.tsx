@@ -1,10 +1,10 @@
-import type { ToolBlock } from "@eta/client-contracts";
+import type { ToolBlock } from "@touko/client-contracts";
 import type {
   ChildStep,
   FilePatch,
   PlanItem,
   ToolShape,
-} from "@eta/client-contracts/tool-shape";
+} from "@touko/client-contracts/tool-shape";
 import type { ReactNode } from "react";
 import {
   childrenOf,
@@ -15,7 +15,7 @@ import {
   shapeOf,
   summarizeArgs,
   withoutAnsi,
-} from "@eta/client-contracts/tool-shape";
+} from "@touko/client-contracts/tool-shape";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
@@ -334,7 +334,7 @@ function ScriptArgs({
 }
 
 /** What eta's script tool appends after the value: console, asks, effects, the script's file. */
-const SCRIPT_TAIL = /\n\n(?:console:\n|eta\.ask \[|effects:\n|script: )/;
+const SCRIPT_TAIL = /\n\n(?:console:\n|touko\.ask \[|effects:\n|script: )/;
 
 /** A text that is JSON, as its value; anything else, undefined. */
 function jsonOf(text: string): unknown {

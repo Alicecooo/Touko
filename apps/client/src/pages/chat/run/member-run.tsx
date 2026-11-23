@@ -4,9 +4,9 @@ import type {
   TaskRunView,
   TranscriptSection,
   ViewCore,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { ViewRef } from "nsh";
-import { logBlocks, runFromOf } from "@eta/client-contracts";
+import { logBlocks, runFromOf } from "@touko/client-contracts";
 import { cleanup, computed, effect, Scroll, signal, View } from "nsh";
 import { Button, colors, grow, Label, row } from "../../../components";
 import { AgentFace } from "../../../components/agent-face";

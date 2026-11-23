@@ -2,7 +2,7 @@
  * Agents for commands: finding one from what the user typed, the live list, and the layer that
  * asks which agent, against a real host.
  */
-import type { AgentView } from "@eta/client-contracts";
+import type { AgentView } from "@touko/client-contracts";
 import { describe, expect, it } from "vitest";
 import { findAgent } from "../../src/ext/kit/agents";
 
@@ -12,7 +12,7 @@ function agent(id: string, name: string): AgentView {
     name,
     instructions: "",
     persona: "",
-    runtime: "eta" as AgentView["runtime"],
+    runtime: "touko" as AgentView["runtime"],
     model: null,
     thinkingLevel: null,
     machineId: null,

@@ -1,6 +1,6 @@
 /**
- * A host this TUI starts for itself and stops when done: `eta-host --port 0` as a child process,
- * ready once it prints its startup summary (`apps/eta/src/main.ts`), a JSON line with the port.
+ * A host this TUI starts for itself and stops when done: `touko-host --port 0` as a child process,
+ * ready once it prints its startup summary (`apps/touko/src/main.ts`), a JSON line with the port.
  */
 import type { Subprocess } from "bun";
 import type { HostProgram } from "./types";
@@ -86,7 +86,7 @@ async function readLines(
 }
 
 function stopPipeName(): string {
-  return `\\\\.\\pipe\\eta-tui-${process.pid}-${crypto.randomUUID()}`;
+  return `\\\\.\\pipe\\touko-tui-${process.pid}-${crypto.randomUUID()}`;
 }
 
 const delay = (ms: number) =>
@@ -106,7 +106,7 @@ function writeStopLine(pipe: string): Promise<boolean> {
   });
 }
 
-// The host prints its summary before it listens on the pipe (`apps/eta/src/main.ts`), so a
+// The host prints its summary before it listens on the pipe (`apps/touko/src/main.ts`), so a
 // stop asked for right after the start finds no pipe yet: try again until it is there, the
 // host has ended, or the stop's time is up and the kill takes over.
 async function requestStopOverPipe(
@@ -153,7 +153,7 @@ export async function launchTemporaryHost(options: {
         env:
           pipe === undefined
             ? options.env
-            : { ...options.env, ETA_STOP_PIPE: pipe },
+            : { ...options.env, TOUKO_STOP_PIPE: pipe },
       },
     );
   } catch (error) {

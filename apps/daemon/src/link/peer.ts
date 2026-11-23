@@ -2,7 +2,7 @@
  * One end of the link, with no socket library involved.
  *
  * A `Peer` is handed a way to send text and is fed the text that arrives. It speaks the envelope
- * (`@eta/client-contracts` `link.ts`) and keeps the rules that make the link safe to lean on:
+ * (`@touko/client-contracts` `link.ts`) and keeps the rules that make the link safe to lean on:
  *
  * - **Bounded.** A frame over the limit breaks the link; more calls in flight than the limit are
  *   refused with a reason, not queued; every call has a deadline; silence past the limit is death.
@@ -16,8 +16,8 @@ import type {
   CtlMessage,
   LinkEnvelope,
   SvcMessage,
-} from "@eta/client-contracts";
-import { LINK_CLOSE, LINK_LIMITS } from "@eta/client-contracts";
+} from "@touko/client-contracts";
+import { LINK_CLOSE, LINK_LIMITS } from "@touko/client-contracts";
 
 /** Why a call did not return a result. */
 export class LinkError extends Error {

@@ -2,10 +2,10 @@
  * A second client of the host, apart from the interface under test: what a test reads to see that
  * the host itself changed, not only the screen. It is closed after the test.
  */
-import type { Host } from "@eta/app/src/host";
-import type { Client } from "../../../eta/test/support/client";
+import type { Host } from "@touko/app/src/host";
+import type { Client } from "../../../touko/test/support/client";
 import { afterEach } from "vitest";
-import { connect, until } from "../../../eta/test/support/client";
+import { connect, until } from "../../../touko/test/support/client";
 
 const open = new Set<Client>();
 

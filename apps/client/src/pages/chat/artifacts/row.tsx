@@ -1,4 +1,4 @@
-import type { ArtifactView } from "@eta/client-contracts";
+import type { ArtifactView } from "@touko/client-contracts";
 import { View } from "nsh";
 import { colors, fill, grow, Icon, Label, row } from "../../../components";
 import { uiText } from "../../../i18n";

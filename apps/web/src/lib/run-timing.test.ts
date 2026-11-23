@@ -1,4 +1,4 @@
-import type { AgentMessage, ViewMessageRow } from "@eta/client-contracts";
+import type { AgentMessage, ViewMessageRow } from "@touko/client-contracts";
 import { describe, expect, it } from "vitest";
 import {
   kindTotals,
@@ -287,7 +287,7 @@ describe("tool kinds", () => {
         "Glob",
         "web_fetch",
         "WebSearch",
-        "mcp__eta__web_fetch",
+        "mcp__touko__web_fetch",
       ].map((n) => toolKind(n)),
     ).toEqual(["read", "read", "read", "read", "read", "read"]);
     expect(

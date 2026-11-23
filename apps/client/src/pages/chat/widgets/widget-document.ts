@@ -63,7 +63,7 @@ const widgetRuntime = `(() => {
   let connected = false;
   addEventListener("message", function connect(event) {
     if (connected || !event.isTrusted || event.source !== parent ||
-        event.data !== "eta-widget:connect" || !event.ports[0]) return;
+        event.data !== "touko-widget:connect" || !event.ports[0]) return;
     connected = true;
     removeEventListener("message", connect);
     const port = event.ports[0];
@@ -164,7 +164,7 @@ const widgetRuntime = `(() => {
     }).observe(root);
     send({ kind: "ready" });
   });
-  parent.postMessage("eta-widget:ready", "*");
+  parent.postMessage("touko-widget:ready", "*");
 })();`;
 
 const widgetPage = `<!doctype html>
@@ -189,11 +189,11 @@ export function widgetDocument(token: string) {
   let port;
   addEventListener("message", (event) => {
     if (event.source === frame.contentWindow) {
-      if (port || event.data !== "eta-widget:ready") return;
+      if (port || event.data !== "touko-widget:ready") return;
       const channel = new MessageChannel();
       port = channel.port1;
       port.onmessage = ({ data }) => window.nsh.postMessage(JSON.stringify({ ...data, token }));
-      frame.contentWindow.postMessage("eta-widget:connect", "*", [channel.port2]);
+      frame.contentWindow.postMessage("touko-widget:connect", "*", [channel.port2]);
       return;
     }
     if (!port || typeof event.data !== "string") return;

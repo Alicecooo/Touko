@@ -7,7 +7,7 @@
  * Enterprise), one the user saved for that host (the host's `upgrade/token.ts`), or what `gh` is
  * logged in with there. The desktop app, which has no settings of its own, has all but the saved one.
  * Without any it asks anonymously, which is all a public repository needs. Any other server is not
- * given GitHub's credentials: it gets `ETA_RELEASES_TOKEN`, and only that.
+ * given GitHub's credentials: it gets `TOUKO_RELEASES_TOKEN`, and only that.
  *
  * A token is found again for every `Releases`, and only one the user saved is kept. It is never
  * put in an error: they end up in the status file and on the page. What they say instead is where
@@ -42,7 +42,7 @@ export interface SavedToken {
   token: string;
 }
 
-const USER_AGENT = "eta-host";
+const USER_AGENT = "touko-host";
 /** How long a request may go without a byte, on a file too big for a limit on the whole. */
 const STALL_MS = 60_000;
 const API_TIMEOUT_MS = 30_000;
@@ -156,7 +156,7 @@ export async function releaseToken(
 ): Promise<ReleaseToken> {
   const names =
     upstream.kind === "other"
-      ? ["ETA_RELEASES_TOKEN"]
+      ? ["TOUKO_RELEASES_TOKEN"]
       : upstream.kind === "enterprise"
         ? ["GH_ENTERPRISE_TOKEN", "GH_TOKEN", "GITHUB_TOKEN"]
         : ["GH_TOKEN", "GITHUB_TOKEN"];
@@ -456,7 +456,7 @@ export class Releases {
     const refused = this.#refusedToken?.from;
     if (refused !== undefined)
       return `the token from ${refused} was refused: it has expired or been revoked`;
-    if (kind === "other") return "set ETA_RELEASES_TOKEN";
+    if (kind === "other") return "set TOUKO_RELEASES_TOKEN";
     const hostname = kind === "enterprise" ? ` --hostname ${host}` : "";
     const env = kind === "enterprise" ? "GH_ENTERPRISE_TOKEN" : "GH_TOKEN";
     if (gh === "missing")
@@ -497,7 +497,7 @@ export class Releases {
         return `${what}: not found: ${label} has no such release`;
       if (token === undefined)
         return kind === "other" && this.#refusedToken === undefined
-          ? `${what}: not found (if this server wants a token: set ETA_RELEASES_TOKEN)`
+          ? `${what}: not found (if this server wants a token: set TOUKO_RELEASES_TOKEN)`
           : `${what}: not found: ${label} does not exist or is private, and there is no token to read it with: ${this.#noToken(gh)}`;
       return kind === "other"
         ? `${what}: not found`

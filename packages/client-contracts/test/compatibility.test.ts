@@ -1,4 +1,4 @@
-import type { StateSnapshot } from "@eta/client-wire-proto";
+import type { StateSnapshot } from "@touko/client-wire-proto";
 import type {
   HelloFrame,
   ProvidersView,
@@ -6,7 +6,7 @@ import type {
   SessionHistoryResult,
   SessionViewSections,
 } from "../src/index";
-import { encodeFrame } from "@eta/client-wire-proto";
+import { encodeFrame } from "@touko/client-wire-proto";
 import { describe, expect, it } from "vitest";
 import { stateSection } from "../src/index";
 

@@ -1,4 +1,4 @@
-import type { UpgradeCheckView } from "@eta/client-contracts";
+import type { UpgradeCheckView } from "@touko/client-contracts";
 import type { AppUpdate, UpdateProgress } from "nsh/updater";
 import { appInfo, openUrl, Scroll, signal, View } from "nsh";
 import { checkForUpdate, downloadUpdate, installAndRestart } from "nsh/updater";

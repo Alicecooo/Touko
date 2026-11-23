@@ -1,4 +1,4 @@
-import type { McpServerView } from "@eta/client-contracts";
+import type { McpServerView } from "@touko/client-contracts";
 import { View } from "nsh";
 import { colors, Label, row } from "../../../components";
 import { BackButton } from "../../../components/navigation-buttons";

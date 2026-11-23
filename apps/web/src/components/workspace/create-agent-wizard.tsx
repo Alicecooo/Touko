@@ -61,7 +61,7 @@ export function CreateAgentWizard({ onDone }: { onDone: () => void }) {
     defaultValues: {
       name: "",
       description: "",
-      runtime: "eta",
+      runtime: "touko",
       model: "",
       persona: "",
       thinkingLevel: "",
@@ -71,7 +71,7 @@ export function CreateAgentWizard({ onDone }: { onDone: () => void }) {
   });
   const model = useWatch({ control: form.control, name: "model" });
   const runtime = useWatch({ control: form.control, name: "runtime" });
-  const external = runtime !== "eta";
+  const external = runtime !== "touko";
   const machineId = useWatch({ control: form.control, name: "machineId" });
   const { machines } = useMachines();
   const machine = machines.find((item) => item.id === machineId);
@@ -99,7 +99,7 @@ export function CreateAgentWizard({ onDone }: { onDone: () => void }) {
   const machineName = machine?.name ?? translateText("machines:kinds.primary");
   useEffect(() => {
     if (!runtimeGone) return;
-    const next = translateText("runtime.eta");
+    const next = translateText("runtime.touko");
     setRuntimeNote(
       runtimes === null
         ? translateText("machine.runtimeUnknown", {
@@ -112,7 +112,7 @@ export function CreateAgentWizard({ onDone }: { onDone: () => void }) {
             next,
           }),
     );
-    form.setValue("runtime", "eta");
+    form.setValue("runtime", "touko");
     form.setValue("model", "");
     form.clearErrors("model");
   }, [
@@ -198,7 +198,7 @@ export function CreateAgentWizard({ onDone }: { onDone: () => void }) {
     sendingRef.current = true;
     setFailure(undefined);
     const values = agentFormSchema.parse(form.getValues());
-    if (values.model && values.runtime === "eta") {
+    if (values.model && values.runtime === "touko") {
       setWorkspace((state) => ({ ...state, lastModel: values.model }));
     }
     create.mutate(agentDraft(values), {

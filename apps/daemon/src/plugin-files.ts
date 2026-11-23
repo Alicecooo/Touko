@@ -7,7 +7,7 @@
  * pieces that fit a link frame; the daemon builds the copy beside the real one and swaps it in only
  * once it hashes to what it was told.
  */
-import type { PluginFileChunk } from "@eta/client-contracts";
+import type { PluginFileChunk } from "@touko/client-contracts";
 import { Buffer } from "node:buffer";
 import { createHash } from "node:crypto";
 import {

@@ -1,6 +1,6 @@
 # Tasks
 
-A task is an item on the board and also **a piece of work that can be executed**: by default it is executed by the agent that proposed it; if the draft specifies `assignee_agent`, that Agent executes it. The executor works in one of its own sessions and hands it back for acceptance when done. Later comments on the task wake it up again, **continuing in the same session** (see [Run](#run)). The code is in `apps/eta/src/tasks`, and the contract is in `packages/client-contracts/src/tasks.ts`.
+A task is an item on the board and also **a piece of work that can be executed**: by default it is executed by the agent that proposed it; if the draft specifies `assignee_agent`, that Agent executes it. The executor works in one of its own sessions and hands it back for acceptance when done. Later comments on the task wake it up again, **continuing in the same session** (see [Run](#run)). The code is in `apps/touko/src/tasks`, and the contract is in `packages/client-contracts/src/tasks.ts`.
 
 ## Who creates a task and who executes it
 
@@ -28,10 +28,10 @@ Collapsing uses the repository's existing syntax (native `<details>` + `.thinkin
 
 Chosen by the agent when creating a task (`workspace`):
 
-| Mode       | Meaning                                                                                                                                                                      |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `worktree` | Default for git projects. Creates a git worktree for the task on the machine where the project lives, branch `eta/task-<number>`, starting from the project's current commit |
-| `local`    | Work directly in the project directory. Projects that are not git repositories can only use this                                                                             |
+| Mode       | Meaning                                                                                                                                                                        |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `worktree` | Default for git projects. Creates a git worktree for the task on the machine where the project lives, branch `touko/task-<number>`, starting from the project's current commit |
+| `local`    | Work directly in the project directory. Projects that are not git repositories can only use this                                                                               |
 
 Checked at proposal time: requesting `worktree` for a project that is not a repository is rejected by the tool, so the agent hears about it on the spot rather than waiting for a run to fail.
 
@@ -59,7 +59,7 @@ A run is one attempt by the executor at a task (`task_run`, status `queued | sta
   - `done`, `cancelled`: that is a closing remark (moving to these states stops the run anyway), so nothing is woken; the comment is still recorded on the timeline.
   - `backlog`: the task hasn't been claimed yet, so the comment is only recorded.
   - The executor's own comments are not fed back to it and don't wake it. A retry with the same `clientId` is still the same comment: delivered once, woken once.
-  - The cost: the same session keeps growing and is reined in by `packages/eta-compaction` — that's the price of "it remembers", not a defect. An interrupt counts as a full stop: no continuation run is owed, and the words stay on the task's timeline. A host restart drops the few lines waiting in memory (the queued continuation run itself is in the table); such a run is told to go read the timeline itself.
+  - The cost: the same session keeps growing and is reined in by `packages/touko-compaction` — that's the price of "it remembers", not a defect. An interrupt counts as a full stop: no continuation run is owed, and the words stay on the task's timeline. A host restart drops the few lines waiting in memory (the queued continuation run itself is in the table); such a run is told to go read the timeline itself.
 - **Interrupt and rerun.** `tasks.interrupt` stops a run (a queued one never starts, a running one ends as `interrupted`, the task status is untouched); moving a task to `done`/`cancelled` also stops its run. `tasks.rerun` starts a new run, **discarding memory and beginning from scratch**: a new session that doesn't remember what the last one did. To continue with memory, write a comment. A task can only have one unfinished run at a time.
 - **Restart.** On restart, leftover `starting/running` runs are all marked failed ("the server restarted"), and queued ones keep waiting. If the link drops mid-run, the run fails as "result unknown" and is not replayed.
 

@@ -1,4 +1,4 @@
-import type { AgentView, PluginView } from "@eta/client-contracts";
+import type { AgentView, PluginView } from "@touko/client-contracts";
 import type { LayerHandle } from "../../extensions/types";
 import type { Translate } from "../../i18n/messages";
 import { Box, Text } from "ink";

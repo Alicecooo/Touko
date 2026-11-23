@@ -1,4 +1,4 @@
-import type { AgentView, ConversationSummary } from "@eta/client-contracts";
+import type { AgentView, ConversationSummary } from "@touko/client-contracts";
 
 // Captain is eta's own agent, which the host makes when it starts, with a private conversation of
 // its own. It is not one of the agents a person creates, edits or picks, and the desktop keeps it

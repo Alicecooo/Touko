@@ -1,7 +1,7 @@
 import type { Source } from "@/queries/sources";
-import { MODEL_SOURCES } from "@eta/client-contracts";
 import { CaretRightIcon } from "@phosphor-icons/react/CaretRight";
 import { PlusIcon } from "@phosphor-icons/react/Plus";
+import { MODEL_SOURCES } from "@touko/client-contracts";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadError, Loading } from "@/components/states";

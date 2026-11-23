@@ -6,8 +6,8 @@
  * `service-windows.ts`, and `serviceManager` picks one; the layering is that of kardianos/service,
  * a `ServiceManager` for the service and a `DetachedRunner` for what has to outlive it.
  *
- * Two programs are registered this way, each under a name of its own: the daemon (`io.eta.daemon`,
- * `eta-daemon run`) and the host (`io.eta.host`, `eta-host install-service`). The PATH they were
+ * Two programs are registered this way, each under a name of its own: the daemon (`io.touko.daemon`,
+ * `touko-daemon run`) and the host (`io.touko.host`, `touko-host install-service`). The PATH they were
  * installed from goes into the unit: a service manager starts its services with a bare one, and
  * what the sessions run (git, gh, Claude Code, Codex, tailscale) lives on the user's.
  */
@@ -141,8 +141,8 @@ export interface ServiceUnit {
  * second way to say where the data is, which is the thing this unit no longer offers.
  */
 export const DAEMON_UNIT: ServiceUnit = {
-  name: "io.eta.daemon",
-  description: "eta daemon",
+  name: "io.touko.daemon",
+  description: "touko daemon",
   args: ["run"],
 };
 
@@ -169,7 +169,7 @@ export function installedEnv(
 
 /** Where launchd puts what a job prints: it keeps no log of its own. */
 export const launchdLog = (home: string, name: string): string =>
-  posix.join(home, "Library", "Logs", "eta", `${name}.log`);
+  posix.join(home, "Library", "Logs", "touko", `${name}.log`);
 
 export function serviceDefinition(
   command: ServiceCommand,

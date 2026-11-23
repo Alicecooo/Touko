@@ -1,5 +1,5 @@
 # A `v*` tag becomes a GitHub Release of the host: for each platform the host as one file, with
-# eta-host.json and SHA256SUMS. The desktop app is released apart, from `desktop-v*` tags
+# touko-host.json and SHA256SUMS. The desktop app is released apart, from `desktop-v*` tags
 # (release-desktop.yml). How to cut either is in docs/release.md.
 name: Release
 
@@ -88,11 +88,11 @@ jobs:
         # Git's bash on Windows, so every platform runs the same steps.
         shell: bash
     env:
-      HOST: eta-host${{ matrix.exe }}
-      ASSET: eta-host-${{ matrix.platform }}${{ matrix.exe }}
-      ETA_DAEMON_VERSION: ${{ needs.prepare.outputs.version }}
+      HOST: touko-host${{ matrix.exe }}
+      ASSET: touko-host-${{ matrix.platform }}${{ matrix.exe }}
+      TOUKO_DAEMON_VERSION: ${{ needs.prepare.outputs.version }}
       # The repository a build upgrades from: this one, so a fork's builds follow the fork.
-      ETA_HOST_UPSTREAM: ${{ github.api_url }}/repos/${{ github.repository }}
+      TOUKO_HOST_UPSTREAM: ${{ github.api_url }}/repos/${{ github.repository }}
     steps:
       # What is built is what is in git: Windows runners would check out CRLF.
       - run: git config --global core.autocrlf false
@@ -109,13 +109,13 @@ jobs:
       - run: bun install --frozen-lockfile --ignore-scripts
       - uses: ./.github/actions/setup-nsh
       - run: bun run --cwd apps/client package:web
-      - run: bun apps/eta/scripts/build-host.ts
+      - run: bun apps/touko/scripts/build-host.ts
 
       - name: Run the file on its own
         run: |
-          expected="eta-host $ETA_DAEMON_VERSION ($(git rev-parse --short=12 HEAD))"
+          expected="touko-host $TOUKO_DAEMON_VERSION ($(git rev-parse --short=12 HEAD))"
           mkdir -p "$RUNNER_TEMP/try/home"
-          cp "apps/eta/out/host/$HOST" "$RUNNER_TEMP/try/$ASSET"
+          cp "apps/touko/out/host/$HOST" "$RUNNER_TEMP/try/$ASSET"
           cd "$RUNNER_TEMP/try"
 
           actual=$("./$ASSET" --version)
@@ -142,13 +142,13 @@ jobs:
         if: matrix.platform == 'linux-x64'
         run: |
           cd "$RUNNER_TEMP/try"
-          "./$ASSET" --version --json > eta-host.json
-          if [[ $(jq -r .version eta-host.json) != "$ETA_DAEMON_VERSION" ]]; then
-            echo "::error::eta-host.json does not say $ETA_DAEMON_VERSION:"
-            cat eta-host.json
+          "./$ASSET" --version --json > touko-host.json
+          if [[ $(jq -r .version touko-host.json) != "$TOUKO_DAEMON_VERSION" ]]; then
+            echo "::error::touko-host.json does not say $TOUKO_DAEMON_VERSION:"
+            cat touko-host.json
             exit 1
           fi
-          cat eta-host.json
+          cat touko-host.json
 
       - name: The build left the checkout as it was
         run: |
@@ -165,7 +165,7 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/try"
           files=("$ASSET")
-          if [[ -f eta-host.json ]]; then files+=(eta-host.json); fi
+          if [[ -f touko-host.json ]]; then files+=(touko-host.json); fi
           gh release upload "$TAG" "${files[@]}" --clobber
 
   # A release guard: a migration in the previous `v*` tag, pre-release tags included, is here under
@@ -206,9 +206,9 @@ jobs:
       # From the draft, so the sums are of what people will download.
       - name: Add SHA256SUMS
         run: |
-          gh release download "$TAG" --pattern 'eta-host*' --dir assets
+          gh release download "$TAG" --pattern 'touko-host*' --dir assets
           cd assets
-          sha256sum eta-host* | tee SHA256SUMS
+          sha256sum touko-host* | tee SHA256SUMS
           gh release upload "$TAG" SHA256SUMS --clobber
 
       - run: gh release edit "$TAG" --draft=false

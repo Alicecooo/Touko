@@ -1,4 +1,4 @@
-import type { AgentStatus, MessageStatus } from "@eta/client-contracts";
+import type { AgentStatus, MessageStatus } from "@touko/client-contracts";
 import type { TextKey } from "../../i18n";
 import { effect, lifecycle, signal, Text, untracked, View } from "nsh";
 import { agentById } from "../../app/lists";

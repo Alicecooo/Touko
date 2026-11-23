@@ -1,4 +1,4 @@
-import type { AssistantMessage, ThinkingLevel } from "@eta/client-contracts";
+import type { AssistantMessage, ThinkingLevel } from "@touko/client-contracts";
 
 /** Every thinking level an agent can be set to, lowest first. */
 const THINKING_LEVELS = [

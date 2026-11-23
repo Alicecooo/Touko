@@ -1,4 +1,4 @@
-import type { BoardTaskStatus } from "@eta/client-contracts";
+import type { BoardTaskStatus } from "@touko/client-contracts";
 import type { JSX } from "nsh";
 import type { TextKey } from "../../i18n";
 import type { TaskDetail } from "./format";

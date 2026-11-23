@@ -3,7 +3,7 @@ import type {
   EmailMessageView,
   EmailProposalView,
   EmailThreadView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { Scroll, View } from "nsh";
 import { Button, colors, grow, Icon, Label, row } from "../../components";
 import { AgentFace } from "../../components/agent-face";

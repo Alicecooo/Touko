@@ -1,4 +1,4 @@
-import type { EmailThreadView } from "@eta/client-contracts";
+import type { EmailThreadView } from "@touko/client-contracts";
 import { EnvelopeSimpleIcon } from "@phosphor-icons/react/EnvelopeSimple";
 import { useNavigate } from "@tanstack/react-router";
 import { createElement, useEffect, useRef } from "react";
@@ -12,7 +12,7 @@ interface SeenThread {
 }
 
 const isEtaMail = (thread: EmailThreadView) =>
-  /^\[eta-mp\]\s*/i.test(thread.subject);
+  /^\[touko-mp\]\s*/i.test(thread.subject);
 
 function newEtaMailThreads(
   previous: ReadonlyMap<string, SeenThread>,
@@ -63,7 +63,7 @@ export function useEtaMailNotifications(): void {
     );
     for (const thread of arrived) {
       toast(t("notification.received"), {
-        id: `eta-mail-${thread.id}`,
+        id: `touko-mail-${thread.id}`,
         description: t("notification.description", {
           peer: thread.peer,
           subject: thread.subject,

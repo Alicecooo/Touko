@@ -140,8 +140,8 @@ export function HostMissingScreen({
   useAnyKey(() => void controller.dismissFailure());
   const installPath =
     platform === "win32"
-      ? "%USERPROFILE%\\.touko\\bin\\eta-host.exe"
-      : "~/.touko/bin/eta-host";
+      ? "%USERPROFILE%\\.touko\\bin\\touko-host.exe"
+      : "~/.touko/bin/touko-host";
   return (
     <Screen>
       <Title>{t("hostMissingTitle")}</Title>

@@ -1,6 +1,6 @@
 /**
  * The first step of `/new`: choosing a directory on a machine, as the shared flow
- * (`@eta/client-contracts` `places/flow`) says, asked of the host's `places.*`. The layer only
+ * (`@touko/client-contracts` `places/flow`) says, asked of the host's `places.*`. The layer only
  * draws what this gives it; up, down, Enter and Esc go through `key`.
  */
 import type {
@@ -18,7 +18,7 @@ import type {
   RecentPlace,
   RepoChoice,
   ReposResult,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { WireClient } from "../../../connection/types";
 import type { Translate as TranslateOf } from "../../../i18n/messages";
 import type { manageMessages } from "../messages";
@@ -48,7 +48,7 @@ import {
   setMachines,
   setQuery,
   setShowHidden,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useStore } from "zustand";
 import { machinesOf } from "../../../extensions/eager-lists";

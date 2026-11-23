@@ -9,7 +9,7 @@ const main = resolve(import.meta.dirname, "../src/main.tsx");
 const homes: string[] = [];
 
 function run(args: string[]) {
-  const home = mkdtempSync(join(tmpdir(), "eta-tui-main-"));
+  const home = mkdtempSync(join(tmpdir(), "touko-tui-main-"));
   homes.push(home);
   const env: NodeJS.ProcessEnv = {
     PATH: process.env.PATH,
@@ -38,11 +38,11 @@ afterEach(() => {
     rmSync(home, { recursive: true, force: true });
 });
 
-describe("eta entry point", () => {
-  it("--version prints eta and the version, and writes nothing", () => {
+describe("touko entry point", () => {
+  it("--version prints touko and the version, and writes nothing", () => {
     const result = run(["--version"]);
     expect(result.status).toBe(0);
-    expect(result.stdout).toBe("eta dev\n");
+    expect(result.stdout).toBe("touko dev\n");
     expect(result.stderr).toBe("");
     expect(readdirSync(result.home)).toEqual([]);
   });
@@ -53,11 +53,11 @@ describe("eta entry point", () => {
       const result = run([flag]);
       expect(result.status).toBe(0);
       expect(result.stderr).toBe("");
-      expect(result.stdout).toMatch(/Usage: eta/);
+      expect(result.stdout).toMatch(/Usage: touko/);
       expect(result.stdout).toContain("--version");
-      expect(result.stdout).toContain("ETA_TUI_CONFIG");
-      expect(result.stdout).toContain("ETA_TOKEN");
-      expect(result.stdout).toContain("ETA_HOST_BIN");
+      expect(result.stdout).toContain("TOUKO_TUI_CONFIG");
+      expect(result.stdout).toContain("TOUKO_TOKEN");
+      expect(result.stdout).toContain("TOUKO_HOST_BIN");
       expect(result.stdout).toMatch(/tui\.json/);
       expect(readdirSync(result.home)).toEqual([]);
     },
@@ -68,7 +68,7 @@ describe("eta entry point", () => {
     expect(result.status).toBe(2);
     expect(result.stdout).toBe("");
     expect(result.stderr).toContain("--frobnicate");
-    expect(result.stderr).toMatch(/Usage: eta/);
+    expect(result.stderr).toMatch(/Usage: touko/);
     expect(readdirSync(result.home)).toEqual([]);
   });
 

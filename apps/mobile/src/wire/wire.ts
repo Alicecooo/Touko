@@ -1,23 +1,23 @@
-// The app's one connection to the host: the shared wire (@eta/client-contracts/wire) over a socket
+// The app's one connection to the host: the shared wire (@touko/client-contracts/wire) over a socket
 // the runtime gives, with its state mirrored into signals, one per target, so a push redraws what
 // reads that target and nothing else.
 
-import type { MountedPlugin } from "@eta/client-contracts";
+import type { MountedPlugin } from "@touko/client-contracts";
 import type {
   TargetState,
   WireEvent,
   WireState,
   WireStatus,
   WireStore,
-} from "@eta/client-contracts/wire";
+} from "@touko/client-contracts/wire";
 import type { Signal } from "nsh";
 import {
   initialWireState,
   Wire as SharedWire,
-} from "@eta/client-contracts/wire";
+} from "@touko/client-contracts/wire";
 import { batch, signal } from "nsh";
 
-export { WireError } from "@eta/client-contracts/wire";
+export { WireError } from "@touko/client-contracts/wire";
 
 /** Why a socket could not open, so the connect screen can say which. */
 export type RefusedBy = "token" | "network" | "timeout";

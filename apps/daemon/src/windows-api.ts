@@ -506,7 +506,7 @@ export function revokeLogonRight(sid: string): void {
 }
 
 /**
- * What a service lets who do: the defaults, and for the installing user what `eta-host upgrade` and
+ * What a service lets who do: the defaults, and for the installing user what `touko-host upgrade` and
  * the page's button need, query, start and stop. A service cannot ask for elevation.
  */
 const serviceDescriptor = (user: string): string =>

@@ -25,7 +25,7 @@ function folded() {
 /** The right panel's width, as workspace.tsx's usePaneWidth keeps it (320–720, 400 by default). */
 function panelWidth() {
   try {
-    const stored = Number(localStorage.getItem("eta.panel.width"));
+    const stored = Number(localStorage.getItem("touko.panel.width"));
     return Number.isFinite(stored) && stored > 0
       ? Math.min(720, Math.max(320, Math.round(stored)))
       : 400;
@@ -40,7 +40,7 @@ function panelWidth() {
  */
 function sidebarWidth() {
   try {
-    const stored = Number(localStorage.getItem("eta.sidebar.width"));
+    const stored = Number(localStorage.getItem("touko.sidebar.width"));
     return Number.isFinite(stored) && stored > 0
       ? Math.min(420, Math.max(260, Math.round(stored)))
       : undefined;

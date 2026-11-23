@@ -1,4 +1,4 @@
-import type { AgentView, AgentStatus as Status } from "@eta/client-contracts";
+import type { AgentView, AgentStatus as Status } from "@touko/client-contracts";
 import { Blobatar } from "@blobatar/react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";

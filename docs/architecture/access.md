@@ -1,6 +1,6 @@
 # Access control
 
-The WebSocket channel executes commands and reads and writes files on this machine as the user running the host, so it is **something that must never be stumbled upon by accident**. Access control lives in `apps/eta/src/access.ts`, running as the transport layer's `authorize` **before** any routing and WebSocket upgrade. Two independent checks.
+The WebSocket channel executes commands and reads and writes files on this machine as the user running the host, so it is **something that must never be stumbled upon by accident**. Access control lives in `apps/touko/src/access.ts`, running as the transport layer's `authorize` **before** any routing and WebSocket upgrade. Two independent checks.
 
 ## Origin check
 
@@ -17,8 +17,8 @@ Enabled when `--token-file` is given, **or** the host listens on an interface ot
 Once enabled, **all requests except `/up`** require a token, in one of two ways:
 
 - Scripts: `Authorization: Bearer <token>`.
-- Mobile app: `X-Eta-Token: <token>`. Its runtime does not let the WebSocket handshake carry credential headers, so this custom header is used; it is compared the same way as bearer.
-- Browser: open `/?token=<token>` once; the host responds with a 303 redirect to the address without the token and sets a cookie (`HttpOnly`, `SameSite=Strict`, plus `Secure` under https, 30 days). The cookie holds a hash derived from the token, not the token itself, so leaking the cookie is not the same as leaking the token. Token comparisons always compare hashes, and timing does not reveal the token's contents. `/ws` does not accept `?token=` (a socket cannot follow redirects); it carries the cookie, bearer, or `X-Eta-Token`.
+- Mobile app: `X-Touko-Token: <token>`. Its runtime does not let the WebSocket handshake carry credential headers, so this custom header is used; it is compared the same way as bearer.
+- Browser: open `/?token=<token>` once; the host responds with a 303 redirect to the address without the token and sets a cookie (`HttpOnly`, `SameSite=Strict`, plus `Secure` under https, 30 days). The cookie holds a hash derived from the token, not the token itself, so leaking the cookie is not the same as leaking the token. Token comparisons always compare hashes, and timing does not reveal the token's contents. `/ws` does not accept `?token=` (a socket cannot follow redirects); it carries the cookie, bearer, or `X-Touko-Token`.
 
 This is the token gate from the upstream development gateway (`scripts/dev/gateway.ts`) moved into the host.
 
@@ -39,4 +39,4 @@ These categories are **read-only** (GET/HEAD) and exempt from the token gate for
 
 ## Running behind a reverse proxy
 
-The proxy needs to: upgrade WebSocket (`/ws`, `/machines/connect`), forward `Host` and `X-Forwarded-Proto`. If the proxy rewrites `Host`, add the page's external URL to `--allow-origin` (e.g. `--allow-origin https://eta.example.com`). The token gate is managed by the host itself, so the proxy doesn't need to duplicate it, but after terminating TLS don't expose the host directly to the public internet.
+The proxy needs to: upgrade WebSocket (`/ws`, `/machines/connect`), forward `Host` and `X-Forwarded-Proto`. If the proxy rewrites `Host`, add the page's external URL to `--allow-origin` (e.g. `--allow-origin https://touko.example.com`). The token gate is managed by the host itself, so the proxy doesn't need to duplicate it, but after terminating TLS don't expose the host directly to the public internet.

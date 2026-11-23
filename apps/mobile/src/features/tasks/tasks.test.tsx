@@ -3,9 +3,9 @@ import { expect, open, test } from "nsh/test";
 const start = (scenario = "") =>
   open("../../../DevApp.tsx", {
     storage: {
-      "eta.host": JSON.stringify({ address: "fake", token: "" }),
-      "eta.language": "zh",
-      "eta.fake.scenario": scenario,
+      "touko.host": JSON.stringify({ address: "fake", token: "" }),
+      "touko.language": "zh",
+      "touko.fake.scenario": scenario,
     },
   });
 
@@ -148,7 +148,7 @@ test("06c: the properties, and rerunning from there", async () => {
   const app = await task(128);
   await app.press("id:task-properties");
   await app.waitFor("属性");
-  expect(app.shows("~/.touko/worktrees/eta/task-128")).toBe(true);
+  expect(app.shows("~/.touko/worktrees/touko/task-128")).toBe(true);
   await app.press("id:task-rerun");
   await app.waitFor("id:task-rerun", { state: "gone" });
   await app.waitFor("阿澈 排队中 · mac-studio 同时运行的任务数已满，等空位");
@@ -244,7 +244,7 @@ test("06h: a run's log is its session", async () => {
   await app.press("id:task-more");
   await app.press("id:more-runs");
   await app.waitFor("#128 · 阿澈 · 执行记录");
-  await app.waitFor("工作区 ~/.touko/worktrees/eta/task-128");
+  await app.waitFor("工作区 ~/.touko/worktrees/touko/task-128");
   await app.waitFor("先看现在的重连路径，再决定补发从哪里接。");
 });
 
@@ -262,8 +262,8 @@ test("the dark theme draws the same task", async () => {
   const app = await open("../../../DevApp.tsx", {
     colorScheme: "dark",
     storage: {
-      "eta.host": JSON.stringify({ address: "fake", token: "" }),
-      "eta.language": "zh",
+      "touko.host": JSON.stringify({ address: "fake", token: "" }),
+      "touko.language": "zh",
     },
   });
   await app.waitFor("id:tab-tasks");
@@ -275,8 +275,8 @@ test("the dark theme draws the same task", async () => {
 test("a language change reaches the board", async () => {
   const app = await open("../../../DevApp.tsx", {
     storage: {
-      "eta.host": JSON.stringify({ address: "fake", token: "" }),
-      "eta.language": "en",
+      "touko.host": JSON.stringify({ address: "fake", token: "" }),
+      "touko.language": "en",
     },
   });
   await app.waitFor("id:tab-tasks");

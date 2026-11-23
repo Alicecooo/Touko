@@ -1,6 +1,6 @@
-import type { MessageView } from "@eta/client-contracts";
-import { captainProposalOf } from "@eta/client-contracts";
+import type { MessageView } from "@touko/client-contracts";
 import { Link } from "@tanstack/react-router";
+import { captainProposalOf } from "@touko/client-contracts";
 import { useTranslation } from "react-i18next";
 import { ROUTINES_VISIBLE } from "@/lib/features";
 import { agentName, useAgentList } from "@/queries/agents";

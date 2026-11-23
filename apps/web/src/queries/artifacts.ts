@@ -3,7 +3,7 @@ import type {
   ArtifactResults,
   ArtifactVersionView,
   ArtifactView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { useListTarget, useWireMutation } from "@/queries/wire";
 
 // Static sites agents publish, on the wire: the `artifacts` target (a `list`, not eager) and the

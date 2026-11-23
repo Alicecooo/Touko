@@ -6,7 +6,7 @@ const chatWidthKey = "eta.chat.width";
 
 const chatRailKey = "eta.chat.rail";
 
-const fontsKey = "eta.appearance.fonts";
+const fontsKey = "touko.appearance.fonts";
 
 export function createAppearancePreferences() {
   const theme = signal<Theme>("system");

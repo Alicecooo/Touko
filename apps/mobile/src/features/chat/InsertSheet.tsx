@@ -3,7 +3,7 @@
 // still answering the message, the words join every one of those turns and the row says
 // `data.into`; once nobody is, they go out as a message of their own.
 
-import type { MessageView, SendResult } from "@eta/client-contracts";
+import type { MessageView, SendResult } from "@touko/client-contracts";
 import type { Chat } from "./conversation";
 import { computed, effect, signal, Text, View } from "nsh";
 import { Input } from "nsh/base";

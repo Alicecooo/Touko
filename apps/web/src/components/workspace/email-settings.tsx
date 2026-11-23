@@ -1,7 +1,7 @@
 import type {
   EmailAccountInput,
   EmailAccountView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { ArrowLeftIcon } from "@phosphor-icons/react/ArrowLeft";
 import { PencilSimpleIcon } from "@phosphor-icons/react/PencilSimple";
 import { PlusIcon } from "@phosphor-icons/react/Plus";

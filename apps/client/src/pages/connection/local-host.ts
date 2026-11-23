@@ -38,7 +38,7 @@ interface LocalCommand {
 function bootstrap(): LocalCommand[] {
   const version = appInfo().version ?? "0.1.0";
   if (platform.os === "windows")
-    return [{ command: "eta-bootstrap.exe", args: [version] }];
+    return [{ command: "touko-bootstrap.exe", args: [version] }];
   if (appInfo().development) return [];
   const launcher = packagedHostBootstrap();
   return launcher ? [{ command: "env", args: [launcher, version] }] : [];
@@ -56,7 +56,7 @@ async function prepare(): Promise<HostAddress> {
     });
     if (result) return result;
   }
-  const name = platform.os === "windows" ? "eta-host.exe" : "eta-host";
+  const name = platform.os === "windows" ? "touko-host.exe" : "touko-host";
   let result;
   try {
     result = await run(name, ["running", "--connection"], {

@@ -1,4 +1,4 @@
-import type { ViewDiagnostics } from "@eta/client-contracts";
+import type { ViewDiagnostics } from "@touko/client-contracts";
 import { CheckIcon } from "@phosphor-icons/react/Check";
 import { CopyIcon } from "@phosphor-icons/react/Copy";
 import { useEffect, useState } from "react";

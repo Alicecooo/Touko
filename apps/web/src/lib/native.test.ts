@@ -11,7 +11,7 @@ import {
 
 /** A page as the shell's preload leaves it. */
 function shell(extra: Record<string, unknown> = {}) {
-  window.__ETA_HOST__ = {
+  window.__TOUKO_HOST__ = {
     native: true,
     nativeApiBase: "http://127.0.0.1:5001",
     nativeToken: "launch-token",
@@ -38,7 +38,7 @@ function serve(answer: unknown, init?: ResponseInit) {
 }
 
 afterEach(() => {
-  delete window.__ETA_HOST__;
+  delete window.__TOUKO_HOST__;
   delete document.documentElement.dataset.host;
   document.body.innerHTML = "";
   globalThis.fetch = vi.fn() as unknown as typeof globalThis.fetch;

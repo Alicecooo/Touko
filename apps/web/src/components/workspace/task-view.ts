@@ -24,7 +24,7 @@ interface TaskViewStore {
 
 export const emptyFilter: TaskFilter = { q: "", who: null, under: null };
 
-const taskViewKey = "eta.tasks.view.v1";
+const taskViewKey = "touko.tasks.view.v1";
 
 export const useTaskView = create<TaskViewStore>()(
   persist(

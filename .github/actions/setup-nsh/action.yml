@@ -15,7 +15,7 @@ runs:
           Windows/X64) archive=nsh-windows-x86_64.zip ;;
           *) echo "Unsupported NSH runner: $RUNNER_PLATFORM/$RUNNER_CPU" >&2; exit 1 ;;
         esac
-        target="$RUNNER_TEMP/eta-nsh"
+        target="$RUNNER_TEMP/touko-nsh"
         mkdir -p "$target"
         cd "$target"
         url="https://github.com/longbridge/nsh/releases/download/v0.6.0/$archive"

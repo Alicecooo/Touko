@@ -1,4 +1,4 @@
-import type { AgentStatus, MemberStatus } from "@eta/client-contracts";
+import type { AgentStatus, MemberStatus } from "@touko/client-contracts";
 import { translate } from "@/lib/i18n";
 
 /**

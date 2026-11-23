@@ -1,6 +1,6 @@
-import type { AgentMessage, ViewMessageRow } from "@eta/client-contracts";
-import { streamDrawn } from "@eta/client-contracts";
-import { summarizeArgs } from "@eta/client-contracts/tool-shape";
+import type { AgentMessage, ViewMessageRow } from "@touko/client-contracts";
+import { streamDrawn } from "@touko/client-contracts";
+import { summarizeArgs } from "@touko/client-contracts/tool-shape";
 
 export const runKinds = {
   model: { label: "runGeneration", color: "#2874c8" },

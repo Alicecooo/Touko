@@ -1,6 +1,6 @@
 /* eslint-disable no-template-curly-in-string -- `${PLUGIN_ROOT}` and `${PLUGIN_DATA}` are the spec's literal placeholders */
 /** From a read plugin to what a runtime is given: §9's expansion, and the configuration going in. */
-import type { SessionMcpServer } from "@eta/client-contracts";
+import type { SessionMcpServer } from "@touko/client-contracts";
 import { readdirSync, realpathSync } from "node:fs";
 import {
   mkdir,
@@ -42,7 +42,7 @@ async function plugin(servers: unknown, extension: unknown = {}) {
     JSON.stringify({
       $schema: "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
       name: "demo.plugin",
-      extensions: { "tech.0xfe.eta": extension },
+      extensions: { "tech.0xfe.touko": extension },
     }),
   );
   await writeFile(

@@ -1,4 +1,4 @@
-import type { EtaModelConfig } from "@eta/client-contracts";
+import type { EtaModelConfig } from "@touko/client-contracts";
 import type { Source, SourceStatus } from "@/queries/sources";
 import { translate } from "@/lib/i18n";
 

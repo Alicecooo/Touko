@@ -39,7 +39,7 @@ async function plugin(name: string, servers: unknown, extension: unknown = {}) {
     JSON.stringify({
       $schema: "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
       name,
-      extensions: { "tech.0xfe.eta": extension },
+      extensions: { "tech.0xfe.touko": extension },
     }),
   );
   await writeFile(
@@ -155,7 +155,7 @@ describe("what an external runtime is given", () => {
       ["name", "type", "url"],
     ]);
     expect(warnings).toEqual([
-      "[eta] plugin demo.plugin: server legacy uses sse, which no runtime takes; skipped",
+      "[touko] plugin demo.plugin: server legacy uses sse, which no runtime takes; skipped",
     ]);
   });
 });
@@ -370,8 +370,8 @@ describe("two servers that would share a name", () => {
       resolved.map((server) => `${server.plugin}/${server.server}`),
     ).toEqual(["a/b-c", "a/own", "x/y-z_w"]);
     expect(warnings).toEqual([
-      "[eta] plugin a-b: mcp.json: server c skipped: its name a-b-c is taken by server b-c of plugin a",
-      "[eta] plugin x-y: mcp.json: server z.w skipped: its name x-y-z_w is taken by server y-z_w of plugin x",
+      "[touko] plugin a-b: mcp.json: server c skipped: its name a-b-c is taken by server b-c of plugin a",
+      "[touko] plugin x-y: mcp.json: server z.w skipped: its name x-y-z_w is taken by server y-z_w of plugin x",
     ]);
     expect(Object.keys(toMcpEntries(resolved))).toEqual([
       "a-b-c",

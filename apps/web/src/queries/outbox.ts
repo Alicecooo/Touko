@@ -1,10 +1,10 @@
-import type { AttachmentView, SendResult } from "@eta/client-contracts";
+import type { AttachmentView, SendResult } from "@touko/client-contracts";
 import type { PersistStorage, StorageValue } from "zustand/middleware";
 import type { Draft, FilePart, PasteRange } from "@/lib/composer";
 import {
   ATTACH_CHUNK_BYTES,
   MAX_ATTACHMENT_BYTES,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { useEffect } from "react";
 import { z } from "zod";
 import { create } from "zustand";
@@ -146,7 +146,7 @@ export const useOutbox = create<OutboxStore>()(
         set((s) => ({ outgoing: s.outgoing.filter((o) => o.id !== id) })),
     }),
     {
-      name: "eta.groups.v1",
+      name: "touko.groups.v1",
       storage,
       partialize: ({ drafts, uploads, outgoing }) => ({
         drafts,

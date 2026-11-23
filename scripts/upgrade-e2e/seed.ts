@@ -4,7 +4,7 @@
  * left in `~/.touko` after a person used it, through the same calls the page makes, and
  * `manifest.json` is what must still be true of it later.
  *
- *   bun scripts/upgrade-e2e/seed.ts <eta-host> <version>
+ *   bun scripts/upgrade-e2e/seed.ts <touko-host> <version>
  *
  * It starts that build with a HOME of its own (`docs/release.md`). The rest of this file is what
  * `drive.ts` uses to put a seed under a service and to check it afterwards.
@@ -14,9 +14,11 @@ import { spawn } from "node:child_process";
 import {
   chmodSync,
   cpSync,
+  existsSync,
   mkdirSync,
   readdirSync,
   readFileSync,
+  renameSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -24,11 +26,11 @@ import { join, relative, resolve } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { Database } from "bun:sqlite";
-import { unseal } from "../../apps/eta/src/secret";
-import { connect, until } from "../../apps/eta/test/support/client";
+import { unseal } from "../../apps/touko/src/secret";
+import { connect, until } from "../../apps/touko/test/support/client";
 import { MARK, serveModel } from "./fake-model";
 
-// A URL, not `import.meta.dir`: apps/eta's tests load this under vitest, which has no `dir`.
+// A URL, not `import.meta.dir`: apps/touko's tests load this under vitest, which has no `dir`.
 const SEEDS = fileURLToPath(
   new URL("../../test/upgrade-seed", import.meta.url),
 );
@@ -83,7 +85,7 @@ export interface Manifest {
 export const tables = (db: Database): string[] =>
   db
     .query<{ name: string }, []>(
-      "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name != 'eta_migrations' AND name NOT LIKE '%\\_fts%' ESCAPE '\\'",
+      "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name != 'touko_migrations' AND name NOT LIKE '%\\_fts%' ESCAPE '\\'",
     )
     .all()
     .map(({ name }) => name);
@@ -113,8 +115,14 @@ export function restoreSeed(seed: string, dataDir: string, home: string): void {
       rmSync(join(dataDir, name), { recursive: true, force: true });
   cpSync(join(seed, "data"), dataDir, { recursive: true });
   chmodSync(join(dataDir, "secret.key"), 0o600);
-  const db = new Database(join(dataDir, "eta.sqlite"));
+  const database = join(dataDir, "touko.sqlite");
+  // The committed fixtures predate the rename. Give the restored copy the current layout.
+  const historical = !existsSync(database);
+  if (historical) renameSync(join(dataDir, "eta.sqlite"), database);
+  const db = new Database(database, { create: false });
   try {
+    if (historical)
+      db.exec("ALTER TABLE eta_migrations RENAME TO touko_migrations");
     db.query(
       "UPDATE project SET path = ?1 || substr(path, ?2) WHERE path LIKE ?3",
     ).run(home, SEED_HOME.length + 1, `${SEED_HOME}%`);
@@ -158,7 +166,7 @@ export function restoreSeed(seed: string, dataDir: string, home: string): void {
  * group of its own, say): that conversation stays in the view, shows up in the samples of an
  * upgraded host, and the check reports it as drift although the seed is intact. Then leave out
  * whatever that build makes, by how it marks it, not by dropping the `kind` test: a person's group
- * with Captain in it must still be checked. apps/eta/test/upgrade-e2e.test.ts holds both rules.
+ * with Captain in it must still be checked. apps/touko/test/upgrade-e2e.test.ts holds both rules.
  */
 export function leaveOutSystemData(db: Database): void {
   const columns = db
@@ -181,7 +189,7 @@ export function leaveOutSystemData(db: Database): void {
 
 /** Everything that is no longer as the seed left it; nothing, when it is all there. */
 export function seedProblems(manifest: Manifest, dataDir: string): string[] {
-  const db = new Database(join(dataDir, "eta.sqlite"), { readonly: true });
+  const db = new Database(join(dataDir, "touko.sqlite"), { readonly: true });
   try {
     leaveOutSystemData(db);
     return problemsIn(manifest, db, readFileSync(join(dataDir, "secret.key")));
@@ -239,7 +247,7 @@ async function generate(binary: string, version: string): Promise<void> {
       description: "A made-up plugin with a secret.",
       license: "MIT",
       extensions: {
-        "tech.0xfe.eta": {
+        "tech.0xfe.touko": {
           config: {
             api_key: {
               type: "string",
@@ -326,7 +334,7 @@ async function generate(binary: string, version: string): Promise<void> {
       mentions: [agent.id],
     });
   };
-  const db = new Database(join(data, "eta.sqlite"), { readonly: true });
+  const db = new Database(join(data, "touko.sqlite"), { readonly: true });
   const rows = (table: string): number => count(db, table);
   const settled = () =>
     until(
@@ -397,7 +405,7 @@ async function generate(binary: string, version: string): Promise<void> {
   await gone;
   await model.stop(true);
 
-  const stopped = new Database(join(data, "eta.sqlite"));
+  const stopped = new Database(join(data, "touko.sqlite"));
   stopped.exec("PRAGMA journal_mode = DELETE");
   stopped.exec("VACUUM");
   // The manifest is what the check will read back, so it is read through the same lens: what a
@@ -458,6 +466,6 @@ async function generate(binary: string, version: string): Promise<void> {
 if (import.meta.main) {
   const [binary, version] = process.argv.slice(2);
   if (binary === undefined || version === undefined)
-    throw new Error("usage: seed.ts <eta-host> <version>");
+    throw new Error("usage: seed.ts <touko-host> <version>");
   await generate(resolve(binary), version);
 }

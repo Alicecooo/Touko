@@ -49,13 +49,13 @@ jobs:
       run:
         shell: bash
     env:
-      ETA_HOST_UPSTREAM: ${{ github.api_url }}/repos/${{ github.repository }}
-      ETA_CLIENT_VERSION: ${{ inputs.version }}
-      ETA_CLIENT_BUILD: ${{ inputs.build }}
-      ETA_CLIENT_TARGET: ${{ matrix.target }}
-      ETA_CLIENT_FORMAT: ${{ matrix.format }}
-      ETA_CLIENT_UPDATE_URL: ${{ vars.ETA_CLIENT_UPDATE_URL }}
-      ETA_CLIENT_UPDATE_PUBLIC_KEY: ${{ vars.ETA_CLIENT_UPDATE_PUBLIC_KEY }}
+      TOUKO_HOST_UPSTREAM: ${{ github.api_url }}/repos/${{ github.repository }}
+      TOUKO_CLIENT_VERSION: ${{ inputs.version }}
+      TOUKO_CLIENT_BUILD: ${{ inputs.build }}
+      TOUKO_CLIENT_TARGET: ${{ matrix.target }}
+      TOUKO_CLIENT_FORMAT: ${{ matrix.format }}
+      TOUKO_CLIENT_UPDATE_URL: ${{ vars.TOUKO_CLIENT_UPDATE_URL }}
+      TOUKO_CLIENT_UPDATE_PUBLIC_KEY: ${{ vars.TOUKO_CLIENT_UPDATE_PUBLIC_KEY }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -67,19 +67,19 @@ jobs:
       - uses: ./.github/actions/setup-nsh
       - run: bun run --cwd apps/client client:check
       - run: |
-          args=(--target "$ETA_CLIENT_TARGET" --app-version "$ETA_CLIENT_VERSION"
-                --build "$ETA_CLIENT_BUILD" --out "$RUNNER_TEMP/eta-client")
-          if [[ -n "$ETA_CLIENT_FORMAT" ]]; then args+=(--format "$ETA_CLIENT_FORMAT"); fi
+          args=(--target "$TOUKO_CLIENT_TARGET" --app-version "$TOUKO_CLIENT_VERSION"
+                --build "$TOUKO_CLIENT_BUILD" --out "$RUNNER_TEMP/touko-client")
+          if [[ -n "$TOUKO_CLIENT_FORMAT" ]]; then args+=(--format "$TOUKO_CLIENT_FORMAT"); fi
           bun run client:package "${args[@]}"
       - uses: actions/upload-artifact@v7
         with:
-          name: eta-client-${{ matrix.target }}${{ matrix.format && '-aab' || '' }}
+          name: touko-client-${{ matrix.target }}${{ matrix.format && '-aab' || '' }}
           if-no-files-found: error
-          path: ${{ runner.temp }}/eta-client/${{ matrix.file }}
+          path: ${{ runner.temp }}/touko-client/${{ matrix.file }}
 
       - uses: actions/upload-artifact@v7
-        if: vars.ETA_CLIENT_UPDATE_URL != '' && contains(fromJSON('["macos","windows","linux"]'), matrix.target)
+        if: vars.TOUKO_CLIENT_UPDATE_URL != '' && contains(fromJSON('["macos","windows","linux"]'), matrix.target)
         with:
-          name: eta-client-update-${{ matrix.target }}
+          name: touko-client-update-${{ matrix.target }}
           if-no-files-found: error
-          path: "${{ runner.temp }}/eta-client/Eta-${{ inputs.version }}-${{ matrix.target }}-*"
+          path: "${{ runner.temp }}/touko-client/Touko-${{ inputs.version }}-${{ matrix.target }}-*"

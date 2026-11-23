@@ -1,4 +1,4 @@
-import type { ToolBlock } from "@eta/client-contracts";
+import type { ToolBlock } from "@touko/client-contracts";
 import type { Signal } from "nsh";
 import {
   exitCodeOf,
@@ -6,7 +6,7 @@ import {
   shapeOf,
   summarizeArgs,
   withoutAnsi,
-} from "@eta/client-contracts/tool-shape";
+} from "@touko/client-contracts/tool-shape";
 import { computed, Scroll, signal, Text, View } from "nsh";
 import { t } from "../../i18n";
 import { Header, Page } from "../../ui/Page";

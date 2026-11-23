@@ -1,4 +1,4 @@
-import type { McpServerView } from "@eta/client-contracts";
+import type { McpServerView } from "@touko/client-contracts";
 import { ArrowsClockwiseIcon } from "@phosphor-icons/react/ArrowsClockwise";
 import { PlugIcon } from "@phosphor-icons/react/Plug";
 import { useState } from "react";

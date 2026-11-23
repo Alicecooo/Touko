@@ -6,7 +6,7 @@
  * the same memories through its `remember`, `recall` and `forget` tools; this is the user's view
  * of them.
  */
-import type { CallFrame } from "@eta/client-wire-proto";
+import type { CallFrame } from "@touko/client-wire-proto";
 
 /** How a memory came to be: extracted from a finished turn, or written by the agent or the user. */
 export type MemorySource = "conversation" | "agent" | "user";

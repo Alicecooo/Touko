@@ -1,7 +1,7 @@
 import type { Layout } from "./src/components";
 import type { HostAddress } from "./src/services/host";
-import { parseConnectLink } from "@eta/client-contracts/connect-link";
-import { desktopTooOld, MIN_DESKTOP } from "@eta/client-contracts/desktop";
+import { parseConnectLink } from "@touko/client-contracts/connect-link";
+import { desktopTooOld, MIN_DESKTOP } from "@touko/client-contracts/desktop";
 import {
   appInfo,
   cleanup,
@@ -48,7 +48,7 @@ import {
 } from "./src/services/host";
 import { isHostRestart } from "./src/services/upgrade-watch";
 
-const connectKey = "eta.host";
+const connectKey = "touko.host";
 
 function pairingAddress(
   url: string | null | undefined,

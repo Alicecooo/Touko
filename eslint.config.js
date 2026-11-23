@@ -55,8 +55,8 @@ export default antfu(
     // the Bun scripts that check a package's production imports. They await at
     // the top level and print to the terminal on purpose.
     files: [
-      "packages/eta-server/src/main.ts",
-      "apps/eta/src/main.ts",
+      "packages/touko-server/src/main.ts",
+      "apps/touko/src/main.ts",
       // The desktop shell: it starts the host, then opens the window.
       "apps/desktop/src/bun/index.ts",
       "packages/*/test/*.smoke.mjs",
@@ -71,7 +71,7 @@ export default antfu(
     // The real-model smoke runs report what the model did on the terminal.
     files: [
       "packages/*/test/*.e2e.test.ts",
-      "packages/eta-harness/src/testing/smoke-scenario.ts",
+      "packages/touko-harness/src/testing/smoke-scenario.ts",
     ],
     rules: { "no-console": "off" },
   },

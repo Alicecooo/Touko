@@ -3,10 +3,10 @@ import { expect, open, test } from "nsh/test";
 const start = async (route: string, scenario = "") => {
   const app = await open("../../../DevApp.tsx", {
     storage: {
-      "eta.host": JSON.stringify({ address: "fake", token: "" }),
-      "eta.language": "zh",
-      "eta.fake.scenario": scenario,
-      "eta.fake.route": route,
+      "touko.host": JSON.stringify({ address: "fake", token: "" }),
+      "touko.language": "zh",
+      "touko.fake.scenario": scenario,
+      "touko.fake.route": route,
     },
   });
   return app;

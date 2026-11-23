@@ -2,7 +2,7 @@ import type { HostProgram } from "./types";
 import { statSync } from "node:fs";
 import { posix, win32 } from "node:path";
 
-const PROGRAM = "eta-host";
+const PROGRAM = "touko-host";
 
 function isFile(path: string): boolean {
   try {
@@ -23,8 +23,8 @@ function pathVariable(
 }
 
 /**
- * Where `eta-host` is: `ETA_HOST_BIN`, else `eta-host` on `PATH`, else `~/.touko/bin/eta-host`
- * (`eta-host.exe` on Windows). A non-empty `ETA_HOST_BIN` is the only place looked at: when it
+ * Where `touko-host` is: `TOUKO_HOST_BIN`, else `touko-host` on `PATH`, else `~/.touko/bin/touko-host`
+ * (`touko-host.exe` on Windows). A non-empty `TOUKO_HOST_BIN` is the only place looked at: when it
  * names no file the answer is undefined, not a program found elsewhere.
  */
 export function findHostProgram(options: {
@@ -33,7 +33,7 @@ export function findHostProgram(options: {
   home: string;
 }): HostProgram | undefined {
   const { env, platform, home } = options;
-  const pinned = env.ETA_HOST_BIN;
+  const pinned = env.TOUKO_HOST_BIN;
   if (pinned !== undefined && pinned !== "")
     return isFile(pinned) ? { command: pinned, args: [] } : undefined;
   const onPath = Bun.which(PROGRAM, { PATH: pathVariable(env, platform) });

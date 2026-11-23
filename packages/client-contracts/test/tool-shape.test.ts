@@ -118,7 +118,7 @@ describe("what a tool call was", () => {
   });
 
   it("is nothing in particular otherwise", () => {
-    expect(shapeOf(block("mcp__eta__reply", { body: "hi" }))).toEqual({
+    expect(shapeOf(block("mcp__touko__reply", { body: "hi" }))).toEqual({
       kind: "other",
     });
     expect(shapeOf(block("x", "plain text"))).toEqual({ kind: "other" });

@@ -1,4 +1,4 @@
-import type { ArtifactView } from "@eta/client-contracts";
+import type { ArtifactView } from "@touko/client-contracts";
 import { useEffect } from "react";
 import { create } from "zustand";
 import { useArtifacts } from "@/queries/artifacts";

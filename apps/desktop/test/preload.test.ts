@@ -12,8 +12,8 @@ interface PageWindow {
   top?: unknown;
   fetch: unknown;
   __electrobunSendToHost: (message: unknown) => void;
-  __ETA_HOST__?: unknown;
-  __ETA_SHELL__?: unknown;
+  __TOUKO_HOST__?: unknown;
+  __TOUKO_SHELL__?: unknown;
   __etaBridgeAnswer?: (id: number, status: number, body: string) => void;
 }
 
@@ -46,12 +46,12 @@ describe("what a page is told", () => {
 
   it("reaches the page it was written for", () => {
     const { window } = run(source, { origin: "https://mac.ts.net" });
-    expect(window.__ETA_HOST__).toEqual(facts);
+    expect(window.__TOUKO_HOST__).toEqual(facts);
   });
 
   it("does not reach a site the window wandered to", () => {
     const { window } = run(source, { origin: "https://evil.example" });
-    expect(window.__ETA_HOST__).toBeUndefined();
+    expect(window.__TOUKO_HOST__).toBeUndefined();
   });
 
   it("does not reach a frame inside the page", () => {
@@ -59,25 +59,25 @@ describe("what a page is told", () => {
       origin: "https://mac.ts.net",
       top: false,
     });
-    expect(window.__ETA_HOST__).toBeUndefined();
+    expect(window.__TOUKO_HOST__).toBeUndefined();
   });
 
   it("gives the connection token to the shell's page and no other", () => {
     const origin = "http://127.0.0.1:5000";
     const shell = pagePreload({ facts, origin, shellToken: "shell-token" });
-    expect(run(shell, { origin }).window.__ETA_SHELL__).toEqual({
+    expect(run(shell, { origin }).window.__TOUKO_SHELL__).toEqual({
       token: "shell-token",
     });
     expect(
       run(pagePreload({ facts, origin }), { origin }).window,
-    ).not.toHaveProperty("__ETA_SHELL__");
+    ).not.toHaveProperty("__TOUKO_SHELL__");
   });
 
   it("still tells a page with no origin to check, on top", () => {
     const placeholder = pagePreload({ facts, origin: undefined });
     expect(
       run(placeholder, { origin: "views://mainview", protocol: "views:" })
-        .window.__ETA_HOST__,
+        .window.__TOUKO_HOST__,
     ).toEqual(facts);
   });
 });

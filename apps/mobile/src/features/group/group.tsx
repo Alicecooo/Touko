@@ -7,9 +7,9 @@ import type {
   ConversationInfo,
   MemberView,
   TimelineSection,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { JSX } from "nsh";
-import { runningFirst } from "@eta/client-contracts";
+import { runningFirst } from "@touko/client-contracts";
 import { computed, Scroll, signal, Text, View } from "nsh";
 import {
   agents,

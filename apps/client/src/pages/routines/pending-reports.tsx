@@ -1,4 +1,4 @@
-import type { RoutineSummary } from "@eta/client-contracts";
+import type { RoutineSummary } from "@touko/client-contracts";
 import { Scroll, View } from "nsh";
 import { Button, colors, grow, Label, Modal } from "../../components";
 import { uiText } from "../../i18n";

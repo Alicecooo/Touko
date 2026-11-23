@@ -1,4 +1,4 @@
-import type { PluginResults, PluginView } from "@eta/client-contracts";
+import type { PluginResults, PluginView } from "@touko/client-contracts";
 import type { Layout } from "../../components";
 import { Scroll, signal, View } from "nsh";
 import {

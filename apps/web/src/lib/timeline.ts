@@ -1,5 +1,5 @@
-import type { MessageStatus, MessageView } from "@eta/client-contracts";
-import { isCaptainOutcome } from "@eta/client-contracts";
+import type { MessageStatus, MessageView } from "@touko/client-contracts";
+import { isCaptainOutcome } from "@touko/client-contracts";
 
 // A conversation's timeline, as rows the page has seen: the newest window the host publishes,
 // older pages fetched on demand, and what our own `send` and `stop` calls answered with. A row

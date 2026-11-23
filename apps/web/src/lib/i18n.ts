@@ -5,7 +5,7 @@ import { namespaces, resources } from "@/locales/resources";
 
 export type Language = "en" | "zh";
 export type LanguagePreference = Language | "system";
-export const languageStorageKey = "eta.language.v1";
+export const languageStorageKey = "touko.language.v1";
 const preferenceSchema = z.enum(["en", "zh", "system"]);
 const preferenceEvent = "eta:language-preference";
 let volatilePreference: LanguagePreference | undefined;

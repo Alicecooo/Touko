@@ -1,4 +1,4 @@
-import type { ProjectView, RecentPlace } from "@eta/client-contracts";
+import type { ProjectView, RecentPlace } from "@touko/client-contracts";
 import type { FakePlaces } from "@/test-places";
 import { act } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -405,11 +405,11 @@ describe("浏览", () => {
 
 describe("桌面端浏览", () => {
   afterEach(() => {
-    delete window.__ETA_HOST__;
+    delete window.__TOUKO_HOST__;
   });
 
   it("主机器上用系统的文件夹对话框，选中的目录在机器上检查后进第二步", async () => {
-    window.__ETA_HOST__ = {
+    window.__TOUKO_HOST__ = {
       native: true,
       nativeApiBase: "http://127.0.0.1:5001",
       nativeToken: "t",
@@ -443,7 +443,7 @@ describe("桌面端浏览", () => {
   });
 
   it("远程机器上还是一层层浏览", async () => {
-    window.__ETA_HOST__ = {
+    window.__TOUKO_HOST__ = {
       native: true,
       nativeApiBase: "http://127.0.0.1:5001",
       nativeToken: "t",
@@ -736,7 +736,7 @@ describe("第二步：成员", () => {
     await start({
       people: [
         agentView({ id: "a4", name: "甲", runtime: "claude" }),
-        agentView({ id: "a5", name: "乙", runtime: "eta" }),
+        agentView({ id: "a5", name: "乙", runtime: "touko" }),
       ],
     });
     await pickProject("eta");

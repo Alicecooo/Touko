@@ -1,6 +1,6 @@
 /**
  * What `drive.ts` reads off the page's update button, apart from the run so a test can hold it:
- * apps/eta/test/upgrade-e2e.test.ts.
+ * apps/touko/test/upgrade-e2e.test.ts.
  */
 
 /** `upgrade.check`, as any build since the button answers it. */

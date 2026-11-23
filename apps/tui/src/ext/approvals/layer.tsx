@@ -1,4 +1,4 @@
-import type { ApprovalList } from "@eta/client-contracts";
+import type { ApprovalList } from "@touko/client-contracts";
 import type { LayerHandle } from "../../extensions/types";
 import { Text } from "ink";
 import { useState } from "react";

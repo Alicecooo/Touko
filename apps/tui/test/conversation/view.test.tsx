@@ -10,7 +10,7 @@ import type {
   ConversationSummary,
   MemberView,
   MessageView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { KeyBinding } from "../../src/config/types";
 import type { WireClient, WireState } from "../../src/connection/types";
 import { afterEach, describe, expect, it, vi } from "vitest";

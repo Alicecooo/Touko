@@ -9,7 +9,7 @@
  * Tools the user marked as needing approval ask through the same channel (`approvals`): to the
  * inbox an approval is a question with two options, `allow` and `deny`.
  */
-import type { CallFrame } from "@eta/client-wire-proto";
+import type { CallFrame } from "@touko/client-wire-proto";
 
 /**
  * Where a question is in its life. `pending` is the only state that wants an answer. `answered` is

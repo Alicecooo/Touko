@@ -131,15 +131,15 @@ describe("watchCustomFont", () => {
     useWorkspaceStore.getState().setWorkspace({ customFont: "Inter" });
     expect(sans()).toBe(customFontStack("Inter"));
     expect(
-      JSON.parse(localStorage.getItem("eta.workspace.v1") ?? "{}"),
+      JSON.parse(localStorage.getItem("touko.workspace.v1") ?? "{}"),
     ).toMatchObject({ customFont: "Inter" });
 
     // A reload: the document starts bare and the store from what was saved.
     stop();
-    const saved = localStorage.getItem("eta.workspace.v1")!;
+    const saved = localStorage.getItem("touko.workspace.v1")!;
     applyCustomFont({});
     useWorkspaceStore.setState({ workspace: {} });
-    localStorage.setItem("eta.workspace.v1", saved);
+    localStorage.setItem("touko.workspace.v1", saved);
     await useWorkspaceStore.persist.rehydrate();
     stop = watchCustomFont();
     expect(useWorkspaceStore.getState().workspace.customFont).toBe("Inter");
@@ -157,10 +157,10 @@ describe("watchCustomFont", () => {
     expect(mono()).toBe(`"Fira Code", "Inter", ${defaultFontStack}`);
 
     stop();
-    const saved = localStorage.getItem("eta.workspace.v1")!;
+    const saved = localStorage.getItem("touko.workspace.v1")!;
     applyCustomFont({});
     useWorkspaceStore.setState({ workspace: {} });
-    localStorage.setItem("eta.workspace.v1", saved);
+    localStorage.setItem("touko.workspace.v1", saved);
     await useWorkspaceStore.persist.rehydrate();
     stop = watchCustomFont();
     expect(useWorkspaceStore.getState().workspace.customMonoFont).toBe(

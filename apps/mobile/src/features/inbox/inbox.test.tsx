@@ -7,9 +7,9 @@ const HOST = JSON.stringify({
 const start = (scenario = "", extra: Record<string, string> = {}) =>
   open("../../../DevApp.tsx", {
     storage: {
-      "eta.host": HOST,
-      "eta.language": "zh",
-      "eta.fake.scenario": scenario,
+      "touko.host": HOST,
+      "touko.language": "zh",
+      "touko.fake.scenario": scenario,
       ...extra,
     },
   });

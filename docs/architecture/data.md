@@ -8,7 +8,7 @@ No second root is allowed here. There used to be a `--data-dir`: it only moved c
 
 ```text
 <data directory>/
-  eta.sqlite(-wal, -shm)    product database
+  touko.sqlite(-wal, -shm)    product database
   config.json               upstream settings (models, providers, etc.; maintained by the providers plugin)
   llm/                      state of the LLM gateway: auths/ credentials, models.json, config.yaml (CPA's config, including the Gemini key)
   unpacked/<name>-<content hash>/   files for the packaged host, unpacked on first use: cpa-…/ (CLIProxyAPI and cpa-launcher), daemon-…/ (the build for machines). Delete them and they are unpacked again; directories from old versions are cleaned up automatically
@@ -18,7 +18,7 @@ No second root is allowed here. There used to be a `--data-dir`: it only moved c
   routines/<routine id>/   the working directory for each routine run
   worktrees/<project id>/task-<number>/   the task's git worktree on primary (kept after the run; on daemon machines it is in ~/.touko/worktrees/)
   artifacts/<artifact id>/<version>/   archive.zip and the unpacked files/; artifacts/.preview-key is the signing key for preview URLs
-  plugins/<directory>/      Agent Plugins (with plugin.json, see [plugins](plugins.md)) and eta-server user plugins (package.json contains eta-plugin); the two are recognized separately
+  plugins/<directory>/      Agent Plugins (with plugin.json, see [plugins](plugins.md)) and eta-server user plugins (package.json contains touko-plugin); the two are recognized separately
   plugins/data/<plugin name>/    the plugin's PLUGIN_DATA, preserved across updates
   plugin-sources/           plugins fetched from git, pinned to a commit
   plugin-runtime/           generated directory for Claude Code, containing only valid skills (symlinks)
@@ -33,7 +33,7 @@ daemon data lives in the same root: `~/.touko/daemon/` (see [machines and daemon
 
 `src/db.ts`: WAL, foreign keys, `busy_timeout`. All times are epoch milliseconds.
 
-**Migrations** are a flat numbered sequence `apps/eta/src/migrations/NNNN-<name>.sql`, run in numeric order, with applied ones recorded in `eta_migrations`. Malformed filenames or duplicate numbers error out rather than being silently skipped. A new feature that needs a table takes the next number; two branches claiming the same number conflict at merge time instead of corrupting someone's data. The database is not the contract — the wire protocol is — so the schema can change as long as there is a migration.
+**Migrations** are a flat numbered sequence `apps/touko/src/migrations/NNNN-<name>.sql`, run in numeric order, with applied ones recorded in `touko_migrations`. Malformed filenames or duplicate numbers error out rather than being silently skipped. A new feature that needs a table takes the next number; two branches claiming the same number conflict at merge time instead of corrupting someone's data. The database is not the contract — the wire protocol is — so the schema can change as long as there is a migration.
 
 | 0001 agents | `agent` |
 | 0002 machines | `machine` (`primary`, `daemon`, `ssh`; status online/offline/pending/revoked) |

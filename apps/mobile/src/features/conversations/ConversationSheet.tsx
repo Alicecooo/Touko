@@ -1,7 +1,7 @@
 import type {
   ConversationArgs,
   ConversationSummary,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { signal, Text, View } from "nsh";
 import { Input } from "nsh/base";
 import { machineById, projectById } from "../../app/lists";

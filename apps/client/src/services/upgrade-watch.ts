@@ -1,4 +1,4 @@
-import type { UpgradeStatusView } from "@eta/client-contracts";
+import type { UpgradeStatusView } from "@touko/client-contracts";
 import type { HostAddress } from "./host";
 import { signal, Storage, untracked } from "nsh";
 
@@ -88,7 +88,7 @@ interface Probe {
 }
 
 function storageKey(address: HostAddress): string | undefined {
-  const key = `eta.upgrade-restart:${address.origin}`;
+  const key = `touko.upgrade-restart:${address.origin}`;
   if (!address.token) return key;
   try {
     const fingerprint = crypto

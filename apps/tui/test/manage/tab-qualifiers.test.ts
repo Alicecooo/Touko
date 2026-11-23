@@ -3,7 +3,7 @@
  * start of its id. A conversation without a steward, or with one the agents list does not have,
  * goes by its id alone.
  */
-import type { AgentView, ConversationSummary } from "@eta/client-contracts";
+import type { AgentView, ConversationSummary } from "@touko/client-contracts";
 import type { WireState } from "../../src/connection/types";
 import { describe, expect, it } from "vitest";
 import {

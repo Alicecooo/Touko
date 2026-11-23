@@ -1,9 +1,9 @@
-import type { ToolBlock } from "@eta/client-contracts";
+import type { ToolBlock } from "@touko/client-contracts";
 import type {
   FilePatch,
   PlanItem,
   ToolShape,
-} from "@eta/client-contracts/tool-shape";
+} from "@touko/client-contracts/tool-shape";
 import type { ReactNode } from "react";
 import type { ToolItem } from "../contract";
 import type { DrawContext, DrawnItem } from "./context";
@@ -14,7 +14,7 @@ import {
   patchCounts,
   shapeOf,
   summarizeArgs,
-} from "@eta/client-contracts/tool-shape";
+} from "@touko/client-contracts/tool-shape";
 import { Box, Text } from "ink";
 import stringWidth from "string-width";
 import {

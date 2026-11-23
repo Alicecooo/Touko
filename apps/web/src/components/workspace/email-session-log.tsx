@@ -1,5 +1,5 @@
-import { logBlocks } from "@eta/client-contracts";
-import { summarizeArgs } from "@eta/client-contracts/tool-shape";
+import { logBlocks } from "@touko/client-contracts";
+import { summarizeArgs } from "@touko/client-contracts/tool-shape";
 import { useTranslation } from "react-i18next";
 import { Markdown } from "@/components/markdown";
 import { Loading } from "@/components/states";

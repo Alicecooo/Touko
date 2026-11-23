@@ -1,7 +1,7 @@
 // A widget's `sendPrompt` puts text in the message box and nothing more: the message goes only when
 // the user sends it. Its scripts run with no click behind them, and again every time the
 // conversation is opened, so a widget that could send would speak for the user.
-import type { MessageView, SendResult } from "@eta/client-contracts";
+import type { MessageView, SendResult } from "@touko/client-contracts";
 import { act } from "react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { draftText, plainDraft } from "@/lib/composer";

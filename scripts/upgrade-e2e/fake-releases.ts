@@ -1,5 +1,5 @@
 /**
- * GitHub's release API over a directory of builds, as far as `eta-host upgrade` uses it:
+ * GitHub's release API over a directory of builds, as far as `touko-host upgrade` uses it:
  * `<root>/<version>/` is a release, `latest` the highest without a `-`, or what `<root>/latest`
  * says, and the list is all of them, newest first. An asset's address redirects to a signed one
  * that refuses a credential, like GitHub's.
@@ -25,7 +25,7 @@ const describe = (origin: string, version: string) => ({
   draft: false,
   prerelease: version.includes("-"),
   assets: readdirSync(join(root, version))
-    .filter((name) => name === "SHA256SUMS" || name.startsWith("eta-host-"))
+    .filter((name) => name === "SHA256SUMS" || name.startsWith("touko-host-"))
     .map((name) => ({
       name,
       url: `${origin}/repos/o/r/releases/assets/${version}/${name}`,

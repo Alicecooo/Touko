@@ -6,7 +6,7 @@ import type {
   MemberView,
   MessageView,
   TimelineSection,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { WireState } from "../../connection/types";
 import type { TabStatus } from "../../extensions/types";
 import type { FeedState } from "./feed/store";

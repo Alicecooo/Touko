@@ -6,7 +6,7 @@ import type {
   TaskStatus,
   TimelineSection,
   TranscriptSection,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 // 03k Member details: one member's numbers and what can be done about it, and Only, its side of the group.
 
 import { computed, signal, Text, View } from "nsh";

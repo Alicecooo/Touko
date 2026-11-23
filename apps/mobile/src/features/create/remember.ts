@@ -6,8 +6,8 @@ import { signal, Storage } from "nsh";
 import { call } from "../../wire/target";
 
 /** Where the phone kept its recent directories before the host did: machine id → paths. */
-const RECENT_KEY = "eta.recentDirectories";
-const MODEL_KEY = "eta.lastModel";
+const RECENT_KEY = "touko.recentDirectories";
+const MODEL_KEY = "touko.lastModel";
 
 /** Undefined until storage answered; null when nothing was stored. */
 export const lastModel = signal<string | null | undefined>(undefined);

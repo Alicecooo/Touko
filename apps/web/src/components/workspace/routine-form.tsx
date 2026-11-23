@@ -1,7 +1,7 @@
-import type { HourlyStep } from "@eta/client-contracts";
+import type { HourlyStep } from "@touko/client-contracts";
 import type { Routine, Schedule } from "@/queries/routines";
-import { HOURLY_STEPS } from "@eta/client-contracts";
 import { ArrowLeftIcon } from "@phosphor-icons/react/ArrowLeft";
+import { HOURLY_STEPS } from "@touko/client-contracts";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";

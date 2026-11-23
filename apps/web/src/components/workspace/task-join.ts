@@ -1,4 +1,4 @@
-import type { TaskWorkspaceMode } from "@eta/client-contracts";
+import type { TaskWorkspaceMode } from "@touko/client-contracts";
 import type { SplitLine } from "./task-split";
 import type { Task, TaskDetail } from "@/queries/tasks";
 

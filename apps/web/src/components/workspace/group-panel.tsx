@@ -1,5 +1,5 @@
-import type { ConversationSummary } from "@eta/client-contracts";
-import { runningFirst } from "@eta/client-contracts";
+import type { ConversationSummary } from "@touko/client-contracts";
+import { runningFirst } from "@touko/client-contracts";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { useCaptain } from "@/queries/captain";

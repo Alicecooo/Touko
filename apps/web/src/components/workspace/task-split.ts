@@ -1,4 +1,4 @@
-import type { NewTaskArgs } from "@eta/client-contracts";
+import type { NewTaskArgs } from "@touko/client-contracts";
 
 // "Split into subtasks": one subtask a line. A line that starts with an arrow ("→", or "->")
 // begins the next step and waits for every line of the step before it; a line without one sits

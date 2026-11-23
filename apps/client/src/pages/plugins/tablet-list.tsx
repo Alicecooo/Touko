@@ -1,4 +1,4 @@
-import type { PluginView } from "@eta/client-contracts";
+import type { PluginView } from "@touko/client-contracts";
 import type { JSX } from "nsh";
 import { Scroll, View } from "nsh";
 import { Button, colors, grow, Header, Label, row } from "../../components";

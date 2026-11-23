@@ -44,7 +44,7 @@ async function start(
     write?: (file: string) => Promise<void>;
   } = {},
 ): Promise<Started> {
-  const home = await tempDir("eta-tui-host-config-");
+  const home = await tempDir("touko-tui-host-config-");
   const dataDir = join(home, ".touko");
   await mkdir(dataDir, { recursive: true });
   const env = { HOME: home, USERPROFILE: home };

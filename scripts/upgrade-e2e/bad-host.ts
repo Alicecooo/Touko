@@ -12,21 +12,21 @@ import { Database } from "bun:sqlite";
 
 const MIGRATION = "9999-bad.sql";
 const args = process.argv.slice(2);
-const database = join(homedir(), ".touko", "eta.sqlite");
+const database = join(homedir(), ".touko", "touko.sqlite");
 
 if (args.includes("--version")) {
-  console.log("eta-host 99.0.0 (bad)");
+  console.log("touko-host 99.0.0 (bad)");
   process.exit(0);
 }
 if (args.includes("--migrations")) {
   const db = new Database(database, { readonly: true });
-  const rows = db.query<{ id: string }, []>("SELECT id FROM eta_migrations");
+  const rows = db.query<{ id: string }, []>("SELECT id FROM touko_migrations");
   console.log([...rows.all().map(({ id }) => id), MIGRATION].join("\n"));
   process.exit(0);
 }
 
 const db = new Database(database);
-db.query("INSERT INTO eta_migrations (id, applied_at) VALUES (?, 1)").run(
+db.query("INSERT INTO touko_migrations (id, applied_at) VALUES (?, 1)").run(
   MIGRATION,
 );
 db.exec("DELETE FROM message; UPDATE task SET title = 'ruined'");

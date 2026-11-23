@@ -1,12 +1,12 @@
 // A host inside the app's own VM: it speaks the same frames as the real one, holds the design's data
 // and answers the ops the screens call. DevApp runs on it in the simulator; `nsh test` runs on it
-// headless. Keep it honest: the sections are typed by @eta/client-contracts and the ops are
-// answered the way apps/eta answers them.
+// headless. Keep it honest: the sections are typed by @touko/client-contracts and the ops are
+// answered the way apps/touko answers them.
 //
 // Each feature adds its data and ops in `fixtures/<feature>.ts`.
 
-import type { MountedPlugin, ServerFrame } from "@eta/client-contracts";
-import type { ClientFrame, ErrorProblem } from "@eta/client-wire-proto";
+import type { MountedPlugin, ServerFrame } from "@touko/client-contracts";
+import type { ClientFrame, ErrorProblem } from "@touko/client-wire-proto";
 import type { RefusedBy, WireSocket } from "../wire/wire";
 import { Storage } from "nsh";
 import { useSocketFactory } from "../app/session";
@@ -21,10 +21,10 @@ import { installTasks } from "./fixtures/tasks";
 
 export type Op = (args: any) => unknown;
 
-/** `eta.fake.refuse` in storage makes every attempt fail, for the connect screens. */
-const REFUSE_KEY = "eta.fake.refuse";
-/** `eta.fake.scenario` picks a fixture's variant: "empty", "uninitialized", … */
-const SCENARIO_KEY = "eta.fake.scenario";
+/** `touko.fake.refuse` in storage makes every attempt fail, for the connect screens. */
+const REFUSE_KEY = "touko.fake.refuse";
+/** `touko.fake.scenario` picks a fixture's variant: "empty", "uninitialized", … */
+const SCENARIO_KEY = "touko.fake.scenario";
 
 export class FakeHost {
   /** target → section → value. */

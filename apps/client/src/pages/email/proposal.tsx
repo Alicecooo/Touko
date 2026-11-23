@@ -1,4 +1,4 @@
-import type { EmailProposalView } from "@eta/client-contracts";
+import type { EmailProposalView } from "@touko/client-contracts";
 import { signal, View } from "nsh";
 import { Button, Caption, colors, Field, Label, row } from "../../components";
 import { uiText } from "../../i18n";

@@ -48,7 +48,7 @@ SMTP accepted only means the server accepted it, not that the recipient has read
 
 ## ETA context
 
-The logo's `alt` uses `ETA-A1:<base64url-json>`, carrying `agentId`, `agentName`, `sessionId`, logical session / mail thread id, and task id.
+The logo's `alt` uses `TOUKO-A1:<base64url-json>`, carrying `agentId`, `agentName`, `sessionId`, logical session / mail thread id, and task id.
 
 Each 10×10 data point in the body carries an `alt` fragment:
 

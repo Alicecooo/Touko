@@ -1,4 +1,4 @@
-import type { ToolBlock } from "@eta/client-contracts";
+import type { ToolBlock } from "@touko/client-contracts";
 /**
  * How a reply's folded steps are drawn: the one line in each of its three states and both
  * languages, its colours, its mark folded and unfolded, a long title cut to the width, and what

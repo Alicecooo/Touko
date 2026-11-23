@@ -1,4 +1,4 @@
-import type { LlmConnector, LlmLogin } from "@eta/client-contracts";
+import type { LlmConnector, LlmLogin } from "@touko/client-contracts";
 import { ArrowSquareOutIcon } from "@phosphor-icons/react/ArrowSquareOut";
 import { CopyIcon } from "@phosphor-icons/react/Copy";
 import { useEffect, useRef, useState } from "react";

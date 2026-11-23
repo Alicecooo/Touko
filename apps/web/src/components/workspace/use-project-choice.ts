@@ -1,4 +1,4 @@
-import type { ProjectView } from "@eta/client-contracts";
+import type { ProjectView } from "@touko/client-contracts";
 import { useProjects } from "@/queries/projects";
 
 /** The projects a conversation can be started in: not an agent's own workspace, not put away. */

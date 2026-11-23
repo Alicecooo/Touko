@@ -78,7 +78,7 @@ export function ConversationMembers(props: {
                   ? "Claude Code"
                   : agent().runtime === "codex"
                     ? "Codex"
-                    : agent().runtime === "eta" || !agent().runtime
+                    : agent().runtime === "touko" || !agent().runtime
                       ? localizedText("Touko (built-in)", "Touko（内置）")
                       : agent().runtime}
               </Label>

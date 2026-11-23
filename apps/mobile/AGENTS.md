@@ -32,7 +32,7 @@ Stays on the computer: models, MCP, approval, editing agents, managing machines.
 ## Conventions
 
 - Data only flows through the wire, same as Web: `useTarget` (subscribe) in `src/wire/target.ts`, `eager` (carried by `hello`),
-  `call` (`target.action`). The list is in `src/app/lists.ts`. Types come from `@eta/client-contracts`,
+  `call` (`target.action`). The list is in `src/app/lists.ts`. Types come from `@touko/client-contracts`,
   **Before starting, read `docs/architecture/` and the implementation of the same feature in `apps/web/src`**: keep semantics identical to Web, don't invent ops.
 - All copy goes through `t("feature.key")`, with Chinese and English written as a pair in `src/features/<feature>/i18n.ts`.
 - Use only theme colors (`theme.json`): `text-foreground`, `text-muted-foreground`, `text-faint`, `bg-muted`,
@@ -51,8 +51,8 @@ Stays on the computer: models, MCP, approval, editing agents, managing machines.
 
 `src/testing/fake-host.ts` speaks the same frames in the app's own VM: `DevApp.tsx` uses it to run in the simulator and under `nsh test`, no network needed.
 Data and ops live in `src/testing/fixtures/<feature>.ts`; use the data from the design (Ache, Mori, Xiaoman, #128…).
-Types are constrained by contracts; ops must answer the same way as `apps/eta`. `host.scenario` (storage's `eta.fake.scenario`) switches variants,
-`eta.fake.route` (e.g. `group:wire`, `artifact:reconnect`) opens DevApp straight onto a page. The entry file must be in the app root, otherwise the theme won't load.
+Types are constrained by contracts; ops must answer the same way as `apps/touko`. `host.scenario` (storage's `touko.fake.scenario`) switches variants,
+`touko.fake.route` (e.g. `group:wire`, `artifact:reconnect`) opens DevApp straight onto a page. The entry file must be in the app root, otherwise the theme won't load.
 
 Tests go in `src/features/<feature>/*.test.tsx`:
 

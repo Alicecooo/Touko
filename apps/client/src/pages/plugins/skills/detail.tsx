@@ -3,7 +3,7 @@ import type {
   SkillFileEntry,
   SkillFileResults,
   SkillSummary,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { ScrollRef, ViewRef } from "nsh";
 import type { Layout } from "../../../components";
 import type { SkillReadingPosition } from "./reader";

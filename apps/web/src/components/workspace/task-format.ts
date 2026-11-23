@@ -1,4 +1,4 @@
-import type { AgentView, TaskQueueReason } from "@eta/client-contracts";
+import type { AgentView, TaskQueueReason } from "@touko/client-contracts";
 import type { RunStatus, Task, TaskDetail, TaskStatus } from "@/queries/tasks";
 import { translate } from "@/lib/i18n";
 import { agentName } from "@/queries/agents";
@@ -221,7 +221,7 @@ export const isActive = (
 ): status is "queued" | "starting" | "running" =>
   status === "queued" || status === "starting" || status === "running";
 
-/** Where the executor works: "git worktree · eta/task-12", or the project's directory. */
+/** Where the executor works: "git worktree · touko/task-12", or the project's directory. */
 export function workspaceLabel(workspace: TaskDetail["workspace"]) {
   return workspace.mode === "worktree"
     ? translate("tasks:workspace.worktree")

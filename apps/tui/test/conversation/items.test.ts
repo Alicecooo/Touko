@@ -7,7 +7,7 @@ import type {
   MemberView,
   MessageView,
   ViewMessageRow,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { TranscriptItem } from "../../src/ext/conversation/contract";
 import type {
   ItemsInput,

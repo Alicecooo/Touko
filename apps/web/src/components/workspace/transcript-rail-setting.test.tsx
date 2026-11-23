@@ -140,7 +140,7 @@ describe("外观里的导航轨道开关", () => {
     expect(useWorkspaceStore.getState().workspace.transcriptRail).toBe(true);
     expect(toggle.getAttribute("aria-checked")).toBe("true");
     expect(
-      JSON.parse(localStorage.getItem("eta.workspace.v1") ?? "{}"),
+      JSON.parse(localStorage.getItem("touko.workspace.v1") ?? "{}"),
     ).toMatchObject({ transcriptRail: true });
 
     await act(async () => toggle.click());

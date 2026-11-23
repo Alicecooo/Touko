@@ -1,4 +1,4 @@
-import type { AgentView, PluginView } from "@eta/client-contracts";
+import type { AgentView, PluginView } from "@touko/client-contracts";
 import { act } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setWire } from "@/lib/wire";
@@ -134,7 +134,7 @@ describe("editing an agent in tabs", () => {
         name: "代码审查",
         instructions: "只看 PR",
         persona: "",
-        runtime: "eta",
+        runtime: "touko",
         model: "c:m1",
         thinkingLevel: null,
         machineId: null,
@@ -364,7 +364,7 @@ describe("an agent's persona and its runtime", () => {
     expect(persona()).toBeNull();
     expect(dialogText()).not.toContain("人格");
 
-    await choose("agent-runtime", "eta 内置");
+    await choose("agent-runtime", "Touko 内置");
     expect(persona().textContent).toContain("简短");
     await choose("agent-persona", "温和");
     expect(persona().textContent).toContain("温和");

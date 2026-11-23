@@ -1,4 +1,4 @@
-import type { TaskRunView } from "@eta/client-contracts";
+import type { TaskRunView } from "@touko/client-contracts";
 import type { Layout } from "../../components";
 import { View, windowSize } from "nsh";
 import { Button, colors, grow, Label, Modal, row } from "../../components";

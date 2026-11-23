@@ -4,9 +4,9 @@ import type {
   EmailResults,
   TranscriptSection,
   ViewCore,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { Layout } from "../../components";
-import { runBlocks } from "@eta/client-contracts";
+import { runBlocks } from "@touko/client-contracts";
 import { Scroll, signal, View } from "nsh";
 import {
   Button,

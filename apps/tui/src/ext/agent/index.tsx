@@ -1,4 +1,4 @@
-import type { AgentView } from "@eta/client-contracts";
+import type { AgentView } from "@touko/client-contracts";
 import type {
   Extension,
   ShellContext,

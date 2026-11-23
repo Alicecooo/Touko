@@ -1,7 +1,7 @@
 /**
  * A task's status word takes the colour the web app's mark has, in the theme's terminal colours.
  */
-import type { BoardTaskStatus } from "@eta/client-contracts";
+import type { BoardTaskStatus } from "@touko/client-contracts";
 import { describe, expect, it } from "vitest";
 import { DEFAULT_CONFIG } from "../../src/config/defaults";
 import { statusColor } from "../../src/ext/pending/labels";

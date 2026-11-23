@@ -7,7 +7,7 @@ import type {
   ArtifactResults,
   ArtifactVersionView,
   ArtifactView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import {
   Clipboard,
   computed,

@@ -15,7 +15,7 @@ export const screenMessages = defineMessages({
     choiceTemporary: "Start a temporary host",
     choiceTemporaryHint: "Runs only while Touko is open",
     choiceInstall: "Install a resident host",
-    choiceInstallHint: "Installs eta-host as a service on this computer",
+    choiceInstallHint: "Installs touko-host as a service on this computer",
     choicesHelp: "Press 1–{count}, or ↑↓ and Enter",
 
     addressLabel: "Host address",
@@ -28,13 +28,13 @@ export const screenMessages = defineMessages({
     unreachableAddress: "No host answers at {url}.",
     invalidAddress: "This is not a valid address.",
 
-    hostMissingTitle: "eta-host is not installed",
+    hostMissingTitle: "touko-host is not installed",
     hostMissingTemporary:
-      "Touko needs eta-host to start a temporary host. Do one of these, then try again:",
+      "Touko needs touko-host to start a temporary host. Do one of these, then try again:",
     hostMissingInstall:
-      "Touko needs eta-host to install a resident host. Do one of these, then try again:",
-    hostMissingEnv: "Set ETA_HOST_BIN to the path of eta-host",
-    hostMissingPath: "Put eta-host on your PATH",
+      "Touko needs touko-host to install a resident host. Do one of these, then try again:",
+    hostMissingEnv: "Set TOUKO_HOST_BIN to the path of touko-host",
+    hostMissingPath: "Put touko-host on your PATH",
     hostMissingInstallPath: "Install it at {path}",
     anyKeyBack: "Press any key to go back",
 
@@ -48,14 +48,15 @@ export const screenMessages = defineMessages({
     choiceConnectExisting: "Connect to it",
     choiceBack: "Back",
 
-    installRunning: "Installing eta-host as a service…",
+    installRunning: "Installing touko-host as a service…",
     installWaiting: "Waiting for the service to start…",
     installFailedTitle: "Could not install the service",
-    installFailedRunning: "eta-host install-service did not succeed. It said:",
+    installFailedRunning:
+      "touko-host install-service did not succeed. It said:",
     installFailedWaiting:
-      "The service was installed, but it never started answering. eta-host said:",
+      "The service was installed, but it never started answering. touko-host said:",
     installFailedWayOut:
-      "Run eta-host yourself in another terminal or tmux, then choose “Connect to a resident host”.",
+      "Run touko-host yourself in another terminal or tmux, then choose “Connect to a resident host”.",
 
     reconnecting: "Reconnecting",
     reconnectingDetail: "{url} · {seconds}s",
@@ -85,7 +86,7 @@ export const screenMessages = defineMessages({
     choiceTemporary: "启动临时 host",
     choiceTemporaryHint: "只在 Touko 开着时运行",
     choiceInstall: "安装常驻 host",
-    choiceInstallHint: "把 eta-host 装成本机的系统服务",
+    choiceInstallHint: "把 touko-host 装成本机的系统服务",
     choicesHelp: "按 1–{count}，或用 ↑↓ 加回车",
 
     addressLabel: "host 地址",
@@ -98,12 +99,13 @@ export const screenMessages = defineMessages({
     unreachableAddress: "{url} 上没有 host 回应。",
     invalidAddress: "这不是合法的地址。",
 
-    hostMissingTitle: "找不到 eta-host",
+    hostMissingTitle: "找不到 touko-host",
     hostMissingTemporary:
-      "启动临时 host 需要 eta-host。任选一种做法，再试一次：",
-    hostMissingInstall: "安装常驻 host 需要 eta-host。任选一种做法，再试一次：",
-    hostMissingEnv: "把环境变量 ETA_HOST_BIN 设为 eta-host 的路径",
-    hostMissingPath: "把 eta-host 放进 PATH",
+      "启动临时 host 需要 touko-host。任选一种做法，再试一次：",
+    hostMissingInstall:
+      "安装常驻 host 需要 touko-host。任选一种做法，再试一次：",
+    hostMissingEnv: "把环境变量 TOUKO_HOST_BIN 设为 touko-host 的路径",
+    hostMissingPath: "把 touko-host 放进 PATH",
     hostMissingInstallPath: "装到 {path}",
     anyKeyBack: "按任意键返回",
 
@@ -116,13 +118,13 @@ export const screenMessages = defineMessages({
     choiceConnectExisting: "连接它",
     choiceBack: "返回",
 
-    installRunning: "正在把 eta-host 装成系统服务…",
+    installRunning: "正在把 touko-host 装成系统服务…",
     installWaiting: "正在等服务启动…",
     installFailedTitle: "没能装好服务",
-    installFailedRunning: "eta-host install-service 没有成功，它的输出：",
-    installFailedWaiting: "服务装上了，但一直没有响应。eta-host 的输出：",
+    installFailedRunning: "touko-host install-service 没有成功，它的输出：",
+    installFailedWaiting: "服务装上了，但一直没有响应。touko-host 的输出：",
     installFailedWayOut:
-      "在另一个终端或 tmux 里自己跑 eta-host，再选「连接常驻 host」。",
+      "在另一个终端或 tmux 里自己跑 touko-host，再选「连接常驻 host」。",
 
     reconnecting: "正在重新连接",
     reconnectingDetail: "{url} · 已过 {seconds} 秒",

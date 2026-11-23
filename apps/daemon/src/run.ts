@@ -12,10 +12,10 @@ import type {
   PromptImage,
   RunOutcome,
   ToolActivity,
-} from "@eta/client-contracts";
-import type { AgentMessage } from "@eta/core";
-import type { ManagedSession } from "@eta/server";
-import { kernelOn } from "@eta/core";
+} from "@touko/client-contracts";
+import type { AgentMessage } from "@touko/core";
+import type { ManagedSession } from "@touko/server";
+import { kernelOn } from "@touko/core";
 import { ActivityRecorder } from "./activity";
 
 /** What a session says during a run; `stop` lets go of the listener. */

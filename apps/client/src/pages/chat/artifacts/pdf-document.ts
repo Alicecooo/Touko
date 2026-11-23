@@ -45,7 +45,7 @@ let wire, next = 0, renderRevision = 0;
 const pending = new Map();
 const opened = new Promise(resolve => {
   addEventListener('message', event => {
-    if (wire || event.source !== frame.contentWindow || event.data !== 'eta-artifact-capture-init') return;
+    if (wire || event.source !== frame.contentWindow || event.data !== 'touko-artifact-capture-init') return;
     const channel = new MessageChannel();
     wire = channel.port1;
     channel.port1.onmessage = ({data}) => {
@@ -68,7 +68,7 @@ const opened = new Promise(resolve => {
       clearTimeout(request.timer);
       request.resolve(data);
     };
-    frame.contentWindow.postMessage('eta-artifact-capture', '*', [channel.port2]);
+    frame.contentWindow.postMessage('touko-artifact-capture', '*', [channel.port2]);
   });
 });
 function loadFrame() {
@@ -302,7 +302,7 @@ const capturePage = String.raw`
   }
 
   addEventListener('message', event => {
-    if (port || event.source !== parent || event.data !== 'eta-artifact-capture' || !event.ports[0]) return;
+    if (port || event.source !== parent || event.data !== 'touko-artifact-capture' || !event.ports[0]) return;
     event.stopImmediatePropagation();
     port = event.ports[0];
     connected();
@@ -333,11 +333,11 @@ const capturePage = String.raw`
       }
     };
   }, true);
-  parent.postMessage('eta-artifact-capture-init', '*');
+  parent.postMessage('touko-artifact-capture-init', '*');
 })();
 `;
 
-export const artifactDocumentOrigin = "http://eta-artifact.invalid/";
+export const artifactDocumentOrigin = "http://touko-artifact.invalid/";
 
 export function artifactResourcePrefix(url: URL) {
   const path = /^\/preview\/[\w.~%-]+\/files\//.exec(url.pathname);

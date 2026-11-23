@@ -16,14 +16,14 @@ import type {
   InteractionView,
   ProjectView,
   SendResult,
-} from "@eta/client-contracts";
-import type { HANG, Request } from "../../../eta/test/support/models";
+} from "@touko/client-contracts";
+import type { HANG, Request } from "../../../touko/test/support/models";
 import type { TuiConfig, TuiState } from "../../src/config/types";
 import type { WireClient } from "../../src/connection/types";
 import type { Extension, ShellContext } from "../../src/extensions/types";
 import type { RenderedApp } from "../ui-support/app";
 import { afterEach } from "vitest";
-import { call, say, scriptedModels } from "../../../eta/test/support/models";
+import { call, say, scriptedModels } from "../../../touko/test/support/models";
 import { wireUrl } from "../../src/connection/address";
 import { Wire } from "../../src/connection/wire";
 import { CONVERSATION_VIEW } from "../../src/ext/conversation/kind";
@@ -173,7 +173,7 @@ export async function pendingWorld() {
   const project = async () =>
     (
       await ask<{ project: ProjectView }>("projects", "create", {
-        path: await tempDir("eta-tui-project-"),
+        path: await tempDir("touko-tui-project-"),
       })
     ).project;
   const conversation = async (

@@ -6,7 +6,7 @@ import { effect, signal, Storage, untracked } from "nsh";
 import { nativeSocket } from "../wire/native-socket";
 import { Wire } from "../wire/wire";
 
-const STORAGE_KEY = "eta.host";
+const STORAGE_KEY = "touko.host";
 /** The lists every screen joins against, for as long as the connection lives. */
 const EAGER_TARGETS = [
   "agents",

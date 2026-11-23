@@ -1,4 +1,4 @@
-import type { MessageView, ViewMessageRow } from "@eta/client-contracts";
+import type { MessageView, ViewMessageRow } from "@touko/client-contracts";
 import { act } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { setWire } from "@/lib/wire";

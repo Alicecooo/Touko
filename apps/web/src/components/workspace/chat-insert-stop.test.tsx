@@ -2,7 +2,7 @@ import type {
   MessageView,
   SendResult,
   ViewMessageRow,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { act } from "react";
 import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

@@ -1,10 +1,10 @@
 <!-- This file is generated from the command registry. Do not edit it: run `bun run --cwd apps/tui docs` to regenerate it. -->
 
-# eta commands
+# Touko commands
 
 [中文](commands.zh.md)
 
-Slash commands of the eta terminal interface. Type them in the input line of the home screen or of a conversation; names and arguments are always English.
+Slash commands of the Touko terminal interface. Type them in the input line of the home screen or of a conversation; names and arguments are always English.
 
 ## /agent
 

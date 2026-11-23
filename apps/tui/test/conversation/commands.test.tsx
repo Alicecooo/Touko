@@ -2,7 +2,7 @@
  * Which conversation `/open` picks from what was typed, what the commands say about themselves,
  * and the keys section `/help` gains. The commands' calls to the host are in `commands-host.test.tsx`.
  */
-import type { ConversationSummary } from "@eta/client-contracts";
+import type { ConversationSummary } from "@touko/client-contracts";
 import type { KeyBinding } from "../../src/config/types";
 import type { ShellContext } from "../../src/extensions/types";
 import { afterEach, describe, expect, it } from "vitest";

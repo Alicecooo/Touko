@@ -7,10 +7,10 @@ import type {
   SessionImage,
   SessionViewSections,
   ViewMessageRow,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { RunTiming } from "@/lib/run-timing";
 import type { ThinkingRecord } from "@/lib/thinking";
-import { logBlocks, runBlocks } from "@eta/client-contracts";
+import { logBlocks, runBlocks } from "@touko/client-contracts";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useStore } from "zustand";
 import { replyRows, runFromOfCall, runTiming } from "@/lib/run-timing";

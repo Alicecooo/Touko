@@ -1,4 +1,4 @@
-import type { ProviderSummary, ProvidersView } from "@eta/client-contracts";
+import type { ProviderSummary, ProvidersView } from "@touko/client-contracts";
 import { describe, expect, it } from "vitest";
 import { WireError } from "@/lib/wire";
 import {

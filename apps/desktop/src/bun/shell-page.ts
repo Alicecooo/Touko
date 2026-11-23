@@ -37,8 +37,8 @@ const zh = {
     "确认地址没写错、host 在运行、这台电脑能访问到它。",
   "failure.timeout.title": "host 没有及时回应",
   "failure.timeout.body": "确认 host 在运行、网络没有问题。",
-  "failure.not-eta.title": "这个地址上不是 Touko host",
-  "failure.not-eta.body": "检查地址和端口。",
+  "failure.not-touko.title": "这个地址上不是 Touko host",
+  "failure.not-touko.body": "检查地址和端口。",
   "failure.token.title": "令牌不对",
   "failure.token.body": "到 host 的设置 → 机器 → 连接手机重新拿一条链接。",
   "failure.no-page.title": "这个 host 没有网页界面",
@@ -103,8 +103,8 @@ const en: typeof zh = {
   "failure.timeout.title": "The host didn't answer in time",
   "failure.timeout.body":
     "Check that the host is running and the network works.",
-  "failure.not-eta.title": "That isn't a Touko host",
-  "failure.not-eta.body": "Check the address and the port.",
+  "failure.not-touko.title": "That isn't a Touko host",
+  "failure.not-touko.body": "Check the address and the port.",
   "failure.token.title": "The token is wrong",
   "failure.token.body":
     "Get a new link from the host: Settings → Machines → Connect a phone.",
@@ -307,8 +307,8 @@ const STYLE = String.raw`
 
 /** The script runs against the ids below, in the page; it is written out so nothing is built. */
 const SCRIPT = String.raw`
-const shell = window.__ETA_SHELL__;
-const facts = window.__ETA_HOST__;
+const shell = window.__TOUKO_SHELL__;
+const facts = window.__TOUKO_HOST__;
 const element = (id) => document.getElementById(id);
 const words = JSON.parse(element("words").textContent);
 let lang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
@@ -381,7 +381,7 @@ function paintDownload() {
   element("downloading").hidden = false;
   const progress = view.progress;
   const total = progress?.total;
-  element("download-version").textContent = progress ? "eta-host " + progress.version : t("download.finding");
+  element("download-version").textContent = progress ? "touko-host " + progress.version : t("download.finding");
   // A server that does not say the size still gets a count.
   element("download-size").hidden = !progress;
   if (progress)
@@ -463,7 +463,7 @@ for (const id of ["address", "token"]) {
   element(id).addEventListener("input", async (event) => {
     element("form-error").hidden = true;
     const value = event.target.value;
-    if (!/^\s*eta:\/\/connect\?/i.test(value)) return;
+    if (!/^\s*touko:\/\/connect\?/i.test(value)) return;
     const link = await api("link", { text: value });
     if (link === null) return;
     element("address").value = link.address;

@@ -44,7 +44,7 @@ async function setting(): Promise<{
 }> {
   const dir = await mkdtemp(join(tmpdir(), "eta-upgrade-"));
   dirs.push(dir);
-  const exe = join(dir, "eta-daemon");
+  const exe = join(dir, "touko-daemon");
   await writeFile(exe, script("v1"), { mode: 0o755 });
   return { dir, exe, dataDir: dir };
 }
@@ -73,13 +73,13 @@ function primary(body: Buffer, status = 200) {
 
 describe("how the daemon was started", () => {
   it("is a service when a service manager started it, else a binary; bun is source", () => {
-    expect(installKind({ INVOCATION_ID: "x" }, "/opt/eta-daemon")).toBe(
+    expect(installKind({ INVOCATION_ID: "x" }, "/opt/touko-daemon")).toBe(
       "service",
     );
     expect(
-      installKind({ XPC_SERVICE_NAME: "io.eta.daemon" }, "/opt/eta-daemon"),
+      installKind({ XPC_SERVICE_NAME: "io.touko.daemon" }, "/opt/touko-daemon"),
     ).toBe("service");
-    expect(installKind({}, "/opt/eta-daemon")).toBe("binary");
+    expect(installKind({}, "/opt/touko-daemon")).toBe("binary");
     expect(installKind({ INVOCATION_ID: "x" }, "/usr/bin/bun")).toBe("source");
   });
 });

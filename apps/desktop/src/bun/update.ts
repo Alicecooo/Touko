@@ -3,7 +3,7 @@
  *
  * Electrobun's Updater does the work (`Updater` in `electrobun/main`): the update address is
  * `release.baseUrl`, which the build writes into the bundle's `version.json`
- * (`ETA_DESKTOP_UPDATE_URL`, `electrobun.config.ts`); checking reads
+ * (`TOUKO_DESKTOP_UPDATE_URL`, `electrobun.config.ts`); checking reads
  * `<baseUrl>/<channel>-<os>-<arch>-update.json`; downloading takes the chain of bsdiff patches from
  * this build's hash when there is one and the whole `.tar.zst` when there is not, and checks what it
  * prepared; applying hands over to a helper that replaces the bundle once this process has quit, and
@@ -20,8 +20,8 @@
 import type {
   ShellUpdateState,
   ShellUpdateView,
-} from "@eta/client-contracts/desktop";
-import { compareVersions } from "@eta/client-contracts/desktop";
+} from "@touko/client-contracts/desktop";
+import { compareVersions } from "@touko/client-contracts/desktop";
 
 /** What this needs of Electrobun's Updater; the real one is passed in by `index.ts`. */
 export interface UpdaterLike {

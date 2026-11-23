@@ -1,4 +1,4 @@
-import type { McpResults, McpServerView } from "@eta/client-contracts";
+import type { McpResults, McpServerView } from "@touko/client-contracts";
 import type { Layout } from "../../../components";
 import { Clipboard, openUrl, Scroll, signal, View } from "nsh";
 import {

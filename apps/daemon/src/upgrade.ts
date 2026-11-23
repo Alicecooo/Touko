@@ -14,7 +14,7 @@
  * times without getting there, it puts the old file back and exits for the old one to start. A
  * build that cannot start at all is caught before the swap, by the trial run.
  */
-import type { DaemonInstall, DaemonPlatform } from "@eta/client-contracts";
+import type { DaemonInstall, DaemonPlatform } from "@touko/client-contracts";
 import type { Identity } from "./identity";
 import { createHash } from "node:crypto";
 import {
@@ -27,7 +27,7 @@ import {
 import { rm, writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import process from "node:process";
-import { DAEMON_DOWNLOAD_PATH } from "@eta/client-contracts";
+import { DAEMON_DOWNLOAD_PATH } from "@touko/client-contracts";
 import { previousPath, stagedPath, swapIn, tryBuild } from "./swap";
 
 /** The exit that asks the service manager for a restart: EX_TEMPFAIL. */
@@ -53,7 +53,7 @@ export function installKind(
   if (basename(execPath).startsWith("bun")) return "source";
   if (
     (env.INVOCATION_ID ?? "") !== "" ||
-    env.XPC_SERVICE_NAME === "io.eta.daemon"
+    env.XPC_SERVICE_NAME === "io.touko.daemon"
   )
     return "service";
   return "binary";
@@ -117,7 +117,7 @@ export async function upgrade(
       reason:
         install === "source"
           ? "this daemon runs from source; update the checkout instead"
-          : "this daemon is not run by a service, so nothing would start it again; run `eta-daemon install-service`",
+          : "this daemon is not run by a service, so nothing would start it again; run `touko-daemon install-service`",
     };
   if (wanted.version === options.version)
     return { ok: false, reason: `already ${wanted.version}` };
@@ -199,11 +199,11 @@ export function settleUpgrade(options: {
       if (existsSync(marker.previous)) renameSync(marker.previous, execPath);
       rmSync(path, { force: true });
       options.warn?.(
-        `[eta-daemon] ${marker.version} ${reason}; went back to ${marker.from}`,
+        `[touko-daemon] ${marker.version} ${reason}; went back to ${marker.from}`,
       );
     } catch (error) {
       options.warn?.(
-        `[eta-daemon] could not go back to ${marker.from}: ${error instanceof Error ? error.message : String(error)}`,
+        `[touko-daemon] could not go back to ${marker.from}: ${error instanceof Error ? error.message : String(error)}`,
       );
       return;
     }

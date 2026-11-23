@@ -2,7 +2,7 @@
  * Talking to a test host outside the interface: a second real client for data a test needs on
  * the host before the interface connects, and a record of the calls the interface makes.
  */
-import type { Host } from "@eta/app/src/host";
+import type { Host } from "@touko/app/src/host";
 import type { WireClient } from "../../src/connection/types";
 import { Wire } from "../../src/connection/wire";
 import { until } from "../support/temp";

@@ -1,5 +1,5 @@
-import type { EmailAccountStatus } from "@eta/client-contracts";
 import type { Icon } from "@phosphor-icons/react";
+import type { EmailAccountStatus } from "@touko/client-contracts";
 import type { CSSProperties, ReactNode } from "react";
 import type { PaneWidth } from "./pane";
 import { ArrowsClockwiseIcon } from "@phosphor-icons/react/ArrowsClockwise";
@@ -422,7 +422,7 @@ function useWideSidebar() {
  */
 export function SidebarShell({ children }: { children: ReactNode }) {
   const pane = usePaneWidth({
-    storageKey: "eta.sidebar.width",
+    storageKey: "touko.sidebar.width",
     min: 260,
     max: 420,
     fallback: useWideSidebar() ? 288 : 256,

@@ -1,4 +1,4 @@
-import type { MachineView, ProjectView } from "@eta/client-contracts";
+import type { MachineView, ProjectView } from "@touko/client-contracts";
 
 /** The last part of a path as its machine writes it, for showing a folder by its name. */
 export function folderName(path: string): string {

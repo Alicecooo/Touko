@@ -1,10 +1,10 @@
-import type { McpTuning } from "@eta/app/src/product";
+import type { McpTuning } from "@touko/app/src/product";
 /**
  * `/mcp` against a real host: servers declared in the host's `~/.touko/mcp.json`, read through the
  * `mcp` target; connecting them, and signing in to an OAuth one at a fake authorization server
  * that the host's MCP requests are routed to.
  */
-import type { AgentView, McpServerView } from "@eta/client-contracts";
+import type { AgentView, McpServerView } from "@touko/client-contracts";
 import type { HostObserver } from "../ext-support/host-observer";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -12,7 +12,7 @@ import { describe, expect, it } from "vitest";
 import {
   createFakeAuthServer,
   MCP_URL,
-} from "../../../../packages/eta-mcp/test/oauth/fake-auth-server";
+} from "../../../../packages/touko-mcp/test/oauth/fake-auth-server";
 import { withoutCaptainRows } from "../../src/ext/kit/captain";
 import mcp from "../../src/ext/mcp";
 import { observeHost } from "../ext-support/host-observer";
@@ -78,7 +78,7 @@ const server = (host: HostObserver, name: string) =>
 
 /** A host whose `mcp.json` declares `remote` (OAuth) and `broken`, an agent Ada, and `/mcp` open. */
 async function opened(options: { declare?: boolean; agent?: boolean } = {}) {
-  const dataDir = await tempDir("eta-tui-mcp-");
+  const dataDir = await tempDir("touko-tui-mcp-");
   if (options.declare ?? true) {
     await mkdir(join(dataDir, ".touko"), { recursive: true });
     await writeFile(

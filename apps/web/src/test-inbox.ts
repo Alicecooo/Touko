@@ -7,7 +7,7 @@ import type {
   InteractionView,
   UsageTotals,
   UsageWindow,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { ProductSeed } from "@/test-product";
 import type { FakeHost } from "@/test-wire";
 import { buildProductHost } from "@/test-product";

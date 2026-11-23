@@ -5,7 +5,7 @@ import type {
   MachineView,
   McpServerView,
   ProvidersView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { IconName } from "../../components/icons";
 import type { Message } from "../../i18n";
 import type { AppearanceProps } from "./appearance";

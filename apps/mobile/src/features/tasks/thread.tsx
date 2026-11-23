@@ -3,14 +3,14 @@ import type {
   TaskActivityView,
   TaskActor,
   TaskRunView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { JSX } from "nsh";
 import type { TaskDetail } from "./format";
 import {
   dependencyEntry,
   parentEntry,
   subtaskEntry,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { signal, Text, View } from "nsh";
 import { t } from "../../i18n";
 import { go } from "../../nav/links";

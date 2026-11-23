@@ -1,4 +1,4 @@
-import type { HostOptions } from "@eta/app/src/host";
+import type { HostOptions } from "@touko/app/src/host";
 /**
  * A real host in this process, the TUI's own wire to it, and the whole interface drawn in memory
  * on that wire: what the conversation view and its commands are tested on. The host makes the
@@ -11,12 +11,12 @@ import type {
   MessageView,
   ProjectView,
   SendResult,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { TuiState } from "../../src/config/types";
 import type { WireClient } from "../../src/connection/types";
 import type { RenderedApp } from "../ui-support/app";
 import { afterEach } from "vitest";
-import { scriptedModels } from "../../../eta/test/support/models";
+import { scriptedModels } from "../../../touko/test/support/models";
 import { wireUrl } from "../../src/connection/address";
 import { Wire } from "../../src/connection/wire";
 import { CONVERSATION_VIEW } from "../../src/ext/conversation/kind";
@@ -105,7 +105,7 @@ export async function hostWorld(
   const project = async () =>
     (
       await ask<{ project: ProjectView }>("projects", "create", {
-        path: await tempDir("eta-tui-project-"),
+        path: await tempDir("touko-tui-project-"),
       })
     ).project;
   /** Left out, `stewardId` is the first member; null is none. */

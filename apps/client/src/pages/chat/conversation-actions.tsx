@@ -1,4 +1,4 @@
-import type { ConversationInfo, MemberView } from "@eta/client-contracts";
+import type { ConversationInfo, MemberView } from "@touko/client-contracts";
 import { Scroll, signal, View } from "nsh";
 import { Button, Field, Label, Modal, row } from "../../components";
 import { uiText } from "../../i18n";

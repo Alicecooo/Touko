@@ -19,7 +19,7 @@ import type {
   RoutinesStatus,
   RoutineSummary,
   TaskActivityView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { FakeHost } from "@/test-wire";
 
 export const agentView = (
@@ -28,7 +28,7 @@ export const agentView = (
   name: fields.id,
   instructions: "",
   persona: "",
-  runtime: "eta",
+  runtime: "touko",
   model: "p:m",
   thinkingLevel: null,
   machineId: null,

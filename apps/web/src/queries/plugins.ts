@@ -3,7 +3,7 @@ import type {
   PluginAuditView,
   PluginResults,
   PluginView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { useListTarget, useTarget, useWireMutation } from "@/queries/wire";
 
 // Plugins on the wire: the `plugins` target and its calls. A secret is written here and never

@@ -1,5 +1,5 @@
 /** What the view and the commands ask of the host about a conversation. */
-import type { SendResult } from "@eta/client-contracts";
+import type { SendResult } from "@touko/client-contracts";
 import type { WireClient } from "../../connection/types";
 import type { ShellContext } from "../../extensions/types";
 import type { PasteRange } from "./contract";

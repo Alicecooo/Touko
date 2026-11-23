@@ -9,13 +9,13 @@ import type {
   AgentView,
   ConversationSummary,
   ProjectView,
-} from "@eta/client-contracts";
-import type { KernelModels } from "@eta/core";
+} from "@touko/client-contracts";
+import type { KernelModels } from "@touko/core";
 import type { TuiConfig } from "../../src/config/types";
 import type { RenderedApp } from "../ui-support/app";
-import { assistantMessage, fakeModels } from "@eta/core/testing";
+import { assistantMessage, fakeModels } from "@touko/core/testing";
 import { afterEach, describe, expect, it } from "vitest";
-import { call, say } from "../../../eta/test/support/models";
+import { call, say } from "../../../touko/test/support/models";
 import { wireUrl } from "../../src/connection/address";
 import { Wire } from "../../src/connection/wire";
 import { feedFor } from "../../src/ext/conversation/feed/store";
@@ -183,7 +183,7 @@ async function liveWorld(
   const { project } = await ask<{ project: ProjectView }>(
     "projects",
     "create",
-    { path: await tempDir("eta-tui-project-") },
+    { path: await tempDir("touko-tui-project-") },
   );
   const { conversation } = await ask<{ conversation: ConversationSummary }>(
     "conversations",

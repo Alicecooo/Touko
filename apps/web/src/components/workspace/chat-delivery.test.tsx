@@ -2,7 +2,7 @@ import type {
   BoardTaskDetail,
   MessageView,
   SendResult,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { act } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { plainDraft } from "@/lib/composer";

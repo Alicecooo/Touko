@@ -8,7 +8,8 @@ import type {
   PlaceListing,
   PlaceRef,
   RepoChoice,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
+import { useQuery } from "@tanstack/react-query";
 import {
   back,
   buildSuggestions,
@@ -35,8 +36,7 @@ import {
   setMachines,
   setQuery,
   setShowHidden,
-} from "@eta/client-contracts";
-import { useQuery } from "@tanstack/react-query";
+} from "@touko/client-contracts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -113,7 +113,7 @@ const machineIdOf = (page: FlowPage): string | undefined =>
   page.kind === "machine" ? undefined : page.machineId;
 
 /**
- * Choosing a directory on a machine, as the shared flow (`@eta/client-contracts` `places/flow`)
+ * Choosing a directory on a machine, as the shared flow (`@touko/client-contracts` `places/flow`)
  * says, with the web's queries behind it. The component that draws it only draws: the rows come
  * from here already worded, and Enter, the arrows and Escape go through `key`.
  */

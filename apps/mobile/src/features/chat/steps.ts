@@ -1,12 +1,12 @@
 // A reply's steps in human words (03, 03h, 04): what it read, changed, ran, was stopped from.
 
-import type { ToolBlock } from "@eta/client-contracts";
+import type { ToolBlock } from "@touko/client-contracts";
 import {
   exitCodeOf,
   patchCounts,
   shapeOf,
   summarizeArgs,
-} from "@eta/client-contracts/tool-shape";
+} from "@touko/client-contracts/tool-shape";
 import { t } from "../../i18n";
 
 export interface Step {

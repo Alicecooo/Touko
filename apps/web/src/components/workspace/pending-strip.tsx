@@ -1,4 +1,4 @@
-import type { AgentView } from "@eta/client-contracts";
+import type { AgentView } from "@touko/client-contracts";
 import type { Question } from "@/queries/questions";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";

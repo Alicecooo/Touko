@@ -1,4 +1,4 @@
-import type { MachineView } from "@eta/client-contracts";
+import type { MachineView } from "@touko/client-contracts";
 import type { SettingsTab } from "../../nav/links";
 import { signal, Text, View } from "nsh";
 import { machineById, machines } from "../../app/lists";

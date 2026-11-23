@@ -4,7 +4,7 @@ export const shellMessages = defineMessages({
   en: {
     connected: "Connected to {url}",
     temporaryWarning:
-      "Temporary host: agents stop when you quit eta. Run /install-service to install a resident host.",
+      "Temporary host: agents stop when you quit Touko. Run /install-service to install a resident host.",
     versionWarning: "Host version {host} differs from eta {tui}.",
     fallbackWarning:
       "The address in the settings does not answer; connected to the host running on this computer ({url}).",

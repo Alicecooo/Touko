@@ -1,4 +1,4 @@
-import type { EmailProposalView } from "@eta/client-contracts";
+import type { EmailProposalView } from "@touko/client-contracts";
 import { afterEach, describe, expect, it } from "vitest";
 import { setWire } from "@/lib/wire";
 import { buildProductHost } from "@/test-product";
@@ -18,7 +18,7 @@ const proposal: EmailProposalView = {
   to: "bob@example.com",
   cc: "",
   bcc: "",
-  subject: "[eta-mp] Project update",
+  subject: "[touko-mp] Project update",
   markdown: "# Update",
   error: null,
   createdAt: 1,
@@ -65,7 +65,7 @@ describe("email proposal card", () => {
     );
     expect(fields).toEqual([
       ["收件人", "bob@example.com"],
-      ["主题", "[eta-mp] Project update"],
+      ["主题", "[touko-mp] Project update"],
       ["正文", "# Update"],
     ]);
   });

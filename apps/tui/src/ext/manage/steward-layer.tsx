@@ -1,4 +1,4 @@
-import type { ConversationInfo } from "@eta/client-contracts";
+import type { ConversationInfo } from "@touko/client-contracts";
 import type { LayerHandle } from "../../extensions/types";
 import type { Row } from "../../ui/components/row-list";
 import type { StewardChoice } from "./actions";

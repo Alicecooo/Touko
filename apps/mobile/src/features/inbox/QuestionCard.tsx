@@ -1,4 +1,4 @@
-import type { InboxResponse, InteractionView } from "@eta/client-contracts";
+import type { InboxResponse, InteractionView } from "@touko/client-contracts";
 import { signal, Text, View } from "nsh";
 import { Input } from "nsh/base";
 import { agentById, conversations } from "../../app/lists";

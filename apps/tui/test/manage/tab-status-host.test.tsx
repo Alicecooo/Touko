@@ -3,7 +3,7 @@
  * front too, and go once the conversation is read.
  */
 import { describe, expect, it } from "vitest";
-import { say } from "../../../eta/test/support/models";
+import { say } from "../../../touko/test/support/models";
 import { CONVERSATION_VIEW } from "../../src/ext/conversation/kind";
 import { screenShows } from "../conversation/view-host-world";
 import { until } from "../support/temp";

@@ -6,11 +6,11 @@ import type {
   LlmAccounts,
   LlmModel,
   ProvidersView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { Locale } from "../../config/types";
 import type { WireClient, WireState } from "../../connection/types";
 import type { Model } from "../kit/models";
-import { LLM_PROVIDER_ID } from "@eta/client-contracts";
+import { LLM_PROVIDER_ID } from "@touko/client-contracts";
 import { ordinaryAgents } from "../kit/captain";
 import { buildModels, usableModels } from "../kit/models";
 
@@ -43,7 +43,7 @@ export function preferredModel(
 ): Model | undefined {
   const usable = usableModels(models);
   const newest = [...agents]
-    .filter((agent) => agent.runtime === "eta" && agent.model !== null)
+    .filter((agent) => agent.runtime === "touko" && agent.model !== null)
     .sort((a, b) => b.createdAt - a.createdAt);
   for (const agent of newest) {
     const used = usable.find((model) => model.id === agent.model);

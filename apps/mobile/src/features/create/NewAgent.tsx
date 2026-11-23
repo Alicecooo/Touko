@@ -5,7 +5,7 @@ import type {
   AgentRuntimeInfo,
   MachineView,
   ThinkingLevel,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { ScrollRef } from "nsh";
 import type { SelectOption } from "../../ui/SelectSheet";
 import type { Model } from "./models";
@@ -49,7 +49,7 @@ type Answer = AgentRuntimeInfo[] | null | undefined;
 function useDraft() {
   const name = signal("");
   const machineId = signal("");
-  const runtime = signal<AgentRuntime>("eta");
+  const runtime = signal<AgentRuntime>("touko");
   const model = signal("");
   const thinking = signal("");
   const persona = signal("");
@@ -90,7 +90,7 @@ function useDraft() {
   }
 
   const runtimes = (): Answer => answers()[keyOf(machineId())];
-  const external = () => runtime() !== "eta";
+  const external = () => runtime() !== "touko";
   const models = computed((): Model[] | null | undefined => {
     if (!external()) return providerModels();
     const known = runtimes();
@@ -128,7 +128,7 @@ function useDraft() {
             next,
           }),
     );
-    runtime.set("eta");
+    runtime.set("touko");
     model.set("");
     modelError.set(undefined);
   });
@@ -275,7 +275,7 @@ export function NewAgentScreen() {
   const runtimeOptions = (): SelectOption<string>[] => {
     const known = draft.runtimes();
     const options: SelectOption<string>[] = [
-      { value: "eta", label: t("create.agent.runtimeEta") },
+      { value: "touko", label: t("create.agent.runtimeEta") },
     ];
     if (known === undefined)
       options.push({
@@ -533,7 +533,7 @@ function InstructionsStep(props: { draft: Draft }) {
       sending.set(false);
       return;
     }
-    if (fields.model && fields.runtime === "eta") rememberModel(fields.model);
+    if (fields.model && fields.runtime === "touko") rememberModel(fields.model);
     toast(t("create.agent.created", { name: made.name }));
     try {
       const { conversation } = await call<AgentResults["direct"]>(

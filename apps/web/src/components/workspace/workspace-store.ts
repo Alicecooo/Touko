@@ -5,7 +5,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { translate } from "@/lib/i18n";
 
-export const storageKey = "eta.workspace.v1";
+export const storageKey = "touko.workspace.v1";
 
 // Local UI state only; everything else lives in the control plane. Read one
 // field at a time (readWorkspace): what this schema does not have is dropped.

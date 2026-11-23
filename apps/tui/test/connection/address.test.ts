@@ -10,8 +10,8 @@ describe("normalizeAddress", () => {
     expect(normalizeAddress("http://127.0.0.1:8787")).toBe(
       "http://127.0.0.1:8787",
     );
-    expect(normalizeAddress("https://eta.example.com")).toBe(
-      "https://eta.example.com",
+    expect(normalizeAddress("https://touko.example.com")).toBe(
+      "https://touko.example.com",
     );
   });
 
@@ -60,7 +60,9 @@ describe("normalizeAddress", () => {
 describe("wireUrl", () => {
   it("is the base with a ws scheme and /ws", () => {
     expect(wireUrl("http://127.0.0.1:8787")).toBe("ws://127.0.0.1:8787/ws");
-    expect(wireUrl("https://eta.example.com")).toBe("wss://eta.example.com/ws");
+    expect(wireUrl("https://touko.example.com")).toBe(
+      "wss://touko.example.com/ws",
+    );
   });
 });
 

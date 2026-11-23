@@ -15,7 +15,7 @@ import { useSyncExternalStore } from "react";
  */
 
 /** Where the choices are kept. */
-const STORAGE_KEY = "eta.card-folds.v1";
+const STORAGE_KEY = "touko.card-folds.v1";
 /**
  * How many choices to remember. A row's fold matters while the row is being read; past a few hundred
  * the choices kept are ones no reader will look for again.

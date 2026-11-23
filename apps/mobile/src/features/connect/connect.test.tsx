@@ -1,24 +1,24 @@
-import { parseConnectLink } from "@eta/client-contracts/connect-link";
+import { parseConnectLink } from "@touko/client-contracts/connect-link";
 import { expect, open, test } from "nsh/test";
 
 const DEV = "../../../DevApp.tsx";
 const form = (extra: Record<string, string> = {}) =>
-  open(DEV, { storage: { "eta.language": "zh", ...extra } });
+  open(DEV, { storage: { "touko.language": "zh", ...extra } });
 
 test("parseConnectLink reads the host's link and nothing else", () => {
   expect(
     parseConnectLink(
-      "eta://connect?address=https%3A%2F%2Fmac-studio.ts.net&token=a%2Bb",
+      "touko://connect?address=https%3A%2F%2Fmac-studio.ts.net&token=a%2Bb",
     ),
   ).toEqual({
     address: "https://mac-studio.ts.net",
     token: "a+b",
   });
-  expect(parseConnectLink("  eta://connect?address=mac-studio  ")).toEqual({
+  expect(parseConnectLink("  touko://connect?address=mac-studio  ")).toEqual({
     address: "mac-studio",
     token: "",
   });
-  expect(parseConnectLink("eta://connect?token=x")).toBeUndefined();
+  expect(parseConnectLink("touko://connect?token=x")).toBeUndefined();
   expect(parseConnectLink("mac-studio.ts.net")).toBeUndefined();
 });
 
@@ -33,7 +33,7 @@ test("08: connecting with an address opens the app", async () => {
   await app.type("id:connect-token", "secret");
   await app.press("连接");
   await app.waitFor("id:tab-inbox");
-  expect(JSON.parse(app.storage()["eta.host"] ?? "{}")).toEqual({
+  expect(JSON.parse(app.storage()["touko.host"] ?? "{}")).toEqual({
     address: "mac-studio.tail3f2a.ts.net",
     token: "secret",
   });
@@ -43,7 +43,7 @@ test("a pasted link fills the form", async () => {
   const app = await form();
   await app.waitFor("id:connect-address");
   await app.paste("id:connect-address", {
-    text: "eta://connect?address=mac-studio.tail3f2a.ts.net&token=secret",
+    text: "touko://connect?address=mac-studio.tail3f2a.ts.net&token=secret",
   });
   await app.waitUntil(() => app.value("id:connect-token") === "secret");
   expect(app.value("id:connect-address")).toBe("mac-studio.tail3f2a.ts.net");
@@ -62,7 +62,7 @@ for (const [refuse, message] of [
   ["timeout", "宿主没有及时回应。"],
 ]) {
   test(`08a: ${refuse}`, async () => {
-    const app = await form({ "eta.fake.refuse": refuse as string });
+    const app = await form({ "touko.fake.refuse": refuse as string });
     await app.waitFor("id:connect-address");
     await app.type("id:connect-address", "mac-studio.tail3f2a.ts.net");
     await app.press("连接");
@@ -78,12 +78,12 @@ test("08b′: it gives up after a while, keeps the host, and can change it", asy
   const app = await open(DEV, {
     clock: {},
     storage: {
-      "eta.language": "zh",
-      "eta.host": JSON.stringify({
+      "touko.language": "zh",
+      "touko.host": JSON.stringify({
         address: "mac-studio.tail3f2a.ts.net",
         token: "secret",
       }),
-      "eta.fake.scenario": "drop",
+      "touko.fake.scenario": "drop",
     },
   });
   await app.waitFor("id:tab-inbox");
@@ -98,17 +98,17 @@ test("08b′: it gives up after a while, keeps the host, and can change it", asy
   ).toBe(true);
   await app.press("换一台主机");
   await app.waitFor("连一次主机，所有机器都在。");
-  expect(app.storage()["eta.host"]).toBeUndefined();
+  expect(app.storage()["touko.host"]).toBeUndefined();
   expect(app.value("id:connect-token")).toBe("");
 });
 
 test("08c: the steps follow the host, and the app comes in by itself", async () => {
   const app = await open(DEV, {
     storage: {
-      "eta.language": "zh",
-      "eta.host": JSON.stringify({ address: "fake", token: "" }),
-      "eta.fake.scenario": "uninitialized",
-      "eta.fake.live": "1",
+      "touko.language": "zh",
+      "touko.host": JSON.stringify({ address: "fake", token: "" }),
+      "touko.fake.scenario": "uninitialized",
+      "touko.fake.live": "1",
     },
   });
   await app.waitFor("mac-studio 还没准备好");

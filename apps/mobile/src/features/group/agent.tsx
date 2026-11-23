@@ -1,6 +1,6 @@
 // 03h2 Agent info: read-only. Editing an agent stays on the desktop.
 
-import type { AgentView } from "@eta/client-contracts";
+import type { AgentView } from "@touko/client-contracts";
 import { Text, View } from "nsh";
 import { agentById, machineById } from "../../app/lists";
 import { t } from "../../i18n";
@@ -9,7 +9,7 @@ import { Body, Header, Page } from "../../ui/Page";
 import { Empty } from "../../ui/States";
 import { modelName, statusLabel } from "./shared";
 
-const RUNTIMES: Record<Exclude<AgentView["runtime"], "eta">, string> = {
+const RUNTIMES: Record<Exclude<AgentView["runtime"], "touko">, string> = {
   claude: "Claude Code",
   codex: "Codex",
   opencode: "OpenCode",
@@ -37,14 +37,16 @@ export function AgentInfoScreen(props: { id: string }) {
     return machineById(pinned)?.name ?? pinned;
   };
   const runtime = () => {
-    const current = agent()?.runtime ?? "eta";
-    return current === "eta" ? t("group.agent.runtimeEta") : RUNTIMES[current];
+    const current = agent()?.runtime ?? "touko";
+    return current === "touko"
+      ? t("group.agent.runtimeEta")
+      : RUNTIMES[current];
   };
   const model = () => {
     const current = agent()?.model ?? null;
     if (current !== null) return modelName(current);
     return t(
-      agent()?.runtime === "eta"
+      agent()?.runtime === "touko"
         ? "group.agent.modelDefault"
         : "group.agent.modelRuntimeDefault",
     );

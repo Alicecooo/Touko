@@ -3,7 +3,7 @@
  * left, so the layer fits the terminal without scrolling as a whole, and Ink's frame is never
  * taller than the terminal.
  */
-import type { AgentView, ProjectView } from "@eta/client-contracts";
+import type { AgentView, ProjectView } from "@touko/client-contracts";
 import type { HostRendered } from "../ext-support/render-with-host";
 import { stripVTControlCharacters } from "node:util";
 import { describe, expect, it } from "vitest";
@@ -179,16 +179,16 @@ describe("/new on a 60×9 terminal", () => {
     });
     for (let i = 0; i < 3; i += 1)
       await r.wire.call<{ project: ProjectView }>("projects", "create", {
-        path: await tempDir(`eta-tui-gate-${i}-`),
+        path: await tempDir(`touko-tui-gate-${i}-`),
       });
     await r.runCommand("/new");
     await r.waitFor("New conversation");
     await r.settle();
     // Into searching, where the projects are the rows; the box's own `›` is not the cursor.
     await r.press(KEYS.enter);
-    await r.waitFor("eta-tui-gate-");
+    await r.waitFor("touko-tui-gate-");
     await r.settle();
-    const cursorOnRow = /› \S*eta-tui-gate-/;
+    const cursorOnRow = /› \S*touko-tui-gate-/;
     expect(r.screen()).toMatch(cursorOnRow);
     await r.press("\u001B[5~");
     await r.settle();

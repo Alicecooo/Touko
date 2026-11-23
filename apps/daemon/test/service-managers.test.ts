@@ -19,15 +19,15 @@ import {
 import { ERROR_ACCESS_DENIED, WindowsError } from "../src/windows-api";
 
 const unit: ServiceUnit = {
-  name: "io.eta.host",
-  description: "eta host",
+  name: "io.touko.host",
+  description: "Touko host",
   args: [],
 };
-const command = { program: "/opt/eta-host", args: ["--port", "8790"] };
+const command = { program: "/opt/touko-host", args: ["--port", "8790"] };
 const uid = process.getuid?.() ?? 501;
 const job = {
-  name: "io.eta.host-upgrade",
-  argv: ["/opt/eta-host", "upgrade"],
+  name: "io.touko.host-upgrade",
+  argv: ["/opt/touko-host", "upgrade"],
   passEnv: ["SERVICE_TEST_TOKEN"],
 };
 
@@ -120,7 +120,7 @@ describe("systemd", () => {
     expect(await manager.installed()).toBeUndefined();
     await mkdir(join(home, ".config", "systemd", "user"), { recursive: true });
     await writeFile(
-      join(home, ".config", "systemd", "user", "io.eta.host.service"),
+      join(home, ".config", "systemd", "user", "io.touko.host.service"),
       "",
     );
     await expect(manager.installed()).rejects.toThrow(
@@ -133,8 +133,8 @@ describe("systemd", () => {
     await systemdManager(unit, home, run).install(command);
     expect(calls).toEqual([
       "systemctl --user daemon-reload",
-      "systemctl --user enable io.eta.host.service",
-      "systemctl --user restart io.eta.host.service",
+      "systemctl --user enable io.touko.host.service",
+      "systemctl --user restart io.touko.host.service",
     ]);
   });
 
@@ -143,17 +143,17 @@ describe("systemd", () => {
     const { calls, run } = recorder();
     await systemdRunner(run).start(job);
     expect(calls).toEqual([
-      "systemd-run --user --unit=io.eta.host-upgrade --collect --quiet --property=KillMode=mixed --property=TimeoutStopSec=infinity --setenv=SERVICE_TEST_TOKEN -- /opt/eta-host upgrade",
+      "systemd-run --user --unit=io.touko.host-upgrade --collect --quiet --property=KillMode=mixed --property=TimeoutStopSec=infinity --setenv=SERVICE_TEST_TOKEN -- /opt/touko-host upgrade",
     ]);
     await systemdRunner(run).stop(job.name);
     expect(calls[1]).toBe(
-      "systemctl --user stop --no-block io.eta.host-upgrade",
+      "systemctl --user stop --no-block io.touko.host-upgrade",
     );
   });
 });
 
 describe("launchd", () => {
-  const target = `gui/${uid}/io.eta.host`;
+  const target = `gui/${uid}/io.touko.host`;
   const printed = (state: string, rest = "") =>
     `${target} = {\n\tactive count = 1\n\tstate = ${state}\n${rest}\tendpoints = {\n\t\t"x" = {\n\t\t\tstate = active\n\t\t}\n\t}\n}\n`;
 
@@ -222,7 +222,7 @@ describe("launchd", () => {
     expect(await manager.installed()).toBeUndefined();
     await manager.install(command);
     expect(await manager.installed()).toEqual([
-      "/opt/eta-host",
+      "/opt/touko-host",
       "--port",
       "8790",
     ]);
@@ -245,7 +245,7 @@ describe("launchd", () => {
       home,
       "Library",
       "LaunchAgents",
-      "io.eta.host.plist",
+      "io.touko.host.plist",
     );
     const { calls, run } = recorder({
       "launchctl print": [new Error("113"), "loaded"],
@@ -309,8 +309,8 @@ describe("launchd", () => {
 
 describe("windows", () => {
   const worker = {
-    name: "io.eta.host-upgrade",
-    description: "eta host upgrade",
+    name: "io.touko.host-upgrade",
+    description: "Touko host upgrade",
   };
   const user = { account: "PC\\me", sid: "S-1-5-21-1" };
 
@@ -365,14 +365,14 @@ describe("windows", () => {
     api,
     password: () => Promise.resolve("hunter2"),
   });
-  const config = () => join(home, ".touko", "service", "io.eta.host.json");
+  const config = () => join(home, ".touko", "service", "io.touko.host.json");
 
   async function write(state: object): Promise<void> {
     await mkdir(dirname(config()), { recursive: true });
     const file = join(home, "state.json");
     await writeFile(
       config(),
-      JSON.stringify({ argv: ["C:\\eta-host.exe"], state: file }),
+      JSON.stringify({ argv: ["C:\\touko-host.exe"], state: file }),
     );
     await writeFile(file, JSON.stringify(state));
   }
@@ -389,7 +389,7 @@ describe("windows", () => {
     const { api, services } = fakeWindows();
     services.set(unit.name, "running");
     expect(await windowsManager(unit, options(api)).installed()).toEqual([
-      "C:\\eta-host.exe",
+      "C:\\touko-host.exe",
     ]);
   });
 
@@ -436,7 +436,7 @@ describe("windows", () => {
   });
 
   const program = {
-    program: "C:\\my apps\\eta-host.exe",
+    program: "C:\\my apps\\touko-host.exe",
     args: ["--port", "1"],
   };
 
@@ -445,22 +445,22 @@ describe("windows", () => {
     await windowsManager(unit, options(api)).install(program);
     expect(calls).toEqual([
       "grant",
-      "register io.eta.host",
-      "register io.eta.host-upgrade",
-      "stop io.eta.host",
-      "start io.eta.host",
+      "register io.touko.host",
+      "register io.touko.host-upgrade",
+      "stop io.touko.host",
+      "start io.touko.host",
     ]);
     expect(registered[0]).toMatchObject({
-      name: "io.eta.host",
+      name: "io.touko.host",
       automatic: true,
       account: user.account,
       sid: user.sid,
     });
     expect(registered[0]?.command).toBe(
-      `"C:\\my apps\\eta-host.exe" service-run --name io.eta.host --config ${config()}`,
+      `"C:\\my apps\\touko-host.exe" service-run --name io.touko.host --config ${config()}`,
     );
     expect(registered[1]).toMatchObject({
-      name: "io.eta.host-upgrade",
+      name: "io.touko.host-upgrade",
       automatic: false,
     });
     expect(JSON.parse(await readFile(config(), "utf8")).argv).toEqual([
@@ -536,10 +536,10 @@ describe("windows", () => {
     await manager.install(program);
     await manager.uninstall(program);
     expect(calls.slice(-5)).toEqual([
-      "stop io.eta.host-upgrade",
-      "delete io.eta.host-upgrade",
-      "stop io.eta.host",
-      "delete io.eta.host",
+      "stop io.touko.host-upgrade",
+      "delete io.touko.host-upgrade",
+      "stop io.touko.host",
+      "delete io.touko.host",
       `revoke ${user.sid}`,
     ]);
     expect(services.size).toBe(0);
@@ -569,7 +569,7 @@ describe("windows", () => {
 
   it("runs a detached job from a copy, with what it needs in a file only it reads", async () => {
     process.env.SERVICE_TEST_TOKEN = "s3cret";
-    const file = join(home, "eta-host.exe");
+    const file = join(home, "touko-host.exe");
     await writeFile(file, "program");
     const { api, calls } = fakeWindows();
     await windowsRunner({ worker, home, api }).start({
@@ -591,7 +591,7 @@ describe("windows", () => {
   });
 
   it("takes the copy back when the run cannot start", async () => {
-    const file = join(home, "eta-host.exe");
+    const file = join(home, "touko-host.exe");
     await writeFile(file, "program");
     const { api } = fakeWindows();
     const failing = {
@@ -642,7 +642,7 @@ describe("choosing", () => {
           );
           expect(() => detachedRunner()).toThrow(/win32/);
         } else {
-          expect(serviceManager(unit).name).toBe("io.eta.host");
+          expect(serviceManager(unit).name).toBe("io.touko.host");
           expect(detachedRunner()).toBeDefined();
         }
       } finally {

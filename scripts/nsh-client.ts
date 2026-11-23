@@ -11,12 +11,12 @@ import {
 import { createRequire } from "node:module";
 import { basename, dirname, join, resolve } from "node:path";
 import process from "node:process";
-import { thirdPartyNotices } from "../apps/eta/scripts/notices";
+import { thirdPartyNotices } from "../apps/touko/scripts/notices";
 
 const root = resolve(import.meta.dir, "..");
 const cwd = join(root, "apps", "client");
 const args = process.argv.slice(2);
-const nsh = process.env.ETA_NSH ?? "nsh";
+const nsh = process.env.TOUKO_NSH ?? "nsh";
 const fromClient = createRequire(join(cwd, "package.json"));
 const meta = (await Bun.file(join(cwd, "nsh.json")).json()) as {
   id: string;
@@ -85,8 +85,8 @@ if (args[0] !== "publish" && args[0] !== "update-manifest") {
   );
 }
 
-const updateUrl = process.env.ETA_CLIENT_UPDATE_URL;
-const updateKey = process.env.ETA_CLIENT_UPDATE_PUBLIC_KEY;
+const updateUrl = process.env.TOUKO_CLIENT_UPDATE_URL;
+const updateKey = process.env.TOUKO_CLIENT_UPDATE_PUBLIC_KEY;
 const updateEnabled = desktop && !!(updateUrl || updateKey);
 const manifest =
   args[0] === "update-manifest" &&
@@ -100,7 +100,7 @@ try {
   if (updateEnabled || manifest) {
     if (!updateUrl || !updateKey)
       throw new Error(
-        "ETA_CLIENT_UPDATE_URL and ETA_CLIENT_UPDATE_PUBLIC_KEY must be set together.",
+        "TOUKO_CLIENT_UPDATE_URL and TOUKO_CLIENT_UPDATE_PUBLIC_KEY must be set together.",
       );
     const endpoint = new URL(updateUrl);
     const local =
@@ -143,8 +143,8 @@ try {
         ...meta,
         ...(manifest
           ? {
-              id: process.env.ETA_CLIENT_ID ?? meta.id,
-              version: process.env.ETA_CLIENT_VERSION ?? meta.version,
+              id: process.env.TOUKO_CLIENT_ID ?? meta.id,
+              version: process.env.TOUKO_CLIENT_VERSION ?? meta.version,
             }
           : {}),
         updater: { url: endpoint.href, publicKey: updateKey },
@@ -198,11 +198,11 @@ if (desktop) {
         : bundle;
   const launcher = join(
     resources,
-    target === "windows" ? "eta-bootstrap.exe" : "eta-bootstrap",
+    target === "windows" ? "touko-bootstrap.exe" : "touko-bootstrap",
   );
-  const upstream = process.env.ETA_HOST_UPSTREAM;
+  const upstream = process.env.TOUKO_HOST_UPSTREAM;
   const define = upstream
-    ? ["--define", `ETA_HOST_UPSTREAM=${JSON.stringify(upstream)}`]
+    ? ["--define", `TOUKO_HOST_UPSTREAM=${JSON.stringify(upstream)}`]
     : [];
   const arch = option("--arch");
 

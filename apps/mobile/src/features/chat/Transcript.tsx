@@ -1,8 +1,8 @@
-import type { AttachmentView, MessageView } from "@eta/client-contracts";
+import type { AttachmentView, MessageView } from "@touko/client-contracts";
 import type { ListRef } from "nsh";
 import type { Chat } from "./conversation";
 import type { Outgoing } from "./outbox";
-import { publishedRefs, withRealmCalls } from "@eta/client-contracts";
+import { publishedRefs, withRealmCalls } from "@touko/client-contracts";
 import { computed, effect, List, signal, Text, untracked, View } from "nsh";
 import { t } from "../../i18n";
 import { open } from "../../nav/stack";

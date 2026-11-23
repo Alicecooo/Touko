@@ -13,7 +13,7 @@ bun run --cwd apps/web build  # Web page, artifacts in apps/web/dist
 ## 2. Start host
 
 ```sh
-bun apps/eta/src/main.ts \
+bun apps/touko/src/main.ts \
   --data-dir ~/eta-demo \
   --port 18800 \
   --web-dir apps/web/dist \
@@ -45,7 +45,7 @@ You only need to pass the token once: the host exchanges it for a cookie, after 
 To sign in to MCP's OAuth on this instance, also pass the public URL when starting the host so callbacks land back on the tunnel:
 
 ```sh
-ETA_PUBLIC_URL=https://<random-words>.trycloudflare.com bun apps/eta/src/main.ts ...
+TOUKO_PUBLIC_URL=https://<random-words>.trycloudflare.com bun apps/touko/src/main.ts ...
 ```
 
 ## Updating and stopping

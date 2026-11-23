@@ -98,7 +98,7 @@ describe("asking for a host already running", () => {
     ).toBeUndefined();
     expect(
       await runningHost(
-        await answering("Usage: eta-host", 2),
+        await answering("Usage: touko-host", 2),
         dir,
         process.env,
       ),

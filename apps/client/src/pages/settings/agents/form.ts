@@ -5,8 +5,8 @@ import type {
   AgentRuntimeInfo,
   MachineView,
   ThinkingLevel,
-} from "@eta/client-contracts";
-import { AGENT_RUNTIMES } from "@eta/client-contracts";
+} from "@touko/client-contracts";
+import { AGENT_RUNTIMES } from "@touko/client-contracts";
 import { cleanup, effect, signal } from "nsh";
 import { useModels } from "../../../components/model-select";
 import { uiText } from "../../../i18n";
@@ -26,7 +26,7 @@ export function createAgentForm(props: AgentEditorProps) {
   const name = signal(saved?.name ?? "");
   const instructions = signal(saved?.instructions ?? "");
   const model = signal(saved?.model ?? "");
-  const runtime = signal<AgentRuntime>(saved?.runtime ?? "eta");
+  const runtime = signal<AgentRuntime>(saved?.runtime ?? "touko");
   const persona = signal(saved?.persona ?? "");
   const plugins = signal(saved?.plugins ?? []);
   const machineId = signal<string | null>(saved?.machineId ?? null);
@@ -44,9 +44,9 @@ export function createAgentForm(props: AgentEditorProps) {
   const canSave = () => {
     if (busy() || !name().trim()) return false;
     return (
-      runtime() !== "eta" ||
+      runtime() !== "touko" ||
       Boolean(model().trim()) ||
-      Boolean(saved?.runtime === "eta" && !saved.model)
+      Boolean(saved?.runtime === "touko" && !saved.model)
     );
   };
   follow(() => "machines");
@@ -63,7 +63,7 @@ export function createAgentForm(props: AgentEditorProps) {
       );
   const showRunsOn = () =>
     creating ||
-    runtime() === "eta" ||
+    runtime() === "touko" ||
     Boolean(machineId()) ||
     machines().length > 1;
   const runtimeList = () => [
@@ -75,7 +75,7 @@ export function createAgentForm(props: AgentEditorProps) {
   ];
   const external = () => installed()?.find((item) => item.id === runtime());
   const runtimeLabel = (id: AgentRuntime) =>
-    id === "eta"
+    id === "touko"
       ? uiText("etaBuiltIn")
       : (installed()?.find((item) => item.id === id)?.label ??
         (
@@ -87,10 +87,10 @@ export function createAgentForm(props: AgentEditorProps) {
           } as Record<string, string>
         )[id] ??
         id);
-  const noModels = () => runtime() === "eta" && models().length === 0;
+  const noModels = () => runtime() === "touko" && models().length === 0;
   const missingModel = () =>
     Boolean(model().trim()) &&
-    (runtime() === "eta"
+    (runtime() === "touko"
       ? !models().some((entry) => entry.id === model())
       : external()?.status === "missing" ||
         Boolean(
@@ -136,7 +136,9 @@ export function createAgentForm(props: AgentEditorProps) {
   function runtimeModel() {
     const value = model().trim();
     if (!value) return null;
-    return runtime() !== "eta" && !value.includes(":") && value !== saved?.model
+    return runtime() !== "touko" &&
+      !value.includes(":") &&
+      value !== saved?.model
       ? `${runtime()}:${value}`
       : value;
   }

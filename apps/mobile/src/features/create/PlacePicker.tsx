@@ -1,4 +1,4 @@
-import type { CloneView, RecentPlace } from "@eta/client-contracts";
+import type { CloneView, RecentPlace } from "@touko/client-contracts";
 import type { PlaceChoice } from "./place-flow";
 import { Scroll, Text, View } from "nsh";
 import { Input } from "nsh/base";

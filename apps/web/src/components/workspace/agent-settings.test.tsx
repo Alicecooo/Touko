@@ -69,7 +69,7 @@ function row(container: HTMLElement, name: string) {
 }
 
 describe("AgentSettings", () => {
-  it("warns about an eta agent's missing model, and not about a runtime's own", async () => {
+  it("warns about a Touko agent's missing model, and not about a runtime's own", async () => {
     const container = await render();
     expect(row(container, "审查").textContent).toContain("M1");
     expect(row(container, "审查").textContent).not.toContain("已不可用");

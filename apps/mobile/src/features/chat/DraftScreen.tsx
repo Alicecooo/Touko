@@ -3,8 +3,8 @@ import type {
   MessageView,
   TaskDraftData,
   TaskFields,
-} from "@eta/client-contracts";
-import { draftStatus } from "@eta/client-contracts";
+} from "@touko/client-contracts";
+import { draftStatus } from "@touko/client-contracts";
 import { signal, Text, View } from "nsh";
 import { Input } from "nsh/base";
 import { t } from "../../i18n";

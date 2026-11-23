@@ -9,7 +9,7 @@ import type {
   TaskQueueReason,
   TaskRunStatus,
   TaskRunView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { TextKey } from "../../i18n";
 import { agentById, machineById } from "../../app/lists";
 import { t } from "../../i18n";

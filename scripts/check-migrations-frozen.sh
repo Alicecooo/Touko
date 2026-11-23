@@ -4,13 +4,12 @@
 #
 #   scripts/check-migrations-frozen.sh [<previous tag>] [<commit>]
 #
-# Compares apps/eta/src/migrations/ at <commit> (HEAD) with the previous tag: by default the
-# highest `v*` tag below $TAG (the tag being released), or below none when $TAG is unset. Each file
-# there must be at <commit> under the same name with the same blob, which is a hash of its content.
+# Compares the host migrations at <commit> (HEAD) with the previous tag: by default the highest
+# `v*` tag below $TAG (the tag being released), or below none when $TAG is unset. Each migration
+# must be at <commit> under the same name with the same contents, even if its directory moved.
 # Needs the tags fetched.
 set -euo pipefail
 
-DIR=apps/eta/src/migrations
 commit=${2:-HEAD}
 previous=${1:-}
 
@@ -28,9 +27,23 @@ if [[ -z $previous ]]; then
   exit 0
 fi
 
-echo "Holding $DIR at $(git rev-parse --short "$commit") to $previous."
+migration_dir() {
+  if git cat-file -e "$1:apps/touko/src/migrations" 2>/dev/null; then
+    echo apps/touko/src/migrations
+  elif git cat-file -e "$1:apps/eta/src/migrations" 2>/dev/null; then
+    echo apps/eta/src/migrations
+  else
+    echo "No migration directory at $1" >&2
+    return 1
+  fi
+}
+
+dir=$(migration_dir "$commit")
+previous_dir=$(migration_dir "$previous")
+echo "Holding $dir at $(git rev-parse --short "$commit") to $previous."
 broken=0
-while read -r _mode _type blob path; do
+while read -r _mode _type blob old_path; do
+  path="$dir/${old_path##*/}"
   now=$(git rev-parse -q --verify "$commit:$path" || true)
   if [[ -z $now ]]; then
     echo "::error file=$path::$path is in $previous and gone or renamed here. Put it back and add a new migration instead."
@@ -39,7 +52,7 @@ while read -r _mode _type blob path; do
     echo "::error file=$path::$path changed since $previous. Put it back and add a new migration instead."
     broken=1
   fi
-done < <(git ls-tree -r "$previous" -- "$DIR/")
+done < <(git ls-tree -r "$previous" -- "$previous_dir/")
 if [[ $broken != 0 ]]; then
   echo "A migration that went out in a tag stays as it is: hosts that ran it would refuse every later build, or quietly not run the change."
   exit 1

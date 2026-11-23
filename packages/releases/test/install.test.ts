@@ -8,8 +8,8 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { downloadHost } from "../src/install";
 
-const BODY = "#!/bin/sh\necho eta-host 0.3.0\n";
-const ASSET = "eta-host-windows-x64.exe";
+const BODY = "#!/bin/sh\necho touko-host 0.3.0\n";
+const ASSET = "touko-host-windows-x64.exe";
 
 let dir: string;
 let server: ReturnType<typeof Bun.serve>;
@@ -23,13 +23,13 @@ beforeEach(async () => {
         return Response.json([
           {
             tag_name: "v0.3.0",
-            assets: [ASSET, "SHA256SUMS", "eta-host.json"].map((name) => ({
+            assets: [ASSET, "SHA256SUMS", "touko-host.json"].map((name) => ({
               name,
               url: `${origin}/files/${name}`,
             })),
           },
         ]);
-      if (pathname === "/files/eta-host.json")
+      if (pathname === "/files/touko-host.json")
         return Response.json({ version: "0.3.0", minDesktop: "0.1.0" });
       if (pathname === "/files/SHA256SUMS")
         return new Response(
@@ -57,9 +57,9 @@ vi.mock("../src/host", async (original) => {
 
 const options = (tryBuild: (file: string) => Promise<string>) => ({
   dir,
-  name: "eta-host.exe",
+  name: "touko-host.exe",
   appVersion: "0.2.0",
-  env: { ETA_RELEASES_URL: `http://127.0.0.1:${String(server.port)}/repo` },
+  env: { TOUKO_RELEASES_URL: `http://127.0.0.1:${String(server.port)}/repo` },
   onProgress: () => {},
   tryBuild,
 });
@@ -70,12 +70,12 @@ describe("the app's first host", () => {
     const file = await downloadHost(
       options(async (path) => {
         tried.push(path);
-        return "eta-host 0.3.0 (abc)";
+        return "touko-host 0.3.0 (abc)";
       }),
     );
-    expect(tried[0]).toMatch(/eta-host\.\d+\.download\.exe$/);
-    expect(file).toBe(join(dir, "eta-host.exe"));
-    expect(await readdir(dir)).toEqual(["eta-host.exe"]);
+    expect(tried[0]).toMatch(/touko-host\.\d+\.download\.exe$/);
+    expect(file).toBe(join(dir, "touko-host.exe"));
+    expect(await readdir(dir)).toEqual(["touko-host.exe"]);
   });
 
   it("leaves nothing when it does not run", async () => {
@@ -91,7 +91,7 @@ describe("the app's first host", () => {
 
   it("leaves nothing when it says another version", async () => {
     await expect(
-      downloadHost(options(async () => "eta-host 9.9.9")),
+      downloadHost(options(async () => "touko-host 9.9.9")),
     ).rejects.toMatchObject({ failure: { kind: "broken" } });
     expect(await readdir(dir)).toEqual([]);
   });

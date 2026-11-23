@@ -2,7 +2,7 @@ import type {
   MachineKind,
   MachineStatus,
   MachineView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { LayerHandle } from "../../extensions/types";
 import type { Translate } from "../../i18n/messages";
 import { Box, Text, useInput } from "ink";

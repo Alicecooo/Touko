@@ -3,8 +3,8 @@ import { expect, open, test } from "nsh/test";
 const start = async (storage: Record<string, string> = {}) => {
   const app = await open("../../../DevApp.tsx", {
     storage: {
-      "eta.host": JSON.stringify({ address: "fake", token: "" }),
-      "eta.language": "zh",
+      "touko.host": JSON.stringify({ address: "fake", token: "" }),
+      "touko.language": "zh",
       ...storage,
     },
   });
@@ -70,7 +70,7 @@ test("07a: searching lists what was used lately first, the phone's old ones incl
   await toWays(app);
   await app.waitFor("没有登录 gh，只能贴地址或 owner/repo");
   await app.press("label:搜索目录");
-  // The phone's old `eta.recentDirectories` went to the host and come back as the host's.
+  // The phone's old `touko.recentDirectories` went to the host and come back as the host's.
   await app.waitFor("label:~/Developer/hutch");
   expect(app.texts()).toContain("~/Developer/eta");
   await app.type("id:place-query", "note");
@@ -205,8 +205,8 @@ test("07b: a name left empty is the project's", async () => {
 const newGroup = async () => {
   const app = await open("../../../DevApp.tsx", {
     storage: {
-      "eta.host": JSON.stringify({ address: "fake", token: "" }),
-      "eta.language": "zh",
+      "touko.host": JSON.stringify({ address: "fake", token: "" }),
+      "touko.language": "zh",
     },
   });
   await app.waitFor("id:tab-conversations");
@@ -308,7 +308,7 @@ test("07c: a runtime the machine lacks moves the draft to eta", async () => {
 });
 
 test("07d: a failure stays with every field, and 重试创建 goes", async () => {
-  const app = await start({ "eta.fake.scenario": "agent-create-fails" });
+  const app = await start({ "touko.fake.scenario": "agent-create-fails" });
   await app.press("label:新建智能体");
   await app.type("id:agent-name", "代码审查");
   await app.press("id:agent-next");

@@ -98,7 +98,7 @@ export function queueSentence(
       if (requireDone)
         return translate("tasks:queue.oneDone", { title: only.title, who });
       // It goes on from that task's branch when the host derives its base from it.
-      const branch = task.workspace?.base === `eta/task-${only.number}`;
+      const branch = task.workspace?.base === `touko/task-${only.number}`;
       return translate(branch ? "tasks:queue.oneBranch" : "tasks:queue.one", {
         title: only.title,
         who,

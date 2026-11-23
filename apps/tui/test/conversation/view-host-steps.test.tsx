@@ -4,7 +4,7 @@
  * and folding with the toggle key.
  */
 import { describe, expect, it, vi } from "vitest";
-import { call, gate, say } from "../../../eta/test/support/models";
+import { call, gate, say } from "../../../touko/test/support/models";
 import { KEYS, plain } from "../ui-support/render";
 import { screenShows, withAda } from "./view-host-world";
 

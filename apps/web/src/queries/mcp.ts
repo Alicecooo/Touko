@@ -1,4 +1,8 @@
-import type { McpArgs, McpResults, McpServerView } from "@eta/client-contracts";
+import type {
+  McpArgs,
+  McpResults,
+  McpServerView,
+} from "@touko/client-contracts";
 import { useListTarget, useWireMutation } from "@/queries/wire";
 
 // MCP servers on the wire: the `mcp` target (one `list` section, every agent's servers) and its

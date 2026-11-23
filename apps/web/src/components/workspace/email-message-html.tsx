@@ -19,8 +19,8 @@ h1,h2,h3,h4,p,li,td,th{overflow-wrap:anywhere!important}
 
 function displayHtml(html: string): string {
   const withAssets = html
-    .replaceAll("cid:eta-logo@eta", "/Touko-Logo.png")
-    .replaceAll("cid:eta-data@demo", DATA_POINT);
+    .replaceAll("cid:touko-logo@touko", "/Touko-Logo.png")
+    .replaceAll("cid:touko-data@demo", DATA_POINT);
   const meta = `<meta http-equiv="Content-Security-Policy" content="${EMAIL_CSP}"><style>${EMAIL_DISPLAY_STYLE}</style><base target="_blank">`;
   return /<head(?:\s[^>]*)?>/i.test(withAssets)
     ? withAssets.replace(/<head(?:\s[^>]*)?>/i, (head) => `${head}${meta}`)

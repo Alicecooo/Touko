@@ -1,6 +1,6 @@
-import type { PlaceFailure } from "@eta/client-contracts";
-import { PLACE_PROBLEMS } from "@eta/client-contracts";
-import { WireError } from "@eta/client-contracts/wire";
+import type { PlaceFailure } from "@touko/client-contracts";
+import { PLACE_PROBLEMS } from "@touko/client-contracts";
+import { WireError } from "@touko/client-contracts/wire";
 import { localizedText } from "../../i18n";
 
 export function placeFailure(error: unknown): PlaceFailure {

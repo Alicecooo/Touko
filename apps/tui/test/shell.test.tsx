@@ -385,7 +385,7 @@ describe("status area", () => {
       phase: { name: "connected", url: TEST_URL, temporary: true },
     });
     const warning =
-      "Temporary host: agents stop when you quit eta. Run /install-service to install a resident host.";
+      "Temporary host: agents stop when you quit Touko. Run /install-service to install a resident host.";
     expect(plain(r).replaceAll("\n", "")).toContain(warning.slice(0, 40));
     expect(r.lastFrame()).toContain(`${fg.yellow}Temporary host:`);
   });
@@ -452,13 +452,13 @@ describe("status area", () => {
     r.controller.patch({
       saveProblem: {
         reason: "io",
-        file: "/test/eta/tui.json",
+        file: "/test/touko/tui.json",
         detail: "EACCES: permission denied",
       },
     });
     await flush();
     expect(plain(r)).toContain(
-      "Could not write settings to /test/eta/tui.json",
+      "Could not write settings to /test/touko/tui.json",
     );
     expect(plain(r)).toContain("EACCES: permission denied");
   });
@@ -563,18 +563,18 @@ describe("quitting", () => {
 describe("settings problems at start", () => {
   const problems = [
     {
-      file: "/test/eta/tui.json",
+      file: "/test/touko/tui.json",
       key: "theme.accent",
       reason: "invalid-value" as const,
       detail: '"purple-ish"',
     },
     {
-      file: "/test/eta/tui.json",
+      file: "/test/touko/tui.json",
       key: "keybindings.tabs.next",
       reason: "wrong-type" as const,
     },
     {
-      file: "/test/eta/tui.json",
+      file: "/test/touko/tui.json",
       key: "colour",
       reason: "unknown-key" as const,
     },
@@ -583,7 +583,7 @@ describe("settings problems at start", () => {
   it("lists each problem with file, key, reason and detail, says the defaults stand in, and closes on any key", async () => {
     const r = await app({ problems, columns: 160 });
     const text = plain(r);
-    expect(text).toContain("/test/eta/tui.json");
+    expect(text).toContain("/test/touko/tui.json");
     expect(text).toContain("theme.accent");
     expect(text).toContain("not a valid value");
     expect(text).toContain('"purple-ish"');
@@ -600,7 +600,7 @@ describe("settings problems at start", () => {
     const r = await app({
       problems: [
         {
-          file: "/test/eta/tui.json",
+          file: "/test/touko/tui.json",
           key: "",
           reason: "invalid-json",
           detail: "Unexpected token",

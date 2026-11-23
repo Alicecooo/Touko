@@ -1,4 +1,4 @@
-import type { BoardTaskView } from "@eta/client-contracts";
+import type { BoardTaskView } from "@touko/client-contracts";
 import type { Layout } from "../../components";
 import { Scroll, signal, View } from "nsh";
 import { colors, grow, Icon, Label, row } from "../../components";

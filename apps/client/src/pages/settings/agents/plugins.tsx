@@ -1,4 +1,4 @@
-import type { PluginView } from "@eta/client-contracts";
+import type { PluginView } from "@touko/client-contracts";
 import type { AgentForm } from "./form";
 import { View } from "nsh";
 import { colors, Label, row } from "../../../components";

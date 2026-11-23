@@ -1,12 +1,12 @@
-import { desktopTooOld, MIN_DESKTOP } from "@eta/client-contracts/desktop";
 import { XIcon } from "@phosphor-icons/react/X";
+import { desktopTooOld, MIN_DESKTOP } from "@touko/client-contracts/desktop";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { host } from "@/lib/native";
 
 // The one place this page compares the desktop app's version: when its host has said the app is
-// too old for it (`MIN_DESKTOP`, `@eta/client-contracts/desktop`). Anything less than that is a
+// too old for it (`MIN_DESKTOP`, `@touko/client-contracts/desktop`). Anything less than that is a
 // capability check (`hasCapability`), and draws nothing here. It sits over the bottom of the
 // window, so it can be put away until the next load.
 

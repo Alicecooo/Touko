@@ -1,4 +1,4 @@
-/** Reading what a short command prints, for the commands of `eta-host` the TUI runs and waits on. */
+/** Reading what a short command prints, for the commands of `touko-host` the TUI runs and waits on. */
 
 /** Reads a stream to its end, decoded, handing over each piece. Never throws. */
 export async function collect(

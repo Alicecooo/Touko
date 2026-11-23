@@ -2,7 +2,7 @@ import type {
   CaptainOperationStatus,
   CaptainOperationView,
   MessageView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import {
   createMemoryHistory,
   createRootRoute,
@@ -49,7 +49,7 @@ const KINDS = {
       instructions: "每天早晨看一遍仓库。",
       persona: "Executor",
       model: "openai:gpt-5",
-      runtime: "eta",
+      runtime: "touko",
       plugins: [],
     },
   },

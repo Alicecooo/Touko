@@ -2,7 +2,7 @@ import type {
   AgentStatus as AgentStatusName,
   ConversationSummary,
   MemberStatus,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { DotsThreeIcon } from "@phosphor-icons/react/DotsThree";
 import { PlusIcon } from "@phosphor-icons/react/Plus";
 import { useState } from "react";

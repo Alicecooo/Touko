@@ -1,5 +1,5 @@
-import type { SkillFileContent, SkillTarget } from "@eta/client-contracts";
-import { SKILL_FILE_LIMITS } from "@eta/client-contracts";
+import type { SkillFileContent, SkillTarget } from "@touko/client-contracts";
+import { SKILL_FILE_LIMITS } from "@touko/client-contracts";
 import { act } from "react";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { setWire } from "@/lib/wire";

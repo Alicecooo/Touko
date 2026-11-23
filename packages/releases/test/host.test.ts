@@ -17,7 +17,7 @@ const sha256 = (text: string): string =>
   createHash("sha256").update(text).digest("hex");
 
 interface Fake {
-  /** `eta-host.json`'s minDesktop; absent for a release from before it. */
+  /** `touko-host.json`'s minDesktop; absent for a release from before it. */
   minDesktop?: string;
   sums?: string;
   /** Send this many bytes of the file, then drop the connection. */
@@ -52,7 +52,7 @@ function fakeApi(releases: Record<string, Fake>, token?: string) {
           "SHA256SUMS",
           ...(releases[version]?.minDesktop === undefined
             ? []
-            : ["eta-host.json"]),
+            : ["touko-host.json"]),
         ].map((name) => ({ name, url: `${origin}/files/${version}/${name}` })),
       });
       if (pathname === "/repo/releases")
@@ -67,7 +67,7 @@ function fakeApi(releases: Record<string, Fake>, token?: string) {
       const [, , version, name] = pathname.split("/");
       const release = version === undefined ? undefined : releases[version];
       if (release === undefined) return new Response("no", { status: 404 });
-      if (name === "eta-host.json")
+      if (name === "touko-host.json")
         return Response.json({ version, minDesktop: release.minDesktop });
       if (name === "SHA256SUMS")
         return new Response(release.sums ?? `${sha256(BODY)}  ${NAME}\n`);
@@ -141,7 +141,7 @@ describe("a download", () => {
     const releases = releasesOf(fakeApi({ "0.3.0": { minDesktop: "0.1.0" } }));
     const file = await hostForDesktop(releases, "0.1.0", NAME);
     const seen: number[] = [];
-    const path = join(dir, "eta-host");
+    const path = join(dir, "touko-host");
     await downloadChecked(releases, file, path, (received, total) => {
       expect(total).toBe(BODY.length);
       seen.push(received);
@@ -157,7 +157,7 @@ describe("a download", () => {
       }),
     );
     const file = await hostForDesktop(releases, "0.1.0", NAME);
-    const path = join(dir, "eta-host");
+    const path = join(dir, "touko-host");
     expect((await caught(downloadChecked(releases, file, path))).kind).toBe(
       "checksum",
     );
@@ -169,7 +169,7 @@ describe("a download", () => {
       fakeApi({ "0.3.0": { minDesktop: "0.1.0", cutAt: 1000 } }),
     );
     const file = await hostForDesktop(releases, "0.1.0", NAME);
-    const path = join(dir, "eta-host");
+    const path = join(dir, "touko-host");
     expect((await caught(downloadChecked(releases, file, path))).kind).toBe(
       "interrupted",
     );

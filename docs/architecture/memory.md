@@ -18,7 +18,7 @@ The sidecar only looks at request headers: `X-AXP-Agent-Id` (agent) and `X-AXP-G
 
 ## host side
 
-Memory is only available when a sidecar address is provided: `--memory-url <url>`, or the environment variable `ETA_MEMORY_URL` (flag takes precedence; an empty value means none). Without an address: the `memory` plugin is not mounted, there is no `memory` target, no memory tools, and no requests are sent anywhere; it is absent from `hello.mounted`, and the UI hides the memory page.
+Memory is only available when a sidecar address is provided: `--memory-url <url>`, or the environment variable `TOUKO_MEMORY_URL` (flag takes precedence; an empty value means none). Without an address: the `memory` plugin is not mounted, there is no `memory` target, no memory tools, and no requests are sent anywhere; it is absent from `hello.mounted`, and the UI hides the memory page.
 
 - **before run** (`beforeRun`): uses the last 2000 characters of the briefing to be told to the agent as the query for `recall`; up to 5 memories with relevance no lower than 0.2 are placed before the briefing, each labeled "this conversation" or "another conversation".
 - **after run** (`afterRun`): only saves if the reply ends with `done`—the triggering message and the agent's answer are passed as one turn to `capture`; the sidecar immediately returns 202 and, in the background, extracts facts one by one with the extraction model before writing them. Failed or stopped replies are not worth remembering.

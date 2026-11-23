@@ -22,7 +22,7 @@
  * Every page is served in a sandbox without `allow-same-origin`: it runs, but it cannot reach the
  * host's API, its cookies or anything else of the user's.
  */
-import type { CallFrame } from "@eta/client-wire-proto";
+import type { CallFrame } from "@touko/client-wire-proto";
 
 /** How the app opens a version: in the sandboxed frame, or only as its ZIP. */
 export type ArtifactViewer = "iframe" | "download";

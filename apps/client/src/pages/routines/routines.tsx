@@ -4,7 +4,7 @@ import type {
   RoutinesStatus,
   RoutineSummary,
   RunView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { Layout } from "../../components";
 import { Scroll, signal, View, windowSize } from "nsh";
 import {

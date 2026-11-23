@@ -1,10 +1,10 @@
 {
   "name": "Touko",
   "icon": "assets/Touko-Logo.png",
-  "id": "dev.eta.client",
+  "id": "dev.touko.client",
   "version": "0.1.0",
   "build": 1,
-  "schemes": ["eta"],
+  "schemes": ["touko"],
   "web": {
     "base": "/"
   },
@@ -14,9 +14,9 @@
     },
     "webview": {
       "hosts": [
-        "eta-camera.invalid",
-        "eta-artifact.invalid",
-        "eta-export.invalid"
+        "touko-camera.invalid",
+        "touko-artifact.invalid",
+        "touko-export.invalid"
       ],
       "media": ["camera"]
     },
@@ -32,8 +32,8 @@
     },
     "statusBar": true,
     "process": {
-      "execute": ["eta-host", "eta-host.exe", "eta-bootstrap.exe", "env"],
-      "env": ["XDG_DATA_HOME", "ETA_RELEASES_URL", "ETA_HOST_ORIGIN"]
+      "execute": ["touko-host", "touko-host.exe", "touko-bootstrap.exe", "env"],
+      "env": ["XDG_DATA_HOME", "TOUKO_RELEASES_URL", "TOUKO_HOST_ORIGIN"]
     },
     "application": true
   },

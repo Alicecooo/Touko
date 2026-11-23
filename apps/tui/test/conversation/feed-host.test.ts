@@ -1,24 +1,24 @@
 /**
  * The feed against a real host in this process, over the TUI's own wire: the host makes the
  * agents, the conversation, the replies and their sessions, and the models answer as each test
- * scripts them (`apps/eta/test/support/models.ts`).
+ * scripts them (`apps/touko/test/support/models.ts`).
  */
 import type {
   AgentView,
   ConversationSummary,
   ProjectView,
   SendResult,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { WireClient } from "../../src/connection/types";
 import type { Feed } from "../../src/ext/conversation/feed/store";
-import { assistantMessage } from "@eta/core/testing";
+import { assistantMessage } from "@touko/core/testing";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   call,
   gate,
   say,
   scriptedModels,
-} from "../../../eta/test/support/models";
+} from "../../../touko/test/support/models";
 import { wireUrl } from "../../src/connection/address";
 import { Wire } from "../../src/connection/wire";
 import { feedFor, feedItems } from "../../src/ext/conversation/feed/store";
@@ -70,7 +70,7 @@ async function connected(models: Models) {
   const project = async () =>
     (
       await ask<{ project: ProjectView }>("projects", "create", {
-        path: await tempDir("eta-tui-project-"),
+        path: await tempDir("touko-tui-project-"),
       })
     ).project;
   /** Left out, `stewardId` is the first member; null is none. */

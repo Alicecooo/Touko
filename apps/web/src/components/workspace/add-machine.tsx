@@ -2,7 +2,7 @@ import type {
   MachineInstallView,
   MachineView,
   TailnetPeerView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { ArrowLeftIcon } from "@phosphor-icons/react/ArrowLeft";
 import { CheckIcon } from "@phosphor-icons/react/Check";
 import { CopyIcon } from "@phosphor-icons/react/Copy";

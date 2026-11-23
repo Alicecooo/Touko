@@ -5,7 +5,7 @@ const REASONS = [
   "address",
   "unreachable",
   "timeout",
-  "not-eta",
+  "not-touko",
   "token",
   "no-page",
   "lost",

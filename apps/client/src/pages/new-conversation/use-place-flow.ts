@@ -10,7 +10,7 @@ import type {
   PlacesArgs,
   PlacesResults,
   RecentPlace,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { ChoiceRow } from "./place-choices";
 import {
   chooseNewParent,
@@ -18,7 +18,7 @@ import {
   currentPage,
   openFlow,
   setMachines,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { cleanup, computed, effect, signal } from "nsh";
 import { localizedText } from "../../i18n";
 import { follow, useHost } from "../../services/host";

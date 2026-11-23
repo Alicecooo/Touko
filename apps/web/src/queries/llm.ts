@@ -7,7 +7,7 @@ import type {
   LlmLogin,
   LlmModel,
   LlmQuota,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { useQuery } from "@tanstack/react-query";
 import { getWire } from "@/lib/wire";
 import { useTarget, useWireMutation, useWireState } from "@/queries/wire";

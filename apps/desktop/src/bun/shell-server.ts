@@ -13,7 +13,7 @@
 import type { Choice, Failure, View } from "./shell";
 import { Buffer } from "node:buffer";
 import { timingSafeEqual } from "node:crypto";
-import { parseConnectLink } from "@eta/client-contracts/connect-link";
+import { parseConnectLink } from "@touko/client-contracts/connect-link";
 import { describe } from "./shell";
 import { shellPage } from "./shell-page";
 

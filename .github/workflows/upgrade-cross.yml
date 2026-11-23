@@ -61,7 +61,7 @@ jobs:
           # are not hosts. Non-draft only — a draft is not something anyone has installed.
           hosts=$(mktemp)
           gh api "repos/$GH_REPO/releases" --paginate \
-            --jq '.[] | select(.draft == false and (.tag_name | test("^v[0-9]"))) | "\(.prerelease) \(.tag_name)"' \
+            --jq '.[] | select(.draft == false and (.tag_name | test("^v[0-9]")) and any(.assets[]; .name | startswith("touko-host-"))) | "\(.prerelease) \(.tag_name)"' \
             > "$hosts"
           # The host a person upgrading *to* `to` most likely has: the highest one below it, over
           # the versions given. Nothing when there is none.
@@ -144,9 +144,9 @@ jobs:
         shell: bash
     env:
       BUILDS: ${{ github.workspace }}/e2e-builds
-      ASSET: eta-host-${{ matrix.platform }}${{ matrix.exe }}
-      ETA_E2E_FROM: ${{ matrix.from }}
-      ETA_E2E_TO: ${{ needs.versions.outputs.to }}
+      ASSET: touko-host-${{ matrix.platform }}${{ matrix.exe }}
+      TOUKO_E2E_FROM: ${{ matrix.from }}
+      TOUKO_E2E_TO: ${{ needs.versions.outputs.to }}
     steps:
       # The seed is read as it is in git: Windows runners would check out CRLF.
       - run: git config --global core.autocrlf false
@@ -160,9 +160,9 @@ jobs:
             package.json
             scripts/upgrade-e2e
             test/upgrade-seed
-            apps/eta/src/secret.ts
-            apps/eta/src/artifacts/capability.ts
-            apps/eta/test/support/client.ts
+            apps/touko/src/secret.ts
+            apps/touko/src/artifacts/capability.ts
+            apps/touko/test/support/client.ts
 
       - uses: oven-sh/setup-bun@v2
         with:
@@ -172,7 +172,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for version in "$ETA_E2E_FROM" "$ETA_E2E_TO"; do
+          for version in "$TOUKO_E2E_FROM" "$TOUKO_E2E_TO"; do
             gh release download "v$version" --pattern "$ASSET" --dir "$BUILDS/$version"
           done
           chmod +x "$BUILDS"/*/"$ASSET"
@@ -190,10 +190,10 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $password = "Eta-" + [guid]::NewGuid().ToString("N") + "-1a"
+          $password = "Touko-" + [guid]::NewGuid().ToString("N") + "-1a"
           Write-Output "::add-mask::$password"
           net user $env:USERNAME $password | Out-Null
-          "ETA_E2E_PASSWORD=$password" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+          "TOUKO_E2E_PASSWORD=$password" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
 
       # The runner has a user manager only once something asks for one.
       - name: Start the user's systemd
@@ -215,8 +215,8 @@ jobs:
           cp upgrade-e2e-results.json e2e-logs/ || true
           cp ~/.touko/upgrade-status.json e2e-logs/ || true
           cp ~/.touko/service/*.log e2e-logs/ || true
-          cp ~/Library/Logs/eta/*.log e2e-logs/ || true
-          journalctl --user -u io.eta.host -u io.eta.host-upgrade -n 300 > e2e-logs/journal.txt || true
+          cp ~/Library/Logs/touko/*.log e2e-logs/ || true
+          journalctl --user -u io.touko.host -u io.touko.host-upgrade -n 300 > e2e-logs/journal.txt || true
 
       - uses: actions/upload-artifact@v7
         if: failure()

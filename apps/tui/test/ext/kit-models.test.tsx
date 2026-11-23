@@ -8,7 +8,7 @@ import type {
   LlmModel,
   ProviderSummary,
   ProvidersView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { Model } from "../../src/ext/kit/models";
 import { describe, expect, it } from "vitest";
 import { buildModels } from "../../src/ext/kit/models";

@@ -2,7 +2,7 @@ import type {
   BoardTaskStatus,
   TaskDetailSections,
   TaskRunView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { ScrollRef } from "nsh";
 import type { TaskDetail } from "./format";
 import { computed, effect, Scroll, signal, Text, View } from "nsh";

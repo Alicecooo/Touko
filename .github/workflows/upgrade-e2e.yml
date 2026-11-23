@@ -1,4 +1,4 @@
-# `eta-host upgrade` from a real build to a real build, on each platform's real service manager:
+# `touko-host upgrade` from a real build to a real build, on each platform's real service manager:
 # launchd on macOS, a Windows service on Windows.
 #
 # NOT A TEST ACROSS VERSIONS. The two `upgrade` jobs a pull request shows come from here, and what
@@ -32,8 +32,8 @@ on:
       - apps/daemon/src/service*.ts
       - apps/daemon/src/swap.ts
       - apps/daemon/src/windows-*.ts
-      - apps/eta/src/stop.ts
-      - apps/eta/src/upgrade/**
+      - apps/touko/src/stop.ts
+      - apps/touko/src/upgrade/**
       - apps/client/**
       - scripts/nsh-client.ts
       - .github/actions/setup-nsh/**
@@ -80,7 +80,7 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: e2e-builds
-          key: upgrade-e2e-${{ matrix.platform }}-${{ hashFiles('bun.lock', 'apps/daemon/src/**', 'apps/eta/scripts/**', 'apps/eta/src/**', 'apps/client/**', 'scripts/nsh-client.ts', '.github/actions/setup-nsh/action.yml', 'scripts/upgrade-e2e/build.ts') }}
+          key: upgrade-e2e-${{ matrix.platform }}-${{ hashFiles('bun.lock', 'apps/daemon/src/**', 'apps/touko/scripts/**', 'apps/touko/src/**', 'apps/client/**', 'scripts/nsh-client.ts', '.github/actions/setup-nsh/action.yml', 'scripts/upgrade-e2e/build.ts') }}
 
       - uses: ./.github/actions/setup-nsh
         if: steps.builds.outputs.cache-hit != 'true'
@@ -105,10 +105,10 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $password = "Eta-" + [guid]::NewGuid().ToString("N") + "-1a"
+          $password = "Touko-" + [guid]::NewGuid().ToString("N") + "-1a"
           Write-Output "::add-mask::$password"
           net user $env:USERNAME $password | Out-Null
-          "ETA_E2E_PASSWORD=$password" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+          "TOUKO_E2E_PASSWORD=$password" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
 
       # To press the real button in the runner's Chrome, for this run only.
       - run: bun add --no-save playwright-core@1
@@ -128,7 +128,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: runner.os == 'Windows'
         with:
-          name: eta-host-windows-test
+          name: touko-host-windows-test
           path: e2e-pack
           retention-days: 30
           compression-level: 1
@@ -141,7 +141,7 @@ jobs:
           cp -r e2e-shots e2e-logs/ || true
           cp ~/.touko/upgrade-status.json e2e-logs/ || true
           cp ~/.touko/service/*.log e2e-logs/ || true
-          cp ~/Library/Logs/eta/*.log e2e-logs/ || true
+          cp ~/Library/Logs/touko/*.log e2e-logs/ || true
 
       - name: What Windows said
         if: always() && runner.os == 'Windows'

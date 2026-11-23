@@ -25,7 +25,7 @@ afterEach(() => {
 });
 
 function makeApp(): string {
-  const root = mkdtempSync(join(tmpdir(), "eta-tui-gen-"));
+  const root = mkdtempSync(join(tmpdir(), "touko-tui-gen-"));
   roots.push(root);
   mkdirSync(join(root, "src", "ext"), { recursive: true });
   return root;

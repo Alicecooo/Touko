@@ -43,13 +43,13 @@ jobs:
             tasks: build typecheck lint //#lint:repo //#knip
           - part: tui
             name: test TUI
-            tasks: test --filter=@eta/tui
+            tasks: test --filter=@touko/tui
           - part: host
             name: test host
-            tasks: test --filter=@eta/app
+            tasks: test --filter=@touko/app
           - part: rest
             name: test the rest
-            tasks: test --filter=!@eta/tui --filter=!@eta/app
+            tasks: test --filter=!@touko/tui --filter=!@touko/app
     env:
       # Tests that need a tool fail instead of skipping without it.
       CI: "1"

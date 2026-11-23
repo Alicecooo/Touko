@@ -2,7 +2,7 @@
  * `/plugins` against a real host: plugin directories under the host's `plugins/`, read through the
  * `plugins` target, and turned on per agent with `agents.update`.
  */
-import type { AgentView, PluginView } from "@eta/client-contracts";
+import type { AgentView, PluginView } from "@touko/client-contracts";
 import type { HostObserver } from "../ext-support/host-observer";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -37,7 +37,7 @@ async function writePlugin(dataDir: string, spec: PluginSpec): Promise<void> {
       ...(spec.needsConfig === true
         ? {
             extensions: {
-              "tech.0xfe.eta": {
+              "tech.0xfe.touko": {
                 config: {
                   token: { type: "string", title: "Token", required: true },
                 },
@@ -75,7 +75,7 @@ async function opened(
   specs: PluginSpec[],
   agentPlugins: Record<string, string[]> = {},
 ) {
-  const dataDir = await tempDir("eta-tui-plugins-");
+  const dataDir = await tempDir("touko-tui-plugins-");
   for (const spec of specs) await writePlugin(dataDir, spec);
   const r = await renderWithHost({
     extensions: [plugins],
@@ -134,7 +134,7 @@ describe("/plugins", () => {
   });
 
   it("shows a plugin's problem in the list", async () => {
-    const dataDir = await tempDir("eta-tui-plugins-");
+    const dataDir = await tempDir("touko-tui-plugins-");
     await mkdir(join(dataDir, "plugins", "broken"), { recursive: true });
     await writeFile(join(dataDir, "plugins", "broken", "plugin.json"), "{");
     const r = await renderWithHost({

@@ -1,7 +1,7 @@
-import type { ProvidersView } from "@eta/client-contracts";
+import type { ProvidersView } from "@touko/client-contracts";
 import type { InputRef, JSX } from "nsh";
 import type { TextKey } from "../../i18n";
-import { parseConnectLink } from "@eta/client-contracts/connect-link";
+import { parseConnectLink } from "@touko/client-contracts/connect-link";
 import { Keyboard, keyboardFrame, safeArea, Text, View } from "nsh";
 import { Input } from "nsh/base";
 import { agents, machines } from "../../app/lists";

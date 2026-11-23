@@ -3,7 +3,7 @@
  * Reading an Agent Plugin (spec 1.0.0), the part the primary and a daemon share.
  *
  * ```
- * plugin.json              the manifest; eta's own data is under extensions["tech.0xfe.eta"]
+ * plugin.json              the manifest; eta's own data is under extensions["tech.0xfe.touko"]
  * skills/<name>/SKILL.md   Agent Skills
  * mcp.json                 MCP servers
  * ```
@@ -15,15 +15,15 @@
  *
  * Reading runs none of the plugin. What becomes of the servers is `plugin-launch.ts`.
  */
-import type { PluginField } from "@eta/client-contracts";
+import type { PluginField } from "@touko/client-contracts";
 import { lstatSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { realpath } from "node:fs/promises";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import {
-  ETA_EXTENSION,
   parseConfigFields,
-} from "@eta/client-contracts/plugin-fields";
-import { loadSkills } from "@eta/harness";
+  TOUKO_EXTENSION,
+} from "@touko/client-contracts/plugin-fields";
+import { loadSkills } from "@touko/harness";
 
 export class PluginError extends Error {
   override readonly name = "PluginError";
@@ -418,7 +418,7 @@ async function loadSkillDirs(
   return skills;
 }
 
-/** `extensions["tech.0xfe.eta"]`. Other namespaces are not ours to look at. */
+/** `extensions["tech.0xfe.touko"]`. Other namespaces are not ours to look at. */
 function parseExtension(
   raw: unknown,
   servers: PluginServer[],
@@ -430,12 +430,12 @@ function parseExtension(
   const empty = { fields: [], configProblems: [], bindings: {}, requires: [] };
   if (raw === undefined) return { ...empty, servers };
   if (!isPlain(raw)) {
-    reports.push(`extensions.${ETA_EXTENSION} is not an object; ignored`);
+    reports.push(`extensions.${TOUKO_EXTENSION} is not an object; ignored`);
     return { ...empty, servers };
   }
   for (const key of Object.keys(raw))
     if (!["config", "mcp", "requires"].includes(key))
-      reports.push(`extensions.${ETA_EXTENSION}.${key} is unknown; ignored`);
+      reports.push(`extensions.${TOUKO_EXTENSION}.${key} is unknown; ignored`);
   const { fields, problems: configProblems } = parseConfigFields(raw.config);
   const known = new Set(fields.map((field) => field.name));
 
@@ -558,6 +558,10 @@ export async function loadPlugin(dir: string): Promise<PluginPackage> {
   const { manifest, extensions } = parseManifest(raw, reports);
   const skills = await loadSkillDirs(root, reports);
   const listed = await loadServers(root, reports);
-  const extension = parseExtension(extensions[ETA_EXTENSION], listed, reports);
+  const extension = parseExtension(
+    extensions[TOUKO_EXTENSION],
+    listed,
+    reports,
+  );
   return { root, manifest, reports, skills, ...extension };
 }

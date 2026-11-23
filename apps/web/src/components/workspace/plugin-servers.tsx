@@ -1,4 +1,4 @@
-import type { PluginServerView } from "@eta/client-contracts";
+import type { PluginServerView } from "@touko/client-contracts";
 import { useTranslation } from "react-i18next";
 
 // What a plugin will run: shown before it is enabled, because a stdio server is the author's code

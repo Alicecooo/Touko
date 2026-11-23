@@ -1,4 +1,4 @@
-import type { AgentView, ConversationSummary } from "@eta/client-contracts";
+import type { AgentView, ConversationSummary } from "@touko/client-contracts";
 import type { StickyTarget } from "@/lib/mentions";
 import { composerTarget } from "@/lib/mentions";
 import { agentName } from "@/queries/agents";

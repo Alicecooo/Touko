@@ -2,7 +2,7 @@ import type { RefusedBy, WireSocket } from "./wire";
 import { connect } from "websocket";
 
 /** The runtime refuses credential headers on a handshake, so the token travels in its own. */
-const TOKEN_HEADER = "X-Eta-Token";
+const TOKEN_HEADER = "X-Touko-Token";
 
 function refusedBy(error: unknown): RefusedBy {
   const { code, status } = error as { code?: string; status?: number };

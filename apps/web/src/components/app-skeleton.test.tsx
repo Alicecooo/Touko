@@ -45,11 +45,11 @@ describe("页面代码还在路上时的窗口轮廓", () => {
     const fresh = await mount(<AppSkeleton content="chat" />);
     expect(side(fresh.container).style.width).toBe("");
 
-    localStorage.setItem("eta.sidebar.width", "340");
+    localStorage.setItem("touko.sidebar.width", "340");
     const dragged = await mount(<AppSkeleton content="chat" />);
     expect(side(dragged.container).style.width).toBe("340px");
 
-    localStorage.setItem("eta.sidebar.width", "9000");
+    localStorage.setItem("touko.sidebar.width", "9000");
     const clamped = await mount(<AppSkeleton content="page" />);
     expect(side(clamped.container).style.width).toBe("420px");
 

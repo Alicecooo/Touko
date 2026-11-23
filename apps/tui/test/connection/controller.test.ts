@@ -1,6 +1,6 @@
 /**
  * The connection controller against real hosts: in-process hosts for resident ones, the host run
- * from source for a temporary one, and scripts where `eta-host` has to misbehave or must not run
+ * from source for a temporary one, and scripts where `touko-host` has to misbehave or must not run
  * for real (`install-service`). Timing is shortened; the defaults have their own test.
  */
 import type {
@@ -58,7 +58,7 @@ interface Made {
 }
 
 async function make(deps: Partial<ControllerDeps> = {}): Promise<Made> {
-  const dir = await tempDir("eta-tui-conf-");
+  const dir = await tempDir("touko-tui-conf-");
   const config = join(dir, "tui.json");
   const controller = createConnectionController({
     paths: { config, state: join(dir, "tui-state.json") },
@@ -104,7 +104,7 @@ function alive(pid: number): boolean {
 }
 
 /**
- * `eta-host` as a script, for the paths the real one cannot take here.
+ * `touko-host` as a script, for the paths the real one cannot take here.
  *
  * As `running` it says that no host runs.
  *
@@ -143,9 +143,9 @@ if (process.argv.includes("install-service")) {
 if (env.FAKE_PID_FILE) await Bun.write(env.FAKE_PID_FILE, String(process.pid));
 if (env.FAKE_PID_DIR) await Bun.write(env.FAKE_PID_DIR + "/" + process.pid, "");
 const ignoreStop = Boolean(env.FAKE_IGNORE_STOP);
-if (env.ETA_STOP_PIPE) {
+if (env.TOUKO_STOP_PIPE) {
   const { createServer } = await import("node:net");
-  createServer((socket) => socket.on("data", () => { if (!ignoreStop) process.exit(0); })).listen(env.ETA_STOP_PIPE);
+  createServer((socket) => socket.on("data", () => { if (!ignoreStop) process.exit(0); })).listen(env.TOUKO_STOP_PIPE);
 }
 process.on("SIGTERM", () => { if (!ignoreStop) process.exit(0); });
 setInterval(() => undefined, 1_000);
@@ -213,7 +213,7 @@ describe("start", () => {
   });
 
   it("starts the real host as a temporary one from the settings, without writing them, and stops it", async () => {
-    const home = await tempDir("eta-tui-home-");
+    const home = await tempDir("touko-tui-home-");
     const made = await make({
       setting: { mode: "temporary" },
       env: childEnv(home),
@@ -243,46 +243,49 @@ describe("start", () => {
 });
 
 describe("tokens", () => {
-  it("uses ETA_TOKEN over the settings' token", async () => {
+  it("uses TOUKO_TOKEN over the settings' token", async () => {
     const host = await testHost({ token: TOKEN });
     const url = baseUrl(host);
     const made = await make({
       setting: { mode: "resident", url, token: "wrong-token-000000" },
-      env: { ETA_TOKEN: TOKEN },
+      env: { TOUKO_TOKEN: TOKEN },
     });
     await made.controller.start();
     await until(named(made, "connected"));
     expect(made.controller.getState().tokenFromEnv).toBe(true);
   });
 
-  it("uses the settings' token when ETA_TOKEN is empty", async () => {
+  it("uses the settings' token when TOUKO_TOKEN is empty", async () => {
     const host = await testHost({ token: TOKEN });
     const url = baseUrl(host);
     const made = await make({
       setting: { mode: "resident", url, token: TOKEN },
-      env: { ETA_TOKEN: "" },
+      env: { TOUKO_TOKEN: "" },
     });
     await made.controller.start();
     await until(named(made, "connected"));
     expect(made.controller.getState().tokenFromEnv).toBe(false);
   });
 
-  it("uses a token the user gives over a wrong ETA_TOKEN", async () => {
+  it("uses a token the user gives over a wrong TOUKO_TOKEN", async () => {
     const host = await testHost({ token: TOKEN });
     const url = baseUrl(host);
     const made = await make({
       setting: undefined,
-      env: { ETA_TOKEN: "wrong-token-000000" },
+      env: { TOUKO_TOKEN: "wrong-token-000000" },
     });
     await made.controller.connectResident({ url, token: TOKEN });
     await until(named(made, "connected"));
     expect(made.controller.getState().tokenFromEnv).toBe(false);
   });
 
-  it("falls back to ETA_TOKEN when the user gives no token", async () => {
+  it("falls back to TOUKO_TOKEN when the user gives no token", async () => {
     const host = await testHost({ token: TOKEN });
     const url = baseUrl(host);
-    const made = await make({ setting: undefined, env: { ETA_TOKEN: TOKEN } });
+    const made = await make({
+      setting: undefined,
+      env: { TOUKO_TOKEN: TOKEN },
+    });
     await made.controller.connectResident({ url });
     await until(named(made, "connected"));
     expect(made.controller.getState().tokenFromEnv).toBe(true);

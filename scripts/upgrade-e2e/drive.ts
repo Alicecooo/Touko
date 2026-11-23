@@ -5,9 +5,9 @@
  *
  *   bun scripts/upgrade-e2e/drive.ts <builds> [scenario...]
  *
- * With ETA_E2E_FROM and ETA_E2E_TO it runs the upgrade between two real releases instead, over the
+ * With TOUKO_E2E_FROM and TOUKO_E2E_TO it runs the upgrade between two real releases instead, over the
  * seed `chooseSeed` picks: `<builds>/<version>/` holds each, and `<builds>/99.0.0/` a build that
- * cannot hold (`bad-host.ts`), a release only while its own scenario runs. ETA_E2E_REAL=1 takes
+ * cannot hold (`bad-host.ts`), a release only while its own scenario runs. TOUKO_E2E_REAL=1 takes
  * the upgrade from the build's real upstream, with whatever token it finds, instead of
  * `fake-releases.ts`; there is no bad build there.
  *
@@ -19,7 +19,7 @@
  *   Windows service. It is NOT a test across versions: no published build, no seed, no release
  *   candidate, no Linux. A green check there says nothing about data coming through from the last
  *   release.
- * - `upgrade-cross.yml` ("Upgrade across versions"): CROSS, ETA_E2E_FROM to ETA_E2E_TO, two
+ * - `upgrade-cross.yml` ("Upgrade across versions"): CROSS, TOUKO_E2E_FROM to TOUKO_E2E_TO, two
  *   published releases with the seed. release.yml runs it on Linux before publishing; for a change
  *   to the upgrade or a migration, run it by hand against the branch:
  *
@@ -29,7 +29,7 @@
  *
  * It runs as a user with a real home and a GUI session or a service logon, and it owns `~/.touko`
  * there: not for a computer anyone uses. On Windows it needs an Administrator's terminal and
- * ETA_E2E_PASSWORD, the password of this account.
+ * TOUKO_E2E_PASSWORD, the password of this account.
  */
 import type { Buffer } from "node:buffer";
 import type { Check } from "./button";
@@ -51,7 +51,7 @@ import { join, resolve } from "node:path";
 import process from "node:process";
 import { setTimeout as sleep } from "node:timers/promises";
 import { Database } from "bun:sqlite";
-import { connect, until } from "../../apps/eta/test/support/client";
+import { connect, until } from "../../apps/touko/test/support/client";
 import { hasPrereleaseSwitch } from "./button";
 import {
   chooseSeed,
@@ -66,25 +66,25 @@ const MAC = process.platform === "darwin";
 const HOME = homedir();
 const BUILDS = resolve(process.argv[2] ?? "builds");
 const ONLY = process.argv.slice(3);
-const DIR = join(HOME, "eta-e2e");
-const EXE = join(DIR, WINDOWS ? "eta-host.exe" : "eta-host");
+const DIR = join(HOME, "touko-e2e");
+const EXE = join(DIR, WINDOWS ? "touko-host.exe" : "touko-host");
 const DATA = join(HOME, ".touko");
-const SERVICE = "io.eta.host";
+const SERVICE = "io.touko.host";
 const PORT = 18_790;
 const UP = `http://127.0.0.1:${PORT}/up`;
 const RELEASES_PORT = 19_900;
 const RELEASES = `http://127.0.0.1:${RELEASES_PORT}/repos/o/r`;
 const ASSET = WINDOWS
-  ? `eta-host-windows-${process.arch}.exe`
-  : `eta-host-${process.platform}-${process.arch}`;
+  ? `touko-host-windows-${process.arch}.exe`
+  : `touko-host-${process.platform}-${process.arch}`;
 const CONFIG = join(DATA, "service", `${SERVICE}.json`);
 const UID = process.getuid?.() ?? 501;
 const LAUNCHD = `gui/${UID}/${SERVICE}`;
 const PLIST = join(HOME, "Library", "LaunchAgents", `${SERVICE}.plist`);
 const SHOTS = resolve("e2e-shots");
-const FROM = process.env.ETA_E2E_FROM;
-const TO = process.env.ETA_E2E_TO;
-const REAL = process.env.ETA_E2E_REAL === "1";
+const FROM = process.env.TOUKO_E2E_FROM;
+const TO = process.env.TOUKO_E2E_TO;
+const REAL = process.env.TOUKO_E2E_REAL === "1";
 const BAD = "99.0.0";
 /**
  * Where the build that does not hold waits outside its own scenario. Listed, it would be the
@@ -145,7 +145,7 @@ function run(
 
 const eta = (args: string[], env: Record<string, string> = {}): Promise<Ran> =>
   run(EXE, args, {
-    env: { ...(REAL ? {} : { ETA_RELEASES_URL: RELEASES }), ...env },
+    env: { ...(REAL ? {} : { TOUKO_RELEASES_URL: RELEASES }), ...env },
   });
 
 const fileVersion = async (path: string = EXE): Promise<string> =>
@@ -262,7 +262,7 @@ async function serviceKnowsReleases(): Promise<void> {
     const config = JSON.parse(readFileSync(CONFIG, "utf8")) as {
       env: Record<string, string>;
     };
-    config.env.ETA_RELEASES_URL = RELEASES;
+    config.env.TOUKO_RELEASES_URL = RELEASES;
     await stopService();
     writeFileSync(CONFIG, JSON.stringify(config));
     await startService();
@@ -270,7 +270,7 @@ async function serviceKnowsReleases(): Promise<void> {
     await stopService();
     const plist = readFileSync(PLIST, "utf8").replace(
       "<key>EnvironmentVariables</key><dict>",
-      `<key>EnvironmentVariables</key><dict><key>ETA_RELEASES_URL</key><string>${RELEASES}</string>`,
+      `<key>EnvironmentVariables</key><dict><key>TOUKO_RELEASES_URL</key><string>${RELEASES}</string>`,
     );
     writeFileSync(PLIST, plist);
     await startService();
@@ -278,7 +278,7 @@ async function serviceKnowsReleases(): Promise<void> {
     const unit = join(HOME, ".config", "systemd", "user", `${SERVICE}.service`);
     const text = readFileSync(unit, "utf8").replace(
       "[Service]\n",
-      `[Service]\nEnvironment="ETA_RELEASES_URL=${RELEASES}"\n`,
+      `[Service]\nEnvironment="TOUKO_RELEASES_URL=${RELEASES}"\n`,
     );
     writeFileSync(unit, text);
     await run("systemctl", ["--user", "daemon-reload"]);
@@ -312,7 +312,7 @@ async function installOver(
   return run(
     EXE,
     ["install-service", "--port", String(PORT), "--no-web", ...flags],
-    { input: `${process.env.ETA_E2E_PASSWORD ?? ""}\n` },
+    { input: `${process.env.TOUKO_E2E_PASSWORD ?? ""}\n` },
   );
 }
 
@@ -341,7 +341,7 @@ async function uninstall(): Promise<Ran | undefined> {
 }
 
 function sql(query: string): unknown[] {
-  const db = new Database(join(DATA, "eta.sqlite"));
+  const db = new Database(join(DATA, "touko.sqlite"));
   try {
     db.exec("PRAGMA busy_timeout = 5000");
     return db.query(query).all();
@@ -388,7 +388,7 @@ async function expectOld(): Promise<void> {
   );
   want(
     "no trace of the new migration",
-    sql("SELECT count(*) AS n FROM eta_migrations WHERE id LIKE '9001%'"),
+    sql("SELECT count(*) AS n FROM touko_migrations WHERE id LIKE '9001%'"),
     [{ n: 0 }],
   );
 }
@@ -544,7 +544,7 @@ async function seedHolds(
   want("/up", await up(), true);
   want("the seed is all there", seedProblems(manifest, DATA), []);
   const carried = (await run(EXE, ["--migrations"])).out.split("\n");
-  const applied = sql("SELECT id FROM eta_migrations ORDER BY id") as {
+  const applied = sql("SELECT id FROM touko_migrations ORDER BY id") as {
     id: string;
   }[];
   want(
@@ -670,7 +670,7 @@ const CROSS: Record<string, () => Promise<void>> = {
     await seedHolds(manifest, FROM!);
     want(
       "no trace of its migration",
-      sql("SELECT count(*) AS n FROM eta_migrations WHERE id LIKE '9999%'"),
+      sql("SELECT count(*) AS n FROM touko_migrations WHERE id LIKE '9999%'"),
       [{ n: 0 }],
     );
   },
@@ -683,8 +683,8 @@ const SCENARIOS: Record<string, () => Promise<void>> = {
     want("/up", await up(), true);
     record(
       "its data is in the user's home",
-      existsSync(join(DATA, "eta.sqlite")),
-      "no ~/.touko/eta.sqlite",
+      existsSync(join(DATA, "touko.sqlite")),
+      "no ~/.touko/touko.sqlite",
     );
     if (WINDOWS) {
       const { out } = await run("sc.exe", ["qc", SERVICE]);
@@ -722,7 +722,7 @@ const SCENARIOS: Record<string, () => Promise<void>> = {
     const { out } = await run("powershell.exe", [
       "-NoProfile",
       "-Command",
-      `Get-CimInstance Win32_Process -Filter "Name='eta-host.exe'" | ForEach-Object { "$($_.WorkingSetSize / 1MB -as [int]) MB: $($_.CommandLine)" }`,
+      `Get-CimInstance Win32_Process -Filter "Name='touko-host.exe'" | ForEach-Object { "$($_.WorkingSetSize / 1MB -as [int]) MB: $($_.CommandLine)" }`,
     ]);
     console.log(out.replace(/^/gm, "    | "));
     record(
@@ -750,9 +750,9 @@ const SCENARIOS: Record<string, () => Promise<void>> = {
   "another account is told what to do": async () => {
     if (!WINDOWS) return;
     await reset();
-    const dir = "C:\\eta-e2e-other";
+    const dir = "C:\\touko-e2e-other";
     mkdirSync(dir, { recursive: true });
-    const copy = join(dir, "eta-host.exe");
+    const copy = join(dir, "touko-host.exe");
     copyFileSync(EXE, copy);
     const password = "Eta-other-1a!";
     const script = `
@@ -775,7 +775,7 @@ const SCENARIOS: Record<string, () => Promise<void>> = {
     has(
       "install says Administrator",
       out,
-      "install-service --port 1 => exit 1: eta-host install-service: install-service takes an Administrator terminal",
+      "install-service --port 1 => exit 1: touko-host install-service: install-service takes an Administrator terminal",
     );
     has(
       "uninstall says Administrator",
@@ -999,7 +999,7 @@ const SCENARIOS: Record<string, () => Promise<void>> = {
     const log = join(HOME, "e2e-follow.log");
     rmSync(log, { force: true });
     const child = spawn(EXE, ["upgrade", "0.9.1"], {
-      env: { ...process.env, ETA_RELEASES_URL: RELEASES },
+      env: { ...process.env, TOUKO_RELEASES_URL: RELEASES },
       stdio: ["ignore", "pipe", "pipe"],
     });
     child.stdout.on("data", (chunk: Buffer) => appendFileSync(log, chunk));
@@ -1067,7 +1067,7 @@ const SCENARIOS: Record<string, () => Promise<void>> = {
       EXE,
       ["install-service", "--port", String(PORT), "--no-web"],
       {
-        input: `${process.env.ETA_E2E_PASSWORD ?? ""}\n`,
+        input: `${process.env.TOUKO_E2E_PASSWORD ?? ""}\n`,
       },
     );
     want("install", installed.code, 0);
@@ -1147,11 +1147,11 @@ const SCENARIOS: Record<string, () => Promise<void>> = {
     await reset();
     const other = join(HOME, "e2e-other");
     mkdirSync(other, { recursive: true });
-    const copy = join(other, WINDOWS ? "eta-host.exe" : "eta-host");
+    const copy = join(other, WINDOWS ? "touko-host.exe" : "touko-host");
     copyFileSync(EXE, copy);
     chmodSync(copy, 0o755);
     const { code, out } = await run(copy, ["upgrade", "0.9.1"], {
-      env: { ETA_RELEASES_URL: RELEASES },
+      env: { TOUKO_RELEASES_URL: RELEASES },
     });
     await removeHeld(other);
     want("exit", code, 1);

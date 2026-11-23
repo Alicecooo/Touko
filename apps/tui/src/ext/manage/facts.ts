@@ -3,7 +3,7 @@ import type {
   ConversationSummary,
   MachineView,
   ProjectView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { WireState } from "../../connection/types";
 import { agentsOf, machinesOf, projectsOf } from "../../extensions/eager-lists";
 import { conversationList } from "../conversation/facts";

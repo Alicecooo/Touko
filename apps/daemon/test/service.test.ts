@@ -15,7 +15,7 @@ import {
   serviceDefinition,
 } from "../src/service";
 
-const command = { program: "/opt/eta daemon/eta-daemon", args: [] };
+const command = { program: "/opt/eta daemon/touko-daemon", args: [] };
 
 describe("the service definition", () => {
   it("is a systemd user unit on Linux that runs the daemon on its data directory", () => {
@@ -25,7 +25,7 @@ describe("the service definition", () => {
     );
     // The directory is the user's HOME, not a path in the unit: one root, one way to say it.
     expect(definition.content).toContain(
-      'ExecStart="/opt/eta daemon/eta-daemon" "run"',
+      'ExecStart="/opt/eta daemon/touko-daemon" "run"',
     );
     expect(definition.content).not.toContain("--data-dir");
     expect(definition.content).toContain("WantedBy=default.target");
@@ -42,23 +42,25 @@ describe("the service definition", () => {
 
   it("has one name: one daemon per user, in one directory", () => {
     expect(serviceDefinition(command, "linux", "/h").name).toBe(
-      "io.eta.daemon",
+      "io.touko.daemon",
     );
   });
 
   it("starts with the PATH it was installed from, which a service manager would not give it", () => {
     const unit = {
-      name: "io.eta.host",
-      description: "eta host",
+      name: "io.touko.host",
+      description: "Touko host",
       args: [],
       env: installedEnv({ PATH: "/home/u/.local/bin:/usr/bin" }, ":"),
     };
-    const host = { program: "/opt/eta/eta-host", args: ["--port", "8790"] };
+    const host = { program: "/opt/eta/touko-host", args: ["--port", "8790"] };
     const linux = serviceDefinition(host, "linux", "/home/u", unit);
-    expect(linux.path).toBe("/home/u/.config/systemd/user/io.eta.host.service");
-    expect(linux.content).toContain("Description=eta host");
+    expect(linux.path).toBe(
+      "/home/u/.config/systemd/user/io.touko.host.service",
+    );
+    expect(linux.content).toContain("Description=Touko host");
     expect(linux.content).toContain(
-      'ExecStart="/opt/eta/eta-host" "--port" "8790"\nEnvironment="PATH=/home/u/.local/bin:/usr/bin"\n',
+      'ExecStart="/opt/eta/touko-host" "--port" "8790"\nEnvironment="PATH=/home/u/.local/bin:/usr/bin"\n',
     );
     const mac = serviceDefinition(host, "darwin", "/Users/u", unit);
     expect(mac.content).toContain(
@@ -78,23 +80,23 @@ describe("the service definition", () => {
 
   it("is a file for the service shell on Windows", () => {
     const host = {
-      name: "io.eta.host",
-      description: "eta host",
+      name: "io.touko.host",
+      description: "Touko host",
       args: [],
       env: { PATH: "C:\\bin;C:\\Git\\cmd" },
     };
     const { content, path } = serviceDefinition(
-      { program: "C:\\eta\\eta-host.exe", args: ["--port", "8790"] },
+      { program: "C:\\eta\\touko-host.exe", args: ["--port", "8790"] },
       "win32",
       "C:\\Users\\u",
       host,
     );
-    expect(path).toBe("C:\\Users\\u\\.touko\\service\\io.eta.host.json");
+    expect(path).toBe("C:\\Users\\u\\.touko\\service\\io.touko.host.json");
     expect(JSON.parse(content)).toEqual({
-      argv: ["C:\\eta\\eta-host.exe", "--port", "8790"],
+      argv: ["C:\\eta\\touko-host.exe", "--port", "8790"],
       env: host.env,
-      log: "C:\\Users\\u\\.touko\\service\\io.eta.host.log",
-      state: "C:\\Users\\u\\.touko\\service\\io.eta.host.state.json",
+      log: "C:\\Users\\u\\.touko\\service\\io.touko.host.log",
+      state: "C:\\Users\\u\\.touko\\service\\io.touko.host.state.json",
       once: false,
     });
   });
@@ -109,7 +111,7 @@ describe("the service definition", () => {
     const { content } = serviceDefinition(command, "darwin", "/Users/u");
     expect(content).toContain("<key>ExitTimeOut</key><integer>90</integer>");
     expect(content).toContain(
-      "<key>StandardOutPath</key><string>/Users/u/Library/Logs/eta/io.eta.daemon.log</string>",
+      "<key>StandardOutPath</key><string>/Users/u/Library/Logs/touko/io.touko.daemon.log</string>",
     );
   });
 });
@@ -117,7 +119,7 @@ describe("the service definition", () => {
 describe("what a unit runs", () => {
   it("reads back the command it was written with", () => {
     const argv = [
-      "/home/a b/eta-host",
+      "/home/a b/touko-host",
       "--port",
       "8790",
       "--token-file",
@@ -127,18 +129,18 @@ describe("what a unit runs", () => {
       { program: argv[0] as string, args: argv.slice(1) },
       "linux",
       "/home/u",
-      { name: "io.eta.host", description: "eta host", args: [] },
+      { name: "io.touko.host", description: "Touko host", args: [] },
     );
     expect(serviceArgv(definition.content)).toEqual(argv);
   });
 
   it("reads a plist back the same way", () => {
-    const argv = ["/Users/a b/eta-host", "--token-file", `/x/<&>"'`];
+    const argv = ["/Users/a b/touko-host", "--token-file", `/x/<&>"'`];
     const { content } = serviceDefinition(
       { program: argv[0] as string, args: argv.slice(1) },
       "darwin",
       "/Users/u",
-      { name: "io.eta.host", description: "eta host", args: [] },
+      { name: "io.touko.host", description: "Touko host", args: [] },
     );
     expect(launchdArgv(content)).toEqual(argv);
     expect(launchdArgv("<plist/>")).toBeUndefined();

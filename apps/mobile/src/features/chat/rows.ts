@@ -2,9 +2,9 @@
 // pages fetched on demand, and what our own `send` and `stop` calls answered with. Same rules as
 // apps/web/src/lib/timeline.ts and queries/conversations.ts.
 
-import type { MessageStatus, MessageView } from "@eta/client-contracts";
+import type { MessageStatus, MessageView } from "@touko/client-contracts";
 import type { Signal } from "nsh";
-import { isCaptainOutcome } from "@eta/client-contracts";
+import { isCaptainOutcome } from "@touko/client-contracts";
 import { signal, untracked } from "nsh";
 
 /** A reply that has not ended: someone is, or is about to be, answering. */

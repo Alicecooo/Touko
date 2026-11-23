@@ -1,4 +1,4 @@
-import type { ProjectView } from "@eta/client-contracts";
+import type { ProjectView } from "@touko/client-contracts";
 import { FolderSimpleIcon } from "@phosphor-icons/react/FolderSimple";
 import { useTranslation } from "react-i18next";
 import { folderName, projectPlace } from "@/lib/projects";

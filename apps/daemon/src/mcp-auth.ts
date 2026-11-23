@@ -10,15 +10,18 @@
  *
  * The primary checks every call with `parseCredentialCall`, the same rules the daemon sends by.
  */
-import type { McpCredentialCall, McpRelayedKind } from "@eta/client-contracts";
+import type {
+  McpCredentialCall,
+  McpRelayedKind,
+} from "@touko/client-contracts";
 import type {
   AuthProviderFor,
   CredentialKind,
   CredentialStore,
-} from "@eta/mcp";
+} from "@touko/mcp";
 import type { Peer } from "./link/peer";
 import { createHash } from "node:crypto";
-import { createOAuthProvider } from "@eta/mcp";
+import { createOAuthProvider } from "@touko/mcp";
 
 /**
  * The key a server's credentials are stored under: a hash of its URL alone, so the same server has

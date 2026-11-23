@@ -2,8 +2,8 @@
  * `/model` against a real host with two configured providers: which agent, which model, which
  * thinking level, and what the host's agent holds afterwards.
  */
-import type { HostOptions } from "@eta/app/src/host";
-import type { AgentRuntimeInfo, AgentView } from "@eta/client-contracts";
+import type { HostOptions } from "@touko/app/src/host";
+import type { AgentRuntimeInfo, AgentView } from "@touko/client-contracts";
 import type { HostRendered } from "../ext-support/render-with-host";
 import { describe, expect, it } from "vitest";
 import model from "../../src/ext/model";

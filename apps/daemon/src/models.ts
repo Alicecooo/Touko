@@ -19,11 +19,11 @@ import type {
   Model,
   SimpleStreamOptions,
 } from "@earendil-works/pi-ai";
-import type { ModelSpec } from "@eta/client-contracts";
-import type { KernelModels } from "@eta/core";
+import type { ModelSpec } from "@touko/client-contracts";
+import type { KernelModels } from "@touko/core";
 import type { Peer } from "./link/peer";
 import { createAssistantMessageEventStream } from "@earendil-works/pi-ai/utils/event-stream";
-import { LINK_LIMITS } from "@eta/client-contracts";
+import { LINK_LIMITS } from "@touko/client-contracts";
 
 /** The models the daemon has been told about, by `provider:id`. */
 export class ModelCatalog {

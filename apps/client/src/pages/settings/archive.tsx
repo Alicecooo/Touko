@@ -2,11 +2,11 @@ import type {
   BoardTaskView,
   ConversationSummary,
   TaskBoardSettings,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import {
   DEFAULT_TASK_ARCHIVE_DAYS,
   TASK_ARCHIVE_DAYS,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { Scroll, signal, View } from "nsh";
 import {
   ActionItem,

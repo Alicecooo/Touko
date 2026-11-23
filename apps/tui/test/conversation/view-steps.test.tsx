@@ -7,7 +7,7 @@ import type {
   AgentView,
   ConversationInfo,
   MessageView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { LoadedConfig, TuiConfig } from "../../src/config/types";
 import type { WireClient, WireState } from "../../src/connection/types";
 import { Buffer } from "node:buffer";

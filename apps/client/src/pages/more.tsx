@@ -1,4 +1,4 @@
-import type { EmailThreadView } from "@eta/client-contracts";
+import type { EmailThreadView } from "@touko/client-contracts";
 import type { Layout } from "../components";
 import type { IconName } from "../components/icons";
 import type { Page } from "../navigation/routes";

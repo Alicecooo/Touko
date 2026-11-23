@@ -23,44 +23,44 @@ function env(values: Record<string, string>): NodeJS.ProcessEnv {
 }
 
 describe("findHostProgram", () => {
-  it("uses ETA_HOST_BIN when it names a file, over PATH and the home", async () => {
+  it("uses TOUKO_HOST_BIN when it names a file, over PATH and the home", async () => {
     const root = await tempDir();
     const pinned = await program(join(root, "pinned"), "my-host");
     const onPath = join(root, "bin");
-    await program(onPath, exe("eta-host"));
+    await program(onPath, exe("touko-host"));
     const home = join(root, "home");
-    await program(join(home, ".touko", "bin"), exe("eta-host"));
+    await program(join(home, ".touko", "bin"), exe("touko-host"));
     expect(
       findHostProgram({
-        env: env({ ETA_HOST_BIN: pinned, PATH: onPath }),
+        env: env({ TOUKO_HOST_BIN: pinned, PATH: onPath }),
         platform,
         home,
       }),
     ).toEqual({ command: pinned, args: [] });
   });
 
-  it("finds nothing when ETA_HOST_BIN names a missing file, and does not look further", async () => {
+  it("finds nothing when TOUKO_HOST_BIN names a missing file, and does not look further", async () => {
     const root = await tempDir();
     const onPath = join(root, "bin");
-    await program(onPath, exe("eta-host"));
+    await program(onPath, exe("touko-host"));
     const home = join(root, "home");
-    await program(join(home, ".touko", "bin"), exe("eta-host"));
+    await program(join(home, ".touko", "bin"), exe("touko-host"));
     expect(
       findHostProgram({
-        env: env({ ETA_HOST_BIN: join(root, "gone"), PATH: onPath }),
+        env: env({ TOUKO_HOST_BIN: join(root, "gone"), PATH: onPath }),
         platform,
         home,
       }),
     ).toBeUndefined();
   });
 
-  it("looks on PATH next, when ETA_HOST_BIN is empty or absent", async () => {
+  it("looks on PATH next, when TOUKO_HOST_BIN is empty or absent", async () => {
     const root = await tempDir();
     const onPath = join(root, "bin");
-    const found = await program(onPath, exe("eta-host"));
+    const found = await program(onPath, exe("touko-host"));
     const home = join(root, "home");
-    await program(join(home, ".touko", "bin"), exe("eta-host"));
-    const extras: Record<string, string>[] = [{}, { ETA_HOST_BIN: "" }];
+    await program(join(home, ".touko", "bin"), exe("touko-host"));
+    const extras: Record<string, string>[] = [{}, { TOUKO_HOST_BIN: "" }];
     for (const extra of extras) {
       const result = findHostProgram({
         env: env({ ...extra, PATH: onPath }),
@@ -75,7 +75,7 @@ describe("findHostProgram", () => {
   it("falls back to the program under the home's .touko/bin", async () => {
     const root = await tempDir();
     const home = join(root, "home");
-    const found = await program(join(home, ".touko", "bin"), exe("eta-host"));
+    const found = await program(join(home, ".touko", "bin"), exe("touko-host"));
     expect(
       findHostProgram({
         env: env({ PATH: join(root, "empty") }),
@@ -97,7 +97,7 @@ describe("findHostProgram", () => {
     const home = join(root, "home");
     await program(
       join(home, ".touko", "bin"),
-      WIN ? "eta-host" : "eta-host.exe",
+      WIN ? "touko-host" : "touko-host.exe",
     );
     expect(findHostProgram({ env: env({}), platform, home })).toBeUndefined();
   });

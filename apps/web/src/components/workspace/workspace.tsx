@@ -60,7 +60,7 @@ export function Workspace({
   // The right column's width, kept per screen like the left one's: 320 is where the member blocks'
   // numbers stop colliding, 720 is where the chat would stop being the thing you read.
   const panel = usePaneWidth({
-    storageKey: "eta.panel.width",
+    storageKey: "touko.panel.width",
     min: 320,
     max: 720,
     fallback: 400,

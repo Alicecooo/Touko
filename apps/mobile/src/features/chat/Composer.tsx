@@ -2,13 +2,13 @@ import type {
   BoardTaskStatus,
   MessageView,
   SteerHeldResult,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { InputRef, Signal } from "nsh";
 import type { Chat } from "./conversation";
 import type { ComposerTarget } from "./mentions";
 import type { MenuItem, MenuState } from "./menu";
 import type { Upload } from "./outbox";
-import { MAX_ATTACHMENTS } from "@eta/client-contracts";
+import { MAX_ATTACHMENTS } from "@touko/client-contracts";
 import { computed, effect, Picker, Scroll, signal, Text, View } from "nsh";
 import { Input } from "nsh/base";
 import { agentById, boardTasks, projectById } from "../../app/lists";
@@ -446,7 +446,7 @@ export function Composer(props: {
     // An agent on eta's own loop runs on the model it names; there is no default to fall back to.
     const unset = reach().filter((agentId) => {
       const agent = agentById(agentId);
-      return agent?.runtime === "eta" && agent.model === null;
+      return agent?.runtime === "touko" && agent.model === null;
     });
     return unset.length === 0
       ? undefined

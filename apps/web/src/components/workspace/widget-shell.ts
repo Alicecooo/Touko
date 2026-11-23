@@ -3,7 +3,7 @@
  * is this shell, fixed for the frame's life. What the agent wrote arrives by message and is
  * morphed into `#root`, so a frame that streams never reloads.
  *
- * The shell holds what the guidelines promise (`apps/eta/src/widget/guidelines.ts`): the colour
+ * The shell holds what the guidelines promise (`apps/touko/src/widget/guidelines.ts`): the colour
  * variables (filled from the app's own theme by message), the SVG classes, the fade new elements
  * come in with, `sendPrompt` (which only fills the message box), and a policy that lets scripts load only from the two CDNs and
  * nothing at all leave the frame.
@@ -11,7 +11,7 @@
 import morphdom from "morphdom/dist/morphdom-umd.min.js?raw";
 
 /** Messages in both directions carry this, so the page can tell them from anyone else's. */
-export const WIDGET_MESSAGE = "eta-widget";
+export const WIDGET_MESSAGE = "touko-widget";
 
 const CSP = [
   "default-src 'none'",
@@ -70,7 +70,7 @@ ${["blue:1", "teal:2", "amber:3", "red:4", "purple:5", "gray:6"]
 svg .c-${name}>.t,svg .c-${name}>.th,svg .c-${name}>.ts{fill:color-mix(in oklab,${c} 70%,var(--color-text-primary))}`;
   })
   .join("\n")}
-@keyframes eta-widget-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes touko-widget-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 `;
 
@@ -88,7 +88,7 @@ const RUNTIME = `(() => {
       onBeforeElUpdated: (from, to) => !from.isEqualNode(to),
       onNodeAdded(node) {
         if (node.nodeType === 1 && node.tagName !== "STYLE" && node.tagName !== "SCRIPT")
-          node.style.animation = "eta-widget-in .3s ease both";
+          node.style.animation = "touko-widget-in .3s ease both";
         return node;
       },
     });
@@ -132,7 +132,7 @@ const RUNTIME = `(() => {
       new FontFace(message.family, message.data)
         .load()
         .then((face) => document.fonts.add(face))
-        .catch((error) => console.error("eta widget: font", error));
+        .catch((error) => console.error("Touko widget: font", error));
     }
   });
   new ResizeObserver(() =>

@@ -8,7 +8,7 @@ import type {
   InboxResponse,
   InteractionView,
   TaskActivityView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { WireState } from "../../connection/types";
 import type { PendingMessageKey } from "./messages";
 import type { ItemFacts, ItemRef } from "./model";

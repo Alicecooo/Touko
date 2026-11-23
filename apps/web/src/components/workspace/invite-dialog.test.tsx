@@ -12,7 +12,7 @@ const agents = (count: number) =>
   Array.from({ length: count }, (_, i) => ({
     id: `a${i + 1}`,
     name: i === 0 ? "装配检查" : `Agent ${i + 1}`,
-    runtime: i === 1 ? ("claude" as const) : ("eta" as const),
+    runtime: i === 1 ? ("claude" as const) : ("touko" as const),
   }));
 
 let host: ReturnType<typeof productHost>;

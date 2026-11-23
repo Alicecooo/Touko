@@ -12,9 +12,9 @@ const start = async (
   const app = await open("../../../DevApp.tsx", {
     ...(network === undefined ? {} : { network }),
     storage: {
-      "eta.host": JSON.stringify({ address: ADDRESS, token: "secret" }),
-      "eta.language": "zh",
-      "eta.fake.scenario": scenario,
+      "touko.host": JSON.stringify({ address: ADDRESS, token: "secret" }),
+      "touko.language": "zh",
+      "touko.fake.scenario": scenario,
     },
   });
   await app.waitFor("id:machines-online");
@@ -28,10 +28,10 @@ const start = async (
 test("10: the color mode and the language stick, and redraw", async () => {
   const app = await start();
   await app.press("深色");
-  await app.waitUntil(() => app.storage()["eta.scheme"] === "dark");
+  await app.waitUntil(() => app.storage()["touko.scheme"] === "dark");
   await app.press("English");
   await app.waitFor("Color mode");
-  expect(app.storage()["eta.language"]).toBe("en");
+  expect(app.storage()["touko.language"]).toBe("en");
   expect(app.texts()).toContain("Settings");
   await app.press("简体中文");
   await app.waitFor("颜色模式");
@@ -76,7 +76,7 @@ test("10c: what it is connected to, and leaving it", async () => {
   expect(app.texts()).toContain(ADDRESS);
   await app.press("断开连接");
   await app.waitFor("连一次主机，所有机器都在。");
-  expect(app.storage()["eta.host"]).toBeUndefined();
+  expect(app.storage()["touko.host"]).toBeUndefined();
   expect(app.value("id:connect-address")).toBe(ADDRESS);
   await app.type("id:connect-token", "secret");
   await app.press("连接");
@@ -95,7 +95,7 @@ test("10c: the version comes from GET /version with the token", async () => {
   await app.waitFor("mh3k2x");
   const request = app.requests().find((one) => one.url.endsWith("/version"));
   expect(
-    request?.headers?.["x-eta-token"] ?? request?.headers?.["X-Eta-Token"],
+    request?.headers?.["x-touko-token"] ?? request?.headers?.["X-Touko-Token"],
   ).toBe("secret");
 });
 

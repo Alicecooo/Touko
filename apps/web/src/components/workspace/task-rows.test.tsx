@@ -1,4 +1,4 @@
-import type { MessageView, TaskCardData } from "@eta/client-contracts";
+import type { MessageView, TaskCardData } from "@touko/client-contracts";
 import {
   createMemoryHistory,
   createRootRoute,
@@ -367,7 +367,7 @@ describe("a draft belongs to the turn that wrote it", () => {
     // The default moved, so the reader never said anything: the page remembers nothing about this
     // row, and a card with no choice of its own is free to follow the next default too.
     expect(
-      JSON.parse(localStorage.getItem("eta.card-folds.v1") ?? "{}"),
+      JSON.parse(localStorage.getItem("touko.card-folds.v1") ?? "{}"),
     ).not.toHaveProperty(row.id);
     const head = fold!.querySelector("summary")!;
     expect(head.textContent).toContain("任务草稿");

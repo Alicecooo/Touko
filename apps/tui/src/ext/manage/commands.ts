@@ -2,7 +2,7 @@
  * `/rename`, `/archive`, `/unarchive`, `/invite`, `/remove`, `/steward` and `/new`: managing
  * conversations from the command line.
  */
-import type { ConversationSummary } from "@eta/client-contracts";
+import type { ConversationSummary } from "@touko/client-contracts";
 import type { ShellContext, SlashCommand } from "../../extensions/types";
 import type { StewardChoice } from "./actions";
 import type { NamedAgent } from "./facts";

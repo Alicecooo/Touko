@@ -2,7 +2,7 @@ import type {
   SkillFileArgs,
   SkillFileResults,
   SkillTarget,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { getWire } from "@/lib/wire";
 
 type ReaderAction = "list" | "open" | "directory" | "read" | "close";

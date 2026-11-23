@@ -10,7 +10,7 @@ import type {
   RunListing,
   RunStatus,
   RunView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { useMemo } from "react";
 import {
   useListTarget,

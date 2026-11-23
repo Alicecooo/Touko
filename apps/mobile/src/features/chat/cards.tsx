@@ -5,10 +5,10 @@ import type {
   TaskCardData,
   TaskDraftData,
   TaskRunStatus,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { TextKey } from "../../i18n";
 import type { Chat } from "./conversation";
-import { draftStatus } from "@eta/client-contracts";
+import { draftStatus } from "@touko/client-contracts";
 import { Text, View } from "nsh";
 import { t } from "../../i18n";
 import { go } from "../../nav/links";

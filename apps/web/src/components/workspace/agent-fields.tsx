@@ -1,4 +1,4 @@
-import type { AgentRuntimeInfo } from "@eta/client-contracts";
+import type { AgentRuntimeInfo } from "@touko/client-contracts";
 import type { UseFormReturn } from "react-hook-form";
 import type { AgentForm } from "./agent-form";
 import type { Model } from "@/queries/providers";
@@ -82,7 +82,8 @@ export function RuntimeField({
   const { t: translateText } = useTranslation(["agents", "common"] as const);
   const value = useWatch({ control: form.control, name: "runtime" });
   const listed =
-    value === "eta" || (runtimes ?? []).some((runtime) => runtime.id === value);
+    value === "touko" ||
+    (runtimes ?? []).some((runtime) => runtime.id === value);
   const hints = [
     runtimes === null ? "agent-runtime-hint" : null,
     note ? "agent-runtime-note" : null,
@@ -106,8 +107,8 @@ export function RuntimeField({
           form.clearErrors("model");
         }}
       >
-        <SelectOption value="eta">
-          {translateText("agents:runtime.eta")}
+        <SelectOption value="touko">
+          {translateText("agents:runtime.touko")}
         </SelectOption>
         {runtimes === undefined ? (
           <SelectOption value={listed ? "" : value} disabled>

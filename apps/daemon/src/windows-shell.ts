@@ -1,9 +1,9 @@
 /**
- * What Windows runs for a service: `eta-host.exe service-run --name <service> --config <file>`.
+ * What Windows runs for a service: `touko-host.exe service-run --name <service> --config <file>`.
  *
  * It starts the host as a child, turns a stop into the host's stop channel and kills it past the
  * time it has, and restarts it if it crashes: a service's run loop and nothing of the host's. Being
- * the same file, it is a small process, because it loads none of the host (`apps/eta/scripts/embed.ts`
+ * the same file, it is a small process, because it loads none of the host (`apps/touko/scripts/embed.ts`
  * branches to it first).
  *
  * The host is a child, not this process, so that a restart is this process's to give and take back.
@@ -124,7 +124,7 @@ function openLog(path: string): number {
 class Shell {
   readonly #config: ShellConfig;
   readonly #job = createKillJob();
-  readonly #pipe = `\\\\.\\pipe\\eta-stop-${randomBytes(16).toString("hex")}`;
+  readonly #pipe = `\\\\.\\pipe\\touko-stop-${randomBytes(16).toString("hex")}`;
   #report: (state: number, checkpoint: number) => void = () => undefined;
   #child: Subprocess | undefined;
   #restarts = 0;
@@ -139,7 +139,7 @@ class Shell {
   #note(line: string): void {
     appendFileSync(
       this.#config.log,
-      `[eta-service] ${new Date().toISOString()} ${line}\n`,
+      `[touko-service] ${new Date().toISOString()} ${line}\n`,
     );
   }
 
@@ -186,7 +186,7 @@ class Shell {
         env: {
           ...Object.fromEntries(inherited),
           ...env,
-          ETA_STOP_PIPE: this.#pipe,
+          TOUKO_STOP_PIPE: this.#pipe,
         },
         stdin: "ignore",
         stdout: output,

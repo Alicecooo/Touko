@@ -1,4 +1,4 @@
-import type { LlmConnector, LlmLogin } from "@eta/client-contracts";
+import type { LlmConnector, LlmLogin } from "@touko/client-contracts";
 import { Box, Text, useInput } from "ink";
 import { useEffect, useRef, useState } from "react";
 import { useInputActive, useShell, useTheme } from "../../extensions/react";

@@ -4,7 +4,7 @@ import type {
   StateSnapshot,
   HelloFrame as WireHelloFrame,
   ServerFrame as WireServerFrame,
-} from "@eta/client-wire-proto";
+} from "@touko/client-wire-proto";
 import type {
   MountedPlugin,
   SessionViewSections,

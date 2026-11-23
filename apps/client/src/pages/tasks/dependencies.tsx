@@ -1,4 +1,4 @@
-import type { BoardTaskDetail, BoardTaskStatus } from "@eta/client-contracts";
+import type { BoardTaskDetail, BoardTaskStatus } from "@touko/client-contracts";
 import { View } from "nsh";
 import { Button, Caption, colors, Icon, Label, row } from "../../components";
 import { uiText } from "../../i18n";

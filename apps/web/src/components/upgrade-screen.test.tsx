@@ -1,4 +1,4 @@
-import type { UpgradeStatusView } from "@eta/client-contracts";
+import type { UpgradeStatusView } from "@touko/client-contracts";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { setWire } from "@/lib/wire";
 import { useUpgradeWatch } from "@/queries/upgrade";

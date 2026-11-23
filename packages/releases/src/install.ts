@@ -3,10 +3,10 @@
  *
  * Choosing "this computer" is what downloads it, and only that: a remote connection never gets
  * here. The release is the newest whose page works in this app (`minDesktop`, in each
- * release's `eta-host.json`), from the repository the app was built to follow (`ETA_HOST_UPSTREAM`,
- * the same define the host has) or `ETA_RELEASES_URL`. A private repository is read with the token
+ * release's `touko-host.json`), from the repository the app was built to follow (`TOUKO_HOST_UPSTREAM`,
+ * the same define the host has) or `TOUKO_RELEASES_URL`. A private repository is read with the token
  * the host's own upgrade would use: `GH_TOKEN`, `GITHUB_TOKEN`, then `gh auth token`.
- * `@eta/releases` does the finding, the download and the `SHA256SUMS` check, for this and for the
+ * `@touko/releases` does the finding, the download and the `SHA256SUMS` check, for this and for the
  * host's upgrade alike.
  *
  * The file arrives beside where it goes, under a name of its own, and only becomes the host once it
@@ -17,7 +17,7 @@ import type { ReleaseFailure } from "./releases";
 import { chmod, mkdir, rename, rm } from "node:fs/promises";
 import { basename, extname, join } from "node:path";
 import process from "node:process";
-import { downloadChecked, hostForDesktop } from "./host";
+import { downloadChecked, hostForDesktop, hostVersionFromOutput } from "./host";
 import { ReleaseError, Releases, releaseToken } from "./releases";
 import { chooseUpstream, parseUpstream } from "./upstream";
 
@@ -100,7 +100,7 @@ export async function downloadHost(options: DownloadOptions): Promise<string> {
         detail: `${file.name} ${file.version} did not run: ${message(error)}`,
       });
     });
-    if (/^eta-host (\S+)/.exec(says)?.[1] !== file.version)
+    if (hostVersionFromOutput(says) !== file.version)
       throw new DownloadError({
         kind: "broken",
         tokenless: false,

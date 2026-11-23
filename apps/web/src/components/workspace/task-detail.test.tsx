@@ -1,4 +1,4 @@
-import type { BoardTaskDetail } from "@eta/client-contracts";
+import type { BoardTaskDetail } from "@touko/client-contracts";
 import type { Task } from "@/queries/tasks";
 import { act } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -217,7 +217,7 @@ describe("waiting for prerequisites (05)", () => {
         assigneeAgentId: "ada",
         workspace: {
           mode: "worktree",
-          base: "eta/task-2",
+          base: "touko/task-2",
           path: null,
           branch: null,
         },
@@ -668,7 +668,7 @@ describe("where the new task starts", () => {
   it("shows what the host derives, and sends nothing when left alone", async () => {
     const { h, dialog } = await form(["t8"]);
     expect(trigger(dialog)!.textContent).toBe(
-      "「跑回归测试」的分支 eta/task-8 · 自动",
+      "「跑回归测试」的分支 touko/task-8 · 自动",
     );
     await submit(dialog);
     expect(sent(h)[0]).not.toHaveProperty("base");
@@ -706,7 +706,7 @@ describe("where the new task starts", () => {
     // Picked: it no longer starts at HEAD, so the hint goes.
     expect(dialog.querySelector("[data-join-hint]")).toBeNull();
     expect(trigger(dialog)!.textContent).toBe(
-      "「打包桌面安装包」的分支 eta/task-7",
+      "「打包桌面安装包」的分支 touko/task-7",
     );
     await submit(dialog);
     expect(sent(h)[0]).toMatchObject({

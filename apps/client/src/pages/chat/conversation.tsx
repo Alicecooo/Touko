@@ -5,7 +5,7 @@ import type {
   MemberView,
   MessageView,
   TimelineSection,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { Layout } from "../../components";
 import type { PanelTab } from "./conversation-panel";
 import { computed, effect, signal, View, windowSize } from "nsh";

@@ -2,10 +2,10 @@ import type {
   ProviderKind,
   ProviderLogoRequest,
   ProviderLogosResult,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { Source } from "@/queries/sources";
-import { MODEL_SOURCES, modelSource } from "@eta/client-contracts";
 import { useQuery } from "@tanstack/react-query";
+import { MODEL_SOURCES, modelSource } from "@touko/client-contracts";
 import { useMemo } from "react";
 import { getWire } from "@/lib/wire";
 import { useLlm } from "@/queries/llm";

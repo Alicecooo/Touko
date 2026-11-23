@@ -1,5 +1,5 @@
-import type { PluginFieldView } from "@eta/client-contracts";
-import { parseConfigFields } from "@eta/client-contracts/plugin-fields";
+import type { PluginFieldView } from "@touko/client-contracts";
+import { parseConfigFields } from "@touko/client-contracts/plugin-fields";
 import { describe, expect, it } from "vitest";
 import { changes, draftOf, formState } from "./plugin-form";
 

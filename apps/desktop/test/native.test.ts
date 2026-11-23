@@ -1,5 +1,5 @@
 import type { NativeBridge } from "../src/bun/native";
-import { BASELINE_CAPABILITIES } from "@eta/client-contracts/desktop";
+import { BASELINE_CAPABILITIES } from "@touko/client-contracts/desktop";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { capabilities, startNativeBridge } from "../src/bun/native";
 

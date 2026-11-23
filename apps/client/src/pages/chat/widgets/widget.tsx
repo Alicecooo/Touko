@@ -1,4 +1,4 @@
-import type { RunBlock } from "@eta/client-contracts";
+import type { RunBlock } from "@touko/client-contracts";
 import type { WebViewRef } from "nsh";
 import { cleanup, effect, signal, View, WebView } from "nsh";
 import { colors, Label, palette } from "../../../components";

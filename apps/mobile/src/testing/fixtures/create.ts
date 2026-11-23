@@ -17,7 +17,7 @@ import type {
   ProvidersView,
   RecentPlace,
   TimelineSection,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { FakeHost } from "../fake-host";
 import { Storage } from "nsh";
 import { minutesAgo, PROJECTS } from "./base";
@@ -167,10 +167,10 @@ export function installCreate(host: FakeHost): void {
     host.set("providers", { config: PROVIDERS });
   host.set("personas", { cards: PERSONAS });
   // What a phone from before kept of recent directories: handed to the host on the next visit.
-  void Storage.getItem("eta.recentDirectories").then((stored) => {
+  void Storage.getItem("touko.recentDirectories").then((stored) => {
     if (stored === null || stored === undefined)
       void Storage.setItem(
-        "eta.recentDirectories",
+        "touko.recentDirectories",
         JSON.stringify({ "mac-studio": [`${HOME}/Developer/hutch`] }),
       );
   });

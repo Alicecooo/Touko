@@ -1,4 +1,4 @@
-import type { BoardTaskDetail } from "@eta/client-contracts";
+import type { BoardTaskDetail } from "@touko/client-contracts";
 import { Scroll, View } from "nsh";
 import { Button, colors, Field, Label, Modal, row } from "../../components";
 import { uiText } from "../../i18n";

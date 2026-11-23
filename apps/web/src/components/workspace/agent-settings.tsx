@@ -1,4 +1,4 @@
-import type { AgentView } from "@eta/client-contracts";
+import type { AgentView } from "@touko/client-contracts";
 import type { ModelAvailability } from "@/queries/providers";
 import { DotsThreeIcon } from "@phosphor-icons/react/DotsThree";
 import { PencilSimpleIcon } from "@phosphor-icons/react/PencilSimple";
@@ -33,7 +33,7 @@ function AgentRow({ agent }: { agent: AgentView }) {
   // An external runtime (Claude Code, Codex, ...) names its models itself, on the machine the
   // agent runs on. The catalog here only knows eta's providers, so it has no say on them: the
   // model is shown as the agent has it, and never as gone.
-  const external = agent.runtime !== "eta";
+  const external = agent.runtime !== "touko";
   const availability: ModelAvailability = external
     ? { state: "ok", model: undefined }
     : catalog;

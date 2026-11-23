@@ -4,7 +4,7 @@ import type {
   AcpMachineList,
   AcpTestResult,
   MachineView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { AcpDraft, AcpDraftProblems } from "./acp-form";
 import { DotsThreeIcon } from "@phosphor-icons/react/DotsThree";
 import { PlugsConnectedIcon } from "@phosphor-icons/react/PlugsConnected";

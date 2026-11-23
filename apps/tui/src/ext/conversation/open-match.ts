@@ -1,5 +1,5 @@
 /** Which conversation `/open` means by what was typed, or which of anything with an id and a name. */
-import type { ConversationSummary } from "@eta/client-contracts";
+import type { ConversationSummary } from "@touko/client-contracts";
 
 /** The most names listed when what was typed could mean several. */
 const NAMES_LISTED = 5;

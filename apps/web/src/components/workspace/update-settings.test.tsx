@@ -2,7 +2,7 @@ import type {
   UpgradeArgs,
   UpgradeCheckView,
   UpgradeStatusView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { act } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { setWire } from "@/lib/wire";
@@ -15,7 +15,7 @@ afterEach(async () => {
   await cleanup();
   setWire(undefined);
   globalThis.fetch = realFetch;
-  delete window.__ETA_HOST__;
+  delete window.__TOUKO_HOST__;
   document.body.innerHTML = "";
 });
 
@@ -126,7 +126,7 @@ describe("Settings → 更新", () => {
   });
 
   it("says it is this computer in the app on a local host", async () => {
-    window.__ETA_HOST__ = { native: true, connection: "local" };
+    window.__TOUKO_HOST__ = { native: true, connection: "local" };
     await open();
     expect(text()).toContain("Touko host · 这台电脑");
     expect(text()).not.toContain("连接的");
@@ -135,7 +135,7 @@ describe("Settings → 更新", () => {
   });
 
   it("names the remote host it would update, which is not this computer", async () => {
-    window.__ETA_HOST__ = {
+    window.__TOUKO_HOST__ = {
       native: true,
       connection: "remote",
       address: "https://mac.ts.net",
@@ -334,7 +334,7 @@ describe("Settings → 更新", () => {
         upstream: { ...fork, label: "other/one", source: "env" },
       });
       expect(text()).toContain("other/one");
-      expect(text()).toContain("ETA_RELEASES_URL");
+      expect(text()).toContain("TOUKO_RELEASES_URL");
       expect(button("修改")).toBeUndefined();
     });
 
@@ -419,7 +419,7 @@ describe("Settings → 更新", () => {
       { ...running("downloading"), state: "failed", error: "checksum" },
     );
     expect(text()).toContain("checksum");
-    expect(text()).toContain("journalctl --user -u io.eta.host-upgrade");
+    expect(text()).toContain("journalctl --user -u io.touko.host-upgrade");
     await click(button("再试一次")!);
     expect(text()).toContain("服务器会重启");
   });
@@ -602,7 +602,7 @@ describe("in a desktop app that updates itself", () => {
   async function openDesktop(connection: "local" | "remote", busy = [task]) {
     let state: Record<string, unknown> = { state: "idle", current: "0.2.0" };
     const asked: string[] = [];
-    window.__ETA_HOST__ = {
+    window.__TOUKO_HOST__ = {
       native: true,
       nativeApiBase: "http://127.0.0.1:5001",
       nativeToken: "t",

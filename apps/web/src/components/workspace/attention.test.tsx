@@ -1,4 +1,4 @@
-import type { BoardTaskDetail } from "@eta/client-contracts";
+import type { BoardTaskDetail } from "@touko/client-contracts";
 import type { InteractionView } from "@/queries/inbox";
 import type { SurfaceSeed } from "@/test-inbox";
 import { QueryClient } from "@tanstack/react-query";

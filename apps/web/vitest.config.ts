@@ -12,7 +12,7 @@ export default defineConfig({
       // environment Vite (asset URLs) and Vitest (normalize-url) rewrite that into a page address,
       // http://localhost:3000/…, as they would for a browser, and readFileSync refuses it. Without
       // the two it stays the file, as it did under rstest.
-      name: "eta:keep-import-meta-url",
+      name: "touko:keep-import-meta-url",
       configResolved(config) {
         const plugins = config.plugins as Plugin[];
         for (const name of [
@@ -25,7 +25,7 @@ export default defineConfig({
       },
     },
   ],
-  define: { __ETA_BUILD__: JSON.stringify("test") },
+  define: { __TOUKO_BUILD__: JSON.stringify("test") },
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },

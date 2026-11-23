@@ -1,4 +1,4 @@
-import type { TaskDependencyView, TaskRefView } from "@eta/client-contracts";
+import type { TaskDependencyView, TaskRefView } from "@touko/client-contracts";
 import type { TaskDetail } from "@/queries/tasks";
 import { XIcon } from "@phosphor-icons/react/X";
 import { useTranslation } from "react-i18next";

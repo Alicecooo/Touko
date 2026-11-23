@@ -3,10 +3,10 @@
  * a machine made pending by trading that code at the host's `POST /machines/enroll` (what a new
  * machine's daemon does), and approving and revoking it.
  */
-import type { MachineView } from "@eta/client-contracts";
+import type { MachineView } from "@touko/client-contracts";
 import type { HostObserver } from "../ext-support/host-observer";
-import { MachineStore } from "@eta/app/src/machines/store";
-import { Tailscale } from "@eta/app/src/machines/tailscale";
+import { MachineStore } from "@touko/app/src/machines/store";
+import { Tailscale } from "@touko/app/src/machines/tailscale";
 import { describe, expect, it } from "vitest";
 import machines from "../../src/ext/machines";
 import { enrollUrl } from "../../src/ext/machines/address";
@@ -108,14 +108,14 @@ describe("enrollUrl", () => {
     [
       "the tailnet address over a reachable connection too",
       "http://100.64.0.1:8787",
-      "https://eta.example.com/ws",
+      "https://touko.example.com/ws",
       "http://100.64.0.1:8787",
     ],
     [
       "the connection's origin when it is not loopback",
       null,
-      "https://eta.example.com:8443/some/path",
-      "https://eta.example.com:8443",
+      "https://touko.example.com:8443/some/path",
+      "https://touko.example.com:8443",
     ],
     [
       "the connection's origin for a LAN address",

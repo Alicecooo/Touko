@@ -1,4 +1,4 @@
-import type { EmailThreadView } from "@eta/client-contracts";
+import type { EmailThreadView } from "@touko/client-contracts";
 
 export type EmailFolder = "inbox" | "sent";
 

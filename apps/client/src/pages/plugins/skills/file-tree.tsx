@@ -1,4 +1,4 @@
-import type { SkillFileEntry } from "@eta/client-contracts";
+import type { SkillFileEntry } from "@touko/client-contracts";
 import type { Layout } from "../../../components";
 import { Scroll, View } from "nsh";
 import { Button, colors, grow, Icon, Label, row } from "../../../components";

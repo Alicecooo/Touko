@@ -1,5 +1,5 @@
-import type { BoardTaskStatus, BoardTaskView } from "@eta/client-contracts";
-import { runningFirst } from "@eta/client-contracts";
+import type { BoardTaskStatus, BoardTaskView } from "@touko/client-contracts";
+import { runningFirst } from "@touko/client-contracts";
 import { computed, Scroll, signal, Text, View } from "nsh";
 import { boardTasks, conversations } from "../../app/lists";
 import { t } from "../../i18n";

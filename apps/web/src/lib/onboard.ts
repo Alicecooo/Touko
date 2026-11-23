@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useAgentList } from "@/queries/agents";
 
 /** Set once the wizard finishes; without it a deliberate zero-install would bounce. */
-const onboardedStorageKey = "eta.onboarded.v1";
+const onboardedStorageKey = "touko.onboarded.v1";
 
 export function markOnboarded() {
   try {

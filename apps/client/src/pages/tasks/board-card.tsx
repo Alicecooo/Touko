@@ -1,4 +1,4 @@
-import type { BoardTaskStatus, BoardTaskView } from "@eta/client-contracts";
+import type { BoardTaskStatus, BoardTaskView } from "@touko/client-contracts";
 import type { taskDropZones } from "./drag";
 import { View } from "nsh";
 import { colors, Label, row } from "../../components";

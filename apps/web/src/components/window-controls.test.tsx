@@ -4,9 +4,9 @@ import { WindowControls } from "./window-controls";
 
 /** What the shell's preload injects before the page's first line runs. */
 function shell(facts: Record<string, unknown> | undefined) {
-  const global = globalThis as { __ETA_HOST__?: unknown };
-  if (facts === undefined) delete global.__ETA_HOST__;
-  else global.__ETA_HOST__ = facts;
+  const global = globalThis as { __TOUKO_HOST__?: unknown };
+  if (facts === undefined) delete global.__TOUKO_HOST__;
+  else global.__TOUKO_HOST__ = facts;
 }
 
 afterEach(async () => {
@@ -16,7 +16,7 @@ afterEach(async () => {
 });
 
 describe("the window's three buttons", () => {
-  it("浏览器里一个都不画：没有窗口可关，也没有 __ETA_HOST__", async () => {
+  it("浏览器里一个都不画：没有窗口可关，也没有 __TOUKO_HOST__", async () => {
     const { container } = await mount(<WindowControls />);
     expect(container.querySelectorAll("button")).toHaveLength(0);
   });

@@ -1,5 +1,5 @@
 {
-  "name": "@eta/client-contracts",
+  "name": "@touko/client-contracts",
   "type": "module",
   "version": "0.1.0",
   "private": true,
@@ -22,7 +22,7 @@
     "lint": "eslint --cache --cache-location node_modules/.cache/eslint ."
   },
   "dependencies": {
-    "@eta/client-wire-proto": "*",
+    "@touko/client-wire-proto": "*",
     "diff": "^9.0.0",
     "git-url-parse": "16.1.0",
     "hosted-git-info": "10.1.1",

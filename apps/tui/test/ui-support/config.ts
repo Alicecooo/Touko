@@ -80,5 +80,5 @@ export function loaded(
   config: TuiConfig,
   problems: LoadedConfig["problems"] = [],
 ): LoadedConfig {
-  return { path: "/test/eta/tui.json", exists: true, config, problems };
+  return { path: "/test/touko/tui.json", exists: true, config, problems };
 }

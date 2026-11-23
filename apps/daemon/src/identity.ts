@@ -29,7 +29,7 @@ export interface Identity {
 export const defaultDataDir = (): string => join(homedir(), ".touko", "daemon");
 
 /** Where it kept them while it had a tree of its own. Read only to refuse to start on it. */
-export const legacyDataDir = (): string => join(homedir(), ".eta-daemon");
+export const legacyDataDir = (): string => join(homedir(), ".touko-daemon");
 
 const identityPath = (dataDir: string): string =>
   join(dataDir, "identity.json");

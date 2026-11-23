@@ -3,7 +3,7 @@
  * through it and scrolling, what Enter does on each kind of line, and Esc.
  */
 import { describe, expect, it } from "vitest";
-import { HANG } from "../../../eta/test/support/models";
+import { HANG } from "../../../touko/test/support/models";
 import { until } from "../support/temp";
 import { KEYS, plain } from "../ui-support/render";
 import {

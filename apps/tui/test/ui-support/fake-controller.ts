@@ -2,7 +2,7 @@
  * A connection controller the test drives by hand: it records every action and moves to a phase
  * only when the test says so.
  */
-import type { UpgradeBusy } from "@eta/client-contracts";
+import type { UpgradeBusy } from "@touko/client-contracts";
 import type {
   AddressCheck,
   ConnectionController,

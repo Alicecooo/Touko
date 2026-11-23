@@ -2,7 +2,7 @@
  * The connection controller: which host to use, and the walk through finding, starting,
  * installing, losing and regaining it, as one `ConnectionState` the interface draws.
  */
-import type { UpgradeBusy, UpgradeCheckView } from "@eta/client-contracts";
+import type { UpgradeBusy, UpgradeCheckView } from "@touko/client-contracts";
 import type { ConnectionSetting, SaveProblem, TuiPaths } from "../config/types";
 import type { RunningHost } from "./running";
 import type { TemporaryHost } from "./temporary-host";
@@ -27,7 +27,7 @@ export interface ControllerDeps {
   paths: TuiPaths;
   /** The `connection` of the settings as read. */
   setting: ConnectionSetting | undefined;
-  /** Read for `ETA_TOKEN`; also the environment of the host processes it starts. */
+  /** Read for `TOUKO_TOKEN`; also the environment of the host processes it starts. */
   env: NodeJS.ProcessEnv;
   findHost: () => HostProgram | undefined;
   tuiVersion: string;
@@ -51,7 +51,7 @@ export interface ControllerTiming {
   installRunMs: number;
   /** How long the installed service may take to answer `/up`. */
   installUpMs: number;
-  /** How long `eta-host running` may take to say which host already runs. */
+  /** How long `touko-host running` may take to say which host already runs. */
   runningMs: number;
 }
 
@@ -107,7 +107,7 @@ interface Session {
   giveUpTimer: ReturnType<typeof setTimeout> | undefined;
   /** How many hellos it has had. */
   hellos: number;
-  /** Set while `eta-host running` is asked for another host, after a first failure or a drop. */
+  /** Set while `touko-host running` is asked for another host, after a first failure or a drop. */
   lookingElsewhere: boolean;
   /** While asking: when the connection, back meanwhile, was lost again. */
   lostWhileLooking: number | undefined;
@@ -149,7 +149,7 @@ class Controller {
   private readonly launches = new Set<Launch>();
   /** Every `install-service` still running. */
   private readonly installs = new Set<AbortController>();
-  /** Every `eta-host running` still running. */
+  /** Every `touko-host running` still running. */
   private readonly asks = new Set<AbortController>();
   private origin: FailureOrigin = { kind: "first-run" };
   private started = false;
@@ -167,7 +167,7 @@ class Controller {
     this.deps = deps;
     this.timing = resolveTiming(deps.timing);
     this.localUrl = deps.localUrl ?? DEFAULT_LOCAL_URL;
-    this.envToken = nonEmpty(deps.env.ETA_TOKEN);
+    this.envToken = nonEmpty(deps.env.TOUKO_TOKEN);
   }
 
   getState = (): ConnectionState => this.state;
@@ -320,7 +320,7 @@ class Controller {
   }
 
   /**
-   * The host `eta-host running` names; undefined when it names none or cannot say. One of this
+   * The host `touko-host running` names; undefined when it names none or cannot say. One of this
    * controller's own temporary hosts, still on its way out, is not another host.
    */
   private async runningHost(
@@ -390,8 +390,8 @@ class Controller {
         : { mode: "resident", url, token };
     const saveProblem = await saveConnection(this.deps.paths.config, setting);
     if (!this.isCurrent(generation)) return;
-    // A token the user has just given is the one to use, over ETA_TOKEN: otherwise a wrong
-    // ETA_TOKEN would refuse every token typed to replace it.
+    // A token the user has just given is the one to use, over TOUKO_TOKEN: otherwise a wrong
+    // TOUKO_TOKEN would refuse every token typed to replace it.
     this.update({
       setting,
       saveProblem,
@@ -616,7 +616,7 @@ class Controller {
 
   /**
    * The first failure of a resident host on this computer, or a drop from it: before retrying, ask
-   * `eta-host running` once whether a host runs here at another address (the desktop app's on a new
+   * `touko-host running` once whether a host runs here at another address (the desktop app's on a new
    * port, a service moved to another), and connect to that one for this run. Otherwise, or when the
    * wire gets its hello back meanwhile, the retries go on as for any host.
    */

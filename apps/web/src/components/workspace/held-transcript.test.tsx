@@ -2,7 +2,7 @@ import type {
   ConversationSummary,
   MessageView,
   SendResult,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { FakeHost } from "@/test-wire";
 import { act } from "react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";

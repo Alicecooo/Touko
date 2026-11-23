@@ -2,7 +2,7 @@ import type {
   SessionArgs,
   StoredTask,
   TaskStatus,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";

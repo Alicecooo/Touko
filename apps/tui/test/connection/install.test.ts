@@ -1,5 +1,5 @@
 /**
- * Installing the resident host, with a script in place of `eta-host`: the real
+ * Installing the resident host, with a script in place of `touko-host`: the real
  * `install-service` would install a service on this machine.
  */
 import { describe, expect, it } from "vitest";

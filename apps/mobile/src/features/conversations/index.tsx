@@ -1,4 +1,7 @@
-import type { AgentResults, ConversationSummary } from "@eta/client-contracts";
+import type {
+  AgentResults,
+  ConversationSummary,
+} from "@touko/client-contracts";
 import type { GroupSection, StatusLine } from "./list";
 import { cleanup, Scroll, signal, Text, View } from "nsh";
 import { projectById } from "../../app/lists";

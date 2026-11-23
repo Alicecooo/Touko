@@ -6,7 +6,7 @@ import type {
   HistoryResult,
   MessageView,
   TimelineSection,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { useEffect, useMemo } from "react";
 import { create } from "zustand";
 import { mergeRows } from "@/lib/timeline";

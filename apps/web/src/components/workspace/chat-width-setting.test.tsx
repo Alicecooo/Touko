@@ -168,7 +168,7 @@ describe("外观里的聊天内容宽度", () => {
     );
     expect(pressed(buttons)).toEqual([buttons[0]]);
     expect(
-      JSON.parse(localStorage.getItem("eta.workspace.v1") ?? "{}"),
+      JSON.parse(localStorage.getItem("touko.workspace.v1") ?? "{}"),
     ).toMatchObject({ chatWidth: "extra-narrow" });
 
     await act(async () => buttons[1]!.click());

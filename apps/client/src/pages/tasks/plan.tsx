@@ -1,4 +1,4 @@
-import type { BoardTaskDetail, TaskResults } from "@eta/client-contracts";
+import type { BoardTaskDetail, TaskResults } from "@touko/client-contracts";
 import { Scroll, signal, View } from "nsh";
 import {
   ActionItem,

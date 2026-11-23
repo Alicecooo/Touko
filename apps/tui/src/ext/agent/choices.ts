@@ -7,10 +7,10 @@ import type {
   MachineView,
   PluginView,
   ProvidersView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { ShellContext } from "../../extensions/types";
 import type { AgentChoices } from "./guide";
-import { LLM_PROVIDER_ID } from "@eta/client-contracts";
+import { LLM_PROVIDER_ID } from "@touko/client-contracts";
 import { translatorFor } from "../../i18n/messages";
 import { callErrorText } from "../kit/errors";
 import { buildModels, usableModels } from "../kit/models";

@@ -4,7 +4,7 @@ import type {
   EmailMessageView,
   EmailProposalView,
   EmailThreadView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { Layout } from "../../components";
 import { Scroll, signal, View } from "nsh";
 import {

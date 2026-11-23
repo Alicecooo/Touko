@@ -1,4 +1,4 @@
-import type { BriefView, RoutineInfo, RunView } from "@eta/client-contracts";
+import type { BriefView, RoutineInfo, RunView } from "@touko/client-contracts";
 import type { Layout } from "../../components";
 import { Scroll, View } from "nsh";
 import {

@@ -1,4 +1,4 @@
-import type { MachineView } from "@eta/client-contracts";
+import type { MachineView } from "@touko/client-contracts";
 /** The machines with a skill file service: the primary and every daemon not revoked. */
 export function skillMachines(machines: readonly MachineView[]): MachineView[] {
   return machines

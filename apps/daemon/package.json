@@ -1,9 +1,9 @@
 {
-  "name": "@eta/daemon",
+  "name": "@touko/daemon",
   "type": "module",
   "version": "0.1.0",
   "private": true,
-  "description": "The eta daemon: sessions on another machine, reached over one outbound connection to the primary.",
+  "description": "The Touko daemon: sessions on another machine, reached over one outbound connection to the primary.",
   "license": "MIT",
   "exports": {
     ".": "./src/index.ts"
@@ -18,16 +18,16 @@
   },
   "dependencies": {
     "@earendil-works/pi-ai": "0.85.1",
-    "@eta/client-contracts": "*",
-    "@eta/client-wire-proto": "*",
-    "@eta/core": "*",
-    "@eta/harness": "*",
-    "@eta/mcp": "*",
-    "@eta/places": "*",
-    "@eta/runtime-acp": "*",
-    "@eta/runtime-oar": "*",
-    "@eta/server": "*",
-    "@eta/ssh": "*",
+    "@touko/client-contracts": "*",
+    "@touko/client-wire-proto": "*",
+    "@touko/core": "*",
+    "@touko/harness": "*",
+    "@touko/mcp": "*",
+    "@touko/places": "*",
+    "@touko/runtime-acp": "*",
+    "@touko/runtime-oar": "*",
+    "@touko/server": "*",
+    "@touko/ssh": "*",
     "cordis": "4.0.0-rc.10"
   },
   "devDependencies": {

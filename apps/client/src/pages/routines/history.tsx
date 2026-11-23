@@ -1,4 +1,4 @@
-import type { RoutineSummary, RunView } from "@eta/client-contracts";
+import type { RoutineSummary, RunView } from "@touko/client-contracts";
 import { View } from "nsh";
 import { Button, colors, Icon, Label, Markdown, row } from "../../components";
 import { StatusDot } from "../../components/status-dot";

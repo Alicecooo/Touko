@@ -38,7 +38,7 @@ const first = taskDetail({
     mode: "worktree",
     base: null,
     path: "/data/worktrees/p1/task-1",
-    branch: "eta/task-1",
+    branch: "touko/task-1",
   },
   runs: [
     {
@@ -313,7 +313,7 @@ describe("task board", () => {
     expect(aside.textContent).not.toContain("任务说明");
     expect(aside.textContent).toContain("小艾");
     expect(aside.textContent).toContain("独立 worktree");
-    expect(aside.textContent).toContain("eta/task-1");
+    expect(aside.textContent).toContain("touko/task-1");
     expect(aside.textContent).toContain("/data/worktrees/p1/task-1");
     // Nobody is assigned: the executor is whoever made the task.
     expect(aside.textContent).not.toContain("指派");
@@ -539,17 +539,17 @@ describe("task board", () => {
     expect(properties).toContain("/Users/me");
     // Nothing of the worktree the run never worked in.
     expect(properties).not.toContain("独立 worktree");
-    expect(properties).not.toContain("eta/task-1");
+    expect(properties).not.toContain("touko/task-1");
     expect(log).toBe("机器macbook路径/Users/me复制路径");
   });
 
   it("says the worktree of a run on its project's machine, with no machine", async () => {
     runOn("m1", "/data/worktrees/p1/task-1");
     const { properties, log } = await workspaceAndLog();
-    expect(properties).toContain("独立 worktree · eta/task-1");
+    expect(properties).toContain("独立 worktree · touko/task-1");
     expect(properties).toContain("/data/worktrees/p1/task-1");
     expect(properties).not.toContain("builder");
-    expect(log).toBe("分支eta/task-1路径/data/worktrees/p1/task-1复制路径");
+    expect(log).toBe("分支touko/task-1路径/data/worktrees/p1/task-1复制路径");
   });
 
   it("draws a run's log from its session's transcript", async () => {

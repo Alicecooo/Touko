@@ -2,7 +2,7 @@ import type {
   EmailAccountInput,
   EmailAccountView,
   EmailResults,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { JSX } from "nsh";
 import type { Layout } from "../../components";
 import { Scroll, signal, View } from "nsh";

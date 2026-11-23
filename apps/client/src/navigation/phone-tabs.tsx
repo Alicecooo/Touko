@@ -1,4 +1,4 @@
-import type { CaptainOperationView } from "@eta/client-contracts";
+import type { CaptainOperationView } from "@touko/client-contracts";
 import type { Navigation } from "./routes";
 import { Image, View } from "nsh";
 import { colors, Label, row, sizes } from "../components";

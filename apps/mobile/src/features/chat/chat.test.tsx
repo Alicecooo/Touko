@@ -13,9 +13,9 @@ const NAMES: Record<string, string> = {
 async function chat(id: string, scenario = "", language = "zh") {
   const app = await open("../../../DevApp.tsx", {
     storage: {
-      "eta.host": HOST,
-      "eta.language": language,
-      ...(scenario === "" ? {} : { "eta.fake.scenario": scenario }),
+      "touko.host": HOST,
+      "touko.language": language,
+      ...(scenario === "" ? {} : { "touko.fake.scenario": scenario }),
     },
   });
   await app.waitFor("id:tab-conversations");
@@ -296,7 +296,7 @@ test("03d: the draft stays in its turn, opens in place and confirms into a card"
 
 test("a steward who left says so", async () => {
   const app = await open("../../../DevApp.tsx", {
-    storage: { "eta.host": HOST, "eta.language": "zh" },
+    storage: { "touko.host": HOST, "touko.language": "zh" },
   });
   await app.waitFor("id:tab-conversations");
   await app.press("id:tab-conversations");
@@ -392,7 +392,7 @@ test("the English copy follows the language", async () => {
 test("03d: what Captain is told about its group proposal is not drawn; a review is one line", async () => {
   // Opened by the fixture's own title: `chat` looks it up in NAMES, which no longer matches it.
   const app = await open("../../../DevApp.tsx", {
-    storage: { "eta.host": HOST, "eta.language": "en" },
+    storage: { "touko.host": HOST, "touko.language": "en" },
   });
   await app.waitFor("id:tab-conversations");
   await app.press("id:tab-conversations");

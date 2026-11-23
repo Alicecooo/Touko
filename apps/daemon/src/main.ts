@@ -3,19 +3,19 @@ import type { ServiceCommand } from "./service";
 /**
  * The daemon's command line.
  *
- *   eta-daemon setup <primary-url> <code> [--no-wait]
+ *   touko-daemon setup <primary-url> <code> [--no-wait]
  *                                            trade an install code for a place on the primary
- *   eta-daemon run                           serve the primary (the default)
- *   eta-daemon install-service               run at login as a systemd user unit or launchd agent
- *   eta-daemon uninstall-service
- *   eta-daemon version                       print the build
+ *   touko-daemon run                           serve the primary (the default)
+ *   touko-daemon install-service               run at login as a systemd user unit or launchd agent
+ *   touko-daemon uninstall-service
+ *   touko-daemon version                       print the build
  *
  * One file once built (`bun build --compile`): the sessions, their journals and the one
  * credential live in `$HOME/.touko/daemon`. There is no web, no database and no provider
  * configuration here: models and product tools are the primary's.
  *
  * `$HOME` is the only thing that picks the location, on purpose. The daemon used to have a tree of
- * its own (`~/.eta-daemon`) while reading `~/.touko/mcp.json` and the user's persona cards out of
+ * its own (`~/.touko-daemon`) while reading `~/.touko/mcp.json` and the user's persona cards out of
  * the other one — two roots on one machine, the shape that keeps making "where did my data go"
  * questions. It refuses to start on the old directory rather than treat it as empty: a machine
  * that moved silently would just be a machine with no sessions.
@@ -63,13 +63,13 @@ if (command === "version") {
 if (existsSync(legacyDir) && !existsSync(dataDir)) {
   console.error(
     [
-      `${legacyDir} is where an older eta-daemon kept its data.`,
+      `${legacyDir} is where an older touko-daemon kept its data.`,
       `This one uses ${dataDir}. Move it before starting:`,
       "",
-      `  mkdir -p "$HOME/.touko" && mv "$HOME/.eta-daemon" "$HOME/.touko/daemon"`,
+      `  mkdir -p "$HOME/.touko" && mv "$HOME/.touko-daemon" "$HOME/.touko/daemon"`,
       "",
       "A service registered by an older version points at the old directory:",
-      "uninstall it with that version first (`eta-daemon uninstall-service`),",
+      "uninstall it with that version first (`touko-daemon uninstall-service`),",
       "then register again with this one.",
     ].join("\n"),
   );
@@ -88,7 +88,7 @@ function selfCommand(): ServiceCommand {
 async function setup(): Promise<void> {
   const [url, code] = rest;
   if (url === undefined || code === undefined) {
-    console.error("usage: eta-daemon setup <primary-url> <code>");
+    console.error("usage: touko-daemon setup <primary-url> <code>");
     process.exit(2);
   }
   const { identity, fingerprint } = await enroll({ dataDir, url, code });
@@ -118,7 +118,7 @@ async function setup(): Promise<void> {
     link.start();
   });
   console.log(
-    "Run `eta-daemon run`, or `eta-daemon install-service` to keep it running.",
+    "Run `touko-daemon run`, or `touko-daemon install-service` to keep it running.",
   );
 }
 
@@ -126,7 +126,7 @@ async function run(): Promise<void> {
   const identity = loadIdentity(dataDir);
   if (identity === undefined) {
     console.error(
-      `${dataDir} has no identity: run \`eta-daemon setup <primary-url> <code>\` first`,
+      `${dataDir} has no identity: run \`touko-daemon setup <primary-url> <code>\` first`,
     );
     process.exit(2);
   }

@@ -8,7 +8,7 @@ import type {
   TaskResults,
   TaskRunStatus,
   TaskRunView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { getWire } from "@/lib/wire";

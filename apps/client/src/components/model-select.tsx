@@ -1,4 +1,4 @@
-import type { LlmModel, ProvidersView } from "@eta/client-contracts";
+import type { LlmModel, ProvidersView } from "@touko/client-contracts";
 import { View } from "nsh";
 import { Select } from "nsh/base";
 import { uiText } from "../i18n";

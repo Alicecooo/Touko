@@ -5,9 +5,9 @@ import { expect, open, test } from "nsh/test";
 async function group(scenario: string) {
   const app = await open("../../../DevApp.tsx", {
     storage: {
-      "eta.host": JSON.stringify({ address: "fake", token: "" }),
-      "eta.language": "zh",
-      "eta.fake.scenario": scenario,
+      "touko.host": JSON.stringify({ address: "fake", token: "" }),
+      "touko.language": "zh",
+      "touko.fake.scenario": scenario,
     },
   });
   await app.waitFor("id:tab-conversations");

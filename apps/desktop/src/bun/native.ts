@@ -24,14 +24,14 @@
 import type {
   DesktopCapability,
   ShellUpdateView,
-} from "@eta/client-contracts/desktop";
+} from "@touko/client-contracts/desktop";
 import { Buffer } from "node:buffer";
 import { timingSafeEqual } from "node:crypto";
-import { BASELINE_CAPABILITIES } from "@eta/client-contracts/desktop";
+import { BASELINE_CAPABILITIES } from "@touko/client-contracts/desktop";
 
 /**
  * What this bridge answers, by name, for a page to ask before it calls
- * (`@eta/client-contracts/desktop`). Only ever grows: a page from a newer host relies on a name
+ * (`@touko/client-contracts/desktop`). Only ever grows: a page from a newer host relies on a name
  * meaning what it meant. `shell-update` is there when the app was built with somewhere to update
  * from.
  */

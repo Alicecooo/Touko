@@ -5,13 +5,13 @@ import type {
   LlmAccounts,
   LlmModel,
   ProvidersView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { Locale } from "../../config/types";
 import {
   keyMissing,
   LLM_PROVIDER_ID,
   providerLabel,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { useMemo } from "react";
 import { useLocale, useMessages } from "../../i18n/react";
 import { llmProblemText } from "./errors";

@@ -10,7 +10,7 @@ import type {
   ConversationSummary,
   MachineView,
   ProjectView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { TuiState } from "../../src/config/types";
 import type { WireClient } from "../../src/connection/types";
 import type { Asked, Respond } from "../conversation/view-host-world";

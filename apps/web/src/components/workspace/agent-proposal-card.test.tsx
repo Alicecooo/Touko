@@ -2,7 +2,7 @@ import type {
   CaptainAgentProposal,
   CaptainOperationView,
   MessageView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import {
   createMemoryHistory,
   createRootRoute,
@@ -26,7 +26,7 @@ const proposal: CaptainAgentProposal = {
   instructions: "每天早晨看一遍仓库，把变化写下来。",
   persona: "Executor",
   model: "openai:gpt-5",
-  runtime: "eta",
+  runtime: "touko",
   plugins: ["github"],
 };
 
@@ -115,7 +115,7 @@ describe("an agent Captain proposes", () => {
       "盯着仓库，说清改了什么。",
       "Executor",
       "openai:gpt-5",
-      "eta",
+      "touko",
       "github",
       "待确认",
     ])

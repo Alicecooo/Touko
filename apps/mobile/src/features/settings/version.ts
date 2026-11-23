@@ -6,7 +6,7 @@ type ReadVersion = (target: HostAddress) => Promise<string | undefined>;
 /** `GET /version`, which is outside the wire. A host that serves no page has none. */
 let read: ReadVersion = async (target) => {
   const response = await fetch(httpUrl(target.address, "/version"), {
-    headers: target.token === "" ? {} : { "X-Eta-Token": target.token },
+    headers: target.token === "" ? {} : { "X-Touko-Token": target.token },
   });
   if (!response.ok) return undefined;
   const version = (await response.text()).trim();

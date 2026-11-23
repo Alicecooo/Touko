@@ -2,8 +2,8 @@ import type {
   FieldIssue,
   PluginFieldView,
   PluginValue,
-} from "@eta/client-contracts";
-import { fieldIssue } from "@eta/client-contracts/plugin-fields";
+} from "@touko/client-contracts";
+import { fieldIssue } from "@touko/client-contracts/plugin-fields";
 
 // A plugin's form, as data: what each control holds and what it would send. The rules are the
 // same module the host checks with; the host's answer is still the one that counts. A secret starts

@@ -23,7 +23,7 @@ function serve(fetch: (request: Request) => Response | Promise<Response>) {
 /** What `access.ts` and `http.ts` answer. */
 const host = (pathname: string, request: Request): Response => {
   if (pathname === "/up") return new Response("ok");
-  if (request.headers.get("x-eta-token") !== TOKEN)
+  if (request.headers.get("x-touko-token") !== TOKEN)
     return new Response("unauthorized", { status: 401 });
   if (pathname === "/upgrade/status") return Response.json(null);
   return new Response("<!doctype html>", {
@@ -72,7 +72,7 @@ describe("probing a host", () => {
     const address = serve(() => new Response("hello"));
     await expect(probeRemote({ address, token: "" })).resolves.toEqual({
       ok: false,
-      failure: "not-eta",
+      failure: "not-touko",
     });
   });
 
@@ -108,7 +108,7 @@ describe("probing a host", () => {
     const heard: (string | null)[] = [];
     const address = serve((request) => {
       if (new URL(request.url).pathname === "/up")
-        heard.push(request.headers.get("x-eta-token"));
+        heard.push(request.headers.get("x-touko-token"));
       return host(new URL(request.url).pathname, request);
     });
     await probeRemote({ address, token: TOKEN });
@@ -163,7 +163,7 @@ describe("a host's health", () => {
 
 describe("watching a host", () => {
   const INTERVAL = 5_000;
-  const downs = (count: number) => new Array<string>(count).fill("down");
+  const downs = (count: number) => Array.from({ length: count }).fill("down");
   const run = (answers: string[]) => {
     vi.useFakeTimers();
     const onLost = vi.fn();

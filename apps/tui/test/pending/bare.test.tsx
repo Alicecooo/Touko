@@ -4,7 +4,7 @@
  * test, so the wire's state is set by hand here: what is under test is how the interface names
  * such an item and that it has nowhere to go.
  */
-import type { InteractionView } from "@eta/client-contracts";
+import type { InteractionView } from "@touko/client-contracts";
 import type { WireState } from "../../src/connection/types";
 import { describe, expect, it } from "vitest";
 import { renderApp } from "../ui-support/app";

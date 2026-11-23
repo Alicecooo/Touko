@@ -4,7 +4,7 @@
  * extensions a test gives it. Everything it starts is stopped after the test, whether the test
  * passed or not.
  */
-import type { Host } from "@eta/app/src/host";
+import type { Host } from "@touko/app/src/host";
 import type { TuiPaths } from "../../src/config/types";
 import type {
   ConnectionController,
@@ -50,7 +50,7 @@ export interface HostRenderOptions {
   rows?: number;
   /**
    * The environment of the controller and the App. HOME, USERPROFILE, APPDATA, XDG_CONFIG_HOME and
-   * ETA_TUI_CONFIG always point into the temporary directory, whatever this says.
+   * TOUKO_TUI_CONFIG always point into the temporary directory, whatever this says.
    */
   env?: NodeJS.ProcessEnv;
   /** What a program handed the terminal (editor, `ssh -t`) does; it exits with 0 by default. */
@@ -170,15 +170,15 @@ export async function renderWithHost(
   open.add(closeLater);
 
   await options.seed?.(host);
-  const home = await tempDir("eta-tui-kit-home-");
+  const home = await tempDir("touko-tui-kit-home-");
   const env: NodeJS.ProcessEnv = {
-    ETA_TOKEN: "",
+    TOUKO_TOKEN: "",
     ...options.env,
     HOME: home,
     USERPROFILE: home,
     APPDATA: join(home, "AppData", "Roaming"),
     XDG_CONFIG_HOME: join(home, ".config"),
-    ETA_TUI_CONFIG: join(home, "eta", "tui.json"),
+    TOUKO_TUI_CONFIG: join(home, "touko", "tui.json"),
   };
   const paths = resolvePaths(env, process.platform, home);
   // Never write the user's own settings.

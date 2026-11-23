@@ -1,4 +1,4 @@
-import type { TaskArgs, TaskDetailSections } from "@eta/client-contracts";
+import type { TaskArgs, TaskDetailSections } from "@touko/client-contracts";
 import { signal, Text, View } from "nsh";
 import { Input } from "nsh/base";
 import { t } from "../../i18n";

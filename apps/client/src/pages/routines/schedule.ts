@@ -1,4 +1,4 @@
-import type { RoutineSchedule, RoutineSummary } from "@eta/client-contracts";
+import type { RoutineSchedule, RoutineSummary } from "@touko/client-contracts";
 import { formatLocale, localizedText, uiText } from "../../i18n";
 
 const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;

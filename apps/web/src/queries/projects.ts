@@ -3,7 +3,7 @@ import type {
   ProjectArgs,
   ProjectResults,
   ProjectView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { useQuery } from "@tanstack/react-query";
 import { getWire } from "@/lib/wire";
 import { useListTarget, useWireMutation } from "@/queries/wire";

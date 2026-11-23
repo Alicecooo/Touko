@@ -109,7 +109,7 @@ function setup(
   };
 }
 
-const EDITOR: ProcessLaunch = { command: "vi", args: ["/test/eta/tui.json"] };
+const EDITOR: ProcessLaunch = { command: "vi", args: ["/test/touko/tui.json"] };
 
 describe("runInterface", () => {
   it("kills the temporary host on the process's exit event", () => {
@@ -310,7 +310,7 @@ describe("runOnTerminal", () => {
 
   it("rejects when the program cannot start", async () => {
     const program = start({
-      command: "eta-tui-no-such-program",
+      command: "touko-tui-no-such-program",
       args: [],
     });
     await expect(program.exited).rejects.toThrow();

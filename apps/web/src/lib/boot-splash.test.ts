@@ -29,6 +29,6 @@ describe("脚本运行前的启动轮廓", () => {
   it("opens at the dragged sidebar width, on both sides of lg", () => {
     expect(style).toContain("width: var(--boot-side, 16rem)");
     expect(style).toContain("width: var(--boot-side, 18rem)");
-    expect(html).toContain('localStorage.getItem("eta.sidebar.width")');
+    expect(html).toContain('localStorage.getItem("touko.sidebar.width")');
   });
 });

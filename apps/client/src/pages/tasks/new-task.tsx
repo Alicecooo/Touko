@@ -1,4 +1,4 @@
-import type { TaskResults } from "@eta/client-contracts";
+import type { TaskResults } from "@touko/client-contracts";
 import { signal, View } from "nsh";
 import { Button, Caption, Field, Modal, row } from "../../components";
 import { uiText } from "../../i18n";

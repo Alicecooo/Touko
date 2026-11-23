@@ -8,7 +8,7 @@ import type {
   MessageView,
   SessionViewSections,
   TimelineSection,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { StoreApi } from "zustand/vanilla";
 import type { Locale } from "../../../config/types";
 import type { WireClient, WireState } from "../../../connection/types";

@@ -2,7 +2,7 @@
  * The desktop shell. Opening the app shows a host's page: its own, or one the user connected to.
  *
  * The user decides which, on the shell's own page the first time and from Settings after that, and
- * `shell.ts` holds the rules for moving between them. In **local** mode the host (`apps/eta`) runs
+ * `shell.ts` holds the rules for moving between them. In **local** mode the host (`apps/touko`) runs
  * here, the whole product in one Bun process: the page, the database and the socket live behind
  * its one port. This process finds a free port, starts that one, and points the window at it. The
  * host it starts is the user's copy (`~/.touko/desktop/host/`, seeded from the one the app carries,
@@ -28,11 +28,11 @@
  *   script *source*, not a path, which is the only reason the bridge's port — which does not exist
  *   until this process has started — can be in the page before its first line runs.
  *
- * What the page learns about itself arrives that way, as `window.__ETA_HOST__`
+ * What the page learns about itself arrives that way, as `window.__TOUKO_HOST__`
  * (see `apps/web/src/lib/native.ts`). Three facts worth stating here: no page is given a host's
  * token, because a remote page gets a cookie for it from the host and a loopback host has no token
  * gate; `role` says what the shell is — `desktop` when the app carries a host (`host/`, a compiled
- * binary from `apps/eta/scripts/build-host.ts`), `dev` when it runs one out of the checkout above
+ * binary from `apps/touko/scripts/build-host.ts`), `dev` when it runs one out of the checkout above
  * it; and `connection` says `local` or `remote`, with `address` for the latter.
  *
  * The window is the app's own, not a browser's: it has no system title bar, and the 40px band the
@@ -45,7 +45,7 @@
  * their neighbours are main-menu key equivalents, so a shell with no Edit menu has no copy and
  * paste anywhere in the app. The menu is installed below, all of it roles.
  */
-import type { DownloadProgress } from "@eta/releases/install";
+import type { DownloadProgress } from "@touko/releases/install";
 import type { ApplicationMenuItemConfig } from "electrobun/main";
 import type { ServiceServer } from "./service";
 import type { HostLaunch, View } from "./shell";
@@ -54,7 +54,7 @@ import { mkdir } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import process from "node:process";
-import { DownloadError, downloadHost } from "@eta/releases/install";
+import { DownloadError, downloadHost } from "@touko/releases/install";
 import Electrobun, {
   ApplicationMenu,
   BrowserWindow,
@@ -217,7 +217,7 @@ async function versionOf(file: string): Promise<string> {
 async function loginShellPath(): Promise<string | undefined> {
   if (process.platform === "win32") return undefined;
   const { SHELL } = process.env;
-  const marker = "__ETA_PATH__";
+  const marker = "__TOUKO_PATH__";
   try {
     const child = Bun.spawn(
       [SHELL ?? "/bin/zsh", "-ilc", `printf '${marker}%s' "$PATH"`],
@@ -234,18 +234,18 @@ async function loginShellPath(): Promise<string | undefined> {
   }
 }
 
-/** The repository root: the directory holding `apps/eta` and `apps/web`, found by walking up. */
+/** The repository root: the directory holding `apps/touko` and `apps/web`, found by walking up. */
 function repoRoot(): string {
   // Dev bundles the main process inside build/<app>.app, so the root can sit many levels up.
   let dir = dirname(Bun.main);
   for (;;) {
-    if (existsSync(join(dir, "apps", "eta", "src", "main.ts"))) return dir;
+    if (existsSync(join(dir, "apps", "touko", "src", "main.ts"))) return dir;
     const parent = dirname(dir);
     if (parent === dir) break;
     dir = parent;
   }
   throw new Error(
-    `cannot find the repository root above ${Bun.main}: expected apps/eta/src/main.ts`,
+    `cannot find the repository root above ${Bun.main}: expected apps/touko/src/main.ts`,
   );
 }
 
@@ -264,8 +264,8 @@ const reasonOf = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
 
 /** The dev page, which comes with a host of its own: `bun run dev --desktop` starts both. */
-const { ETA_DESKTOP_WEB_URL } = process.env;
-const devPage = ETA_DESKTOP_WEB_URL?.trim();
+const { TOUKO_DESKTOP_WEB_URL } = process.env;
+const devPage = TOUKO_DESKTOP_WEB_URL?.trim();
 const developing = devPage !== undefined && devPage !== "";
 
 /**
@@ -288,13 +288,13 @@ async function startHost(
     } catch (error) {
       return {
         ready: false,
-        reason: `ETA_DESKTOP_WEB_URL is not a usable page: ${reasonOf(error)}`,
+        reason: `TOUKO_DESKTOP_WEB_URL is not a usable page: ${reasonOf(error)}`,
       };
     }
   }
 
   // The app's host, run from the user's copy of it (`installed.ts`), else the checkout's:
-  // `bun apps/eta/src/main.ts`, with the page when it has been built and the dev server's origin
+  // `bun apps/touko/src/main.ts`, with the page when it has been built and the dev server's origin
   // let in when it has not.
   let program: string[];
   let flags: string[];
@@ -309,7 +309,7 @@ async function startHost(
     ...(path === undefined ? {} : { PATH: path }),
   };
   if (packaged) {
-    file = join(home, `eta-host${EXE}`);
+    file = join(home, `touko-host${EXE}`);
     if (!existsSync(file)) {
       // A host already serving ~/.touko needs no download to be opened.
       const recorded = await recordedHost(join(homedir(), ".touko"));
@@ -318,7 +318,7 @@ async function startHost(
       try {
         await downloadHost({
           dir: home,
-          name: `eta-host${EXE}`,
+          name: `touko-host${EXE}`,
           appVersion: APP_VERSION,
           env,
           onProgress,
@@ -347,7 +347,7 @@ async function startHost(
     built = existsSync(
       join(root, "apps", "client", "dist", "Touko", "index.html"),
     );
-    program = [bunBinary(), "apps/eta/src/main.ts"];
+    program = [bunBinary(), "apps/touko/src/main.ts"];
     flags = built
       ? ["--web-dir", "apps/client/dist/Touko"]
       : ["--allow-origin", "http://127.0.0.1:3000"];
@@ -358,7 +358,7 @@ async function startHost(
   if (found !== undefined)
     return { ready: true, page: remotePage(found), external: found };
 
-  const runtime = join(tmpdir(), "eta-desktop");
+  const runtime = join(tmpdir(), "touko-desktop");
   await mkdir(runtime, { recursive: true });
   // A file import is bundled inline and build.copy never lands in the dev bundle, so the script
   // bun runs is written out from this string. It is src/bun/host.ts; keep the two the same.
@@ -416,7 +416,7 @@ async function stopLocalHost(): Promise<void> {
 
 /**
  * A context-menu row that was chosen belongs to the page that asked for the menu: it goes back
- * there as an `eta:native` event, the same shape the menu bar and the tray use for their actions.
+ * there as an `touko:native` event, the same shape the menu bar and the tray use for their actions.
  */
 ContextMenu.on("context-menu-clicked", (event) => {
   const data = (
@@ -444,8 +444,8 @@ function httpOrigin(url: string): string | undefined {
  * host, and the release's smoke test (`scripts/try-app.ts`) has nobody at the window. Neither
  * touches what a user chose.
  */
-const { ETA_DESKTOP_CONNECTION } = process.env;
-const decided = developing || ETA_DESKTOP_CONNECTION === "local";
+const { TOUKO_DESKTOP_CONNECTION } = process.env;
+const decided = developing || TOUKO_DESKTOP_CONNECTION === "local";
 const connectionFile = join(Utils.paths.userData, "connection.json");
 const shell = createShell({
   read: async () =>
@@ -485,7 +485,7 @@ const originOf = (view: View): string | undefined =>
  */
 /**
  * The app's own update (`update.ts`): only in a packaged build that was given somewhere to update
- * from (`ETA_DESKTOP_UPDATE_URL` at build time), and only when the page asks.
+ * from (`TOUKO_DESKTOP_UPDATE_URL` at build time), and only when the page asks.
  */
 const updates =
   packaged && (await Updater.localInfo.baseUrl().catch(() => "")) !== "";
@@ -652,14 +652,14 @@ const WINDOW_TITLE = "Touko";
  * `x` is the band's own inset, fixed: the lights have to start where the page's lights slot
  * starts, and the slot is 68px wide (`apps/web/src/styles.css`). `y` is tunable from the
  * environment because the light's diameter is AppKit's choice, not ours — the band's height is
- * ours, and the two only line up by eye (`ETA_LIGHT_Y=7` for a deeper seat).
+ * ours, and the two only line up by eye (`TOUKO_LIGHT_Y=7` for a deeper seat).
  */
 const LIGHT_INSET_X = 14;
 const lightInsetY = (): number => {
   // Destructured rather than read as a property: `process.env` is an index signature, and the
   // dot-notation that reads nicer here is exactly what the type system refuses.
-  const { ETA_LIGHT_Y } = process.env;
-  const value = Number(ETA_LIGHT_Y ?? 5);
+  const { TOUKO_LIGHT_Y } = process.env;
+  const value = Number(TOUKO_LIGHT_Y ?? 5);
   return Number.isFinite(value) ? value : 5;
 };
 

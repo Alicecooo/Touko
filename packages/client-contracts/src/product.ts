@@ -12,7 +12,7 @@
  * the client joins them against the lists it already holds, so renaming an agent moves one
  * section and not every conversation.
  */
-import type { CallFrame } from "@eta/client-wire-proto";
+import type { CallFrame } from "@touko/client-wire-proto";
 import type { ThinkingLevel } from "./data";
 import type { DaemonInstall } from "./link";
 
@@ -339,7 +339,7 @@ export type AgentAction = (typeof AGENT_ACTIONS)[number];
  * context and models, that the agent's sessions hand their runs to.
  */
 export const AGENT_RUNTIMES = [
-  "eta",
+  "touko",
   "claude",
   "codex",
   "opencode",
@@ -377,7 +377,7 @@ export interface AgentRuntimeModel {
 /** An external runtime, as a machine has it. */
 export interface AgentRuntimeInfo {
   /** `claude`, `codex`, ... or `acp.<id>`. */
-  id: Exclude<AgentRuntime, "eta">;
+  id: Exclude<AgentRuntime, "touko">;
   label: string;
   /** Installed and signed in; installed and not signed in; not installed; or asking failed. */
   status: "available" | "unauthenticated" | "missing" | "error";
@@ -638,7 +638,7 @@ export interface UpgradeUpstreamView {
 
 /** Which token would read the upstream. The token itself never comes back from the host. */
 export interface UpgradeTokenView {
-  /** The GitHub host it would go to; null for a server that only takes `ETA_RELEASES_TOKEN`. */
+  /** The GitHub host it would go to; null for a server that only takes `TOUKO_RELEASES_TOKEN`. */
   host: string | null;
   /** Where it comes from: an environment variable, `gh`, or `Settings`; null with none. */
   from: string | null;

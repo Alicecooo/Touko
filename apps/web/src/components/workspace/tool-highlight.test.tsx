@@ -1,4 +1,4 @@
-import type { ToolBlock } from "@eta/client-contracts";
+import type { ToolBlock } from "@touko/client-contracts";
 import { act } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, mount } from "@/test-render";

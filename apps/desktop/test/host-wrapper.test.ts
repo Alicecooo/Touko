@@ -57,13 +57,13 @@ async function fixture() {
       process.exit(0);
     };
     process.on("SIGTERM", stop);
-    if (process.env.ETA_STOP_PIPE) {
+    if (process.env.TOUKO_STOP_PIPE) {
       const { createServer } = await import("node:net");
       const server = createServer(socket => {
         socket.on("data", stop);
         socket.on("error", () => {});
       });
-      await new Promise(resolve => server.listen(process.env.ETA_STOP_PIPE, resolve));
+      await new Promise(resolve => server.listen(process.env.TOUKO_STOP_PIPE, resolve));
     }
     console.log(JSON.stringify({ port: 1, pid: process.pid }));
     setInterval(() => {}, 1000);
@@ -71,8 +71,8 @@ async function fixture() {
   );
   const env = {
     ...process.env,
-    ETA_DESKTOP_SUMMARY: summary,
-    ...(pipe === undefined ? {} : { ETA_STOP_PIPE: pipe }),
+    TOUKO_DESKTOP_SUMMARY: summary,
+    ...(pipe === undefined ? {} : { TOUKO_STOP_PIPE: pipe }),
   };
   return { wrapper, fake, summary, gone, pipe, env };
 }
@@ -103,7 +103,7 @@ describe("the host's wrapper", () => {
       shell,
       `
       Bun.spawn(${JSON.stringify([process.execPath, wrapper, process.execPath, fake])}, {
-        env: { ...process.env, ETA_DESKTOP_SUMMARY: ${JSON.stringify(summary)}, ETA_STOP_PIPE: ${JSON.stringify(pipe ?? "")} }, stdout: "ignore", stderr: "ignore",
+        env: { ...process.env, TOUKO_DESKTOP_SUMMARY: ${JSON.stringify(summary)}, TOUKO_STOP_PIPE: ${JSON.stringify(pipe ?? "")} }, stdout: "ignore", stderr: "ignore",
       });
       setInterval(() => {}, 1000);
     `,

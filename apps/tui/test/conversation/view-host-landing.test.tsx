@@ -7,7 +7,7 @@
 import type { RenderedApp } from "../ui-support/app";
 import { stripVTControlCharacters } from "node:util";
 import { describe, expect, it, vi } from "vitest";
-import { gate, say } from "../../../eta/test/support/models";
+import { gate, say } from "../../../touko/test/support/models";
 import { until } from "../support/temp";
 import { KEYS, plain, realDelay } from "../ui-support/render";
 import { screenShows, withAda } from "./view-host-world";

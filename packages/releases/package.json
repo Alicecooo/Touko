@@ -1,5 +1,5 @@
 {
-  "name": "@eta/releases",
+  "name": "@touko/releases",
   "type": "module",
   "version": "0.1.0",
   "private": true,
@@ -18,7 +18,7 @@
     "lint": "eslint --cache --cache-location node_modules/.cache/eslint ."
   },
   "dependencies": {
-    "@eta/client-contracts": "*"
+    "@touko/client-contracts": "*"
   },
   "devDependencies": {
     "@types/node": "22.19.19",

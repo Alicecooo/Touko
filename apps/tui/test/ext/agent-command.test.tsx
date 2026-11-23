@@ -4,7 +4,7 @@
  * problem — broken YAML, an invalid field, the host refusing — opens a layer to edit again or
  * discard.
  */
-import type { AgentView } from "@eta/client-contracts";
+import type { AgentView } from "@touko/client-contracts";
 import type { ProcessLaunch } from "../../src/ui/editor";
 import type { HostRendered } from "../ext-support/render-with-host";
 import { existsSync } from "node:fs";
@@ -77,7 +77,7 @@ interface Session {
 
 /** A host with one configured provider, so the guide has models to list. */
 async function dataDirWithProvider(): Promise<string> {
-  const dataDir = join(await tempDir("eta-tui-agent-"), ".touko");
+  const dataDir = join(await tempDir("touko-tui-agent-"), ".touko");
   await mkdir(dataDir, { recursive: true });
   await writeFile(
     join(dataDir, "config.json"),

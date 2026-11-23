@@ -4,9 +4,9 @@ import type {
   ProviderDiscoverResult,
   ProviderKind,
   UnsupportedModel,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { ReactNode } from "react";
-import { MODEL_SOURCES, modelSource } from "@eta/client-contracts";
+import { MODEL_SOURCES, modelSource } from "@touko/client-contracts";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";

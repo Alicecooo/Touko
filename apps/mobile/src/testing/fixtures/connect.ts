@@ -1,14 +1,14 @@
-// Design 08 and 10b. Scenarios: `uninitialized` (08c; with `eta.fake.live` in storage its steps
+// Design 08 and 10b. Scenarios: `uninitialized` (08c; with `touko.fake.live` in storage its steps
 // finish on their own), `blip` (the connection drops and comes back: 08b), `drop` (it stays down:
 // 08b′), `real-version` (`GET /version` goes to the network, for a test to stub).
 
-import type { MachineView, ProvidersView } from "@eta/client-contracts";
+import type { MachineView, ProvidersView } from "@touko/client-contracts";
 import type { FakeHost } from "../fake-host";
 import { Storage } from "nsh";
 import { useVersionReader } from "../../features/settings/version";
 import { AGENTS, CONVERSATIONS, MACHINES, minutesAgo } from "./base";
 
-const LIVE_KEY = "eta.fake.live";
+const LIVE_KEY = "touko.fake.live";
 
 const PROVIDERS: ProvidersView = {
   revision: "r1",

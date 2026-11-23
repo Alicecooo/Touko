@@ -1,4 +1,4 @@
-import type { AgentMessage } from "@eta/core";
+import type { AgentMessage } from "@touko/core";
 import { describe, expect, it } from "vitest";
 import { ActivityRecorder } from "../src/activity";
 

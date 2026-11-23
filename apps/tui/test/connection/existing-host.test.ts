@@ -1,6 +1,6 @@
 /**
- * The controller asks `eta-host running` before it starts a host on this computer, and offers the
- * host it names instead. `eta-host` is a script here: it answers `running` with what the test
+ * The controller asks `touko-host running` before it starts a host on this computer, and offers the
+ * host it names instead. `touko-host` is a script here: it answers `running` with what the test
  * puts in a file, and logs every other start, so a test can tell no host was started.
  */
 import type {
@@ -40,7 +40,7 @@ afterEach(async () => {
 });
 
 /**
- * `eta-host` as a script. As `running` it prints the file `FAKE_ANSWER_FILE` (`null` when it is
+ * `touko-host` as a script. As `running` it prints the file `FAKE_ANSWER_FILE` (`null` when it is
  * missing) after `FAKE_RUNNING_DELAY_MS`, hangs with `FAKE_RUNNING_HANG`, names itself by pid in
  * `FAKE_RUNNING_PID_DIR`, and exits with
  * `FAKE_RUNNING_EXIT`. As `install-service` it exits with `FAKE_INSTALL_EXIT`. Otherwise it is a
@@ -69,9 +69,9 @@ if (args[0] === "install-service") {
   process.exit(Number(env.FAKE_INSTALL_EXIT ?? 0));
 }
 const ignoreStop = Boolean(env.FAKE_IGNORE_STOP);
-if (env.ETA_STOP_PIPE) {
+if (env.TOUKO_STOP_PIPE) {
   const { createServer } = await import("node:net");
-  createServer((socket) => socket.on("data", () => { if (!ignoreStop) process.exit(0); })).listen(env.ETA_STOP_PIPE);
+  createServer((socket) => socket.on("data", () => { if (!ignoreStop) process.exit(0); })).listen(env.TOUKO_STOP_PIPE);
 }
 process.on("SIGTERM", () => { if (!ignoreStop) process.exit(0); });
 await sleep(Number(env.FAKE_READY_AFTER_MS ?? 0));
@@ -86,7 +86,7 @@ interface Made {
   config: string;
   /** Says what `running` answers from now on. */
   answer: (value: unknown) => Promise<void>;
-  /** The arguments of every start of `eta-host`, in order. */
+  /** The arguments of every start of `touko-host`, in order. */
   starts: () => Promise<string[][]>;
   /** How many starts were not `running`: temporary hosts and `install-service`. */
   hostStarts: () => Promise<number>;
@@ -99,7 +99,7 @@ async function make(
     timing?: Partial<ControllerTiming>;
   } = {},
 ): Promise<Made> {
-  const dir = await tempDir("eta-tui-existing-");
+  const dir = await tempDir("touko-tui-existing-");
   const config = join(dir, "tui.json");
   const log = join(dir, "starts.log");
   const answerFile = join(dir, "answer.json");
@@ -145,7 +145,7 @@ function alive(pid: number): boolean {
   }
 }
 
-/** The pid of the one `eta-host running` started so far, once it has started. */
+/** The pid of the one `touko-host running` started so far, once it has started. */
 async function askingPid(dir: string): Promise<number> {
   await until(async () => (await readdir(dir)).length > 0, 10_000);
   const names = await readdir(dir);
@@ -169,7 +169,7 @@ const OTHER = "http://127.0.0.1:54321";
 const TOKEN = "tok-0123456789abcdef";
 
 describe("first-run", () => {
-  it("suggests the host `eta-host running` names, over one answering at the local address", async () => {
+  it("suggests the host `touko-host running` names, over one answering at the local address", async () => {
     const local = await testHost();
     const made = await make({ deps: { localUrl: baseUrl(local) } });
     await made.answer({ address: OTHER, tokenFile: null, from: "record" });
@@ -181,7 +181,7 @@ describe("first-run", () => {
     expect(await made.starts()).toEqual([["running"]]);
   });
 
-  it("suggests the local address when `eta-host running` names none", async () => {
+  it("suggests the local address when `touko-host running` names none", async () => {
     const local = await testHost();
     const made = await make({ deps: { localUrl: baseUrl(local) } });
     await made.controller.start();
@@ -191,7 +191,7 @@ describe("first-run", () => {
     });
   });
 
-  it("suggests the local address when `eta-host running` cannot say", async () => {
+  it("suggests the local address when `touko-host running` cannot say", async () => {
     const local = await testHost();
     const made = await make({
       deps: { localUrl: baseUrl(local) },
@@ -236,7 +236,7 @@ describe("before a temporary host", () => {
     });
   });
 
-  it("starts the temporary host once `eta-host running` has had its time", async () => {
+  it("starts the temporary host once `touko-host running` has had its time", async () => {
     const target = await testHost();
     const hanging = await make({
       env: { FAKE_PORT: String(target.port), FAKE_RUNNING_HANG: "1" },
@@ -341,7 +341,7 @@ describe("before installing the service", () => {
     });
   });
 
-  it("runs install-service when `eta-host running` cannot say", async () => {
+  it("runs install-service when `touko-host running` cannot say", async () => {
     const made = await make({
       env: { FAKE_RUNNING_EXIT: "1", FAKE_INSTALL_EXIT: "4" },
     });
@@ -455,7 +455,7 @@ describe("when the loopback address in the settings does not answer", () => {
     expect(await settings(made.config)).toBeUndefined();
   });
 
-  it("retries as before when `eta-host running` names none", async () => {
+  it("retries as before when `touko-host running` names none", async () => {
     const configured = `http://127.0.0.1:${await closedPort()}`;
     const made = await make({
       deps: { setting: { mode: "resident", url: configured } },
@@ -471,7 +471,7 @@ describe("when the loopback address in the settings does not answer", () => {
     expect(made.controller.getState().fallback).toBeUndefined();
   });
 
-  it("retries as before when `eta-host running` names the same address", async () => {
+  it("retries as before when `touko-host running` names the same address", async () => {
     const configured = `http://127.0.0.1:${await closedPort()}`;
     const made = await make({
       deps: { setting: { mode: "resident", url: configured } },
@@ -488,7 +488,7 @@ describe("when the loopback address in the settings does not answer", () => {
   });
 
   it("does not ask for an address that is not this computer", async () => {
-    const configured = "http://eta-tui-test.invalid:8787";
+    const configured = "http://touko-tui-test.invalid:8787";
     const made = await make({
       deps: { setting: { mode: "resident", url: configured } },
       timing: { giveUpMs: 20_000 },
@@ -536,9 +536,9 @@ describe("when the loopback address in the settings does not answer", () => {
   });
 });
 
-describe("when the connection comes back or goes home while `eta-host running` is asked", () => {
+describe("when the connection comes back or goes home while `touko-host running` is asked", () => {
   it("retries a loss that came after the connection was back, and does not take the host named", async () => {
-    const dataDir = await tempDir("eta-tui-back-");
+    const dataDir = await tempDir("touko-tui-back-");
     const first = await testHost({ dataDir });
     const port = first.port;
     const url = baseUrl(first);
@@ -564,7 +564,7 @@ describe("when the connection comes back or goes home while `eta-host running` i
     expect(made.controller.getState().fallback).toBeUndefined();
   });
 
-  it("goes back to the address in the settings, with its token, when `eta-host running` names it again", async () => {
+  it("goes back to the address in the settings, with its token, when `touko-host running` names it again", async () => {
     const configuredPort = await closedPort();
     const configured = `http://127.0.0.1:${configuredPort}`;
     const setting = {
@@ -603,10 +603,10 @@ describe("when the connection comes back or goes home while `eta-host running` i
   });
 });
 
-describe("stopped while `eta-host running` is asked", () => {
+describe("stopped while `touko-host running` is asked", () => {
   // `runningMs` is the default 10 s: a command still alive 3 s after the stop was not ended by it.
   async function asking() {
-    const pidDir = await tempDir("eta-tui-asking-");
+    const pidDir = await tempDir("touko-tui-asking-");
     const made = await make({
       env: { FAKE_RUNNING_HANG: "1", FAKE_RUNNING_PID_DIR: pidDir },
     });

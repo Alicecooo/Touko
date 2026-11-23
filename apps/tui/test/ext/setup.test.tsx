@@ -3,7 +3,7 @@
  * it creates on the host, and `/setup`. The test host has the four built-in persona cards
  * (Thinker, Insighter, Executor, Artist) plus any card file a test writes into its home.
  */
-import type { AgentView } from "@eta/client-contracts";
+import type { AgentView } from "@touko/client-contracts";
 import type { WireState, WireStatus } from "../../src/connection/types";
 import type { HostRendered } from "../ext-support/render-with-host";
 import { describe, expect, it } from "vitest";

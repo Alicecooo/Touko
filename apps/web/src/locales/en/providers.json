@@ -75,7 +75,7 @@
     "sources": {
       "commandcode": {
         "getKey": "Create a key in Studio",
-        "note": "The Go plan has no API access; GOAT, Pro, Max, Team and Provider plans do. Claude models only speak the Anthropic protocol, which eta does not support yet."
+        "note": "The Go plan has no API access; GOAT, Pro, Max, Team and Provider plans do. Claude models only speak the Anthropic protocol, which Touko does not support yet."
       }
     }
   },

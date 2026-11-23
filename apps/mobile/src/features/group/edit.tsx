@@ -1,7 +1,7 @@
 // 03m Edit group info: name, goal and what has been decided. The form starts from the first `info` the
 // conversation's target gives, and later pushes do not overwrite what is being typed.
 
-import type { ConversationInfo } from "@eta/client-contracts";
+import type { ConversationInfo } from "@touko/client-contracts";
 import { effect, signal, Text, untracked, View } from "nsh";
 import { Input } from "nsh/base";
 import { t } from "../../i18n";

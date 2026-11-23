@@ -8,13 +8,13 @@ import { SettingsPanels } from "./settings-panels";
 const realFetch = globalThis.fetch;
 afterEach(async () => {
   await cleanup();
-  delete window.__ETA_HOST__;
+  delete window.__TOUKO_HOST__;
   globalThis.fetch = realFetch;
   document.body.innerHTML = "";
 });
 
 const shell = (extra: Record<string, unknown>) => {
-  window.__ETA_HOST__ = {
+  window.__TOUKO_HOST__ = {
     native: true,
     nativeApiBase: "http://127.0.0.1:5001",
     nativeToken: "launch-token",

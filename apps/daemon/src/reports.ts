@@ -34,7 +34,7 @@ export class Reports<Report> {
         return;
       } catch (error) {
         this.#warn(
-          `[eta-daemon] could not send ${this.#method}: ${String(error)}`,
+          `[touko-daemon] could not send ${this.#method}: ${String(error)}`,
         );
       }
     }

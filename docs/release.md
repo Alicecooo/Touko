@@ -2,12 +2,12 @@
 
 The host and the desktop app are released separately, each with its own version number:
 
-| tag          | Workflow                                | What ships                                          |
-| ------------ | --------------------------------------- | --------------------------------------------------- |
-| `v*`         | `.github/workflows/release.yml`         | `eta-host`, one file each for Linux, macOS, Windows |
-| `desktop-v*` | `.github/workflows/release-desktop.yml` | Desktop app installers, see "Desktop app" below     |
+| tag          | Workflow                                | What ships                                            |
+| ------------ | --------------------------------------- | ----------------------------------------------------- |
+| `v*`         | `.github/workflows/release.yml`         | `touko-host`, one file each for Linux, macOS, Windows |
+| `desktop-v*` | `.github/workflows/release-desktop.yml` | Desktop app installers, see "Desktop app" below       |
 
-GitHub's Latest is always the host: desktop releases are published with `--latest=false`. `eta-host upgrade` and the settings page button also don't look at who Latest is, they only take `v*` tags (`packages/releases/src/releases.ts`), so even if a desktop Release is manually marked Latest, the host still picks up the newest host.
+GitHub's Latest is always the host: desktop releases are published with `--latest=false`. `touko-host upgrade` and the settings page button also don't look at who Latest is, they only take `v*` tags (`packages/releases/src/releases.ts`), so even if a desktop Release is manually marked Latest, the host still picks up the newest host.
 
 ## Tagging
 
@@ -21,7 +21,7 @@ git push origin v0.2.0
 
 - The version is the tag minus the `v`. Both the host and the daemon it ships are this version; `version` in `package.json` plays no part.
 - This section and the ones below are all about the host. For the desktop app, tag `desktop-v*`; see "Desktop app".
-- A `-` makes it a prerelease, e.g. `v0.2.0-rc.1`; the Release is marked Pre-release and doesn't count as the latest version. Hosts with "Pre-releases" switched on under Settings → Update (or `eta-host upgrade --prerelease`) are offered it; see "Pre-releases" below.
+- A `-` makes it a prerelease, e.g. `v0.2.0-rc.1`; the Release is marked Pre-release and doesn't count as the latest version. Hosts with "Pre-releases" switched on under Settings → Update (or `touko-host upgrade --prerelease`) are offered it; see "Pre-releases" below.
 - The tag must be `vX.Y.Z` or `vX.Y.Z-suffix`; any other form won't publish.
 
 ### Pre-releases
@@ -31,7 +31,7 @@ Hosts that switched pre-releases on upgrade to them, so a pre-release tag is a r
 - **Pre-release tags are cut from `main` only**, like full releases.
 - **A migration that is in any `v*` tag, pre-release tags included, is never renamed or edited. To change it, add a new migration.** `upgrade.ts` holds the new build's `--migrations` against the ids the database has already run and refuses the upgrade when the database has one the build does not carry; `--force` does not get past that. A renamed migration therefore leaves every host that installed the beta unable to upgrade, ever. A migration whose content changed passes that check, but it does not run again, so the database quietly stops matching the code.
 
-`release.yml` enforces the second rule: its `migrations` job compares `apps/eta/src/migrations/` with the previous `v*` tag (pre-release tags included) and fails the release if a file there was renamed, removed or changed (`scripts/check-migrations-frozen.sh`). Run it by hand before tagging: `scripts/check-migrations-frozen.sh <previous tag>`.
+`release.yml` enforces the second rule: its `migrations` job compares `apps/touko/src/migrations/` with the previous `v*` tag (pre-release tags included) and fails the release if a file there was renamed, removed or changed (`scripts/check-migrations-frozen.sh`). Run it by hand before tagging: `scripts/check-migrations-frozen.sh <previous tag>`.
 
 Where `from` comes from: the highest earlier **full** release, and — when the tag being cut is a pre-release — the pre-release before it too, as one more entry in the same Linux matrix. That second one is the upgrade people on an rc actually do (rc.3 → rc.4, not through a full release), and it used to be a known gap that had to be run by hand with `-f from=<rc>`; it needs a seed for that rc, see "Seed data" (`0.4.0-rc.3` has one). A pre-release → its own full release is the same case with `to` being the full release: `from` is then the last full release, which is what a person on the last full release has.
 
@@ -40,7 +40,7 @@ Pipeline order:
 1. `prepare`: read the version from the tag, open a draft Release.
 2. `check`: runs alongside the build, the full `bun run check`, not `--affected`. If it fails nothing is published and the draft stays.
    `migrations` runs alongside it too: every migration in the previous `v*` tag (pre-release tags included) must be unchanged, see "Pre-releases".
-3. `build`: each platform on its own runner, clean checkout, frozen lockfile build. The host is run separately once to check `--version`, `/up` and the page, and only then uploaded to the draft. The Linux one also writes `eta-host.json` (`eta-host --version --json`) and uploads it too.
+3. `build`: each platform on its own runner, clean checkout, frozen lockfile build. The host is run separately once to check `--version`, `/up` and the page, and only then uploaded to the draft. The Linux one also writes `touko-host.json` (`touko-host --version --json`) and uploads it too.
 4. `cross`: `upgrade-cross.yml` upgrades from the previous stable release to this draft on Linux — and, for a pre-release tag, from the pre-release before it as well — see "Cross-version upgrade test" below. With no previous release, or if the previous one is older than the earliest seed (e.g. v0.1.0, which cannot self-upgrade), it is skipped and noted in the run summary; a skipped `cross` publishes nothing, so an rc with no seed for its predecessor is the one case worth checking by hand.
 5. `publish`: only runs if everything before it succeeded, computes `SHA256SUMS` from the draft, then publishes. If any step fails the Release stays a draft and users cannot see it.
 
@@ -58,17 +58,17 @@ gh workflow run release.yml --ref v0.2.0
 
 Releases for `v*`:
 
-| File                       | Platform    | What it is                                                                    |
-| -------------------------- | ----------- | ----------------------------------------------------------------------------- |
-| `eta-host-linux-x64`       | Linux x64   | host                                                                          |
-| `eta-host-darwin-arm64`    | macOS arm64 | host                                                                          |
-| `eta-host-windows-x64.exe` | Windows x64 | host                                                                          |
-| `eta-host.json`            |             | `{"version","commit","minDesktop"}`, see "Desktop app and host compatibility" |
-| `SHA256SUMS`               |             | Checksums of everything above                                                 |
+| File                         | Platform    | What it is                                                                    |
+| ---------------------------- | ----------- | ----------------------------------------------------------------------------- |
+| `touko-host-linux-x64`       | Linux x64   | host                                                                          |
+| `touko-host-darwin-arm64`    | macOS arm64 | host                                                                          |
+| `touko-host-windows-x64.exe` | Windows x64 | host                                                                          |
+| `touko-host.json`            |             | `{"version","commit","minDesktop"}`, see "Desktop app and host compatibility" |
+| `SHA256SUMS`                 |             | Checksums of everything above                                                 |
 
 The host is a single uncompressed file containing the pages, database migrations, CLIProxyAPI and the daemons for every platform. It is uncompressed because zstd would save only about a third (the daemons inside are already compressed) while requiring the downloading machine to have zstd, and the checksum would no longer cover the file that actually runs.
 
-Build the same file locally with `bun run --cwd apps/client package:web && bun apps/eta/scripts/build-host.ts`; the artifact is in `apps/eta/out/host/`.
+Build the same file locally with `bun run --cwd apps/client package:web && bun apps/touko/scripts/build-host.ts`; the artifact is in `apps/touko/out/host/`.
 
 The CLIProxyAPI bundled in the host depends on the machine that builds it, so each platform must be built on its own runner. Adding a platform means adding a row to the `build` matrix; verify that the platform compiles first. There is no `darwin-x64` and no Windows daemon (it is not in the platform table in `apps/daemon/scripts/build.ts`).
 
@@ -116,7 +116,7 @@ The upload commands read App Store Connect and Google Play credentials from the 
 
 The desktop package includes a host launcher. The launcher uses the installed host when available, or checks for an already running host before downloading one. It picks a compatible stable host release, verifies its `SHA256SUMS` entry, runs `--version`, and installs it in `~/.touko/desktop/host/`. Hosts already running as system services keep their own lifecycle.
 
-The launcher follows the repository set at build time with `ETA_HOST_UPSTREAM`. Set `ETA_RELEASES_URL` to use a different release server. For private GitHub repositories, authenticate with `gh` on the desktop. Selecting an existing remote host skips the local launcher.
+The launcher follows the repository set at build time with `TOUKO_HOST_UPSTREAM`. Set `TOUKO_RELEASES_URL` to use a different release server. For private GitHub repositories, authenticate with `gh` on the desktop. Selecting an existing remote host skips the local launcher.
 
 Host upgrades are available in Settings → Update when the host is managed by the desktop launcher or a system service. Update the desktop app by installing a newer `desktop-v*` package.
 
@@ -140,7 +140,7 @@ gh workflow run upgrade-cross.yml --ref main -f from=0.2.0 -f to=0.2.1 -f platfo
 
 It downloads real files for both versions, installs `from` as a service, puts in seed data, then:
 
-1. Use `eta-host upgrade` to upgrade to `to`.
+1. Use `touko-host upgrade` to upgrade to `to`.
 2. Start over, upgrade to `to` using the same interface called by the settings page button.
 3. Start over, upgrade to a broken build (`bad-host.ts`, will destroy data, exits after responding to `/up`), see `from`'s worker put files and database back.
 
@@ -148,14 +148,14 @@ After each time verify: file version, service running, `/up`, page can open, see
 
 ### Seed data
 
-`test/upgrade-seed/<version>/` is a data directory (`data/`) actually left behind by a host of that version, plus the content to verify against later (`manifest.json`). Everything in it is fake data, and `data/secret.key` can only decrypt those fake values. The test picks the newest one no higher than `from`, and `from` migrates it up itself — which is why a version that changes the schema needs its own seed: without one, `from` is handed an older shape and migrates that, so the shape people actually have is never the one tested. `0.2.0`, `0.3.0` (the first with the task board 0054 rebuilds) and `0.4.0-rc.3` (the first with ACP, and the one that makes an rc → rc run possible) are there now. `apps/eta/test/upgrade-seed.test.ts` upgrades each of them with the current code on every test run, so a seed that stopped matching fails before a release does.
+`test/upgrade-seed/<version>/` is a data directory (`data/`) actually left behind by a host of that version, plus the content to verify against later (`manifest.json`). Everything in it is fake data, and `data/secret.key` can only decrypt those fake values. The test picks the newest one no higher than `from`, and `from` migrates it up itself — which is why a version that changes the schema needs its own seed: without one, `from` is handed an older shape and migrates that, so the shape people actually have is never the one tested. `0.2.0`, `0.3.0` (the first with the task board 0054 rebuilds) and `0.4.0-rc.3` (the first with ACP, and the one that makes an rc → rc run possible) are there now. `apps/touko/test/upgrade-seed.test.ts` upgrades each of them with the current code on every test run, so a seed that stopped matching fails before a release does.
 
 For versions where the schema or storage format changed, add a seed. Do it in an isolated environment; the script wipes `/tmp/eta-seed-home`:
 
 ```sh
-gh release download v0.3.0 --repo <owner>/<name> --pattern eta-host-linux-x64
-chmod +x eta-host-linux-x64
-bun scripts/upgrade-e2e/seed.ts ./eta-host-linux-x64 0.3.0
+gh release download v0.3.0 --repo <owner>/<name> --pattern touko-host-linux-x64
+chmod +x touko-host-linux-x64
+bun scripts/upgrade-e2e/seed.ts ./touko-host-linux-x64 0.3.0
 docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks detect --source /repo/test/upgrade-seed --no-git
 ```
 
@@ -168,7 +168,7 @@ The wire protocol only ever grows, and a release has to keep the clients already
 ```sh
 # an rc.3 client (that tree's apps/tui/src/connection/wire.ts) against this build's host
 git worktree add /tmp/rc3 v0.4.0-rc.3 && (cd /tmp/rc3 && bun install)
-bun apps/eta/src/main.ts --port 18922 --no-web --allow-origin http://127.0.0.1:18922 &
+bun apps/touko/src/main.ts --port 18922 --no-web --allow-origin http://127.0.0.1:18922 &
 (cd /tmp/rc3 && bun <this repo>/scripts/upgrade-e2e/wire-client.ts apps/tui/src/connection/wire.ts 18922 talk <conversationId> <agentId>)
 ```
 
@@ -186,51 +186,51 @@ On macOS, drag eta from the DMG into Applications, then remove the quarantine fl
 xattr -dr com.apple.quarantine /Applications/eta.app
 ```
 
-Do the same for the downloaded host: `xattr -d com.apple.quarantine eta-host-darwin-arm64`.
+Do the same for the downloaded host: `xattr -d com.apple.quarantine touko-host-darwin-arm64`.
 
-On Windows, unzip and run `eta-Setup.exe`. When SmartScreen says "Windows protected your PC", click "More info", then "Run anyway".
+On Windows, unzip and run `Touko-Setup.exe`. When SmartScreen says "Windows protected your PC", click "More info", then "Run anyway".
 
 ## Download and run
 
 The repository is public, so the files download without a token:
 
 ```sh
-curl -LO https://github.com/0xfe-project/eta/releases/latest/download/eta-host-linux-x64
-curl -LO https://github.com/0xfe-project/eta/releases/latest/download/SHA256SUMS
+curl -LO https://github.com/Alicecooo/Touko/releases/latest/download/touko-host-linux-x64
+curl -LO https://github.com/Alicecooo/Touko/releases/latest/download/SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing
 ```
 
-`latest/download` is the newest full release; for a given version use `releases/download/v0.2.0/<file>`, or `gh release download v0.2.0 --repo 0xfe-project/eta --pattern 'eta-*' --pattern SHA256SUMS` for every platform at once.
+`latest/download` is the newest full release; for a given version use `releases/download/<tag>/<file>`, or `gh release download <tag> --repo Alicecooo/Touko --pattern 'touko-*' --pattern SHA256SUMS` for every platform at once.
 
 macOS has no `sha256sum`; use `shasum -a 256 -c SHA256SUMS --ignore-missing`. On Windows use PowerShell's `Get-FileHash <file>` and compare against that line in `SHA256SUMS`.
 
 Then:
 
 ```sh
-chmod +x eta-host-linux-x64
-./eta-host-linux-x64 --version
+chmod +x touko-host-linux-x64
+./touko-host-linux-x64 --version
 ```
 
-`--version` outputs `eta-host 0.2.0 (37d8188c1234)`; the parentheses hold the commit.
+`--version` outputs `touko-host 0.2.0 (37d8188c1234)`; the parentheses hold the commit.
 
 Running it and installing it as a service: see [Self-hosting](self-hosting.md).
 
 ## Install as a service
 
-`eta-host install-service <args>` registers this file as a service, starting at boot or login, and restarting on crash. Running it again changes the args and restarts. `eta-host uninstall-service` removes the service; data stays in `~/.touko`.
+`touko-host install-service <args>` registers this file as a service, starting at boot or login, and restarting on crash. Running it again changes the args and restarts. `touko-host uninstall-service` removes the service; data stays in `~/.touko`.
 
-| Platform | What it is                      | When it starts                | Permissions needed |
-| -------- | ------------------------------- | ----------------------------- | ------------------ |
-| Linux    | systemd user unit `io.eta.host` | at login, at boot with linger | none               |
-| macOS    | LaunchAgent `io.eta.host`       | at login                      | none               |
-| Windows  | Windows service `io.eta.host`   | at boot                       | admin to install   |
+| Platform | What it is                        | When it starts                | Permissions needed |
+| -------- | --------------------------------- | ----------------------------- | ------------------ |
+| Linux    | systemd user unit `io.touko.host` | at login, at boot with linger | none               |
+| macOS    | LaunchAgent `io.touko.host`       | at login                      | none               |
+| Windows  | Windows service `io.touko.host`   | at boot                       | admin to install   |
 
 ### Windows service
 
 Run in an **administrator terminal** (search Terminal in the Start menu, right-click "Run as administrator"):
 
 ```powershell
-.\eta-host.exe install-service --port 8787
+.\touko-host.exe install-service --port 8787
 ```
 
 Put the file in a directory you can write to, e.g. `%LOCALAPPDATA%\eta`, not `Program Files`: upgrades replace the files next to it, and the host itself has no admin privileges.
@@ -239,45 +239,45 @@ The service runs as **the account that ran this command**. Agents under the host
 
 - The password is read from the console without echo and handed to Windows via `CreateServiceW` to store; it never reaches the command line, logs, or files on disk. From a script, pass one line on stdin.
 - This account gets the "Log on as a service" right. It's revoked on uninstall; rights the account already had are left alone.
-- This account can start and stop these two services without admin, so `eta-host upgrade` and the button in settings need no admin rights.
+- This account can start and stop these two services without admin, so `touko-host upgrade` and the button in settings need no admin rights.
 - **If the account is an administrator, the host and agents carry full admin rights**, with no UAC prompt: UAC only splits interactive logon, and a service gets the full token. That's more privilege than user services get on Linux and macOS. A restricted token doesn't solve it: in session 0 a restricted token can't start console programs (`0xC0000142`), and the host needs to start git, gh and agents. If that bothers you, install the service under a regular account (not in the Administrators group).
 - After changing your Windows password the service can't log in. Run `uninstall-service` then `install-service`.
 - On machines signed in with a Microsoft account, enter the Microsoft account password, not the PIN.
 
-The Windows service must respond to the system's service control. This part calls `advapi32.dll` directly via `bun:ffi` (`apps/daemon/src/windows-api.ts`); there is no other binary, still just one file. Windows runs `eta-host.exe service-run` (`windows-shell.ts`), which does only three things: start `eta-host.exe <arguments>`; translate “stop” into the host's graceful stop, force-killing only if it has not finished after 90 seconds; restart 10 seconds after the host crashes. The host and all processes it starts are in one job object, so subprocesses such as CLIProxyAPI are not left behind.
+The Windows service must respond to the system's service control. This part calls `advapi32.dll` directly via `bun:ffi` (`apps/daemon/src/windows-api.ts`); there is no other binary, still just one file. Windows runs `touko-host.exe service-run` (`windows-shell.ts`), which does only three things: start `touko-host.exe <arguments>`; translate “stop” into the host's graceful stop, force-killing only if it has not finished after 90 seconds; restart 10 seconds after the host crashes. The host and all processes it starts are in one job object, so subprocesses such as CLIProxyAPI are not left behind.
 
 The host is a child process rather than being inside the service process because Windows' own crash restart cannot be canceled and might land exactly while a rollback is restoring the database; the service has no stdout, so crash output would be lost; and when the host hangs, its own timer will not run either.
 
-Windows has no SIGTERM. Each time the shell starts, it generates a named pipe name and tells the host via `ETA_STOP_PIPE` (the host removes it from the environment after reading it and does not pass it to the agent); when the host receives one line, it follows the same exit path as SIGTERM.
+Windows has no SIGTERM. Each time the shell starts, it generates a named pipe name and tells the host via `TOUKO_STOP_PIPE` (the host removes it from the environment after reading it and does not pass it to the agent); when the host receives one line, it follows the same exit path as SIGTERM.
 
 When something goes wrong, check these:
 
-| What to check  | Where                                                                                      |
-| -------------- | ------------------------------------------------------------------------------------------ |
-| host output    | `~/.touko/service/io.eta.host.log`                                                         |
-| Upgrade output | `~/.touko/service/io.eta.host-upgrade.log`                                                 |
-| Service config | `~/.touko/service/io.eta.host.json`: command to run, environment variables, stop wait time |
-| Run status     | `~/.touko/service/io.eta.host.state.json`, `sc query io.eta.host`                          |
-| Windows logs   | Event Viewer: Windows Logs → System, Source Service Control Manager                        |
+| What to check  | Where                                                                                        |
+| -------------- | -------------------------------------------------------------------------------------------- |
+| host output    | `~/.touko/service/io.touko.host.log`                                                         |
+| Upgrade output | `~/.touko/service/io.touko.host-upgrade.log`                                                 |
+| Service config | `~/.touko/service/io.touko.host.json`: command to run, environment variables, stop wait time |
+| Run status     | `~/.touko/service/io.touko.host.state.json`, `sc query io.touko.host`                        |
+| Windows logs   | Event Viewer: Windows Logs → System, Source Service Control Manager                          |
 
 ## Upgrade
 
-An installed `eta-host` can upgrade itself; no checkout required:
+An installed `touko-host` can upgrade itself; no checkout required:
 
 ```sh
-eta-host upgrade              # latest stable release, or the latest pre-release when switched on in settings
-eta-host upgrade --prerelease # latest release or pre-release, this once
-eta-host upgrade 0.2.0-rc.1   # specific version, pre-release or not
-eta-host upgrade --check      # only report whether a new version is available; change nothing
-eta-host upgrade --status     # result of the last upgrade, or the stage currently in progress
-eta-host upgrade --cancel     # cancel the in-progress upgrade; cannot cancel if the service has already stopped
+touko-host upgrade              # latest stable release, or the latest pre-release when switched on in settings
+touko-host upgrade --prerelease # latest release or pre-release, this once
+touko-host upgrade 0.2.0-rc.1   # specific version, pre-release or not
+touko-host upgrade --check      # only report whether a new version is available; change nothing
+touko-host upgrade --status     # result of the last upgrade, or the stage currently in progress
+touko-host upgrade --cancel     # cancel the in-progress upgrade; cannot cancel if the service has already stopped
 ```
 
-The “Updates” section in settings does the same thing, but never to a version you name: it upgrades to the latest stable release, or with "Pre-releases" switched on, to the highest published `v*` including pre-releases (`-alpha`, `-beta`, `-rc`, …). A full release is higher than its own pre-releases, so `0.3.0` replaces `0.3.0-rc.1`. The switch is the host's setting `upgrade.prerelease`, next to `upgrade.upstream` and `upgrade.token`; from a window connected to a remote host it is that host's. `eta-host upgrade` without a version and the worker the button starts read the same setting from `~/.touko` (`savedPrerelease`), so the button upgrades to what the page showed.
+The “Updates” section in settings does the same thing, but never to a version you name: it upgrades to the latest stable release, or with "Pre-releases" switched on, to the highest published `v*` including pre-releases (`-alpha`, `-beta`, `-rc`, …). A full release is higher than its own pre-releases, so `0.3.0` replaces `0.3.0-rc.1`. The switch is the host's setting `upgrade.prerelease`, next to `upgrade.upstream` and `upgrade.token`; from a window connected to a remote host it is that host's. `touko-host upgrade` without a version and the worker the button starts read the same setting from `~/.touko` (`savedPrerelease`), so the button upgrades to what the page showed.
 
 Pre-releases are looked for among the newest 100 releases of the repository (one page of the API); a `v*` further back is not seen.
 
-Switching pre-releases off never goes back: on a pre-release build with nothing newer among the full releases, the page and `eta-host upgrade` say so and offer nothing until a newer full release is out.
+Switching pre-releases off never goes back: on a pre-release build with nothing newer among the full releases, the page and `touko-host upgrade` say so and offer nothing until a newer full release is out.
 
 The desktop app's first download of a host and the `upgrade-cross.yml` baseline only ever take full releases.
 
@@ -285,23 +285,23 @@ The first version with `upgrade` must be installed with `bun run host:install` o
 
 On Windows, run it under the account that installed the service; administrator privileges are not required. Running under another account is rejected, and reports who installed it.
 
-While the service is running, the upgrade is handled by a separate worker, `io.eta.host-upgrade`. It is started by the service manager and is not a child process of the host, so stopping the service does not kill it. `eta-host upgrade` merely prints progress: closing the terminal, killing this command, or stopping the host does not affect it. Progress is written to `~/.touko/upgrade-status.json`. This file is not kept in the database because the database is replaced during a rollback.
+While the service is running, the upgrade is handled by a separate worker, `io.touko.host-upgrade`. It is started by the service manager and is not a child process of the host, so stopping the service does not kill it. `touko-host upgrade` merely prints progress: closing the terminal, killing this command, or stopping the host does not affect it. Progress is written to `~/.touko/upgrade-status.json`. This file is not kept in the database because the database is replaced during a rollback.
 
-| Platform | What the worker is                                                     | Logs                                         |
-| -------- | ---------------------------------------------------------------------- | -------------------------------------------- |
-| Linux    | Temporary user unit, not in the host's cgroup                          | `journalctl --user -u io.eta.host-upgrade`   |
-| macOS    | Temporary launchd job with its own process group                       | `~/Library/Logs/eta/io.eta.host-upgrade.log` |
-| Windows  | One-shot service registered during installation, not in the host's job | `~/.touko/service/io.eta.host-upgrade.log`   |
+| Platform | What the worker is                                                     | Logs                                           |
+| -------- | ---------------------------------------------------------------------- | ---------------------------------------------- |
+| Linux    | Temporary user unit, not in the host's cgroup                          | `journalctl --user -u io.touko.host-upgrade`   |
+| macOS    | Temporary launchd job with its own process group                       | `~/Library/Logs/eta/io.touko.host-upgrade.log` |
+| Windows  | One-shot service registered during installation, not in the host's job | `~/.touko/service/io.touko.host-upgrade.log`   |
 
-On Windows, a running exe cannot be overwritten or deleted, but it can be renamed, so there are two differences: the worker runs from a temporary copy in `~/.touko/service`, which is deleted afterward; when swapping files, always rename the old file to `.prev` first. If the previous `.prev` is still in use by a process (such as an `eta-host upgrade` that has not exited yet), it is first renamed to `.prev.<pid>.old`. On rollback, likewise first rename the failed version to `.prev.<pid>.failed.old`, then swap back the old version: a file that has just run may remain locked for a while, during which it can be renamed but not overwritten. These `.old` files are cleaned up on the next upgrade; each is about 390 MB. Downloaded new files must be scanned by antivirus, so the test run timeout is 2 minutes, versus 20 seconds on other platforms.
+On Windows, a running exe cannot be overwritten or deleted, but it can be renamed, so there are two differences: the worker runs from a temporary copy in `~/.touko/service`, which is deleted afterward; when swapping files, always rename the old file to `.prev` first. If the previous `.prev` is still in use by a process (such as an `touko-host upgrade` that has not exited yet), it is first renamed to `.prev.<pid>.old`. On rollback, likewise first rename the failed version to `.prev.<pid>.failed.old`, then swap back the old version: a file that has just run may remain locked for a while, during which it can be renamed but not overwritten. These `.old` files are cleaned up on the next upgrade; each is about 390 MB. Downloaded new files must be scanned by antivirus, so the test run timeout is 2 minutes, versus 20 seconds on other platforms.
 
 The order is as follows; the first half does not affect the running host:
 
 1. Find the version. If it is already this version, stop. Versions older than the current one are rejected; to roll back, use the method below.
-2. Download to `eta-host.next` next to the executable and verify `SHA256SUMS`.
+2. Download to `touko-host.next` next to the executable and verify `SHA256SUMS`.
 3. Test run: `--version` must match the version; `--migrations` lists the migrations it includes, and it is rejected if the database has a migration it does not recognize (the database is newer than this version, for example the host was built from a newer main). `v0.1.0` cannot list migrations: a host built from a checkout cannot upgrade to it, because there is no way to tell whether the database is newer.
 4. Wait for agents: continue only after `task_run`, `routine_run`, and in-progress replies (including those just queued and those waiting for a user answer) have all finished. By default it waits 10 minutes (`--wait <minutes>`); if the wait times out, it exits without changing anything. `--force` does not wait; a restart will kill them.
-5. Stop the service, back up the database, replace the files (the old files are kept as `eta-host.prev`), and start it.
+5. Stop the service, back up the database, replace the files (the old files are kept as `touko-host.prev`), and start it.
 6. Verify: `/up` must respond within 2 minutes, then keep responding for the next 5 seconds with the process unchanged, and the new version's migrations are all in the database.
 
 If step 6 fails, stop the service, switch back to `.prev`, restore the database, start the old version again, then report the error and exit with exit code 1. Content written while the new version was running will be lost when the database is restored. If rollback also fails, the error message contains the paths to the old files and the backup; handle it manually.
@@ -310,7 +310,7 @@ Before step 5 you can abort with `--cancel`; nothing will be left behind. Starti
 
 Pressing Ctrl-C only stops following the output; the upgrade continues.
 
-A restart only happens when `io.eta.host` is running (or has crashed and is waiting for the service manager to restart it), and the file running is this one:
+A restart only happens when `io.touko.host` is running (or has crashed and is waiting for the service manager to restart it), and the file running is this one:
 
 - The service is running a different file: refuse; use that file's `upgrade`.
 - The service is not installed or not running: back up the database and replace the files; you handle the restart; no verification or rollback.
@@ -326,11 +326,11 @@ The upstream determines whose code this host runs. `SHA256SUMS` and the files co
 Take the first one that exists, in order:
 
 1. Command-line `--repo`; applies only to this run.
-2. The `ETA_RELEASES_URL` environment variable.
+2. The `TOUKO_RELEASES_URL` environment variable.
 3. The value saved in the "Updates" section of settings, stored in the host's database and readable by both the service and background workers.
-4. The default compiled into the binary: CI builds use the repository they are built in; local builds use `0xfe-project/eta`. `eta-host upgrade --help` displays this value.
+4. The default compiled into the binary: CI builds use the repository they are built in; local builds use `Alicecooo/Touko`. `touko-host upgrade --help` displays this value.
 
-Only users can change settings; agent tools cannot reach them. When `ETA_RELEASES_URL` is present in the service's environment, it takes precedence; the settings page explains this and does not offer editing.
+Only users can change settings; agent tools cannot reach them. When `TOUKO_RELEASES_URL` is present in the service's environment, it takes precedence; the settings page explains this and does not offer editing.
 
 All four sources use the same syntax:
 
@@ -350,7 +350,7 @@ Take the first available token:
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | github.com        | `GH_TOKEN`, `GITHUB_TOKEN`, the one saved in settings, `gh auth token --hostname github.com`; anonymous if none are present                        |
 | GitHub Enterprise | `GH_ENTERPRISE_TOKEN`, `GH_TOKEN`, `GITHUB_TOKEN`, the one saved in settings, `gh auth token --hostname <host machine>`; anonymous if none of them |
-| Other servers     | Only `ETA_RELEASES_TOKEN`                                                                                                                          |
+| Other servers     | Only `TOUKO_RELEASES_TOKEN`                                                                                                                        |
 
 Environment variables and `gh` are read fresh each time, never stored. The “access token” in settings is the only token eta stores, and is meant for when the service cannot reach the `gh` login:
 
@@ -384,7 +384,7 @@ A fork uses the same `release.yml` with nothing to change: the workflow writes `
    ```
 
 3. Wait for the Release to publish. The Turborepo Remote Cache step in `check` belongs to the upstream only; failing there on a fork does not affect the result, it just makes the first run take longer. macOS and Windows runners count Actions minutes at a multiplier on private repositories.
-4. Download and install the fork's `eta-host`, or, if the host machine already runs an upstream version, upgrade with `eta-host upgrade --repo <owner>/<name>`. After that this host machine follows the fork by default.
+4. Download and install the fork's `touko-host`, or, if the host machine already runs an upstream version, upgrade with `touko-host upgrade --repo <owner>/<name>`. After that this host machine follows the fork by default.
 
 The version must be newer than the running one: releases older than the current version are rejected. When the fork is private, the host machine needs a token that can read it, see the previous section.
 
@@ -392,7 +392,7 @@ The version must be newer than the running one: releases older than the current 
 
 The client uses `upgrade.check`, `upgrade.start` and `upgrade.cancel`. It reads progress from the `upgrade` target and shows a full-screen status while the host restarts. Once the socket reconnects, Settings shows the installed version or the reason the upgrade failed.
 
-The button only appears for a compiled host, and only when `io.eta.host` or the desktop app is running that file, on all three platforms. When running from source, when no service is installed, or when the service runs a different file, only the reason is shown; on Windows without an installed service it also says to run `install-service` in an administrator terminal.
+The button only appears for a compiled host, and only when `io.touko.host` or the desktop app is running that file, on all three platforms. When running from source, when no service is installed, or when the service runs a different file, only the reason is shown; on Windows without an installed service it also says to run `install-service` in an administrator terminal.
 
 ### The host machine in the desktop app
 
@@ -408,28 +408,28 @@ On Windows the buttons are initiated by the service, so the host works without a
 
 Backups are written to `~/.touko/backups/upgrade-<UTC time>-<old version>.sqlite` using `VACUUM INTO`, with permissions 0600, and a `quick_check` is run after writing. After each backup, only the latest 3 are kept; other files in this directory are left untouched. Each backup is the same size as the database.
 
-The service is stopped before backup, so rollback does not lose data. Only `eta.sqlite` is backed up; session files and configuration in `~/.touko` are left untouched.
+The service is stopped before backup, so rollback does not lose data. Only `touko.sqlite` is backed up; session files and configuration in `~/.touko` are left untouched.
 
 ### Manual rollback
 
 Migrations cannot necessarily be reversed (for example, `0042` dropped a column), so going back to an old version requires going back to the old database as well. The desktop app's host is in `~/.touko/desktop/host/`; quit the app first, swap the files and database, then open it again—no need for the service commands below:
 
 ```sh
-systemctl --user stop io.eta.host
-cd ~/.local/share/eta/host && mv eta-host.prev eta-host
-cp ~/.touko/backups/upgrade-<time>-<old version>.sqlite ~/.touko/eta.sqlite
-rm -f ~/.touko/eta.sqlite-wal ~/.touko/eta.sqlite-shm
-systemctl --user start io.eta.host
+systemctl --user stop io.touko.host
+cd ~/.local/share/touko/host && mv touko-host.prev touko-host
+cp ~/.touko/backups/upgrade-<time>-<old version>.sqlite ~/.touko/touko.sqlite
+rm -f ~/.touko/touko.sqlite-wal ~/.touko/touko.sqlite-shm
+systemctl --user start io.touko.host
 ```
 
-On macOS, replace the first and last lines with `launchctl bootout gui/$(id -u)/io.eta.host` and `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/io.eta.host.plist`. On Windows, use `sc stop io.eta.host` and `sc start io.eta.host`, swapping the files in between:
+On macOS, replace the first and last lines with `launchctl bootout gui/$(id -u)/io.touko.host` and `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/io.touko.host.plist`. On Windows, use `sc stop io.touko.host` and `sc start io.touko.host`, swapping the files in between:
 
 ```powershell
-sc stop io.eta.host
-Move-Item -Force eta-host.exe.prev eta-host.exe
-Copy-Item -Force "$HOME\.touko\backups\upgrade-<time>-<old version>.sqlite" "$HOME\.touko\eta.sqlite"
-Remove-Item -Force "$HOME\.touko\eta.sqlite-wal", "$HOME\.touko\eta.sqlite-shm" -ErrorAction SilentlyContinue
-sc start io.eta.host
+sc stop io.touko.host
+Move-Item -Force touko-host.exe.prev touko-host.exe
+Copy-Item -Force "$HOME\.touko\backups\upgrade-<time>-<old version>.sqlite" "$HOME\.touko\touko.sqlite"
+Remove-Item -Force "$HOME\.touko\touko.sqlite-wal", "$HOME\.touko\touko.sqlite-shm" -ErrorAction SilentlyContinue
+sc start io.touko.host
 ```
 
 Data written after the upgrade is not in the backup and will be lost on manual rollback.

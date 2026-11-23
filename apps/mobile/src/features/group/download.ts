@@ -1,4 +1,4 @@
-import { Sharing } from "eta/native";
+import { Sharing } from "touko/native";
 import { host } from "../../app/session";
 
 /** Fetch a file behind the token and offer it to the phone: only the runtime's Rust can write one. */

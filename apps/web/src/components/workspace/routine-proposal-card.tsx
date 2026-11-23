@@ -1,7 +1,7 @@
 import type {
   CaptainRoutineProposal,
   CaptainRoutineResult,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { ProposalField, ProposalFields } from "./proposal-fields";

@@ -1,4 +1,4 @@
-import type { AttachmentView } from "@eta/client-contracts";
+import type { AttachmentView } from "@touko/client-contracts";
 import type { DraftPart } from "@/lib/composer";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";

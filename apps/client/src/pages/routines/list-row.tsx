@@ -1,4 +1,4 @@
-import type { RoutineSummary } from "@eta/client-contracts";
+import type { RoutineSummary } from "@touko/client-contracts";
 import { View } from "nsh";
 import { colors, Label, row } from "../../components";
 import { StatusDot } from "../../components/status-dot";

@@ -210,7 +210,7 @@ export interface DaemonServiceParams {
   /** Start a configuration here, saved or not, and shake hands. */
   acpTest: { agent: unknown };
   /**
-   * Answer a question about this machine's directories with `@eta/places`, the code the primary
+   * Answer a question about this machine's directories with `@touko/places`, the code the primary
    * runs for its own. A clone streams its progress as events and stops when the call is cancelled.
    */
   places: MachinePlaceOp;

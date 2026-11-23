@@ -2,10 +2,10 @@
 // apps/web/src/queries/wire.ts. Unlike the web page, a gateway code this client does not know
 // shows the host's message alone.
 
-import type { LlmCode } from "@eta/client-contracts";
+import type { LlmCode } from "@touko/client-contracts";
 import type { Locale } from "../../config/types";
 import type { MessageCatalog } from "../../extensions/types";
-import { LLM_CODES } from "@eta/client-contracts";
+import { LLM_CODES } from "@touko/client-contracts";
 import { WireError } from "../../connection/wire";
 import { translatorFor } from "../../i18n/messages";
 import { kitMessages, llmProblemMessages } from "./messages";

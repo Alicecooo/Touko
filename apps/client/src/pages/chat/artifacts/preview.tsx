@@ -1,4 +1,4 @@
-import type { ArtifactResults, ArtifactView } from "@eta/client-contracts";
+import type { ArtifactResults, ArtifactView } from "@touko/client-contracts";
 import type { WebViewRef } from "nsh";
 import type { Layout } from "../../../components";
 import type { CaptureArtifactPdf } from "./pdf-preview";
@@ -43,8 +43,8 @@ function previewDocument(url: URL) {
 <style>html,body,iframe{border:0;margin:0;width:100%;height:100%;display:block;background:#fff}</style>
 <iframe title="Artifact" src="${src}" sandbox="allow-scripts allow-forms allow-modals allow-downloads" referrerpolicy="no-referrer" allow="camera 'none'; microphone 'none'"></iframe>
 <script>addEventListener("message",e=>{
-  if(e.source!==document.querySelector("iframe").contentWindow && e.data==="eta:print"){
-    document.querySelector("iframe").contentWindow.postMessage({type:"eta:print"},"*");
+  if(e.source!==document.querySelector("iframe").contentWindow && e.data==="touko:print"){
+    document.querySelector("iframe").contentWindow.postMessage({type:"touko:print"},"*");
   }
 })</script>`;
 }
@@ -180,7 +180,7 @@ export function ArtifactPreview(props: {
   async function exportPdf() {
     if (downloading()) return;
     if (printsInFrame) {
-      frame?.postMessage("eta:print");
+      frame?.postMessage("touko:print");
       return;
     }
     const capture = pdfCapture();

@@ -3,8 +3,8 @@
  * Only the providers it logs in to are fakes: Google's key check and OpenAI's device
  * authorization (`fake-upstreams.ts`).
  */
-import type { Host } from "@eta/app/src/host";
-import type { LlmConnection } from "@eta/client-contracts";
+import type { Host } from "@touko/app/src/host";
+import type { LlmConnection } from "@touko/client-contracts";
 import type { HostRendered } from "../ext-support/render-with-host";
 import { describe, expect, it } from "vitest";
 import providers from "../../src/ext/providers";

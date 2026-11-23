@@ -1,4 +1,4 @@
-import type { SkillTarget } from "@eta/client-contracts";
+import type { SkillTarget } from "@touko/client-contracts";
 import type { ReactNode } from "react";
 import type { SkillDetailSearch, SkillSearch } from "./skill-route";
 import { ArrowsClockwiseIcon } from "@phosphor-icons/react/ArrowsClockwise";

@@ -1,4 +1,4 @@
-import type { ProcessStep, ToolActivity } from "@eta/client-contracts";
+import type { ProcessStep, ToolActivity } from "@touko/client-contracts";
 /**
  * The tool calls of a run, and the order of its steps, kept short enough to live on the reply's row.
  *
@@ -7,7 +7,7 @@ import type { ProcessStep, ToolActivity } from "@eta/client-contracts";
  * printed, and what the tool left for the page (`details`: `publish_artifact` names its artifact).
  * So long strings are cut, big structures are dropped, and the list itself is bounded.
  */
-import type { AgentMessage } from "@eta/core";
+import type { AgentMessage } from "@touko/core";
 
 /** The longest string kept from a call's arguments, and from a result. */
 const MAX_VALUE = 400;

@@ -1,4 +1,4 @@
-import type { BoardTaskStatus } from "@eta/client-contracts";
+import type { BoardTaskStatus } from "@touko/client-contracts";
 
 // A status's colours, as the web app has them: the mark and its words, a label's tint, a control's frame.
 

@@ -1,4 +1,4 @@
-import type { CallFrame } from "@eta/client-wire-proto";
+import type { CallFrame } from "@touko/client-wire-proto";
 import type { AgentRuntime, MessageView } from "./product";
 import type { RoutineSchedule } from "./routines";
 import type { BoardTaskDetail, BoardTaskStatus } from "./tasks";

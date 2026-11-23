@@ -1,4 +1,4 @@
-import type { MessageView } from "@eta/client-contracts";
+import type { MessageView } from "@touko/client-contracts";
 import type { CaptainReviewItem } from "./captain-review-model";
 import { useTranslation } from "react-i18next";
 import { Markdown } from "@/components/markdown";

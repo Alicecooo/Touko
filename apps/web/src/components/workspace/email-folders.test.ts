@@ -1,4 +1,4 @@
-import type { EmailThreadView } from "@eta/client-contracts";
+import type { EmailThreadView } from "@touko/client-contracts";
 import { describe, expect, it } from "vitest";
 import { emailThreadsForFolder } from "./email-folders";
 
@@ -8,7 +8,7 @@ const thread = (
 ): EmailThreadView => ({
   accountId: "mail-1",
   peer: "sender@example.com",
-  subject: "[eta-mp] Test",
+  subject: "[touko-mp] Test",
   status: "new",
   unread: false,
   messageCount: fields.incomingCount + fields.outgoingCount,

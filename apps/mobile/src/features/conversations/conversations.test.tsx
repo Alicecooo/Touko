@@ -3,15 +3,15 @@ import { expect, open, test } from "nsh/test";
 const start = async (storage: Record<string, string> = {}) => {
   const app = await open("../../../DevApp.tsx", {
     storage: {
-      "eta.host": JSON.stringify({ address: "fake", token: "" }),
-      "eta.language": "zh",
+      "touko.host": JSON.stringify({ address: "fake", token: "" }),
+      "touko.language": "zh",
       ...storage,
     },
   });
   await app.waitFor("id:tab-conversations");
   await app.press("id:tab-conversations");
   await app.waitFor(
-    storage["eta.fake.scenario"] === "empty" ? "还没有对话。" : "wire 重连",
+    storage["touko.fake.scenario"] === "empty" ? "还没有对话。" : "wire 重连",
   );
   return app;
 };
@@ -38,7 +38,7 @@ test("02: groups under their project, with what each is doing", async () => {
 });
 
 test("02a: every agent has a row, and one nobody talked to gets its chat on the first press", async () => {
-  const app = await start({ "eta.fake.scenario": "empty" });
+  const app = await start({ "touko.fake.scenario": "empty" });
   await app.press("label:私聊");
   expect(app.texts()).toContain("Mori");
   await app.press("id:direct-agent-mori");

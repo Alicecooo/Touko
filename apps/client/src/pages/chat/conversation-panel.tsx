@@ -3,7 +3,7 @@ import type {
   CaptainOperationView,
   ConversationInfo,
   MemberView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { Signal } from "nsh";
 import type { Layout } from "../../components";
 import { Scroll, View } from "nsh";

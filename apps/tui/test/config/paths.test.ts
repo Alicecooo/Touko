@@ -3,10 +3,10 @@ import { describe, expect, it } from "vitest";
 import { resolvePaths } from "../../src/config/paths";
 
 describe("resolvePaths", () => {
-  it("uses ETA_TUI_CONFIG as the settings file, with the state file beside it", () => {
+  it("uses TOUKO_TUI_CONFIG as the settings file, with the state file beside it", () => {
     const file = resolve("some", "where", "my-tui.json");
     const paths = resolvePaths(
-      { ETA_TUI_CONFIG: file, APPDATA: "C:\\Users\\u\\AppData\\Roaming" },
+      { TOUKO_TUI_CONFIG: file, APPDATA: "C:\\Users\\u\\AppData\\Roaming" },
       process.platform,
       "/home/u",
     );
@@ -14,9 +14,9 @@ describe("resolvePaths", () => {
     expect(paths.state).toBe(resolve("some", "where", "tui-state.json"));
   });
 
-  it("makes a relative ETA_TUI_CONFIG absolute", () => {
+  it("makes a relative TOUKO_TUI_CONFIG absolute", () => {
     const paths = resolvePaths(
-      { ETA_TUI_CONFIG: "rel/tui.json" },
+      { TOUKO_TUI_CONFIG: "rel/tui.json" },
       process.platform,
       "/home/u",
     );
@@ -24,9 +24,9 @@ describe("resolvePaths", () => {
     expect(paths.state).toBe(resolve("rel/tui-state.json"));
   });
 
-  it("ignores an empty ETA_TUI_CONFIG", () => {
-    const paths = resolvePaths({ ETA_TUI_CONFIG: "" }, "linux", "/home/u");
-    expect(paths.config).toBe("/home/u/.config/eta/tui.json");
+  it("ignores an empty TOUKO_TUI_CONFIG", () => {
+    const paths = resolvePaths({ TOUKO_TUI_CONFIG: "" }, "linux", "/home/u");
+    expect(paths.config).toBe("/home/u/.config/touko/tui.json");
   });
 
   it("puts the files under APPDATA on Windows", () => {
@@ -36,8 +36,8 @@ describe("resolvePaths", () => {
       "C:\\Users\\u",
     );
     expect(paths).toEqual({
-      config: "D:\\Roaming\\eta\\tui.json",
-      state: "D:\\Roaming\\eta\\tui-state.json",
+      config: "D:\\Roaming\\touko\\tui.json",
+      state: "D:\\Roaming\\touko\\tui-state.json",
     });
   });
 
@@ -49,14 +49,14 @@ describe("resolvePaths", () => {
           "C:\\Users\\u",
           "AppData",
           "Roaming",
-          "eta",
+          "touko",
           "tui.json",
         ),
         state: win32.join(
           "C:\\Users\\u",
           "AppData",
           "Roaming",
-          "eta",
+          "touko",
           "tui-state.json",
         ),
       });
@@ -70,8 +70,8 @@ describe("resolvePaths", () => {
       "/Users/u",
     );
     expect(paths).toEqual({
-      config: "/xdg/conf/eta/tui.json",
-      state: "/xdg/conf/eta/tui-state.json",
+      config: "/xdg/conf/touko/tui.json",
+      state: "/xdg/conf/touko/tui-state.json",
     });
   });
 
@@ -83,8 +83,8 @@ describe("resolvePaths", () => {
         "/home/u",
       );
       expect(paths).toEqual({
-        config: posix.join("/home/u", ".config", "eta", "tui.json"),
-        state: posix.join("/home/u", ".config", "eta", "tui-state.json"),
+        config: posix.join("/home/u", ".config", "touko", "tui.json"),
+        state: posix.join("/home/u", ".config", "touko", "tui-state.json"),
       });
     }
   });

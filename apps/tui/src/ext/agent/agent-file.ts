@@ -6,9 +6,9 @@ import type {
   AgentRuntime,
   AgentView,
   ThinkingLevel,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { Scalar, YAMLError } from "yaml";
-import { isAgentRuntime } from "@eta/client-contracts";
+import { isAgentRuntime } from "@touko/client-contracts";
 import { Document, isMap, isScalar, LineCounter, parseDocument } from "yaml";
 
 /** The keys of the file, in the order it lists them. */
@@ -217,7 +217,7 @@ function checkFields(
     else if (!model.includes(":"))
       problems.push({ kind: "model-format", value: model });
     else if (
-      modelRuntime !== "eta" &&
+      modelRuntime !== "touko" &&
       model.slice(0, model.indexOf(":")) !== modelRuntime
     )
       problems.push({

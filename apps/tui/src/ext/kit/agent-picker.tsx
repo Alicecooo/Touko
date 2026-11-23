@@ -1,4 +1,4 @@
-import type { AgentView } from "@eta/client-contracts";
+import type { AgentView } from "@touko/client-contracts";
 import type { LayerHandle } from "../../extensions/types";
 import { Text, useInput } from "ink";
 import { useInputActive, useTheme } from "../../extensions/react";

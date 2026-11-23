@@ -2,8 +2,8 @@
  * What a test host finds on disk when it starts: the providers in its `config.json` and persona
  * cards in its home, written into a data directory before the host is started on it.
  */
-import type { Host } from "@eta/app/src/host";
-import type { AgentView } from "@eta/client-contracts";
+import type { Host } from "@touko/app/src/host";
+import type { AgentView } from "@touko/client-contracts";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tempDir } from "../support/temp";
@@ -27,7 +27,7 @@ export async function dataDirWith(options: {
   /** Persona card files in the host's home, by id, holding a line of text each. */
   cards?: string[];
 }): Promise<string> {
-  const dataDir = await tempDir("eta-tui-setup-host-");
+  const dataDir = await tempDir("touko-tui-setup-host-");
   const config = {
     providers: (options.providers ?? []).map((provider) => ({
       id: provider.id,

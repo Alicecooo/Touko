@@ -1,4 +1,4 @@
-import { nextRetryMs } from "@eta/client-contracts/wire";
+import { nextRetryMs } from "@touko/client-contracts/wire";
 /** The small pure pieces of the connection layer. */
 import { describe, expect, it } from "vitest";
 import { DEFAULT_TIMING, resolveTiming } from "../../src/connection/controller";
@@ -15,7 +15,7 @@ describe("the default timing", () => {
       temporaryStopMs: 10_000,
       installRunMs: 120_000,
       installUpMs: 60_000,
-      // Shorter than the desktop app's 15 s: every start of a host waits on `eta-host running`.
+      // Shorter than the desktop app's 15 s: every start of a host waits on `touko-host running`.
       runningMs: 10_000,
     });
     const delays = [DEFAULT_TIMING.initialRetryMs];

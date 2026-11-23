@@ -14,7 +14,7 @@ describe("email message HTML", () => {
       <EmailMessageHtml
         title="Touko mail"
         text="Fallback"
-        html={`<html><head></head><body><img src="cid:eta-logo@eta"><img src="cid:eta-data@demo"></body></html>`}
+        html={`<html><head></head><body><img src="cid:touko-logo@touko"><img src="cid:touko-data@demo"></body></html>`}
       />,
     );
     const frame = view.container.querySelector("iframe");

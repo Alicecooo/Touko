@@ -6,12 +6,12 @@ import type {
   LlmAccounts,
   LlmModel,
   ProvidersView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import {
   keyMissing,
   LLM_PROVIDER_ID,
   providerLabel,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { wire } from "../../app/session";
 import { useTarget } from "../../wire/target";
 

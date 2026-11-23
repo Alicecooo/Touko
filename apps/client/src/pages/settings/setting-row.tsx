@@ -1,4 +1,4 @@
-import type { AgentView } from "@eta/client-contracts";
+import type { AgentView } from "@touko/client-contracts";
 import type { IconName } from "../../components/icons";
 import { View } from "nsh";
 import { colors, Icon, Label, row } from "../../components";

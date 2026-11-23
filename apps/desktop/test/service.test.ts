@@ -36,18 +36,18 @@ const FAKE_HOST = String.raw`
 const port = Number(process.argv[process.argv.indexOf("--port") + 1]);
 const server = Bun.serve({ hostname: "127.0.0.1", port, fetch: () => new Response("ok") });
 await Bun.write(process.env.STARTS + "/" + Date.now() + "-" + process.pid, JSON.stringify({
-  service: process.env.ETA_DESKTOP_SERVICE ?? null,
-  hasToken: (process.env.ETA_DESKTOP_SERVICE_TOKEN ?? "") !== "",
+  service: process.env.TOUKO_DESKTOP_SERVICE ?? null,
+  hasToken: (process.env.TOUKO_DESKTOP_SERVICE_TOKEN ?? "") !== "",
 }));
 console.log(JSON.stringify({ port: server.port }));
 process.on("SIGTERM", () => { server.stop(true); process.exit(0); });
-if (process.env.ETA_STOP_PIPE) {
+if (process.env.TOUKO_STOP_PIPE) {
   const { createServer } = await import("node:net");
   const pipe = createServer(socket => {
     socket.on("data", () => { server.stop(true); process.exit(0); });
     socket.on("error", () => {});
   });
-  pipe.listen(process.env.ETA_STOP_PIPE);
+  pipe.listen(process.env.TOUKO_STOP_PIPE);
 }
 setInterval(() => {}, 1000);
 `;
@@ -57,16 +57,16 @@ const FAKE_JOB = String.raw`
 await Bun.write(process.env.JOB_OUT, JSON.stringify({
   argv: process.argv.slice(2),
   passed: process.env.PASSED ?? null,
-  service: process.env.ETA_DESKTOP_SERVICE ?? null,
+  service: process.env.TOUKO_DESKTOP_SERVICE ?? null,
 }));
 process.on("SIGTERM", () => process.exit(130));
-if (process.env.ETA_STOP_PIPE) {
+if (process.env.TOUKO_STOP_PIPE) {
   const { createServer } = await import("node:net");
   const server = createServer(socket => {
     socket.on("data", () => process.exit(130));
     socket.on("error", () => {});
   });
-  server.listen(process.env.ETA_STOP_PIPE);
+  server.listen(process.env.TOUKO_STOP_PIPE);
 }
 setInterval(() => {}, 1000);
 `;
@@ -104,7 +104,7 @@ async function setUp(wrapped = true, nativeJob = false) {
   });
   const program = join(
     dir,
-    process.platform === "win32" ? "eta-host.exe" : "eta-host",
+    process.platform === "win32" ? "touko-host.exe" : "touko-host",
   );
   await writeFile(program, nativeJob ? programs.build(FAKE_JOB) : "", {
     mode: 0o755,
@@ -214,7 +214,7 @@ describe("the app as the host's service", () => {
     const { env, program } = await setUp(true, true);
     const out = join(dir, "job.json");
     const answer = await ask(env, "/worker/start", {
-      name: "io.eta.host-upgrade",
+      name: "io.touko.host-upgrade",
       argv: [program, "upgrade", "--worker", "abc", "--target", program],
       env: { PASSED: "yes", JOB_OUT: out },
     });
@@ -231,7 +231,7 @@ describe("the app as the host's service", () => {
     });
     expect(server?.busy()).toBe(true);
 
-    await ask(env, "/worker/stop", { name: "io.eta.host-upgrade" });
+    await ask(env, "/worker/stop", { name: "io.touko.host-upgrade" });
     await until(async () => server?.busy() === false);
   });
 
@@ -242,7 +242,7 @@ describe("the app as the host's service", () => {
       [program, "install-service"],
     ]) {
       const answer = await ask(env, "/worker/start", {
-        name: "io.eta.host-upgrade",
+        name: "io.touko.host-upgrade",
         argv,
         env: {},
       });

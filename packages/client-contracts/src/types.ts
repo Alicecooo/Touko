@@ -9,7 +9,7 @@ import type {
 import type { ProviderKind } from "./providers";
 /**
  * The shapes a client draws with. These are *data contracts*, not the pipe: the protocol
- * itself (calls, state, events) is in `@eta/client-wire-proto` and knows nothing about sessions, git or
+ * itself (calls, state, events) is in `@touko/client-wire-proto` and knows nothing about sessions, git or
  * plugins. A section the server never sends is simply a section the client never sees.
  */
 

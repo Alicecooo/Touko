@@ -10,9 +10,9 @@ import type {
   ConversationSummary,
   InteractionView,
   TaskActivityView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { WireState } from "../../connection/types";
-import { runningFirst } from "@eta/client-contracts";
+import { runningFirst } from "@touko/client-contracts";
 import { withoutCaptainConversation } from "../kit/captain";
 
 type Targets = Pick<WireState, "targets">;

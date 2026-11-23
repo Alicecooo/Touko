@@ -2,7 +2,7 @@ import type {
   EmailMessageView,
   EmailResults,
   EmailThreadView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { EmailFolder } from "@/components/workspace/email-folders";
 import { ArrowClockwiseIcon } from "@phosphor-icons/react/ArrowClockwise";
 import { ArrowLeftIcon } from "@phosphor-icons/react/ArrowLeft";
@@ -65,7 +65,7 @@ function time(value: number): string {
   }).format(value);
 }
 
-const etaMail = (subject: string) => /^\[eta-mp\]\s*/i.test(subject);
+const etaMail = (subject: string) => /^\[touko-mp\]\s*/i.test(subject);
 
 function previewText(value: string): string {
   const entities: Record<string, string> = {

@@ -1,4 +1,4 @@
-import type { ToolBlock } from "@eta/client-contracts";
+import type { ToolBlock } from "@touko/client-contracts";
 /**
  * How a tool call is drawn: the title by the shape of the call, the body under it, how a long body
  * folds to `previewLines`, and what copying the call gives.

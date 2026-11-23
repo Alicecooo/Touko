@@ -13,7 +13,7 @@ import type {
   MachineView,
   ProjectsSections,
   ProjectView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { eager } from "../wire/target";
 
 export const agents = (): AgentView[] =>

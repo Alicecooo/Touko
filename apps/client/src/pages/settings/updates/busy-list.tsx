@@ -1,4 +1,4 @@
-import type { UpgradeBusy } from "@eta/client-contracts";
+import type { UpgradeBusy } from "@touko/client-contracts";
 import { View } from "nsh";
 import { Label } from "../../../components";
 import { uiText } from "../../../i18n";

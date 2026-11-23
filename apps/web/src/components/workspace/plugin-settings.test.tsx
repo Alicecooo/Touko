@@ -3,7 +3,7 @@ import type {
   PluginAuditView,
   PluginFieldView,
   PluginView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { act } from "react";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { setWire } from "@/lib/wire";

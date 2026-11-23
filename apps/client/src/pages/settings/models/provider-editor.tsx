@@ -1,6 +1,6 @@
-import type { ProviderSummary } from "@eta/client-contracts";
+import type { ProviderSummary } from "@touko/client-contracts";
 import type { SourceChoice } from "./sources";
-import { modelSource } from "@eta/client-contracts";
+import { modelSource } from "@touko/client-contracts";
 import { signal, View } from "nsh";
 import { Button, Caption, Field, Modal, row } from "../../../components";
 import { uiText } from "../../../i18n";

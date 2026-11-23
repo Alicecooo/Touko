@@ -2,7 +2,7 @@ import type {
   ConversationInfo,
   ConversationSummary,
   ProjectView,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { ArrowLeftIcon } from "@phosphor-icons/react/ArrowLeft";
 import { InfoIcon } from "@phosphor-icons/react/Info";
 import { SidebarIcon } from "@phosphor-icons/react/Sidebar";

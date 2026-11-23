@@ -7,7 +7,7 @@ import type {
   MemberView,
   MessageView,
   ViewMessageRow,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import type { Locale } from "../../../config/types";
 import type { Translate } from "../../../i18n/messages";
 import type { TranscriptItem } from "../contract";
@@ -17,7 +17,7 @@ import {
   runStart,
   savedSteps,
   streamDrawn,
-} from "@eta/client-contracts";
+} from "@touko/client-contracts";
 import { translatorFor } from "../../../i18n/messages";
 import { feedMessages } from "../feed/messages";
 import { pasteBlocksOf } from "./paste-blocks";

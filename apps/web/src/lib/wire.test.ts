@@ -53,8 +53,8 @@ describe("the address", () => {
     expect(wireUrl({ protocol: "http:", host: "127.0.0.1:3000" })).toBe(
       "ws://127.0.0.1:3000/ws",
     );
-    expect(wireUrl({ protocol: "https:", host: "eta.example.com" })).toBe(
-      "wss://eta.example.com/ws",
+    expect(wireUrl({ protocol: "https:", host: "touko.example.com" })).toBe(
+      "wss://touko.example.com/ws",
     );
   });
 });

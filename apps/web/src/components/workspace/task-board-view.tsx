@@ -1,10 +1,10 @@
 import type { Task, TaskStatus } from "@/queries/tasks";
-import { runningFirst } from "@eta/client-contracts";
 import { CaretDownIcon } from "@phosphor-icons/react/CaretDown";
 import { CaretLeftIcon } from "@phosphor-icons/react/CaretLeft";
 import { CaretRightIcon } from "@phosphor-icons/react/CaretRight";
 import { LockSimpleIcon } from "@phosphor-icons/react/LockSimple";
 import { TreeStructureIcon } from "@phosphor-icons/react/TreeStructure";
+import { runningFirst } from "@touko/client-contracts";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -60,7 +60,7 @@ const main: TaskStatus[] = [
 /** Folded on the right until opened. */
 const aside: TaskStatus[] = ["backlog", "cancelled"];
 
-const dragType = "application/x-eta-task";
+const dragType = "application/x-touko-task";
 
 /** Who executes a task, by name. */
 function useExecutorName() {

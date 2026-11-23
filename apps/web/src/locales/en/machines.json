@@ -31,7 +31,7 @@
   "install": {
     "permissionsNotice": "Agents run on that machine with full permissions. Only connect machines meant for work.",
     "generateCommand": "Generate command",
-    "runCommand": "Run this in that machine's terminal. It downloads eta-daemon and installs it as a service (Linux, macOS); nothing has to be installed there first.",
+    "runCommand": "Run this in that machine's terminal. It downloads touko-daemon and installs it as a service (Linux, macOS); nothing has to be installed there first.",
     "copyCommand": "Copy install command",
     "commandExpiry": "The command works once and is valid until {{time}}.",
     "waitingForCommand": "Waiting for the machine to run the command…"

@@ -35,7 +35,7 @@ export type LlmConnectionState =
 
 /**
  * Every code the gateway reports a failure or a reason with: a closed set. What each means and
- * which params it carries is in the gateway (`apps/eta/src/llm/problems.ts`).
+ * which params it carries is in the gateway (`apps/touko/src/llm/problems.ts`).
  */
 export const LLM_CODES = [
   "login_expired",
