@@ -172,7 +172,7 @@ function entries(items: TaskActivityView[]): Entry[] {
   return out;
 }
 
-/** A face: an agent's own, a filled square for me, a muted one for eta. */
+/** A face: an agent's own, a filled square for me, a muted one for touko. */
 function Face(props: { actor: TaskActor }) {
   const agent = () =>
     props.actor.kind === "agent" ? props.actor.agentId : null;

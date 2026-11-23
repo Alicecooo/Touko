@@ -2,7 +2,7 @@
  * @license
  * Copyright 2025 Google LLC
  * SPDX-License-Identifier: Apache-2.0
- * Modified for eta: colours from a fixed table of the 16 terminal colours instead of the theme manager, leaves code of an unknown language plain instead of guessing it, drops MaxSizedBox, line numbers and settings, and carries the extension table from DiffRenderer.tsx.
+ * Modified for Touko: colours from a fixed table of the 16 terminal colours instead of the theme manager, leaves code of an unknown language plain instead of guessing it, drops MaxSizedBox, line numbers and settings, and carries the extension table from DiffRenderer.tsx.
  */
 import type {
   Element,

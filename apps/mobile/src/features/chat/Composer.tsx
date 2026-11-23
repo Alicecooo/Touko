@@ -443,7 +443,7 @@ export function Composer(props: {
           });
       }
     }
-    // An agent on eta's own loop runs on the model it names; there is no default to fall back to.
+    // An agent on touko's own loop runs on the model it names; there is no default to fall back to.
     const unset = reach().filter((agentId) => {
       const agent = agentById(agentId);
       return agent?.runtime === "touko" && agent.model === null;

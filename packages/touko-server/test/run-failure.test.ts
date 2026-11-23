@@ -1,5 +1,5 @@
 /**
- * A failed run is visible after the fact (eta #60, AUDIT §3.3 rows 1 and 20).
+ * A failed run is visible after the fact (Touko #60, AUDIT §3.3 rows 1 and 20).
  *
  * `turn:run-end { status: "failed" }` is an event, and an event reaches only the clients
  * watching when it fires. The record that outlives it is a `run_failed` journal entry: it

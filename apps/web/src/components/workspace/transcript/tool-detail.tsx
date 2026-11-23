@@ -65,7 +65,7 @@ export function ToolDetailCard({
   );
 }
 
-/** eta's `esmrun` and `esmrunandkeep`: their input is a script, worth reading as it is written. */
+/** Touko's `esmrun` and `esmrunandkeep`: their input is a script, worth reading as it is written. */
 function isScript(block: ToolBlock): boolean {
   return block.name.startsWith("esmrun");
 }
@@ -333,7 +333,7 @@ function ScriptArgs({
   );
 }
 
-/** What eta's script tool appends after the value: console, asks, effects, the script's file. */
+/** What Touko's script tool appends after the value: console, asks, effects, the script's file. */
 const SCRIPT_TAIL = /\n\n(?:console:\n|touko\.ask \[|effects:\n|script: )/;
 
 /** A text that is JSON, as its value; anything else, undefined. */
@@ -349,7 +349,7 @@ function jsonOf(text: string): unknown {
 
 /**
  * A call's result: coloured when it is JSON, as printed when it is not. A script's result is its
- * value and then the sections eta adds (effects, the script's file); the value is coloured when it
+ * value and then the sections Touko adds (effects, the script's file); the value is coloured when it
  * is JSON, and the sections are drawn quietly after it either way.
  */
 function ResultText({ text, script }: { text: string; script: boolean }) {

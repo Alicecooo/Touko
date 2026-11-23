@@ -282,7 +282,7 @@ function App() {
                     }}
                   >
                     <Label size={14} line={18} style={{ flex: 1 }}>
-                      {uiText("thisHostNeedsTheEtaDesktop", {
+                      {uiText("thisHostNeedsTheToukoDesktop", {
                         MIN_DESKTOP,
                         applicationVersion,
                       })}

@@ -90,7 +90,7 @@ export function Onboard(props: { phone: boolean; onClose: () => void }) {
   return (
     <>
       <Modal
-        title={uiText("setUpEta")}
+        title={uiText("setUpTouko")}
         phone={props.phone}
         width={640}
         height={dialogHeight()}

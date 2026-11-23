@@ -415,7 +415,7 @@ function installArtifactOps(host: FakeHost): void {
       throw new Error("preview is not available");
     }
     return {
-      // "relative-urls" answers exactly as apps/eta does, for what is built on the address.
+      // "relative-urls" answers exactly as apps/touko does, for what is built on the address.
       url:
         host.scenario === "relative-urls"
           ? `/preview/${number}.9999.sig/index.html`

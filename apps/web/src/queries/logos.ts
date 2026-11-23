@@ -86,7 +86,7 @@ export function useSourceLogos(): Record<string, string> {
       })),
   ];
   // Touko's own sources draw its monogram; the host is not asked for it.
-  const etaKeys = [
+  const toukoKeys = [
     logoKey.kind("eta"),
     ...(data?.providers ?? [])
       .filter((provider) => provider.kind === "eta")
@@ -112,14 +112,14 @@ export function useSourceLogos(): Record<string, string> {
       ).logos,
   });
   const fetched = query.data ?? NONE;
-  const etaList = etaKeys.join("\n");
+  const toukoList = toukoKeys.join("\n");
   return useMemo(
     () => ({
       ...fetched,
       ...Object.fromEntries(
-        etaList.split("\n").map((key) => [key, TOUKO_LOGO_SVG]),
+        toukoList.split("\n").map((key) => [key, TOUKO_LOGO_SVG]),
       ),
     }),
-    [fetched, etaList],
+    [fetched, toukoList],
   );
 }

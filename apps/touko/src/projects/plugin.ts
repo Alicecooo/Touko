@@ -31,7 +31,7 @@ export interface ProjectsDeps {
 export function projectsPlugin(deps: ProjectsDeps, applied: () => void) {
   const { machines, projects } = deps;
 
-  /** What a client shows: the path as its machine writes it for a person (`~/Developer/eta`). */
+  /** What a client shows: the path as its machine writes it for a person (`~/Developer/Touko`). */
   const viewOf = (project: ProjectRecord): ProjectView => {
     const machine = machines.get(project.machineId);
     return {

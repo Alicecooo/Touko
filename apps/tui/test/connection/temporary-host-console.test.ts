@@ -1,9 +1,9 @@
 /**
  * The terminal's own signals do not reach a temporary host: Ctrl+C (and on POSIX the hangup of a
- * closing terminal) goes to everything in eta's process group or on its console, and the host
- * must stop only when eta asks it to.
+ * closing terminal) goes to everything in Touko's process group or on its console, and the host
+ * must stop only when Touko asks it to.
  *
- * Each test runs a helper process that stands where eta stands, with a process group (POSIX) or
+ * Each test runs a helper process that stands where Touko stands, with a process group (POSIX) or
  * a console (Windows) of its own, so the signal it sends cannot reach the test runner.
  */
 import { resolve } from "node:path";
@@ -28,7 +28,7 @@ interface HelperReport {
   stopCode?: number | null;
 }
 
-// The helper: start a temporary host as eta does, send the terminal's signal to its own group or
+// The helper: start a temporary host as Touko does, send the terminal's signal to its own group or
 // console, and see whether the host is still there, still answers, and still stops gracefully.
 const HELPER = `
 import process from "node:process";
@@ -53,7 +53,7 @@ if (process.platform === "win32") {
   sendTerminalSignal = () =>
     kernel32.symbols.GenerateConsoleCtrlEvent(CTRL_C_EVENT, EVERY_PROCESS_ON_THIS_CONSOLE);
 } else {
-  // Started detached, this helper leads its own process group, as eta's shell job would.
+  // Started detached, this helper leads its own process group, as Touko's shell job would.
   sendTerminalSignal = () => process.kill(-process.pid, signal);
 }
 process.on("SIGINT", () => {});

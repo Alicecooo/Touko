@@ -1,4 +1,4 @@
-// Credential storage contract for MCP OAuth. The host implements it (SQLite in eta).
+// Credential storage contract for MCP OAuth. The host implements it (SQLite in Touko).
 // Shape follows opencode's McpOAuth.Store (packages/core/src/mcp/oauth.ts, MIT, (c) 2025
 // opencode), keyed per server and extended with the SDK's discovery state.
 import type {

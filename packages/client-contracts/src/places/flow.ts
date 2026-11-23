@@ -10,7 +10,7 @@
  * again finds it as it was.
  *
  * Adapted from Paseo (`packages/app/src/add-project-flow/model.ts` and `options.ts`, commit
- * `b24eab7`, Apache License 2.0; see `./LICENSE`). Changed for eta: one draft store for every
+ * `b24eab7`, Apache License 2.0; see `./LICENSE`). Changed for Touko: one draft store for every
  * page instead of two named ones, browsing is a page of its own when there is no system dialog,
  * and the reasons a way is closed are codes for each client to word.
  */

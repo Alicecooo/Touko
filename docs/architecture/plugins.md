@@ -1,12 +1,12 @@
 # Plugins
 
-Plugins give agents skills and MCP servers, in the format [Agent Plugins 1.0.0](https://agent-plugins.org): a `plugin.json` at the root, with `skills/<name>/SKILL.md` and `mcp.json` in fixed locations. eta's private data lives in `extensions["tech.0xfe.touko"]`; clients that do not recognize this extension load it as an ordinary plugin.
+Plugins give agents skills and MCP servers, in the format [Agent Plugins 1.0.0](https://agent-plugins.org): a `plugin.json` at the root, with `skills/<name>/SKILL.md` and `mcp.json` in fixed locations. Touko's private data lives in `extensions["tech.0xfe.touko"]`; clients that do not recognize this extension load it as an ordinary plugin.
 
 The code is in `apps/daemon/src/plugin-*.ts` (reading, startup, and file sync shared by the main node and the daemon) and `apps/touko/src/plugins/` (sources, configuration, tools, wire). Field validation is a pure function in `packages/client-contracts/src/plugin-fields.ts`, shared by the host and the frontend; the host's result is authoritative.
 
 ## Where they come from
 
-- **Local**: `~/.touko/plugins/<directory>/`; re-read on change. The main node compares file signatures (path, size, modification time) every 2 seconds, and again before opening a session. The directory name `data` is reserved by `PLUGIN_DATA` and is not treated as a plugin. This directory is also where eta-server user plugins live: those with `plugin.json` belong here, those whose `package.json` includes `touko-plugin` belong there; they do not interfere with each other.
+- **Local**: `~/.touko/plugins/<directory>/`; re-read on change. The main node compares file signatures (path, size, modification time) every 2 seconds, and again before opening a session. The directory name `data` is reserved by `PLUGIN_DATA` and is not treated as a plugin. This directory is also where Touko server user plugins live: those with `plugin.json` belong here, those whose `package.json` includes `touko-plugin` belong there; they do not interfere with each other.
 - **git**: `{ repo, rev, path }`. Once `rev` resolves to a commit it is pinned and only moves when the user manually selects "Update". Files are in `<dataDir>/plugin-sources/`.
 
 A plugin's identity is the manifest's `name`. Plugins rejected by the spec are also listed, displayed by directory name, with the reason.

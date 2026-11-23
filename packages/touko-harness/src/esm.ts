@@ -453,7 +453,7 @@ export function openEsmSession(options: EsmSessionOptions): EsmSession {
   // `touko.state`: one host object for the session, so it outlives a realm rebuilt after a
   // define. It is filled from the session KV before the first run, and after every run
   // the JSON-able keys are written back (a key that is gone is deleted).
-  const etaState: Record<string, unknown> = {};
+  const toukoState: Record<string, unknown> = {};
   const persisted = new Map<string, string>();
   let hydrated: Promise<void> | undefined;
   const hydrate = (): Promise<void> =>
@@ -463,14 +463,14 @@ export function openEsmSession(options: EsmSessionOptions): EsmSession {
         if (raw === undefined) continue;
         persisted.set(key, raw);
         try {
-          etaState[key] = JSON.parse(raw);
+          toukoState[key] = JSON.parse(raw);
         } catch {
-          etaState[key] = raw; // written before touko.state took any value
+          toukoState[key] = raw; // written before touko.state took any value
         }
       }
     })());
   const flush = async (): Promise<void> => {
-    for (const [key, value] of Object.entries(etaState)) {
+    for (const [key, value] of Object.entries(toukoState)) {
       let json: string | undefined;
       try {
         json = typeof value === "function" ? undefined : JSON.stringify(value);
@@ -490,7 +490,7 @@ export function openEsmSession(options: EsmSessionOptions): EsmSession {
       }
     }
     for (const key of [...persisted.keys()])
-      if (!Object.hasOwn(etaState, key)) {
+      if (!Object.hasOwn(toukoState, key)) {
         await state.set(key, null);
         persisted.delete(key);
       }
@@ -518,7 +518,7 @@ export function openEsmSession(options: EsmSessionOptions): EsmSession {
     ...(options.cwd === undefined ? {} : { cwd: options.cwd }),
     hooks: {
       platform,
-      state: etaState,
+      state: toukoState,
       ask,
       ...(options.mcp === undefined ? {} : { mcp: frameMcp(options.mcp) }),
       onConsole: (level, line) => {
@@ -815,18 +815,18 @@ export function openEsmSession(options: EsmSessionOptions): EsmSession {
       const { key } = raw as { key?: string };
       await hydrate();
       const line = (k: string): string => {
-        const v = etaState[k];
+        const v = toukoState[k];
         const saved = persisted.has(k) ? "" : " (not saved: not JSON)";
         return `${k}: ${typeof v === "function" ? "[function]" : show(v)}${saved}`;
       };
       const text =
         key !== undefined
-          ? Object.hasOwn(etaState, key)
+          ? Object.hasOwn(toukoState, key)
             ? line(key)
             : `(${key} is not set)`
-          : Object.keys(etaState).length === 0
+          : Object.keys(toukoState).length === 0
             ? "(state is empty)"
-            : Object.keys(etaState).sort().map(line).join("\n");
+            : Object.keys(toukoState).sort().map(line).join("\n");
       return { content: [{ type: "text", text }] };
     },
   };

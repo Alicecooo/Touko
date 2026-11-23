@@ -64,7 +64,7 @@ export async function world(
   options: Partial<HostOptions> = {},
 ): Promise<World> {
   const host = await testHost(options);
-  // Captain is made without a model and, like any agent on eta's own loop, has none to fall back
+  // Captain is made without a model and, like any agent on Touko's own loop, has none to fall back
   // to: the user picks one. A test's Captain runs on the scripted layer, which answers to any.
   if (host.product.captain.identity()?.model === null)
     await host.product.captain.setModel("fake:fake-model");
@@ -99,7 +99,7 @@ export async function world(
     host,
     client,
     async agent(name, fields = {}) {
-      // An agent on eta's own loop names a model (the host refuses one without); the scripted
+      // An agent on Touko's own loop names a model (the host refuses one without); the scripted
       // model layer answers to any.
       const { agent } = await call<{ agent: AgentView }>("agents", "create", {
         name,
@@ -112,7 +112,7 @@ export async function world(
       return agent;
     },
     async project(fields = {}) {
-      const path = fields.path ?? (await tempDir("eta-project-"));
+      const path = fields.path ?? (await tempDir("touko-project-"));
       const { project } = await call<{ project: ProjectView }>(
         "projects",
         "create",

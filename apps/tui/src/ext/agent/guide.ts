@@ -13,7 +13,7 @@ export const GUIDE_LIST_LIMIT = 8;
 
 /** What the host offers for the agent's keys. */
 export interface AgentChoices {
-  /** eta's usable models, as `provider:modelId`. */
+  /** Touko's usable models, as `provider:modelId`. */
   models: readonly string[];
   /** Each available external runtime's models, as `runtime:modelId`. */
   runtimeModels: readonly { runtime: string; models: readonly string[] }[];
@@ -75,7 +75,7 @@ export function agentFileGuide(input: {
     t("guidePersona", { list: list(choices.personas.map(named), "personas") }),
     t("guideRuntime", { list: [...AGENT_RUNTIMES, "acp.<id>"].join(", ") }),
     t("guideModel"),
-    t("guideEtaModels", { list: list(choices.models, "models") }),
+    t("guideToukoModels", { list: list(choices.models, "models") }),
     ...runtimeLines,
     t("guideThinking", { list: THINKING_LEVELS.join(", ") }),
     t("guideMachine", { list: list(choices.machines.map(named), "machines") }),

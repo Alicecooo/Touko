@@ -82,7 +82,7 @@
     "messageId": "Message-ID",
     "inReplyTo": "In-Reply-To",
     "references": "References",
-    "etaMail": "Touko 邮件",
+    "toukoMail": "Touko 邮件",
     "meta": "智能体通信上下文",
     "metaHint": "包含发送方 Agent、session 和邮件线程标识；把邮件交给 Agent 时会一并使用。",
     "metaProtocol": "协议",

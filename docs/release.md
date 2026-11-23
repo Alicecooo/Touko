@@ -83,12 +83,12 @@ The `desktop-v*` workflow packages `apps/client` with Native Shell v0.6.0. It st
 
 The workflow opens a draft, runs CI and builds on each target's own runner. It checks that every package includes the local host launcher, then publishes the draft with `SHA256SUMS`.
 
-| File                           | Platform    | Contents                        |
-| ------------------------------ | ----------- | ------------------------------- |
-| `eta-desktop-linux-x64.tar.gz` | Linux x64   | App directory and desktop entry |
-| `eta-desktop-darwin-arm64.dmg` | macOS arm64 | App bundle                      |
-| `eta-desktop-windows-x64.zip`  | Windows x64 | App directory with `Touko.exe`  |
-| `SHA256SUMS`                   |             | Checksums for these files       |
+| File                             | Platform    | Contents                        |
+| -------------------------------- | ----------- | ------------------------------- |
+| `touko-desktop-linux-x64.tar.gz` | Linux x64   | App directory and desktop entry |
+| `touko-desktop-darwin-arm64.dmg` | macOS arm64 | App bundle                      |
+| `touko-desktop-windows-x64.zip`  | Windows x64 | App directory with `Touko.exe`  |
+| `SHA256SUMS`                     |             | Checksums for these files       |
 
 ### Local packages and store uploads
 
@@ -106,7 +106,7 @@ Run the **Package Touko client** workflow to create downloadable CI artifacts fo
 bun run client:package --target ios --sign "Apple Distribution: Your Team" --profile /path/to/profile.mobileprovision
 bun run client:publish:ios .nsh/out/Touko.ipa
 
-bun run client:package --target android --format aab --keystore /path/to/release.jks --key-alias eta
+bun run client:package --target android --format aab --keystore /path/to/release.jks --key-alias touko
 bun run client:publish:android .nsh/out/Touko.aab
 ```
 
@@ -180,10 +180,10 @@ Rows written before `data.process` existed (v0.3.0 kept a reply's calls as `data
 
 None of these files are signed or notarized. Desktop app updates are triggered by the user in settings (see "The desktop app's own updates"), and builds without a configured update URL can only be re-downloaded and reinstalled. macOS and Windows both block them on first open; once allowed, they work normally.
 
-On macOS, drag eta from the DMG into Applications, then remove the quarantine flag from the download, otherwise the system will say the app is damaged:
+On macOS, drag Touko from the DMG into Applications, then remove the quarantine flag from the download, otherwise the system will say the app is damaged:
 
 ```sh
-xattr -dr com.apple.quarantine /Applications/eta.app
+xattr -dr com.apple.quarantine /Applications/Touko.app
 ```
 
 Do the same for the downloaded host: `xattr -d com.apple.quarantine touko-host-darwin-arm64`.
@@ -233,7 +233,7 @@ Run in an **administrator terminal** (search Terminal in the Start menu, right-c
 .\touko-host.exe install-service --port 8787
 ```
 
-Put the file in a directory you can write to, e.g. `%LOCALAPPDATA%\eta`, not `Program Files`: upgrades replace the files next to it, and the host itself has no admin privileges.
+Put the file in a directory you can write to, e.g. `%LOCALAPPDATA%\Touko`, not `Program Files`: upgrades replace the files next to it, and the host itself has no admin privileges.
 
 The service runs as **the account that ran this command**. Agents under the host need to read this user's Claude, Codex and `gh` login state and `~/.touko`; LocalSystem can't read them, and running agents as SYSTEM is too dangerous. So installation asks for the Windows password once:
 
@@ -287,11 +287,11 @@ On Windows, run it under the account that installed the service; administrator p
 
 While the service is running, the upgrade is handled by a separate worker, `io.touko.host-upgrade`. It is started by the service manager and is not a child process of the host, so stopping the service does not kill it. `touko-host upgrade` merely prints progress: closing the terminal, killing this command, or stopping the host does not affect it. Progress is written to `~/.touko/upgrade-status.json`. This file is not kept in the database because the database is replaced during a rollback.
 
-| Platform | What the worker is                                                     | Logs                                           |
-| -------- | ---------------------------------------------------------------------- | ---------------------------------------------- |
-| Linux    | Temporary user unit, not in the host's cgroup                          | `journalctl --user -u io.touko.host-upgrade`   |
-| macOS    | Temporary launchd job with its own process group                       | `~/Library/Logs/eta/io.touko.host-upgrade.log` |
-| Windows  | One-shot service registered during installation, not in the host's job | `~/.touko/service/io.touko.host-upgrade.log`   |
+| Platform | What the worker is                                                     | Logs                                             |
+| -------- | ---------------------------------------------------------------------- | ------------------------------------------------ |
+| Linux    | Temporary user unit, not in the host's cgroup                          | `journalctl --user -u io.touko.host-upgrade`     |
+| macOS    | Temporary launchd job with its own process group                       | `~/Library/Logs/touko/io.touko.host-upgrade.log` |
+| Windows  | One-shot service registered during installation, not in the host's job | `~/.touko/service/io.touko.host-upgrade.log`     |
 
 On Windows, a running exe cannot be overwritten or deleted, but it can be renamed, so there are two differences: the worker runs from a temporary copy in `~/.touko/service`, which is deleted afterward; when swapping files, always rename the old file to `.prev` first. If the previous `.prev` is still in use by a process (such as an `touko-host upgrade` that has not exited yet), it is first renamed to `.prev.<pid>.old`. On rollback, likewise first rename the failed version to `.prev.<pid>.failed.old`, then swap back the old version: a file that has just run may remain locked for a while, during which it can be renamed but not overwritten. These `.old` files are cleaned up on the next upgrade; each is about 390 MB. Downloaded new files must be scanned by antivirus, so the test run timeout is 2 minutes, versus 20 seconds on other platforms.
 
@@ -352,7 +352,7 @@ Take the first available token:
 | GitHub Enterprise | `GH_ENTERPRISE_TOKEN`, `GH_TOKEN`, `GITHUB_TOKEN`, the one saved in settings, `gh auth token --hostname <host machine>`; anonymous if none of them |
 | Other servers     | Only `TOUKO_RELEASES_TOKEN`                                                                                                                        |
 
-Environment variables and `gh` are read fresh each time, never stored. The “access token” in settings is the only token eta stores, and is meant for when the service cannot reach the `gh` login:
+Environment variables and `gh` are read fresh each time, never stored. The “access token” in settings is the only token Touko stores, and is meant for when the service cannot reach the `gh` login:
 
 - It is encrypted with the host machine's key (`~/.touko/secret.key`) and stored in the database's `setting` table. It is ciphertext in database backups too.
 - When saved, it is bound to the upstream host machine at that time and only sent to that host machine. If the upstream is later switched to another host machine, it is no longer used, and the page says so.

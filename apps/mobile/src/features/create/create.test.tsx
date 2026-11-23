@@ -32,7 +32,7 @@ test("07: starts with the first project and agent, and back from the chat is the
   await app.press("label:新对话");
   await app.waitFor("id:start");
   for (const text of [
-    "mac-studio · ~/Developer/eta",
+    "mac-studio · ~/Developer/touko",
     "mb-air · ~/site",
     "添加目录…",
   ])
@@ -72,7 +72,7 @@ test("07a: searching lists what was used lately first, the phone's old ones incl
   await app.press("label:搜索目录");
   // The phone's old `touko.recentDirectories` went to the host and come back as the host's.
   await app.waitFor("label:~/Developer/hutch");
-  expect(app.texts()).toContain("~/Developer/eta");
+  expect(app.texts()).toContain("~/Developer/touko");
   await app.type("id:place-query", "note");
   await app.waitFor("label:~/Developer/notes");
   await app.press("label:~/Developer/notes");
@@ -92,12 +92,12 @@ test("07a: a typed path is checked on the machine; one that is not there says so
   await app.press("label:打开 ~/nowhere");
   await app.waitFor("这个目录不存在");
   await app.clear("id:place-query");
-  await app.type("id:place-query", "~/Developer/eta");
-  await app.waitFor("label:~/Developer/eta");
-  await app.press("label:~/Developer/eta");
+  await app.type("id:place-query", "~/Developer/touko");
+  await app.waitFor("label:~/Developer/touko");
+  await app.press("label:~/Developer/touko");
   await app.waitFor("id:start");
   // Already a project: that project, not a second one.
-  expect(app.texts().filter((text) => text === "eta").length).toBe(1);
+  expect(app.texts().filter((text) => text === "touko").length).toBe(1);
 });
 
 test("07a: browsing walks the machine's crumbs, shows hidden ones on asking, and picks where it is", async () => {
@@ -156,12 +156,12 @@ test("07a′: the back arrow is a page back, and the first page's back leaves", 
   const app = await start();
   await toWays(app);
   await app.press("label:搜索目录");
-  await app.type("id:place-query", "eta");
+  await app.type("id:place-query", "touko");
   await app.press("id:back");
   await app.waitFor("label:新建目录");
   await app.press("label:搜索目录");
   // What was typed is still there.
-  await app.waitFor("label:~/Developer/eta");
+  await app.waitFor("label:~/Developer/touko");
   await app.press("id:back");
   await app.press("id:back");
   await app.waitFor("label:mac-studio");
@@ -253,7 +253,7 @@ test("07b: a group can start with no steward", async () => {
   await app.waitFor("text:没有主理人");
   await app.press("id:create-group");
   await app.waitFor("id:composer-input");
-  await app.waitFor("text:eta");
+  await app.waitFor("text:touko");
   expect(app.shows("text:/主理人：/")).toBe(false);
 });
 
@@ -294,7 +294,7 @@ test("07c, 07d: an agent, then its private chat", async () => {
   await app.waitFor("代码审查");
 });
 
-test("07c: a runtime the machine lacks moves the draft to eta", async () => {
+test("07c: a runtime the machine lacks moves the draft to touko", async () => {
   const app = await start();
   await app.press("label:新建智能体");
   await app.press("id:agent-runtime");

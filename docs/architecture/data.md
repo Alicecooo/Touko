@@ -18,7 +18,7 @@ No second root is allowed here. There used to be a `--data-dir`: it only moved c
   routines/<routine id>/   the working directory for each routine run
   worktrees/<project id>/task-<number>/   the task's git worktree on primary (kept after the run; on daemon machines it is in ~/.touko/worktrees/)
   artifacts/<artifact id>/<version>/   archive.zip and the unpacked files/; artifacts/.preview-key is the signing key for preview URLs
-  plugins/<directory>/      Agent Plugins (with plugin.json, see [plugins](plugins.md)) and eta-server user plugins (package.json contains touko-plugin); the two are recognized separately
+  plugins/<directory>/      Agent Plugins (with plugin.json, see [plugins](plugins.md)) and Touko server user plugins (package.json contains touko-plugin); the two are recognized separately
   plugins/data/<plugin name>/    the plugin's PLUGIN_DATA, preserved across updates
   plugin-sources/           plugins fetched from git, pinned to a commit
   plugin-runtime/           generated directory for Claude Code, containing only valid skills (symlinks)

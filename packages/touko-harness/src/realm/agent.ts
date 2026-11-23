@@ -157,20 +157,20 @@ export class Agent {
     mountNodeGlobals(realm);
     mountShell(realm, this.#cwd);
     mountFileOps(realm, this.#cwd);
-    mountNonEtaHooks(realm, hooks);
+    mountNonToukoHooks(realm, hooks);
     return realm;
   }
 }
 
 /**
- * `ctx`, `emit`, `tools` — the surface a script may use besides `eta`.
- * (`eta`, and with it `touko.platform` and `touko.state`, is a module, not a global.)
+ * `ctx`, `emit`, `tools` — the surface a script may use besides `Touko`.
+ * (`Touko`, and with it `touko.platform` and `touko.state`, is a module, not a global.)
  *
  * Only the slots the host filled are mounted. A half-wired host gets a realm
  * that works and simply does not have the parts it did not provide, which keeps
  * the runtime testable on its own.
  */
-function mountNonEtaHooks(realm: Realm, hooks: Hooks): void {
+function mountNonToukoHooks(realm: Realm, hooks: Hooks): void {
   if (hooks.ctx !== undefined) {
     const view: CtxView = hooks.ctx();
     realm.global("ctx", {

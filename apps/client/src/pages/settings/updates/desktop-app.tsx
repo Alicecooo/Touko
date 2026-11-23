@@ -158,8 +158,8 @@ export function DesktopAppUpdate(props: { work: UpgradeCheckView["busy"] }) {
               <View style={{ gap: 10 }}>
                 <Label size={12} line={18} tone="mutedInk">
                   {host.address()?.local
-                    ? uiText("etaQuitsSwapsInTheNew")
-                    : uiText("etaQuitsSwapsInTheNewVersion")}
+                    ? uiText("toukoQuitsSwapsInTheNew")
+                    : uiText("toukoQuitsSwapsInTheNewVersion")}
                 </Label>
                 <If when={host.address()?.local}>
                   <BusyList

@@ -1,9 +1,9 @@
 import type {
-  EtaModelConfig,
   ProviderCheck,
   ProviderCheckResult,
   ProviderRefreshResult,
   ProvidersView,
+  ToukoModelConfig,
 } from "@touko/client-contracts";
 import { Scroll, signal, View } from "nsh";
 import {
@@ -32,7 +32,7 @@ export function ProviderDetail(props: {
   const config = () => host.section<ProvidersView>("providers", "config");
   const provider = () =>
     config()?.providers.find((item) => item.id === props.id);
-  const catalog = signal<EtaModelConfig[]>(provider()?.models ?? []);
+  const catalog = signal<ToukoModelConfig[]>(provider()?.models ?? []);
   const query = signal("");
   const busy = signal("");
   const check = signal<ProviderCheck | undefined>(undefined);
@@ -69,7 +69,7 @@ export function ProviderDetail(props: {
     if (result) check.set(result.checks[props.id]);
     busy.set("");
   }
-  async function toggle(model: EtaModelConfig, enabled: boolean) {
+  async function toggle(model: ToukoModelConfig, enabled: boolean) {
     const current = provider();
     const state = config();
     if (busy() || !current || !state) return;

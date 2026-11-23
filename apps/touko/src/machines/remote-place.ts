@@ -222,7 +222,7 @@ export class RemotePlace implements SessionPlace {
         `${machine.name} is ${machine.status === "online" ? "starting" : machine.status}, so ${agent.name} cannot answer there now`,
       );
     }
-    // The settings name eta's own levels; an agent on an external runtime has the runtime's. The
+    // The settings name Touko's own levels; an agent on an external runtime has the runtime's. The
     // model is the agent's, or none: the engine stops a Touko agent without one before this.
     const external = agent.runtime !== "touko";
     const defaults: Settings = external ? {} : await this.#deps.defaults();

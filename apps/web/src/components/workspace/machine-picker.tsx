@@ -212,10 +212,10 @@ export function MachinePicker({
   );
 }
 
-/** What a machine can run right now: eta's own loop, and the runtimes that would start. */
-function runtimeNames(runtimes: AgentRuntimeInfo[], eta: string) {
+/** What a machine can run right now: builtInName's own loop, and the runtimes that would start. */
+function runtimeNames(runtimes: AgentRuntimeInfo[], builtInName: string) {
   return [
-    eta,
+    builtInName,
     ...runtimes
       .filter((runtime) => runtime.status === "available")
       .map((runtime) => runtime.label),

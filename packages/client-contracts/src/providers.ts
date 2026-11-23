@@ -1,5 +1,5 @@
 /**
- * Every kind of model source eta knows, in one place: what it is called, where it is, how it is
+ * Every kind of model source Touko knows, in one place: what it is called, where it is, how it is
  * signed into, where its model list comes from, and what its transport needs. The server builds
  * and discovers from this, and every client names sources and offers them from it, so a new
  * source is one entry here (plus, optionally, locale text for its key link or a note).
@@ -48,7 +48,7 @@ export interface ModelSource {
   noThinkingOff?: true;
   /** The header it routes one conversation by, filled with the session's id. */
   sessionHeader?: string;
-  /** The models it publishes, with what eta has tested them to do. */
+  /** The models it publishes, with what Touko has tested them to do. */
   listed?: readonly ({ id: string } & ModelCapabilities)[];
 }
 
@@ -93,7 +93,7 @@ const DEEPSEEK: ModelCapabilities = {
 };
 
 export const MODEL_SOURCES = {
-  // Eta's own gateway: one key for other makers' models (`claude-sonnet-5`), so their facts are
+  // The Eta Token Plan gateway: one key for other makers' models (`claude-sonnet-5`), so their facts are
   // found by model id.
   eta: {
     name: "Eta Token Plan",
@@ -230,7 +230,7 @@ export const MODEL_SOURCES = {
     sessionHeader: "x-opencode-session",
   },
   // Command Code's provider API: Chat Completions, Responses and Anthropic Messages behind one
-  // key. eta speaks the first two; its Claude models (Messages only) are listed as unsupported.
+  // key. Touko speaks the first two; its Claude models (Messages only) are listed as unsupported.
   commandcode: {
     name: "Command Code",
     baseUrl: "https://api.commandcode.ai/provider/v1",

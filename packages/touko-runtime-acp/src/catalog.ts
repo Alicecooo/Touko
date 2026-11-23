@@ -227,7 +227,7 @@ export class AcpCatalog {
   }
 
   async #probe(agent: AcpAgentConfig, withSession: boolean): Promise<Probe> {
-    const scratch = mkdtempSync(join(tmpdir(), "eta-acp-probe-"));
+    const scratch = mkdtempSync(join(tmpdir(), "touko-acp-probe-"));
     let process: AcpProcess | undefined;
     try {
       process = await AcpProcess.start(

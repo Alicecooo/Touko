@@ -72,7 +72,7 @@ async function hostWith(
   });
   const ids: Record<string, string> = {};
   for (const fields of agents) {
-    // An agent on eta's own loop names a model: the host refuses one without.
+    // An agent on Touko's own loop names a model: the host refuses one without.
     const { agent } = await r.wire.call<{ agent: AgentView }>(
       "agents",
       "create",
@@ -98,7 +98,7 @@ describe("/model", () => {
     await r.runCommand("/model Bob");
     await r.waitFor("Model for Bob");
     const screen = r.screen();
-    // Each provider's models under its name; eta's own loop has no default to offer first.
+    // Each provider's models under its name; Touko's own loop has no default to offer first.
     const order = ["local", "m1", "m2", "other", "x1"];
     const at = order.map((text) => screen.indexOf(text));
     expect(at.every((index) => index >= 0)).toBe(true);

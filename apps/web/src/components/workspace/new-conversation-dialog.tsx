@@ -33,7 +33,7 @@ import { useWorkspaceStore } from "./workspace-store";
 interface Target {
   machineId: string;
   path: string;
-  /** The path as its machine writes it (`~/Developer/eta`). */
+  /** The path as its machine writes it (`~/Developer/Touko`). */
   display: string;
   project?: ProjectView | undefined;
 }

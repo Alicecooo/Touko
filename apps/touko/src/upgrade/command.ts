@@ -74,7 +74,7 @@ A private repository needs a token. The first that is given, found again each ti
   GitHub Enterprise     GH_ENTERPRISE_TOKEN, then the same, with --hostname <host>
   any other server      TOUKO_RELEASES_TOKEN, and none of the above
 
-A saved token is the only one eta keeps. It is sealed under this host's key, and goes only to the
+A saved token is the only one Touko keeps. It is sealed under this host's key, and goes only to the
 host it was saved for.
 
 A service may not reach the keychain gh keeps its login in: then save a token under Settings, use

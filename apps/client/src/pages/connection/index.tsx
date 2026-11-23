@@ -247,7 +247,7 @@ export function Connection(props: {
           >
             <If when={desktop()}>
               <Header
-                title={uiText("whereShouldEtaRun")}
+                title={uiText("whereShouldToukoRun")}
                 layout={props.layout}
                 inset={16}
                 dialog

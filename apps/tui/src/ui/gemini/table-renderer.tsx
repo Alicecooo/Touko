@@ -2,7 +2,7 @@
  * @license
  * Copyright 2025 Google LLC
  * SPDX-License-Identifier: Apache-2.0
- * Modified for eta: measures and wraps cells as styled spans with string-width instead of the Ink fork's styled characters, draws each line as one `<Text>`, lists the cells under their headers when the columns cannot fit, and takes its colours from a palette.
+ * Modified for Touko: measures and wraps cells as styled spans with string-width instead of the Ink fork's styled characters, draws each line as one `<Text>`, lists the cells under their headers when the columns cannot fit, and takes its colours from a palette.
  */
 import type { ReactNode } from "react";
 import type { Palette } from "./colors";

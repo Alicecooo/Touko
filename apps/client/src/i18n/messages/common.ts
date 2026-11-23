@@ -73,7 +73,7 @@ export const commonMessages = {
     "Enter a directory on the host",
     "输入主机上的目录",
   ],
-  etaBuiltIn: ["Touko (built-in)", "Touko 内置"],
+  toukoBuiltIn: ["Touko (built-in)", "Touko 内置"],
   failed: ["Failed", "失败"],
   feedback: ["Feedback", "反馈"],
   goal: ["Goal", "目标"],
@@ -154,7 +154,7 @@ export const commonMessages = {
     "The host did not respond in time.",
     "宿主没有及时回应。",
   ],
-  thisHostNeedsTheEtaDesktop: [
+  thisHostNeedsTheToukoDesktop: [
     "This host needs the Touko desktop app {{MIN_DESKTOP}} or later. This app is {{applicationVersion}}. Update the desktop app for full compatibility.",
     "此主机要求 Touko 桌面应用 {{MIN_DESKTOP}} 或更高版本。当前版本为 {{applicationVersion}}。请更新桌面应用以获得完整兼容性。",
   ],

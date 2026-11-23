@@ -11,7 +11,7 @@ import type {
   RuntimeRegistry,
 } from "@botiverse/oar";
 
-/** The runtimes eta offers, in the order a picker shows them. */
+/** The runtimes Touko offers, in the order a picker shows them. */
 export const RUNTIME_IDS = ["claude", "codex", "opencode", "pi"] as const;
 
 export type RuntimeId = (typeof RUNTIME_IDS)[number];

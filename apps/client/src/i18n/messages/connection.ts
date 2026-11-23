@@ -47,14 +47,17 @@ export const connectionMessages = {
     "Get a new link from the host in Settings → Machines → Connect phone.",
     "请前往主机的「设置 → 机器 → 连接手机」获取新链接。",
   ],
-  hostAddressOrEtaLink: ["Host address or Touko link", "主机地址或 Touko 链接"],
+  hostAddressOrToukoLink: [
+    "Host address or Touko link",
+    "主机地址或 Touko 链接",
+  ],
   hostToken: ["Host token", "主机令牌"],
   hostUpdateInProgress: ["Host update in progress", "主机正在更新"],
   lastOnline: [
     " · Last online {{toLocaleTimeString}}",
     " · 上次在线 {{toLocaleTimeString}}",
   ],
-  loadingEta: ["Loading Touko", "正在加载 Touko"],
+  loadingTouko: ["Loading Touko", "正在加载 Touko"],
   onlyTheFirstTimeAfterThis: [
     "Only the first time. After this the host updates on its own from Settings.",
     "仅首次需要下载。之后可在设置中更新主机。",
@@ -80,7 +83,7 @@ export const connectionMessages = {
   updatingTheHost: ["Updating the host", "正在更新主机"],
   updatingTo: ["Updating to {{to}}", "正在更新到 {{to}}"],
   useAnotherHost: ["Use another host", "使用其他主机"],
-  whereShouldEtaRun: ["Where should Touko run?", "你想在哪里运行 Touko？"],
+  whereShouldToukoRun: ["Where should Touko run?", "你想在哪里运行 Touko？"],
   yourMachinesInYourPocket: [
     "Your machines, in your pocket.",
     "随身访问你的机器。",

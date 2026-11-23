@@ -4,7 +4,7 @@
  *
  * The plugin is `fixtures/plugins/hello-plugin`, a real Agent Plugin with a skill, a stdio MCP
  * server and a configuration; `ap-lint` passes it, and it is a plain plugin to any client that does
- * not know eta's extension. The secrets here are the sentinels `journalFree` looks for: nothing a
+ * not know Touko's extension. The secrets here are the sentinels `journalFree` looks for: nothing a
  * client is sent and nothing under the data directory may hold them.
  */
 import type { ScriptedTurn } from "@botiverse/oar/testing";
@@ -928,7 +928,7 @@ describe("a session on an external runtime", () => {
   });
 });
 
-/** One of eta's tools, the way Claude Code calls it: over the MCP server the session was given. */
+/** One of Touko's tools, the way Claude Code calls it: over the MCP server the session was given. */
 async function callHostTool(
   turn: ScriptedTurn,
   name: string,
@@ -1053,7 +1053,7 @@ describe("a session on a daemon's machine", () => {
     const skill = inStore(r.daemon.dataDir, "skills", "greet", "SKILL.md");
     expect(statSync(skill).isFile()).toBe(true);
     expect(requests.at(-1)!.system).toContain(skill);
-    // eta's own loop starts the plugin's server there too, so the open carries its values.
+    // Touko's own loop starts the plugin's server there too, so the open carries its values.
     expect(r.traffic.in.join("").includes("HELLO_API_KEY")).toBe(true);
   });
 

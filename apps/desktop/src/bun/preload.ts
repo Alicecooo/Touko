@@ -39,7 +39,7 @@ export function pagePreload({ facts, origin, shellToken }: PreloadOptions) {
     const direct = window.fetch.bind(window);
     const waiting = new Map();
     let last = 0;
-    window.__etaBridgeAnswer = (id, status, body) => {
+    window.__toukoBridgeAnswer = (id, status, body) => {
       waiting.get(id)?.(new Response(status === 202 ? null : body, { status }));
       waiting.delete(id);
     };
@@ -49,7 +49,7 @@ export function pagePreload({ facts, origin, shellToken }: PreloadOptions) {
         last += 1;
         waiting.set(last, resolve);
         window.__electrobunSendToHost({
-          etaBridge: last,
+          toukoBridge: last,
           path: input.slice(facts.nativeApiBase.length),
           method: init?.method ?? "GET",
           body: init?.body,
@@ -72,12 +72,12 @@ interface RelayedRequest {
 /** A `host-message` that is a page's bridge call, or nothing: anyone can send one. */
 export function relayedRequest(message: unknown): RelayedRequest | undefined {
   if (typeof message !== "object" || message === null) return undefined;
-  const { body, etaBridge, method, path, token } = message as Record<
+  const { body, toukoBridge, method, path, token } = message as Record<
     string,
     unknown
   >;
   if (
-    typeof etaBridge !== "number" ||
+    typeof toukoBridge !== "number" ||
     typeof path !== "string" ||
     !path.startsWith("/api/native/") ||
     (method !== "GET" && method !== "POST") ||
@@ -85,7 +85,7 @@ export function relayedRequest(message: unknown): RelayedRequest | undefined {
     (body !== undefined && typeof body !== "string")
   )
     return undefined;
-  return { id: etaBridge, path, method, body, token };
+  return { id: toukoBridge, path, method, body, token };
 }
 
 /** The same request the page would have made, for what the page's `fetch` should resolve with. */
@@ -102,5 +102,5 @@ export async function relayToBridge(
     ...(request.body === undefined ? {} : { body: request.body }),
   });
   const text = await answer.text();
-  return `window.__etaBridgeAnswer?.(${String(request.id)}, ${String(answer.status)}, ${JSON.stringify(text)});`;
+  return `window.__toukoBridgeAnswer?.(${String(request.id)}, ${String(answer.status)}, ${JSON.stringify(text)});`;
 }

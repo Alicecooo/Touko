@@ -127,7 +127,7 @@ export function actorName(actor: TaskActor): string {
   if (actor.kind === "user") return t("tasks.me");
   if (actor.kind === "agent")
     return agentById(actor.agentId)?.name ?? t("tasks.deletedAgent");
-  return "eta";
+  return "touko";
 }
 
 /** Who executes a task: the agent it was drafted for, else its maker. */

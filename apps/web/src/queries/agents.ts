@@ -124,7 +124,7 @@ function runtimeModelsOf(info: AgentRuntimeInfo): Model[] {
 
 /**
  * What an agent form offers on the machine it names ("" follows the project): that machine's
- * runtimes, and the models an agent on `runtime` can choose (eta's providers' on eta, the
+ * runtimes, and the models an agent on `runtime` can choose (Touko's providers' on Touko, the
  * runtime's own on an external one).
  *
  * Each is undefined while it loads and null when the machine could not be asked (offline, or no

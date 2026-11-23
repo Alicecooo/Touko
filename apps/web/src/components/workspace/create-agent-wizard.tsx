@@ -90,7 +90,7 @@ export function CreateAgentWizard({ onDone }: { onDone: () => void }) {
   const [runtimeNote, setRuntimeNote] = useState<string>();
   const clearRuntimeNote = () => setRuntimeNote(undefined);
   // Unlike the editor, nothing here has been saved on a runtime yet, so a machine without it moves
-  // the draft to eta's own loop, which every machine has. It is checked as the answer comes in, and
+  // the draft to Touko's own loop, which every machine has. It is checked as the answer comes in, and
   // Next waits for that. A machine that cannot be asked can't vouch for the runtime either.
   const info = runtimes?.find((item) => item.id === runtime);
   const runtimeGone =
@@ -126,7 +126,7 @@ export function CreateAgentWizard({ onDone }: { onDone: () => void }) {
   ]);
   // The model picked is no longer offered (the runtime lacks it, or it left the providers while
   // the wizard was open). Nothing is saved yet, so the pick is let go: an external runtime's own
-  // default stands in, and on eta's own loop the next usable model is picked, or none is.
+  // default stands in, and on Touko's own loop the next usable model is picked, or none is.
   const modelGone =
     Boolean(models) &&
     model !== "" &&
@@ -168,7 +168,7 @@ export function CreateAgentWizard({ onDone }: { onDone: () => void }) {
       });
       return false;
     }
-    // An agent on eta's own loop needs a model: there is no default one to run on.
+    // An agent on Touko's own loop needs a model: there is no default one to run on.
     if (at === 0 && !external && !form.getValues("model")) {
       form.setError("model", {
         message: translateText("validation:modelRequired"),
@@ -264,7 +264,7 @@ export function CreateAgentWizard({ onDone }: { onDone: () => void }) {
               </p>
             ) : null}
             <InstructionsField form={form} autoFocus />
-            {/* A persona card only reaches eta's own runtime: an external one keeps its own identity, so
+            {/* A persona card only reaches Touko's own runtime: an external one keeps its own identity, so
                 the row is left out there. The value stays in the form for the way back. */}
             {!external ? <PersonaField form={form} /> : null}
           </>

@@ -1,4 +1,4 @@
-"""HTTP surface of the memory sidecar, for the eta host.
+"""HTTP surface of the memory sidecar, for the Touko host.
 
 The host is its only client and listens beside it on loopback; the network is
 the trust boundary. The host names the agent in X-AXP-Agent-Id and the

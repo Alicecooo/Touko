@@ -73,7 +73,7 @@ const projects = [
     path: "/data/agents/a1",
     kind: "agent_home",
   }),
-  // On another machine: the same path as p-eta, and one under that machine's own home.
+  // On another machine: the same path as p-Touko, and one under that machine's own home.
   projectView({
     id: "p-eta-gpu",
     machineId: "m2",

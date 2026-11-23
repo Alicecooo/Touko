@@ -601,7 +601,7 @@ describe("choosing where a new agent runs", () => {
     await press(radio("主机（主机器）"));
     expect(trigger("agent-runtime").textContent).toBe("Touko 内置");
     expect(note()).toBe("主机 上没有 OpenCode，已换成 Touko 内置");
-    // eta's first usable model, as for any new agent.
+    // Touko's first usable model, as for any new agent.
     expect(trigger("agent-model").textContent).toBe("M1");
 
     await press(radio("gpu-box"));

@@ -39,7 +39,7 @@ export function AgentInfoScreen(props: { id: string }) {
   const runtime = () => {
     const current = agent()?.runtime ?? "touko";
     return current === "touko"
-      ? t("group.agent.runtimeEta")
+      ? t("group.agent.runtimeTouko")
       : RUNTIMES[current];
   };
   const model = () => {

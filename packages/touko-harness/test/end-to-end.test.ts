@@ -22,7 +22,7 @@ import {
   fakeModels,
 } from "@touko/core/testing";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { composeEtaSystemPrompt, MetricsService } from "../src/index";
+import { composeToukoSystemPrompt, MetricsService } from "../src/index";
 import { renderActivePersona } from "../src/prompts/persona";
 import { journaledKernel } from "../src/testing";
 
@@ -129,7 +129,7 @@ function session(script: AssistantMessage[], tools: KernelTool[] = []) {
     // Composed the way the assembler composes it: base prompt, then the persona
     // block the primitive renders. The runner adds no prompt text of its own.
     systemPrompt: () =>
-      composeEtaSystemPrompt("You are Eta, a coding agent.", {
+      composeToukoSystemPrompt("You are Eta, a coding agent.", {
         persona: renderActivePersona(kernel.persona).text,
       }),
     toolContext: { workspace: "/w" },

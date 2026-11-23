@@ -3,7 +3,7 @@
  * CLI's table measures through styled-character functions that only its fork of Ink has; these do
  * the same job on official Ink, measuring with `string-width` (wide characters take two columns).
  *
- * This file is eta's own, not taken from Gemini CLI.
+ * This file is Touko's own, not taken from Gemini CLI.
  */
 import stringWidth from "string-width";
 

@@ -219,7 +219,7 @@ export class SshCommandTransport implements SshTransport {
       throw new Error(`invalid ssh host: ${options.target.host}`);
     const transport = new SshCommandTransport(options, "/");
     if (transport.reuseConnection) {
-      transport.controlDirectory = await mkdtemp(join(tmpdir(), "eta-ssh-"));
+      transport.controlDirectory = await mkdtemp(join(tmpdir(), "touko-ssh-"));
       transport.controlPath = join(transport.controlDirectory, "control");
     }
     const fingerprint = await transport.readFingerprint();
@@ -235,7 +235,7 @@ export class SshCommandTransport implements SshTransport {
       }
       transport.expectedFingerprint = fingerprint;
       transport.warn(
-        `[eta-ssh] ${transport.target.host}: accepted host key ${fingerprint}`,
+        `[touko-ssh] ${transport.target.host}: accepted host key ${fingerprint}`,
       );
     }
     const home = await transport.run('printf %s "$HOME"');
@@ -263,14 +263,14 @@ export class SshCommandTransport implements SshTransport {
       if (result.code !== SSH_TRANSPORT_EXIT || attempt >= this.retryBudget) {
         if (result.code === SSH_TRANSPORT_EXIT) {
           this.warn(
-            `[eta-ssh] ${this.target.host}: the connection is down (exit 255), out of retries`,
+            `[touko-ssh] ${this.target.host}: the connection is down (exit 255), out of retries`,
           );
         }
         return result;
       }
       attempt += 1;
       this.warn(
-        `[eta-ssh] ${this.target.host}: connection failed (exit 255), retry ${attempt}/${this.retryBudget}`,
+        `[touko-ssh] ${this.target.host}: connection failed (exit 255), retry ${attempt}/${this.retryBudget}`,
       );
       // A dead multiplex master is the usual cause: drop the socket so the next
       // attempt dials in again instead of reusing a corpse.
@@ -429,7 +429,7 @@ export class SshCommandTransport implements SshTransport {
    * to answer a password prompt.
    */
   private async readFingerprint(): Promise<string | undefined> {
-    const directory = await mkdtemp(join(tmpdir(), "eta-ssh-key-"));
+    const directory = await mkdtemp(join(tmpdir(), "touko-ssh-key-"));
     try {
       const promptFile = join(directory, "prompt");
       const acceptedFile = join(directory, "accepted");
@@ -489,7 +489,7 @@ printf 'yes\\n'`
               LC_ALL: "C",
               SSH_ASKPASS: helper,
               SSH_ASKPASS_REQUIRE: "force",
-              DISPLAY: "eta:0",
+              DISPLAY: "touko:0",
             },
             stdio: ["pipe", "pipe", "pipe"],
           });

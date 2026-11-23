@@ -2,7 +2,7 @@
  * What a runtime did, retold in the kernel's vocabulary.
  *
  * oar reports one fact per event: a piece of text, a tool call that started, its input, its end,
- * the turn's end, usage. An eta session hears runs as turns: a turn is one assistant message (its
+ * the turn's end, usage. A Touko session hears runs as turns: a turn is one assistant message (its
  * text, its thinking, its tool calls) and then the results of those calls. So this folds the
  * runtime's facts into that shape as they arrive:
  *
@@ -143,7 +143,7 @@ export function usageBetween(
     Math.max(0, (after[key] ?? 0) - (before?.[key] ?? 0));
   const cacheRead = grew("cacheRead");
   const cacheWrite = grew("cacheWrite");
-  // oar counts cache reads and writes as part of input; eta counts them beside it.
+  // oar counts cache reads and writes as part of input; Touko counts them beside it.
   const input = Math.max(0, grew("input") - cacheRead - cacheWrite);
   const output = grew("output");
   return {

@@ -50,10 +50,10 @@ export const machinesMessages = {
   connectPhone: ["Connect phone", "连接手机"],
   copyConnectLink: ["Copy connect link", "复制连接链接"],
   copyInstallCommand: ["Copy install command", "复制安装命令"],
-  etaPairingCode: ["Touko pairing code", "Touko 配对码"],
+  toukoPairingCode: ["Touko pairing code", "Touko 配对码"],
   generateCode: ["Generate code", "生成配对码"],
   generatingTheCode: ["Generating the code…", "正在生成配对码…"],
-  inEtaOnYourPhoneTap: [
+  inToukoOnYourPhoneTap: [
     "In Touko on your phone, tap “Scan the code on your computer”. The code holds your access token, so keep it to yourself.",
     "在手机的 Touko 里点「扫电脑上的二维码」。二维码里有访问令牌，别给别人看。",
   ],

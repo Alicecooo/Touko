@@ -61,7 +61,7 @@ function missingCurrent(current: string): ModelChoice {
 
 /**
  * The models under a row naming their provider, in the order the providers first appear. An
- * external runtime has a default of its own, offered first as "no model"; eta's own loop has none,
+ * external runtime has a default of its own, offered first as "no model"; Touko's own loop has none,
  * so an agent on it always names a model. The agent's model is tagged current, and listed even
  * when it is not among `choices`.
  */

@@ -110,9 +110,9 @@ export const settingsMessages = {
   editConnection: ["Edit connection", "编辑连接"],
   enable: ["Enable", "启用"],
   endpoint: ["Endpoint", "端点"],
-  etasOwnGatewayOneKeyFor: [
-    "Touko’s own gateway, one key for many models.",
-    "Touko 自有网关，一个密钥即可使用多个模型。",
+  tokenPlanHint: [
+    "One API key for models from multiple providers.",
+    "一个 API 密钥可用多家模型。",
   ],
   finishSignIn: ["Finish sign-in", "完成登录"],
   followProject: ["Follow project", "跟随项目"],

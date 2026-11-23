@@ -2,7 +2,7 @@
  * @license
  * Copyright 2025 Google LLC
  * SPDX-License-Identifier: Apache-2.0
- * Modified for eta: drops MaxSizedBox, the screen-reader and new-file branches, settings and the diff background colours, takes its colours from a palette, and draws a diff of a new file like any other.
+ * Modified for Touko: drops MaxSizedBox, the screen-reader and new-file branches, settings and the diff background colours, takes its colours from a palette, and draws a diff of a new file like any other.
  */
 import type { ReactNode } from "react";
 import type { Palette } from "./colors";

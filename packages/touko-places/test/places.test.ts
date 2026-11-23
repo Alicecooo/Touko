@@ -180,7 +180,7 @@ describe("search", () => {
     const at = await home();
     await dirs(at, [
       "Developer/eta/apps/web",
-      "Developer/eta-web-old",
+      "Developer/touko-web-old",
       "src/etaweb/.git",
       "Developer/website",
     ]);
@@ -192,7 +192,7 @@ describe("search", () => {
     const found = await places.search("eta");
     expect(found.matches.map((m) => m.display).slice(0, 3)).toEqual([
       display("~/Developer/eta"),
-      display("~/Developer/eta-web-old"),
+      display("~/Developer/touko-web-old"),
       display("~/src/etaweb"),
     ]);
     expect(

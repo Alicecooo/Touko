@@ -76,7 +76,7 @@ export function createAgentForm(props: AgentEditorProps) {
   const external = () => installed()?.find((item) => item.id === runtime());
   const runtimeLabel = (id: AgentRuntime) =>
     id === "touko"
-      ? uiText("etaBuiltIn")
+      ? uiText("toukoBuiltIn")
       : (installed()?.find((item) => item.id === id)?.label ??
         (
           {

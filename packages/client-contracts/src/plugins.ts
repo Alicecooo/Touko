@@ -59,9 +59,9 @@ export interface PluginServerView {
   command?: string[];
   /** Where it connects. */
   url?: string;
-  /** The environment variables eta sets from the configuration. */
+  /** The environment variables Touko sets from the configuration. */
   env: string[];
-  /** The headers eta adds from the configuration. */
+  /** The headers Touko adds from the configuration. */
   headers: string[];
   /** Why it will not run, when it will not (`sse` is not supported by the runtimes). */
   problem: string | null;

@@ -91,13 +91,13 @@ export function PhonePairing(props: { phone: boolean; onClose: () => void }) {
             src={qr()!.image}
             style={{ width: 140, height: 140 }}
             fadeDuration={0}
-            accessibilityLabel={uiText("etaPairingCode")}
+            accessibilityLabel={uiText("toukoPairingCode")}
           />
         </View>
         <Label size={10} line={16} tone="mutedInk">
           {copied()
             ? uiText("connectLinkCopiedItContainsYour")
-            : uiText("inEtaOnYourPhoneTap")}
+            : uiText("inToukoOnYourPhoneTap")}
         </Label>
       </If>
       <If when={!qr()}>

@@ -2,7 +2,7 @@
  * @license
  * Copyright 2025 Google LLC
  * SPDX-License-Identifier: Apache-2.0
- * Modified for eta: drops the settings, alternate-buffer and height limits (and with them the pending-code truncation) and the raw-markdown mode, takes its colours from a palette, keeps a list item's indentation within the width, and draws a fence the text ends on with nothing after it as the line it is.
+ * Modified for Touko: drops the settings, alternate-buffer and height limits (and with them the pending-code truncation) and the raw-markdown mode, takes its colours from a palette, keeps a list item's indentation within the width, and draws a fence the text ends on with nothing after it as the line it is.
  */
 import type { ReactNode } from "react";
 import type { Palette } from "./colors";

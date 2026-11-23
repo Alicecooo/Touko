@@ -94,7 +94,7 @@ describe.skipIf(process.platform === "win32")(
         expect(message.usage.input).toBe(5);
         expect(upstream.userAgents.at(-1)).toBe("touko/dev");
         // CPA offers Codex models its hosted image tool unless told not to, and the model then
-        // tells the user it can draw (`image_gen.imagegen`); eta cannot show what it would draw.
+        // tells the user it can draw (`image_gen.imagegen`); Touko cannot show what it would draw.
         const sent = JSON.parse(
           upstream.bodies.filter((body) => body.includes('"hi"')).at(-1)!,
         ) as {

@@ -59,7 +59,7 @@ export function NameField({
 }
 
 /**
- * What answers for the agent: eta's own loop, or an agent runtime on the machine (Claude Code,
+ * What answers for the agent: Touko's own loop, or an agent runtime on the machine (Claude Code,
  * Codex, ...). Another runtime has other models, so a change clears the model.
  *
  * The agent's own runtime stays in the list when the machine's list does not have it, so the

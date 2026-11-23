@@ -2,7 +2,7 @@
  * @license
  * Copyright 2025 Google LLC
  * SPDX-License-Identifier: Apache-2.0
- * Modified for eta: renamed from latexToUnicode.ts and reformatted to the repository's style; the conversions are unchanged.
+ * Modified for Touko: renamed from latexToUnicode.ts and reformatted to the repository's style; the conversions are unchanged.
  */
 
 /**

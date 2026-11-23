@@ -1,7 +1,7 @@
 /**
- * An eta session's runs, taken by an external runtime through oar.
+ * A Touko session's runs, taken by an external runtime through oar.
  *
- * One delegate per eta session; one runtime session behind it, opened on the first run and kept.
+ * One delegate per Touko session; one runtime session behind it, opened on the first run and kept.
  * A run hands the runtime the words that opened it, retells what the runtime does (`Translator`)
  * and ends when the runtime's turn ends. Then whatever arrived meanwhile is the next prompt of the
  * same run, as the runner's own loop would take a follow-up.
@@ -18,7 +18,7 @@
  *   over MCP (`HostTools` in `@touko/runtime-kit`), listed anew at every run, and run through the
  *   session's own middleware, so a tool's policy is the same whoever calls it. What the runtime reports of them is told back as the host's own
  *   (`HostCalls`): the tool's name, and the `details` an MCP answer has no room for.
- * - **Resume:** the runtime's session id is remembered on the eta session, so a restart picks up
+ * - **Resume:** the runtime's session id is remembered on the Touko session, so a restart picks up
  *   the same conversation instead of starting the runtime from nothing.
  * - **`/compact`** is the runtime's own (`Session.compact`), between turns only. It holds the
  *   runtime's input while it works, so a run that starts meanwhile waits for it. A session not
@@ -32,7 +32,7 @@
  *   notification, after the run that started the task ended) is a run too: the delegate watches
  *   the runtime between runs, and the first sign of such a turn asks the host for a run
  *   (`wake`). That run follows the turn from where it began, so its words reach the transcript
- *   and the host's tools have a run to serve them, as for a turn eta prompted.
+ *   and the host's tools have a run to serve them, as for a turn Touko prompted.
  */
 import type {
   CompactionOutcome,
@@ -65,7 +65,7 @@ import { Translator } from "./translate";
 export interface OarDelegateOptions {
   runtime: RuntimeId;
   catalog: RuntimeCatalog;
-  /** The eta session, for where its images are written. */
+  /** The Touko session, for where its images are written. */
   sessionId: string;
   cwd: string;
   /** The runtime session to pick up, from an earlier life of this one. */
@@ -75,7 +75,7 @@ export interface OarDelegateOptions {
    * when the runtime opens, after the session's tools exist.
    */
   agentPrompt: () => string | undefined;
-  /** The runtime opened a session of its own: the eta session remembers it. */
+  /** The runtime opened a session of its own: the Touko session remembers it. */
   remember: (nativeSession: string) => void;
   /** The tools the host gave the session, by name: what is served to the runtime. */
   hostTools: () => readonly string[];
@@ -152,7 +152,7 @@ const TURN_SIGNS: ReadonlySet<Event["kind"]> = new Set([
   "tool_call_started",
 ]);
 
-/** How a turn starts: eta prompts it, or the runtime began it at `seq` and the run follows it. */
+/** How a turn starts: Touko prompts it, or the runtime began it at `seq` and the run follows it. */
 type TurnStart = { prompt: Input } | { adopt: number };
 
 /** The runtime's own id for the model the session is on; undefined means its default. */
@@ -654,7 +654,7 @@ export class OarDelegate implements RunDelegate {
   }
 
   #imageDir(): string {
-    return join(tmpdir(), "eta-runtime-oar", this.#options.sessionId);
+    return join(tmpdir(), "touko-runtime-oar", this.#options.sessionId);
   }
 
   /** Images go to a runtime as files on its machine. */
@@ -692,7 +692,7 @@ export class OarDelegate implements RunDelegate {
   }
 
   /**
-   * One runtime turn, told through the translator: one eta prompts, or one the runtime began
+   * One runtime turn, told through the translator: one Touko prompts, or one the runtime began
    * itself, heard again from where it began.
    */
   async #turn(

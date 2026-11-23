@@ -2,7 +2,7 @@
  * @license
  * Copyright 2025 Google LLC
  * SPDX-License-Identifier: Apache-2.0
- * Modified for eta: draws the parsed spans as nested Ink `<Text>` instead of printing a chalk string, and takes its colours from a palette.
+ * Modified for Touko: draws the parsed spans as nested Ink `<Text>` instead of printing a chalk string, and takes its colours from a palette.
  */
 import type { Palette } from "./colors";
 import type { InlineSpan } from "./styled-spans";

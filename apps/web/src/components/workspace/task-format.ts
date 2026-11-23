@@ -251,7 +251,7 @@ export function actorName(
 ) {
   if (actor.kind === "user") return translate("tasks:assignee.me");
   if (actor.kind === "agent") return agentName(agents, actor.agentId);
-  return "eta";
+  return "touko";
 }
 
 /** "Created by Josh · today 08:58". */

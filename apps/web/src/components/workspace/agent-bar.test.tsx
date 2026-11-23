@@ -155,7 +155,7 @@ describe("桌面 header", () => {
       />,
     );
     await flush();
-    // The same name and path as the primary's `eta`: only the machine tells them apart.
+    // The same name and path as the primary's `Touko`: only the machine tells them apart.
     expect(
       container.querySelector('[title="gpu-box:/Users/me/Desktop/eta"]'),
     ).not.toBeNull();

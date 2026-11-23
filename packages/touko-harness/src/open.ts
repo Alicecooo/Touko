@@ -51,9 +51,9 @@ import type { TSchema } from "typebox";
 import type { EsmSession } from "./esm";
 import type { MemoryExtractionOutcome, MemoryFile, MemoryFs } from "./memory";
 import type {
-  EtaPromptSection,
-  EtaPromptState,
   PlatformPromptInfo,
+  ToukoPromptSection,
+  ToukoPromptState,
 } from "./prompts";
 import type { RunPumpOptions } from "./pump";
 import type { McpSink } from "./realm/hooks";
@@ -75,14 +75,14 @@ import { JournalingService, SESSION_CONFIG, TASKS_STATE } from "./journaling";
 import { extractMemoryAtRunEnd, MemoryCache } from "./memory";
 import { MetricsService } from "./metrics";
 import {
-  composeEtaSystemPrompt,
+  composeToukoSystemPrompt,
   DEFAULT_SYSTEM_PROMPT,
-  etaPromptBlockChars,
-  etaPromptSectionsDetailed,
   renderActivePersona,
   renderAgentBlock,
   renderPlatformBlock,
   taskReminderMessage,
+  toukoPromptBlockChars,
+  toukoPromptSectionsDetailed,
 } from "./prompts";
 import { convertToLlm } from "./prompts/summaries";
 import { RunPump } from "./pump";
@@ -269,7 +269,7 @@ export interface OpenSession {
    * are cacheable against rewritten. What a prompt panel reads.
    */
   promptSections: () => Promise<{
-    sections: EtaPromptSection[];
+    sections: ToukoPromptSection[];
     stableChars: number;
     adaptiveChars: number;
   }>;
@@ -568,7 +568,7 @@ export async function openSession(
       ? {
           systemPrompt: async () =>
             // eslint-disable-next-line ts/no-use-before-define -- only read when a prompt is composed, after the assembly below
-            composeEtaSystemPrompt(base, (await refreshPrompt()).state),
+            composeToukoSystemPrompt(base, (await refreshPrompt()).state),
         }
       : {}),
     // The cadence's nudge rides with the request it was due for: drained once, so a
@@ -595,7 +595,7 @@ export async function openSession(
   // order a provider cache wants (stable first). A caller's own runner prompt
   // overrides the whole thing — the harness supplies a default, not a policy.
   const base = options.baseSystemPrompt ?? DEFAULT_SYSTEM_PROMPT;
-  const promptState = async (): Promise<EtaPromptState> => {
+  const promptState = async (): Promise<ToukoPromptState> => {
     // The platform section: who this agent is here, then where the app's files live.
     // Both describe the deployment rather than the conversation, so it stays stable.
     const platformText = [
@@ -659,15 +659,15 @@ export async function openSession(
   // write: a persona switch mid-read must not come back as the card it replaced.
   let promptRevision = 0;
   const refreshPrompt = async (): Promise<{
-    state: EtaPromptState;
-    sections: EtaPromptSection[];
+    state: ToukoPromptState;
+    sections: ToukoPromptSection[];
     stableChars: number;
     adaptiveChars: number;
   }> => {
     const revision = ++promptRevision;
     const state = await promptState();
-    const blocks = etaPromptBlockChars(base, state);
-    const sections = etaPromptSectionsDetailed(base, state);
+    const blocks = toukoPromptBlockChars(base, state);
+    const sections = toukoPromptSectionsDetailed(base, state);
     // eslint-disable-next-line ts/no-use-before-define -- only read when a prompt is composed, after the assembly below
     if (revision === promptRevision) promptBox.value = { sections, ...blocks };
     return { state, sections, ...blocks };

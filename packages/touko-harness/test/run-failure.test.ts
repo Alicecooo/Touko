@@ -1,5 +1,5 @@
 /**
- * A failed run leaves a record (eta #60).
+ * A failed run leaves a record (Touko #60).
  *
  * The failed generation is not history — it is never sent back to the model — but the
  * fact that the run failed, and why, is: one `run_failed` entry per failed run, landed

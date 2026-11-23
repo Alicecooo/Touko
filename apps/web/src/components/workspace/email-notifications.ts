@@ -11,17 +11,17 @@ interface SeenThread {
   incomingCount: number | undefined;
 }
 
-const isEtaMail = (thread: EmailThreadView) =>
+const isToukoMail = (thread: EmailThreadView) =>
   /^\[touko-mp\]\s*/i.test(thread.subject);
 
-function newEtaMailThreads(
+function newToukoMailThreads(
   previous: ReadonlyMap<string, SeenThread>,
   threads: readonly EmailThreadView[],
   initialized: boolean,
 ): EmailThreadView[] {
   if (!initialized) return [];
   return threads.filter((thread) => {
-    if (!isEtaMail(thread)) return false;
+    if (!isToukoMail(thread)) return false;
     const seen = previous.get(thread.id);
     if (seen === undefined) {
       return typeof thread.incomingCount === "number"
@@ -38,7 +38,7 @@ function newEtaMailThreads(
   });
 }
 
-export function useEtaMailNotifications(): void {
+export function useToukoMailNotifications(): void {
   const navigate = useNavigate();
   const { t } = useTranslation(["email"] as const);
   const { loaded, threads } = useEmail();
@@ -47,7 +47,7 @@ export function useEtaMailNotifications(): void {
   useEffect(() => {
     if (!loaded) return;
     const initialized = seenRef.current !== undefined;
-    const arrived = newEtaMailThreads(
+    const arrived = newToukoMailThreads(
       seenRef.current ?? new Map(),
       threads,
       initialized,

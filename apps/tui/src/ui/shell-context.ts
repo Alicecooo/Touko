@@ -75,7 +75,7 @@ export function createShellContext(sources: ShellContextSources): ShellContext {
     quit: sources.quit,
   };
   // Not enumerable: React's development build reads every enumerable property of a changed prop
-  // to log it, and the App passes the context as a prop, also as eta quits and the wire goes.
+  // to log it, and the App passes the context as a prop, also as Touko quits and the wire goes.
   Object.defineProperty(ctx, "wire", { enumerable: false });
   return ctx;
 }

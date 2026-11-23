@@ -29,7 +29,7 @@ import { scriptedModels } from "./support/models";
 import { remoteWorld, sessionOf } from "./support/remote";
 import { world } from "./support/world";
 
-/** A host whose eta models must never be asked. */
+/** A host whose Touko models must never be asked. */
 async function host(): Promise<World> {
   const { models } = scriptedModels(() => {
     throw new Error("an eta model was asked");
@@ -153,7 +153,7 @@ describe("an ACP agent, from the settings page to a reply", () => {
     const sent = await w.send(chat, "a slow one");
     const reply = sent.replies[0]!.id;
     // The words are on the wire while the turn is still running: the session's view carries
-    // the message in flight, as it does for a turn of eta's own loop.
+    // the message in flight, as it does for a turn of Touko's own loop.
     await until(() =>
       JSON.stringify(
         w.client.section<{ streaming?: unknown }>(`sessions.${session}`, "core")

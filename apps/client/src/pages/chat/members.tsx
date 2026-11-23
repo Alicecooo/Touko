@@ -226,7 +226,7 @@ export function InviteAgents(props: {
                 </Label>
                 <Label size={10} tone="muted">
                   {agent().runtime === "touko"
-                    ? uiText("etaBuiltIn")
+                    ? uiText("toukoBuiltIn")
                     : agent().runtime}
                 </Label>
               </CheckControl>

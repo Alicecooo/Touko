@@ -82,7 +82,7 @@
     "messageId": "Message-ID",
     "inReplyTo": "In-Reply-To",
     "references": "References",
-    "etaMail": "Touko mail",
+    "toukoMail": "Touko mail",
     "meta": "Agent communication context",
     "metaHint": "Contains the sending agent, session, and mail-thread identity. It is included when the email is handed to an agent.",
     "metaProtocol": "Protocol",

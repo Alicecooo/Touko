@@ -36,7 +36,7 @@ import type {
   ProviderKind,
 } from "@touko/client-contracts";
 import type { KernelModels } from "@touko/core";
-import type { EtaModelConfig, EtaProviderConfig } from "./config-types";
+import type { ToukoModelConfig, ToukoProviderConfig } from "./config-types";
 import { createModels, createProvider } from "@earendil-works/pi-ai";
 import { modelSource } from "@touko/client-contracts";
 import { attributionHeaders } from "./attribution";
@@ -91,7 +91,7 @@ function compatFor(
 }
 
 /** Auth that reads the key out of the config file. Keyless endpoints get a placeholder. */
-function apiKeyAuth(provider: EtaProviderConfig): {
+function apiKeyAuth(provider: ToukoProviderConfig): {
   apiKey: {
     name: string;
     resolve: () => Promise<{ auth: { apiKey: string }; source: string }>;
@@ -99,16 +99,16 @@ function apiKeyAuth(provider: EtaProviderConfig): {
 } {
   return {
     apiKey: {
-      name: `${provider.id} key (eta config)`,
+      name: `${provider.id} key (Touko config)`,
       async resolve() {
         return {
           auth: {
             apiKey:
               provider.apiKey && provider.apiKey.length > 0
                 ? provider.apiKey
-                : "eta-no-key",
+                : "touko-no-key",
           },
-          source: "eta config",
+          source: "Touko config",
         };
       },
     },
@@ -123,7 +123,7 @@ function apiKeyAuth(provider: EtaProviderConfig): {
  * provider's disable token where one exists.
  */
 function thinkingLevelMap(
-  model: EtaModelConfig,
+  model: ToukoModelConfig,
   source: ModelSource,
 ): ThinkingLevelMap {
   const levels = modelThinkingLevels(model);
@@ -142,8 +142,8 @@ function thinkingLevelMap(
 
 /** One model, as the runtime takes it. */
 function runtimeModel(
-  provider: EtaProviderConfig,
-  configured: EtaModelConfig,
+  provider: ToukoProviderConfig,
+  configured: ToukoModelConfig,
   headers: Record<string, string> | undefined,
   source: ModelSource,
 ): Model<ModelApi> {
@@ -172,7 +172,7 @@ function runtimeModel(
     // pi-ai opts tool calls into `strict` by default, and a provider either ignores the
     // key or rejects it outright — Gemini's FunctionDeclaration has four fields and
     // `strict` is not one of them, so a strict key costs every tool a 400. Nothing here
-    // ever asked for it: eta declares no constrained sampling on any tool, so the key has
+    // ever asked for it: Touko declares no constrained sampling on any tool, so the key has
     // only ever gone out as `strict: false`. Turning it off also keeps the raw JSON
     // Schema, instead of the strict dialect `makeStrictJsonSchema` would rewrite it into.
     compat: { ...compat, supportsStrictMode: false },
@@ -234,7 +234,7 @@ export interface BuildModelsResult {
  * reads as "no providers configured" — not as an error.
  */
 export async function buildModels(
-  providers: readonly EtaProviderConfig[],
+  providers: readonly ToukoProviderConfig[],
   options: {
     credentials?: CredentialStore;
     /** The HTTP client discovery uses. A test supplies one; production uses `fetch`. */
@@ -265,7 +265,7 @@ export async function buildModels(
 
 /** One provider, built. Throws with the reason when the kind has no runtime. */
 export async function buildProvider(
-  provider: EtaProviderConfig,
+  provider: ToukoProviderConfig,
   options: { fetch?: typeof fetch } = {},
 ): Promise<Provider<Api>> {
   const source = modelSource(provider.kind);

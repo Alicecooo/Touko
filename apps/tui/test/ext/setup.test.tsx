@@ -184,7 +184,7 @@ describe("the first-time setup opening by itself", () => {
       "Thinker",
     ]);
     expect(grouped.Executor?.map((agent) => agent.name)).toEqual(["Exec"]);
-    // The model last used: the TUI remembers none, so it is the newest eta agent's.
+    // The model last used: the TUI remembers none, so it is the newest Touko agent's.
     expect(grouped.Thinker?.[0]?.model).toBe("local:m2");
     await r.close();
   }, 60_000);

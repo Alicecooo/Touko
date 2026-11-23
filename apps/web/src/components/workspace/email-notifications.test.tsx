@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { setWire } from "@/lib/wire";
 import { buildProductHost } from "@/test-product";
 import { cleanup, flush, mount } from "@/test-render";
-import { useEtaMailNotifications } from "./email-notifications";
+import { useToukoMailNotifications } from "./email-notifications";
 
 const mocks = vi.hoisted(() => ({
   navigate: vi.fn(),
@@ -56,7 +56,7 @@ async function watch(threads: EmailThreadView[]) {
   host.install();
   host.hello();
   const Probe = () => {
-    useEtaMailNotifications();
+    useToukoMailNotifications();
     return null;
   };
   await mount(<Probe />);

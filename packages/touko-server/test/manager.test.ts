@@ -44,7 +44,7 @@ describe("creating and opening", () => {
   it("creates a session, opens it once, and reuses the open handle", async () => {
     const { manager: sessions } = manager();
     const created = await sessions.create({ cwd: "/work/eta", title: "first" });
-    expect(created.meta.id.startsWith("eta-")).toBe(true);
+    expect(created.meta.id.startsWith("touko-")).toBe(true);
     expect(created.meta.cwd).toBe("/work/eta");
     expect(created.meta.title).toBe("first");
     expect(created.session.kernel).toBeDefined();

@@ -33,10 +33,10 @@ export interface AgentView {
   instructions: string;
   /** The persona card it wears, by name. Empty means the project's default card. */
   persona: string;
-  /** What answers for it: eta's own loop, or an external runtime on the machine. */
+  /** What answers for it: Touko's own loop, or an external runtime on the machine. */
   runtime: AgentRuntime;
   /**
-   * `provider:modelId`. On eta's own loop it names a model: the host refuses to save one without,
+   * `provider:modelId`. On Touko's own loop it names a model: the host refuses to save one without,
    * and one left from before is told to choose when asked to answer. On an external runtime it is
    * `runtime:modelId` in that runtime's names, and null means the runtime's default.
    */
@@ -112,8 +112,8 @@ export interface ProjectView {
   /** Absolute, and unique per machine. */
   path: string;
   /**
-   * The path as its machine writes it for a person: `~/Developer/eta` under the machine's home,
-   * `~\code\eta` on Windows, the path itself elsewhere. Clients show it as it is.
+   * The path as its machine writes it for a person: `~/Developer/Touko` under the machine's home,
+   * `~\code\Touko` on Windows, the path itself elsewhere. Clients show it as it is.
    */
   display: string;
   name: string;
@@ -334,7 +334,7 @@ export const AGENT_ACTIONS = [
 export type AgentAction = (typeof AGENT_ACTIONS)[number];
 
 /**
- * What can answer for an agent. `eta` is eta's own loop on eta's models; the others are agent
+ * What can answer for an agent. `touko` is Touko's own loop on Touko's models; the others are agent
  * runtimes installed on the machine (Claude Code, Codex, OpenCode, Pi), each with its own tools,
  * context and models, that the agent's sessions hand their runs to.
  */
@@ -345,7 +345,7 @@ export const AGENT_RUNTIMES = [
   "opencode",
   "pi",
 ] as const;
-/** The built-in runtimes: eta's own loop and the four reached through oar. */
+/** The built-in runtimes: Touko's own loop and the four reached through oar. */
 export type BuiltinAgentRuntime = (typeof AGENT_RUNTIMES)[number];
 /**
  * A runtime id. Beyond the built-in ones, every ACP agent the host's `acp.json` lists is a
@@ -390,7 +390,7 @@ export interface AgentFields {
   name: string;
   instructions?: string;
   persona?: string;
-  /** What answers for it; `eta` when omitted on create. */
+  /** What answers for it; `touko` when omitted on create. */
   runtime?: AgentRuntime;
   /** `provider:modelId` (`runtime:modelId` on an external runtime); null clears it. */
   model?: string | null;

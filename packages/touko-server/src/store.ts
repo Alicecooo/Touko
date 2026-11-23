@@ -35,7 +35,7 @@ export interface SessionMeta {
   conversationId?: string | undefined;
   /**
    * The external agent runtime that answers in this session (`claude`, `codex`, ...), fixed
-   * when it is made; absent means eta's own loop. `model` is then `runtime:modelId`.
+   * when it is made; absent means Touko's own loop. `model` is then `runtime:modelId`.
    */
   runtime?: string | undefined;
   /** That runtime's own session id, so a reopen picks up the same conversation. */

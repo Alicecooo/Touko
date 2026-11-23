@@ -58,7 +58,7 @@ describe("the platform briefing", () => {
     expect(platform?.text).toContain(join(root, "config.json"));
     expect(platform?.text).toContain(join(root, "sessions", created.meta.id));
     expect(platform?.text).toContain(`${root}/.touko/persona`);
-    // The words are the harness's: this is a briefing about eta, rendered from this app's paths.
+    // The words are the harness's: this is a briefing about Touko, rendered from this app's paths.
     expect(platform?.text).toContain("<platform>");
   });
 

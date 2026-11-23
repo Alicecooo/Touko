@@ -3,7 +3,7 @@
  * read a theme manager of their own; here the caller hands them a palette, and code is coloured
  * from one fixed table of the 16 terminal colours, so it follows the terminal's own theme.
  *
- * This file is eta's own, not taken from Gemini CLI.
+ * This file is Touko's own, not taken from Gemini CLI.
  */
 
 /** Ink colours; `undefined` leaves the terminal's own colour. */

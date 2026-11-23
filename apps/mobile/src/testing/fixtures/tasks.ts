@@ -1,4 +1,4 @@
-// The board of the design, and the ops answered as `apps/eta/src/tasks/board.ts` answers them.
+// The board of the design, and the ops answered as `apps/touko/src/tasks/board.ts` answers them.
 //
 // Scenarios (`host.scenario`):
 // - `empty`, `uninitialized`: nothing on the board (05a).
@@ -138,7 +138,7 @@ function detail(task: Fixture): {
       updatedAt: task.updatedAt,
       description: task.description ?? "",
       artifacts: [],
-      projectId: task.projectId ?? "eta",
+      projectId: task.projectId ?? "touko",
       workspace: {
         mode: "worktree",
         base: null,
@@ -155,7 +155,7 @@ function detail(task: Fixture): {
   };
 }
 
-const WORKTREE_128 = "/Users/eric/.touko/worktrees/eta/task-128";
+const WORKTREE_128 = "/Users/eric/.touko/worktrees/touko/task-128";
 
 const replay = run("run-128", "completed", {
   workspace: WORKTREE_128,

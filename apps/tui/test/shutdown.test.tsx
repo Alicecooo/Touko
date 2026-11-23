@@ -1,4 +1,4 @@
-/** How eta ends: quitting, crashing, the signals, and a render error inside Ink. */
+/** How Touko ends: quitting, crashing, the signals, and a render error inside Ink. */
 import { EventEmitter } from "node:events";
 import { render, Text } from "ink";
 import { describe, expect, it, vi } from "vitest";

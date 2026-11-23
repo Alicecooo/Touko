@@ -15,7 +15,7 @@ export const emailMessages = {
   currentWork: ["Current work", "当前工作"],
   dataPoints: ["Data points", "数据点"],
   deleteEmailThreads: ["Delete email threads?", "删除邮件会话？"],
-  deleteTheSelectedThreadsFromEta: [
+  deleteTheSelectedThreadsFromTouko: [
     "Delete the selected threads from Touko?",
     "要从 Touko 中删除选中的邮件会话吗？",
   ],

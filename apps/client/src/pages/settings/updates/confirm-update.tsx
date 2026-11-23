@@ -26,7 +26,7 @@ export function ConfirmHostUpdate(props: {
       >
         <View style={{ padding: 16, gap: 10 }}>
           <Label size={12} tone="mutedInk">
-            {uiText("etaDownloadsTheReleaseBacksUp")}
+            {uiText("toukoDownloadsTheReleaseBacksUp")}
           </Label>
           <BusyList
             work={check()?.busy ?? []}

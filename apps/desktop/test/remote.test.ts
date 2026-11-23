@@ -163,7 +163,8 @@ describe("a host's health", () => {
 
 describe("watching a host", () => {
   const INTERVAL = 5_000;
-  const downs = (count: number) => Array.from({ length: count }).fill("down");
+  const downs = (count: number) =>
+    Array.from<string>({ length: count }).fill("down");
   const run = (answers: string[]) => {
     vi.useFakeTimers();
     const onLost = vi.fn();

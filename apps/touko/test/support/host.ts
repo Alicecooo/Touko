@@ -18,7 +18,7 @@ afterEach(async () => {
 });
 
 /** A fresh empty directory, removed after the test. */
-export async function tempDir(prefix = "eta-app-"): Promise<string> {
+export async function tempDir(prefix = "touko-app-"): Promise<string> {
   const root = await mkdtemp(join(tmpdir(), prefix));
   roots.push(root);
   return root;
@@ -29,7 +29,7 @@ export async function tempDir(prefix = "eta-app-"): Promise<string> {
  * outside it, and the `BUILD` id next to `index.html`.
  */
 export async function fakeWeb(buildId: string | null = "b1"): Promise<string> {
-  const dir = await tempDir("eta-web-");
+  const dir = await tempDir("touko-web-");
   await mkdir(join(dir, "assets"));
   await writeFile(join(dir, "index.html"), "<!doctype html><title>eta</title>");
   await writeFile(join(dir, "assets", "app-abc123.js"), "console.log(1)");

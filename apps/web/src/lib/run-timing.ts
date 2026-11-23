@@ -5,7 +5,7 @@ import { summarizeArgs } from "@touko/client-contracts/tool-shape";
 // clock for this. A row's `at` is when it was written; a message's own `timestamp` is when it
 // opened. Measured on real runs (task #98):
 //
-// - eta's own loop writes an assistant row when the model has finished it, and its `timestamp`
+// - Touko's own loop writes an assistant row when the model has finished it, and its `timestamp`
 //   is when the stream opened. So a step of generation ends at the row's `at`, and its tool calls
 //   start there and end at their results' `at`.
 // - A runtime reached through oar (Claude Code, Codex) opens the message with the first fact the
@@ -72,7 +72,7 @@ const normalized = (name: string): string =>
     .replace(/[^a-z]/g, "");
 
 /**
- * What a tool call did, by its name. eta's own loop has one tool for everything, `esmrun` (and
+ * What a tool call did, by its name. Touko's own loop has one tool for everything, `esmrun` (and
  * `esmrunandkeep`), whose input is a script: it goes by the realm calls the script makes — a
  * command (`$`) first, then an edit or a write, then a read or a search.
  */

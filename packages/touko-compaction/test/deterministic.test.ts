@@ -1,6 +1,6 @@
 /**
  * The deterministic half of compaction (ported from eta-agent's
- * test/eta/compaction-eta.test.ts).
+ * test/Touko/compaction-Touko.test.ts).
  *
  * No model is asked anything here: these are the rules that decide what gets
  * dropped, what gets truncated, and what gets labeled untrusted.

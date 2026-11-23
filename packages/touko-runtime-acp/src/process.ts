@@ -5,7 +5,7 @@
  * `initialize`, and from then on is the one place that knows the SDK: everything else in the
  * package asks through `request` / `notify` and hears through the two handlers.
  *
- * What eta tells the agent about itself: it serves neither `fs/*` nor `terminal/*`, so an agent
+ * What Touko tells the agent about itself: it serves neither `fs/*` nor `terminal/*`, so an agent
  * uses its own file and shell access, and it does not sign in for the agent.
  */
 import type {
@@ -190,7 +190,7 @@ export class AcpProcess {
       ]);
       if (init.protocolVersion !== acp.PROTOCOL_VERSION)
         throw new AcpStartError(
-          `${launch.command} speaks ACP protocol version ${init.protocolVersion}; eta speaks ${acp.PROTOCOL_VERSION}`,
+          `${launch.command} speaks ACP protocol version ${init.protocolVersion}; Touko speaks ${acp.PROTOCOL_VERSION}`,
           "error",
         );
       return new AcpProcess(child, connection, init, stderr);

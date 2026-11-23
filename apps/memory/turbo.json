@@ -5,10 +5,15 @@
     // The embedding model, the same on every platform.
     "build": {
       "inputs": ["axp_memory/embedding.py", "uv.lock"],
-      "outputs": ["out/models/**"]
+      "outputs": ["out/models/**"],
+      "passThroughEnv": ["UV_PROJECT_ENVIRONMENT"]
     },
     "lint": {
-      "inputs": ["$TURBO_DEFAULT$", "!**/*.md", "$TURBO_ROOT$/ruff.toml"]
+      "inputs": ["$TURBO_DEFAULT$", "!**/*.md", "$TURBO_ROOT$/ruff.toml"],
+      "passThroughEnv": ["UV_PROJECT_ENVIRONMENT"]
+    },
+    "test": {
+      "passThroughEnv": ["UV_PROJECT_ENVIRONMENT"]
     }
   }
 }

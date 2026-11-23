@@ -27,7 +27,7 @@ Receiving new email only updates mailbox state and **does not create or wake an 
 
 On the mailbox page, “Inbox” lists only threads containing received mail, and “Sent” lists only threads containing sent mail. Subsequent sends and receives in the same thread remain together so the full reply chain can be viewed.
 
-A session can be associated with multiple emails. When handed to an agent, the email subject, body, RFC 5322 headers, and decoded ETA meta enter the first prompt.
+A session can be associated with multiple emails. When handed to an agent, the email subject, body, RFC 5322 headers, and decoded Touko mail metadata enter the first prompt.
 
 ## Sending mail
 
@@ -38,7 +38,7 @@ Agents only create pending-confirmation proposals:
 
 Proposals appear as editable widgets in the session timeline. Only after the user confirms:
 
-1. Generate a Message-ID of `<eta.{uuid}.{session-id}@domain>`.
+1. Generate a Message-ID of `<touko.{uuid}.{session-id}@domain>`.
 2. Generate the `In-Reply-To` and `References` needed for the reply.
 3. Render the Markdown/HTML email, logo, and 10×10 context data points.
 4. Write to the outbox and send via SMTP.
@@ -46,7 +46,7 @@ Proposals appear as editable widgets in the session timeline. Only after the use
 
 SMTP accepted only means the server accepted it, not that the recipient has read it.
 
-## ETA context
+## Touko mail context
 
 The logo's `alt` uses `TOUKO-A1:<base64url-json>`, carrying `agentId`, `agentName`, `sessionId`, logical session / mail thread id, and task id.
 

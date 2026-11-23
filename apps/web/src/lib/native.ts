@@ -51,7 +51,7 @@ export interface Host {
   address: string | undefined;
 }
 
-interface EtaHost {
+interface ToukoHost {
   native?: unknown;
   nativeApiBase?: unknown;
   nativeToken?: unknown;
@@ -66,7 +66,7 @@ interface EtaHost {
 
 declare global {
   interface Window {
-    __TOUKO_HOST__?: EtaHost;
+    __TOUKO_HOST__?: ToukoHost;
   }
 }
 
@@ -117,7 +117,7 @@ export function markHost(): Host {
 
 /** This window's capability bridge, or nothing when there is no shell around the page. */
 function bridge(): { apiBase: string; token: string } | undefined {
-  const injected: EtaHost | undefined = window.__TOUKO_HOST__;
+  const injected: ToukoHost | undefined = window.__TOUKO_HOST__;
   if (injected?.native !== true) return undefined;
   const apiBase = text(injected.nativeApiBase);
   const token = text(injected.nativeToken);
@@ -154,7 +154,7 @@ async function call<T>(
 /**
  * Hand a link to the system browser. A window has no tab strip, so a new-window link there either
  * does nothing or opens a bare window with no shell around it: the same page, minus everything
- * that makes it eta.
+ * that makes it Touko.
  */
 export async function openExternal(url: string): Promise<void> {
   await call("open-external", { url });

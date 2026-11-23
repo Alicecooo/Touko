@@ -13,7 +13,8 @@ const VERSION = /^\d+\.\d+\.\d+(?:-[0-9a-z.-]+)?$/i;
 
 /** The version a build of the app gets; throws on one that is not a version. */
 export function buildVersion(env: NodeJS.ProcessEnv = process.env): string {
-  const given = env.TOUKO_DESKTOP_VERSION?.trim();
+  const { TOUKO_DESKTOP_VERSION: versionOverride } = env;
+  const given = versionOverride?.trim();
   const version = given === undefined || given === "" ? pkg.version : given;
   if (!VERSION.test(version))
     throw new Error(

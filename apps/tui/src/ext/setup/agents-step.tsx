@@ -84,7 +84,7 @@ export function AgentsStep({
     const created = new Set<string>();
     setError(undefined);
     try {
-      // An agent on eta's own loop needs a model, and there is no default one to give it.
+      // An agent on Touko's own loop needs a model, and there is no default one to give it.
       if (model === undefined) {
         setError(t("agentsIntroNoModel"));
         return;

@@ -5,8 +5,7 @@ import type { KnipConfig } from "knip";
 export default {
   // System tools the scripts call (uv for the Python sidecar, hdiutil and ditto on macOS).
   ignoreBinaries: ["uv", "hutch", "nsh", "hdiutil", "ditto"],
-  // `packages/TOBEREFR` holds plugins parked until the ESM rework is done (TODO.md there).
-  ignore: [".touko/**", "**/test/**/fixtures/**", "packages/TOBEREFR/**"],
+  ignore: [".touko/**", "**/test/**/fixtures/**"],
   // CSS files are part of the module graph: their @imports reference
   // packages (fonts, tw-animate-css, shadcn) and other stylesheets.
   compilers: {
@@ -41,13 +40,14 @@ export default {
     // which knip takes as entries). What they export beyond that is the
     // surface later steps consume, so an export used inside its own file is
     // not dead.
-    "packages/{touko-*,client-*}": {
+    "packages/{touko-*,client-wire-proto}": {
       ignoreExportsUsedInFile: true,
     },
     "packages/client-contracts": {
       // A browser-side consumer, typechecked on its own to prove the client
       // contracts need nothing but the wire package; nothing imports it.
       entry: ["test/browser-consumer.ts"],
+      ignoreExportsUsedInFile: true,
     },
     "apps/web": {
       // routeTree.gen.ts is gitignored, which knip skips, so the file routes

@@ -163,7 +163,7 @@ export async function pendingWorld() {
   const ask = <T,>(target: string, action: string, args: unknown) =>
     raw.call<T>(target, action, args);
   const agent = async (name: string) =>
-    // An agent on eta's own loop names a model; the scripted layer answers to any.
+    // An agent on Touko's own loop names a model; the scripted layer answers to any.
     (
       await ask<{ agent: AgentView }>("agents", "create", {
         name,

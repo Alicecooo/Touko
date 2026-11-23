@@ -518,7 +518,7 @@ export class SkillFiles {
     await checked(base, path);
     if ((await bytes(path, LIMIT.textBytes)).version !== version)
       fail("conflict", path);
-    const temp = join(skill, `.eta-skill-${randomUUID()}`);
+    const temp = join(skill, `.touko-skill-${randomUUID()}`);
     const mode = (await lstat(path)).mode & 0o777;
     const handle = await open(temp, "wx", mode);
     try {

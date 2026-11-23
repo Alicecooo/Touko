@@ -14,7 +14,7 @@ interface PageWindow {
   __electrobunSendToHost: (message: unknown) => void;
   __TOUKO_HOST__?: unknown;
   __TOUKO_SHELL__?: unknown;
-  __etaBridgeAnswer?: (id: number, status: number, body: string) => void;
+  __toukoBridgeAnswer?: (id: number, status: number, body: string) => void;
 }
 
 /** Run a preload in a window of our own making. */
@@ -93,7 +93,7 @@ describe("an https page's bridge calls", () => {
     void pageFetch(window)(`${facts.nativeApiBase}/api/native/info`);
     expect(sent).toEqual([
       {
-        etaBridge: 1,
+        toukoBridge: 1,
         path: "/api/native/info",
         method: "GET",
         token: "bridge-token",
@@ -104,7 +104,7 @@ describe("an https page's bridge calls", () => {
   it("resolve with what the bridge said", async () => {
     const { window } = secure();
     const answer = pageFetch(window)(`${facts.nativeApiBase}/api/native/info`);
-    window.__etaBridgeAnswer?.(1, 200, "{}");
+    window.__toukoBridgeAnswer?.(1, 200, "{}");
     await expect((await answer).json()).resolves.toEqual({});
   });
 
@@ -132,10 +132,10 @@ describe("relaying a call", () => {
   it.each([
     [undefined],
     ["text"],
-    [{ etaBridge: 1 }],
-    [{ etaBridge: 1, path: "/up", method: "GET", token: "t" }],
-    [{ etaBridge: 1, path: "/api/native/info", method: "PUT", token: "t" }],
-    [{ etaBridge: "1", path: "/api/native/info", method: "GET", token: "t" }],
+    [{ toukoBridge: 1 }],
+    [{ toukoBridge: 1, path: "/up", method: "GET", token: "t" }],
+    [{ toukoBridge: 1, path: "/api/native/info", method: "PUT", token: "t" }],
+    [{ toukoBridge: "1", path: "/api/native/info", method: "GET", token: "t" }],
   ])("ignores %j, which is not a bridge call", (message) => {
     expect(relayedRequest(message)).toBeUndefined();
   });
@@ -161,20 +161,20 @@ describe("relaying a call", () => {
   it("makes the same request and hands the answer back", async () => {
     const { apiBase, token } = bridge();
     const request = relayedRequest({
-      etaBridge: 7,
+      toukoBridge: 7,
       path: "/api/native/info",
       method: "GET",
       token,
     });
     const answer = await relayToBridge(apiBase, request!);
-    expect(answer).toMatch(/^window\.__etaBridgeAnswer\?\.\(7, 200, /);
+    expect(answer).toMatch(/^window\.__toukoBridgeAnswer\?\.\(7, 200, /);
     expect(answer).toContain("isDesktop");
   });
 
   it("does not get a page past the bridge's token", async () => {
     const { apiBase } = bridge();
     const request = relayedRequest({
-      etaBridge: 7,
+      toukoBridge: 7,
       path: "/api/native/info",
       method: "GET",
       token: "guessed",

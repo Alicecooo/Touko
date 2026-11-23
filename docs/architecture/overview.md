@@ -11,7 +11,7 @@ Main node  apps/touko                              ← the only process; SQLite 
    ├─ Product plugins  agents machines projects conversations inbox usage tasks artifacts routines [memory] [llm]
    ├─ LLM gateway  apps/touko/src/llm: CLIProxyAPI child process (@cpajs/cpa) with accounts, directories, and quotas (subscription accounts, Gemini key)
    ├─ Web reading    apps/touko/src/web: web_fetch / web_search, calls the sex library in-process; the managed SearXNG is a child process (see [Web reading and search](web.md))
-   ├─ Local sessions  harness (packages/touko-core, eta-harness…) runs directly in-process
+   ├─ Local sessions  harness (packages/touko-core, touko-harness…) runs directly in-process
    │
    ├──── /machines/connect (WSS, daemon dials in)──▶ touko-daemon (other machines: sessions only)
    └──── HTTP (loopback)────────────────────────▶ memory sidecar apps/memory (Python + PostgreSQL/pgvector, optional)

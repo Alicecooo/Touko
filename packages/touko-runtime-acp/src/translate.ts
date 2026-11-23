@@ -3,7 +3,7 @@
  *
  * The agent reports `session/update` notifications while a prompt runs: chunks of what it says
  * and thinks, a `tool_call` when it starts one, `tool_call_update`s as it goes and when it ends.
- * An eta session hears runs as turns: a turn is one assistant message (its text, its thinking,
+ * A Touko session hears runs as turns: a turn is one assistant message (its text, its thinking,
  * its tool calls) and then the results of those calls. So this folds the updates into that shape:
  *
  * - The first chunk or tool call opens an assistant message (`turn:start`, `message:start`); each

@@ -65,7 +65,7 @@ function time(value: number): string {
   }).format(value);
 }
 
-const etaMail = (subject: string) => /^\[touko-mp\]\s*/i.test(subject);
+const toukoMail = (subject: string) => /^\[touko-mp\]\s*/i.test(subject);
 
 function previewText(value: string): string {
   const entities: Record<string, string> = {
@@ -126,15 +126,15 @@ function ThreadRow({
   onOpen: () => void;
 }) {
   const { t } = useTranslation(["email"] as const);
-  const eta = etaMail(thread.subject);
+  const touko = toukoMail(thread.subject);
   const subject = thread.subject || t("inbox.noSubject");
   return (
     <div
       className={cn(
         "flex w-full items-start gap-2 border-b px-2 py-2.5 transition-colors duration-[60ms] ease-linear",
         selected ? "bg-muted" : "hover:bg-muted/60",
-        eta && "border-l-2 border-l-foreground pl-1.5",
-        eta && !selected && "bg-muted/25",
+        touko && "border-l-2 border-l-foreground pl-1.5",
+        touko && !selected && "bg-muted/25",
       )}
     >
       <Checkbox
@@ -152,13 +152,13 @@ function ThreadRow({
           <span
             className={cn(
               "flex min-w-0 flex-1 items-center gap-1.5 text-sm",
-              (thread.unread || eta) && "font-semibold",
+              (thread.unread || touko) && "font-semibold",
             )}
           >
-            {eta ? (
+            {touko ? (
               <span
                 className="shrink-0 bg-foreground px-1 py-0.5 font-mono text-[9px] leading-none text-background"
-                aria-label={t("thread.etaMail")}
+                aria-label={t("thread.toukoMail")}
               >
                 Touko
               </span>
@@ -184,7 +184,7 @@ function ThreadRow({
 function Message({ message }: { message: EmailMessageView }) {
   const { t } = useTranslation(["email"] as const);
   const meta = message.meta;
-  const hasEtaMeta =
+  const hasToukoMeta =
     meta !== null &&
     (meta.protocol !== null ||
       meta.agentId !== null ||
@@ -239,7 +239,7 @@ function Message({ message }: { message: EmailMessageView }) {
           </dd>
         </dl>
       </details>
-      {meta && hasEtaMeta ? <EmailMetaPanel meta={meta} /> : null}
+      {meta && hasToukoMeta ? <EmailMetaPanel meta={meta} /> : null}
     </article>
   );
 }
@@ -540,7 +540,7 @@ export function EmailInboxPage() {
                   </Button>
                   <div className="min-w-0 flex-1">
                     <div className="flex min-w-0 items-center gap-2">
-                      {etaMail(detail.thread.subject) ? (
+                      {toukoMail(detail.thread.subject) ? (
                         <span className="shrink-0 bg-foreground px-1.5 py-0.5 font-mono text-[10px] leading-none text-background">
                           Touko
                         </span>

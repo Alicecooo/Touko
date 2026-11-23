@@ -14,7 +14,7 @@
  */
 import { RE2JS } from "re2js";
 
-/** The namespace of eta's private data in a plugin's `extensions`. */
+/** The namespace of Touko's private data in a plugin's `extensions`. */
 export const TOUKO_EXTENSION = "tech.0xfe.touko";
 
 export const PLUGIN_FIELD_LIMITS = {

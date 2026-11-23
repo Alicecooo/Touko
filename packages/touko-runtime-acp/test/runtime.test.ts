@@ -1,8 +1,8 @@
 /**
- * An eta session on an ACP agent, end to end: a real `SessionManager`, the real ask registry, and
+ * A Touko session on an ACP agent, end to end: a real `SessionManager`, the real ask registry, and
  * the fake agent as a real stdio child speaking the protocol through the same SDK.
  *
- * What these pin: a prompt's updates land in the journal as eta turns while they stream; a tool
+ * What these pin: a prompt's updates land in the journal as Touko turns while they stream; a tool
  * call becomes a call and its result; a permission request is answered yes at once, and nobody
  * is asked; the process starts in the session's directory; a cancel ends the turn; a process that died is replaced and the agent's
  * session picked up again, three ways; and the model the session is on is set on the agent.

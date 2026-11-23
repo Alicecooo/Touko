@@ -1,6 +1,6 @@
 """Entry point: ``python -m axp_memory``.
 
-The memory sidecar of the eta host. Environment:
+The memory sidecar of the Touko host. Environment:
 
   DATABASE_URL         its PostgreSQL database (with pgvector)
   MEMORY_LLM_BASE_URL  an OpenAI-compatible API (the chat completions

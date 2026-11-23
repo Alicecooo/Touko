@@ -376,7 +376,7 @@ describe("an agent's model", () => {
     ).rejects.toThrow(/needs a model/);
 
     // An external runtime has a default of its own: none is fine there, and so is moving back to
-    // eta only with a model.
+    // Touko only with a model.
     const { agent: moved } = (await w.client.call("agents", "update", {
       agentId: agent.id,
       runtime: "claude",

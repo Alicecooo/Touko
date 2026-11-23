@@ -46,7 +46,7 @@ async function exists(path: string) {
   );
 }
 beforeEach(async () => {
-  home = await realpath(await mkdtemp(join(tmpdir(), "eta-skill-files-")));
+  home = await realpath(await mkdtemp(join(tmpdir(), "touko-skill-files-")));
   files = new SkillFiles(home);
   location = { home, scope: "personal" };
 });

@@ -351,7 +351,7 @@ describe("projects on a machine", () => {
     await approve(w.client, daemon);
     // A directory only the daemon side has been told about: it exists on this computer too (it is
     // the same computer), so make the distinction by a path that exists nowhere.
-    const dir = await tempDir("eta-remote-project-");
+    const dir = await tempDir("touko-remote-project-");
     await mkdir(join(dir, "sub"));
     await writeFile(join(dir, "file"), "x");
 
@@ -388,7 +388,7 @@ describe("projects on a machine", () => {
     await expect(
       w.client.call("projects", "create", {
         machineId: daemon.machineId,
-        path: await tempDir("eta-remote-project-"),
+        path: await tempDir("touko-remote-project-"),
       }),
     ).rejects.toThrow(/offline/);
   });

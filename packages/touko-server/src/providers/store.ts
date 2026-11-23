@@ -21,7 +21,7 @@
  */
 
 import type { ProvidersView } from "@touko/client-contracts";
-import type { EtaConfig, EtaProviderConfig } from "./config-types";
+import type { ToukoConfig, ToukoProviderConfig } from "./config-types";
 import { createHash } from "node:crypto";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -142,11 +142,11 @@ export class ProviderConfigStore {
     provider: {
       id: string;
       name?: string;
-      kind?: EtaProviderConfig["kind"];
+      kind?: ToukoProviderConfig["kind"];
       baseUrl: string;
       apiKey?: string | null;
-      headers?: EtaProviderConfig["headers"] | null;
-      models: EtaProviderConfig["models"];
+      headers?: ToukoProviderConfig["headers"] | null;
+      models: ToukoProviderConfig["models"];
     };
   }): Promise<ProvidersView> {
     return await this.mutate(input.revision, (config) => {
@@ -211,7 +211,7 @@ export class ProviderConfigStore {
    */
   async updateModels(
     id: string,
-    listed: EtaProviderConfig["models"],
+    listed: ToukoProviderConfig["models"],
     at: string,
     options: { delist: boolean },
   ): Promise<{ view: ProvidersView; delisted: string[] } | undefined> {
@@ -251,7 +251,7 @@ export class ProviderConfigStore {
   }
 
   /** The parsed config, or the honest error. */
-  async read(): Promise<{ config: EtaConfig; revision: string }> {
+  async read(): Promise<{ config: ToukoConfig; revision: string }> {
     let raw: string;
     try {
       raw = await readFile(this.path, "utf8");
@@ -261,7 +261,7 @@ export class ProviderConfigStore {
       // No file: a legitimate state, and the empty config is the one that means it.
       return { config: {}, revision: revisionOf("") };
     }
-    let config: EtaConfig;
+    let config: ToukoConfig;
     try {
       const parsed: unknown = raw.trim().length === 0 ? {} : JSON.parse(raw);
       if (
@@ -270,7 +270,7 @@ export class ProviderConfigStore {
         Array.isArray(parsed)
       )
         throw new Error("not an object");
-      config = parsed as EtaConfig;
+      config = parsed as ToukoConfig;
       if (
         config.providers !== undefined &&
         (!Array.isArray(config.providers) ||
@@ -293,7 +293,7 @@ export class ProviderConfigStore {
 
   private mutate(
     revision: unknown,
-    update: (config: EtaConfig) => void,
+    update: (config: ToukoConfig) => void,
   ): Promise<ProvidersView> {
     const run = this.tail.then(async () => {
       const state = await this.read();
@@ -390,7 +390,10 @@ function normalizeProxyUrl(value: string | undefined): string | undefined {
 }
 
 /** The client's view of a config: the key becomes a boolean, everything else stays. */
-export function publicView(config: EtaConfig, revision: string): ProvidersView {
+export function publicView(
+  config: ToukoConfig,
+  revision: string,
+): ProvidersView {
   return {
     revision,
     network: config.network ?? { mode: "system" },
@@ -409,14 +412,14 @@ function normalizeProvider(
   input: {
     id: string;
     name?: string;
-    kind?: EtaProviderConfig["kind"];
+    kind?: ToukoProviderConfig["kind"];
     baseUrl: string;
     apiKey?: string | null;
-    headers?: EtaProviderConfig["headers"] | null;
-    models: EtaProviderConfig["models"];
+    headers?: ToukoProviderConfig["headers"] | null;
+    models: ToukoProviderConfig["models"];
   },
-  previous: EtaProviderConfig | undefined,
-): EtaProviderConfig {
+  previous: ToukoProviderConfig | undefined,
+): ToukoProviderConfig {
   const id = input.id.trim();
   if (id.length === 0 || id.length > 80)
     throw new ProviderConfigError("invalid_provider_id");

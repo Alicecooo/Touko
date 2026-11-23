@@ -1,5 +1,5 @@
 // The conversations of 03: their timelines, the sessions behind them, and the ops a chat calls,
-// answered as apps/eta/src/conversations answers them. `wire` is 03, `artifacts` 03d, `dm-xiaoman`
+// answered as apps/touko/src/conversations answers them. `wire` is 03, `artifacts` 03d, `dm-xiaoman`
 // 03h, `board` a run with a failed test (03i). The rest are variants of `wire`, by scenario:
 // chat-queue (03a), chat-errors (03f), chat-empty, chat-loading, chat-archived, chat-no-members,
 // chat-no-model, chat-elsewhere (03g), chat-process (a finished reply that spoke between its calls),
@@ -373,7 +373,7 @@ function boardRun(from: number): ViewMessageRow[] {
         details: {
           exitCode: 1,
           truncation: { truncated: true },
-          fullOutputPath: "/tmp/eta/out-41.log",
+          fullOutputPath: "/tmp/touko/out-41.log",
         },
         error: true,
         images: 1,
@@ -735,7 +735,7 @@ class Conversation {
     return {
       info: {
         id: this.id,
-        projectId: summary?.projectId ?? "eta",
+        projectId: summary?.projectId ?? "touko",
         kind: summary?.kind ?? "group",
         name: summary?.name ?? "",
         goal: "",

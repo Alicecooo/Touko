@@ -6,7 +6,7 @@
  *
  * - **Fetching** goes through sex-egress, whose SSRF guard stays on: loopback, private, link-local
  *   and metadata addresses are refused, and the request is pinned to the address it checked. The
- *   proxy is the one eta's network settings put in the environment, read at each call, since
+ *   proxy is the one Touko's network settings put in the environment, read at each call, since
  *   those settings are applied after the product is made.
  * - **Searching** asks an external SearXNG when the host was given one (`--searxng-url`), and
  *   otherwise the prebuilt SearXNG the library runs as a child of this process, started on the
@@ -220,14 +220,14 @@ export class Web {
     const proxyUrl = proxyFromEnvironment();
     return {
       allowPrivateNetwork: this.options.allowPrivateNetwork === true,
-      userAgent: "eta (+https://github.com/0xfe-project/eta)",
+      userAgent: "touko (+https://github.com/Alicecooo/Touko)",
       timeout: this.timeoutMs,
       maxBodyBytes: MAX_BODY_BYTES,
       ...(proxyUrl === undefined ? {} : { proxyUrl }),
     };
   }
 
-  /** Made on the first search, so the managed SearXNG gets the proxy eta's settings applied. */
+  /** Made on the first search, so the managed SearXNG gets the proxy Touko's settings applied. */
   private searxngService(): SearxngService {
     if (this.closed)
       throw new AppError("INTERNAL_ERROR", "the host is stopping");
@@ -307,7 +307,7 @@ function pageOf(document: Document, url: string): CachedPage {
 }
 
 /**
- * The proxy eta's network settings left in the environment (`@touko/server`'s `initializeNetwork`),
+ * The proxy Touko's network settings left in the environment (`@touko/server`'s `initializeNetwork`),
  * as the one URL the libraries take. Loopback is in `NO_PROXY` there, and a fetch never goes to
  * loopback, so `NO_PROXY` has nothing to add.
  */

@@ -4,7 +4,7 @@ export interface PlatformPromptInfo {
   /** Host-owned persona directory home; supplied explicitly, including for remote sessions. */
   home: string;
   /**
-   * The eta config file the GUI edits: providers, models, headers. Absent on a daemon, whose
+   * The Touko config file the GUI edits: providers, models, headers. Absent on a daemon, whose
    * providers are the primary's: the line is left out.
    */
   configPath?: string | undefined;
@@ -24,7 +24,7 @@ export interface PlatformPromptInfo {
 
 /** What a session on an external runtime is told about the app; see `renderRuntimePlatformBlock`. */
 export interface RuntimePlatformPromptInfo {
-  /** The eta config file, when this machine has one: a remote machine's is the primary's. */
+  /** The Touko config file, when this machine has one: a remote machine's is the primary's. */
   configPath?: string | undefined;
   /** The session's own directory, when the session is persisted. */
   sessionDir?: string | undefined;
@@ -47,7 +47,7 @@ const draftRule = (steps: boolean): string =>
 
 /**
  * The platform briefing (verbatim port of eta-agent's
- * `eta-server/src/platform-prompt.ts`): what the app around this agent is made
+ * `touko-server/src/platform-prompt.ts`): what the app around this agent is made
  * of and where its files live, so the agent can change its own setup — write a
  * persona card, take a project note — instead of asking a human where things go.
  *
@@ -62,7 +62,7 @@ const draftRule = (steps: boolean): string =>
  * provider cache keeps, and it is written in terms of this session's real paths, because
  * "create .touko/MEMORY.md" is only useful next to a directory the agent is standing in.
  *
- * One paragraph names `draft_task` and `create_task`: those are the eta deployment's board
+ * One paragraph names `draft_task` and `create_task`: those are the Touko deployment's board
  * tools, and the sentence is written for a deployment that has them. A session without a
  * board simply never sees those tools, and the base prompt already tells a model to use the
  * tools it has. A session on an external runtime is told something else:
@@ -133,7 +133,7 @@ export function renderPlatformBlock(info: PlatformPromptInfo): string {
 /**
  * The platform briefing for a session an external runtime answers in (Claude Code, Codex, ...).
  *
- * `renderPlatformBlock` describes eta's own loop, and most of that is false here: the runtime has
+ * `renderPlatformBlock` describes Touko's own loop, and most of that is false here: the runtime has
  * no steps, its memory and its loops are its own, and a persona card does not reach it. What is
  * still true is the app's files and the board, so that is what this says, in the same words.
  *

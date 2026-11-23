@@ -6,7 +6,7 @@ import type {
 } from "@touko/client-contracts";
 import type { AgentStore } from "../agents/store";
 import type { ProjectStore } from "../projects/store";
-import type { EmailPayloadInput, EtaMailEnvelope } from "./context";
+import type { EmailPayloadInput, ToukoMailEnvelope } from "./context";
 import type { EmailCredentials } from "./credentials";
 import type { EmailStore } from "./store";
 import { Buffer } from "node:buffer";
@@ -45,7 +45,7 @@ const addresses = (
 const replySubject = (subject: string) =>
   /^re\s*:\s*/i.test(subject) ? subject : `Re: ${subject}`;
 
-const etaSubject = (subject: string) =>
+const toukoSubject = (subject: string) =>
   /^\[touko-mp\]/i.test(subject) ? subject : `[touko-mp] ${subject}`;
 
 const messageIdFor = (sessionId: string, address: string) => {
@@ -373,7 +373,7 @@ export class EmailService {
               : parsed.references
                 ? [parsed.references]
                 : [],
-            eta: meta,
+            meta,
           });
           if (result.created) received += 1;
         }
@@ -437,7 +437,7 @@ export class EmailService {
       subject:
         input.kind === "reply"
           ? replySubject(input.subject || thread?.subject || "")
-          : etaSubject(input.subject),
+          : toukoSubject(input.subject),
       markdown: input.markdown,
       context: input.context ?? {},
     });
@@ -518,7 +518,7 @@ export class EmailService {
         references,
         // Store what a reader will decode, not what was encoded: an outgoing message then
         // carries the same view as an incoming one, and the round trip is checked on the way out.
-        eta: decodeEmailMeta(html, headers),
+        meta: decodeEmailMeta(html, headers),
         status: "sending",
       });
       try {
@@ -568,7 +568,7 @@ export class EmailService {
   #envelope(
     proposal: EmailProposalView,
     mailThreadId: string,
-  ): EtaMailEnvelope {
+  ): ToukoMailEnvelope {
     const agent = this.#agents.get(proposal.agentId);
     const context = (this.store.proposalContext(proposal.id) ??
       {}) as EmailPayloadInput;

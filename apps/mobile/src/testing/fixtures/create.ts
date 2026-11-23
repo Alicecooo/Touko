@@ -1,5 +1,5 @@
 // 04–07d: a machine's tree of directories, the models, and the ops that make things, answered as
-// apps/eta answers them. `host.scenario` "agent-create-fails" refuses the first agents.create.
+// apps/touko answers them. `host.scenario` "agent-create-fails" refuses the first agents.create.
 
 import type {
   AgentArgs,
@@ -51,11 +51,11 @@ const TREE: Record<string, Dir[]> = {
   ],
   [`${HOME}/.config`]: [],
   [`${HOME}/Developer`]: [
-    dir("eta", { git: true, projectId: "eta" }),
+    dir("touko", { git: true, projectId: "touko" }),
     dir("hutch", { git: true, projectId: "hutch" }),
     dir("notes"),
   ],
-  [`${HOME}/Developer/eta`]: [
+  [`${HOME}/Developer/touko`]: [
     dir("apps"),
     dir("docs"),
     dir("packages"),
@@ -285,7 +285,7 @@ export function installCreate(host: FakeHost): void {
       name,
       instructions: fields.instructions ?? "",
       persona: fields.persona ?? "",
-      runtime: fields.runtime ?? "eta",
+      runtime: fields.runtime ?? "touko",
       model: fields.model ?? null,
       thinkingLevel: fields.thinkingLevel ?? null,
       machineId: fields.machineId ?? null,

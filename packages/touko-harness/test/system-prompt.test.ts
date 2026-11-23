@@ -20,10 +20,10 @@ import {
   goalPursuitGuidelines,
 } from "../src/prompts";
 import {
-  composeEtaSystemPrompt,
-  etaPromptBlockChars,
-  etaPromptSectionsDetailed,
-  splitEtaPromptSections,
+  composeToukoSystemPrompt,
+  splitToukoPromptSections,
+  toukoPromptBlockChars,
+  toukoPromptSectionsDetailed,
 } from "../src/prompts/composer";
 import { builtinPersonas } from "../src/prompts/persona";
 import { formatSkillsForSystemPrompt } from "../src/prompts/skills-block";
@@ -35,7 +35,7 @@ const tasks = [
 
 describe("the composer", () => {
   it("lays the blocks out stable-first, in one fixed order", () => {
-    const prompt = composeEtaSystemPrompt("BASE", {
+    const prompt = composeToukoSystemPrompt("BASE", {
       persona: "PERSONA",
       skills: "SKILLS",
       platform: "PLATFORM",
@@ -69,14 +69,14 @@ describe("the composer", () => {
       goal: { objective: "x", status: "active" },
       memory: "MEMORY",
     };
-    const { stable, adaptive } = splitEtaPromptSections("BASE", state);
+    const { stable, adaptive } = splitToukoPromptSections("BASE", state);
     expect(stable.join("")).toContain("PERSONA");
     expect(stable.join("")).toContain("SKILLS");
     expect(stable.join("")).not.toContain("MEMORY");
     expect(adaptive.join("")).toContain("Goal: x");
     expect(adaptive.join("")).toContain("MEMORY");
     // And the numbers a panel shows agree with the split.
-    const chars = etaPromptBlockChars("BASE", state);
+    const chars = toukoPromptBlockChars("BASE", state);
     expect(chars.stableChars).toBe(
       stable.reduce((sum, part) => sum + part.length, 0),
     );
@@ -86,7 +86,7 @@ describe("the composer", () => {
   });
 
   it("names each section, so a UI can show the prompt as blocks", () => {
-    const sections = etaPromptSectionsDetailed("BASE", {
+    const sections = toukoPromptSectionsDetailed("BASE", {
       persona: "P",
       memory: "M",
     });
@@ -103,12 +103,12 @@ describe("the composer", () => {
   });
 
   it("leaves out what is empty, and a finished goal is not pursued", () => {
-    expect(composeEtaSystemPrompt("BASE", {})).toBe("BASE");
-    const done = composeEtaSystemPrompt("BASE", {
+    expect(composeToukoSystemPrompt("BASE", {})).toBe("BASE");
+    const done = composeToukoSystemPrompt("BASE", {
       goal: { objective: "x", status: "completed" },
     });
     expect(done).toBe("BASE");
-    expect(composeEtaSystemPrompt("BASE", { tasks: [] })).toBe("BASE");
+    expect(composeToukoSystemPrompt("BASE", { tasks: [] })).toBe("BASE");
   });
 
   it("states the goal's rules in the same words every turn", () => {

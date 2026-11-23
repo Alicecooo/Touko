@@ -3,7 +3,7 @@
  * Reading an Agent Plugin (spec 1.0.0), the part the primary and a daemon share.
  *
  * ```
- * plugin.json              the manifest; eta's own data is under extensions["tech.0xfe.touko"]
+ * plugin.json              the manifest; Touko's own data is under extensions["tech.0xfe.touko"]
  * skills/<name>/SKILL.md   Agent Skills
  * mcp.json                 MCP servers
  * ```
@@ -91,7 +91,7 @@ interface PluginServerBinding {
   /** Header name to template (`Bearer {api_key}`). */
   headers: Record<string, string>;
   /**
-   * A remote server's sign-in on eta's own loop: `false` never signs in (a 401 is an error),
+   * A remote server's sign-in on Touko's own loop: `false` never signs in (a 401 is an error),
    * `"oauth"` always may. Left out, it is inferred (`toMcpEntries`). Ignored on stdio.
    */
   auth?: false | "oauth";

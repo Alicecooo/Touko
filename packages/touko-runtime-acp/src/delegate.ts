@@ -1,7 +1,7 @@
 /**
- * An ACP agent taking an eta session's runs.
+ * An ACP agent taking a Touko session's runs.
  *
- * One eta session is one agent process and one ACP session in it, started at the first run and
+ * One Touko session is one agent process and one ACP session in it, started at the first run and
  * kept until the session closes. A run is one `session/prompt` after another: the run's opening,
  * then whatever was queued while the agent answered. The protocol has one prompt at a time and no
  * way to add to a turn in flight, so an input that arrives mid-turn waits for the turn's end.
@@ -16,7 +16,7 @@
  *   since a new session would not know the conversation.
  * - Cancelling is `session/cancel`; the agent answers the prompt as `cancelled`. One that does
  *   not, in time, loses its process.
- * - The host's tools reach the agent as an MCP server on this machine (`eta`), where the agent
+ * - The host's tools reach the agent as an MCP server on this machine (`Touko`), where the agent
  *   takes HTTP MCP servers; a call runs through the session's own middleware chain. The set is
  *   read again at every run, and one that changed is served anew with `list_changed`, so the
  *   agent sees it at its next turn without a new process (`HostTools`, `@touko/runtime-kit`). The
@@ -361,7 +361,7 @@ export class AcpDelegate implements RunDelegate {
     if (names.size === 0) return undefined;
     if (capabilities.mcpCapabilities?.http !== true) {
       this.#options.warn(
-        `[touko-runtime-acp] ${this.#options.runtime} takes no HTTP MCP servers: its sessions do not get eta's own tools`,
+        `[touko-runtime-acp] ${this.#options.runtime} takes no HTTP MCP servers: its sessions do not get Touko's own tools`,
       );
       return undefined;
     }

@@ -222,7 +222,7 @@ export interface ModelCapabilities {
  */
 export type ModelApi = "openai-completions" | "openai-responses";
 
-export interface EtaModelConfig extends ModelCapabilities {
+export interface ToukoModelConfig extends ModelCapabilities {
   id: string;
   api?: ModelApi;
   /** The provider's catalog still lists it, as deprecated: kept, but not added by a refresh. */
@@ -241,7 +241,7 @@ export interface EtaModelConfig extends ModelCapabilities {
 }
 
 /**
- * A model the provider's catalog lists but eta cannot use yet: its protocol (Anthropic Messages,
+ * A model the provider's catalog lists but Touko cannot use yet: its protocol (Anthropic Messages,
  * Gemini, Mistral) or its endpoint is not one this provider speaks. Shown, never silently dropped.
  */
 export interface UnsupportedModel {
@@ -260,7 +260,7 @@ export interface ProviderSummary {
   baseUrl: string;
   hasApiKey: boolean;
   headers?: ProviderHeaders;
-  models: EtaModelConfig[];
+  models: ToukoModelConfig[];
   lastRefreshedAt?: string;
 }
 
@@ -295,7 +295,7 @@ export interface ProvidersView {
 export const SERVICE_PROTOCOL = 1;
 
 /**
- * What a running backend says about itself in its run file (`eta-server --run-file <path>`), so a
+ * What a running backend says about itself in its run file (`touko-server --run-file <path>`), so a
  * shell can find it instead of starting a second one. Public facts only: no credential is in here,
  * and the file is 0600 in the user's own directory.
  *

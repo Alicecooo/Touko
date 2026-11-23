@@ -121,7 +121,7 @@ async function requestStopOverPipe(
 
 /**
  * Start `[command, ...args, "--port", "0"]` with no stdin and its output piped, read to the end
- * so the child never blocks on a full pipe. The child does not get the signals of eta's terminal. Ready at the first stdout line that is a JSON object
+ * so the child never blocks on a full pipe. The child does not get the signals of Touko's terminal. Ready at the first stdout line that is a JSON object
  * with a positive integer `port`. Fails, with the output, if the child ends first or `startMs`
  * passes (the child is killed then).
  */
@@ -145,8 +145,8 @@ export async function launchTemporaryHost(options: {
         stdout: "pipe",
         stderr: "pipe",
         // The terminal sends Ctrl+C (and, on POSIX, the hangup of a closing terminal) to every
-        // process in eta's process group or on its console, the editor eta hands the terminal to
-        // included. Out of them the host stops only when eta asks. POSIX: a session of its own.
+        // process in Touko's process group or on its console, the editor Touko hands the terminal to
+        // included. Out of them the host stops only when Touko asks. POSIX: a session of its own.
         // Windows: with no stdio inherited, a hidden window gives it a console of its own, which
         // the programs it starts share, so they open no console windows either.
         ...(platform === "win32" ? { windowsHide: true } : { detached: true }),

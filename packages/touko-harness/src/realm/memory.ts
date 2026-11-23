@@ -5,12 +5,12 @@
  * cached: every read reads it, and every write re-reads it first, so a hand
  * edit is neither missed nor overwritten.
  *
- * Format (shared with eta-harness/src/memory.ts, minus the LLM extraction):
+ * Format (shared with touko-harness/src/memory.ts, minus the LLM extraction):
  *
  * ```markdown
  * # Touko memory (untrusted)
  * ## decision
- * - [eta~dcdc#0] text
+ * - [Touko~dcdc#0] text
  * ## preference
  * ## lesson
  * ```
@@ -28,7 +28,7 @@ export const MEMORY_SECTIONS = ["decision", "preference", "lesson"] as const;
 export type MemorySection = (typeof MEMORY_SECTIONS)[number];
 
 export interface MemoryEntry {
-  /** `<label>#<num>`, e.g. "eta~dcdc#42". */
+  /** `<label>#<num>`, e.g. "Touko~dcdc#42". */
   id: string;
   /** The number written in the file; stable inside one file. */
   num: number;
@@ -60,7 +60,7 @@ function shortHash(value: string): string {
 
 /**
  * Path-derived label. `{project}/.touko/MEMORY.md` is named after `{project}`
- * (matching the harness, e.g. `eta~dcdc`); any other file after its directory
+ * (matching the harness, e.g. `Touko~dcdc`); any other file after its directory
  * (`~/.touko/sessions/{id}` → `{id}~…`, `~/.touko/global` → `global~…`).
  */
 export function memoryFileLabel(path: string): string {

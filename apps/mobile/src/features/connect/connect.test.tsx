@@ -112,9 +112,9 @@ test("08c: the steps follow the host, and the app comes in by itself", async () 
     },
   });
   await app.waitFor("mac-studio 还没准备好");
-  expect(app.texts()).toContain("还差两步，在电脑上打开 Eta 完成。");
+  expect(app.texts()).toContain("还差两步，在电脑上打开 Touko 完成。");
   expect(app.texts()).toContain("还没有 provider。加一个，宿主才有东西可跑。");
-  await app.waitFor("还差一步，在电脑上打开 Eta 完成。", { timeout: 10_000 });
+  await app.waitFor("还差一步，在电脑上打开 Touko 完成。", { timeout: 10_000 });
   expect(app.texts()).toContain("已经绑定了模型。");
   await app.waitFor("id:tab-inbox", { timeout: 10_000 });
 });

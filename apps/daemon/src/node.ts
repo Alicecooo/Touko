@@ -1,10 +1,10 @@
 /**
  * The daemon's sessions: what runs on this machine when the primary says so.
  *
- * It is a small eta server with no socket of its own. It assembles what the upstream server
+ * It is a small Touko server with no socket of its own. It assembles what the upstream server
  * assembles for sessions (a context, the wire service, the session manager over a file store and
  * the sessions plugin) and nothing else: no providers, no settings, no database, no product
- * plugins. The primary reaches it over the link as the client of an ordinary eta pipe, so
+ * plugins. The primary reaches it over the link as the client of an ordinary Touko pipe, so
  * `sessions.*` means here what it means anywhere, and `machine.*` is the little that a machine
  * adds: facts, its directories (`@touko/places`), a script runner, and the two calls that bring a session in line
  * with an agent and run it.
@@ -157,7 +157,7 @@ export class DaemonNode {
   readonly #runtimes: ListedRuntimes;
   /** This machine's `~/.touko/acp.json`, as the primary's settings page edits it. */
   readonly #acp: AcpAdmin | undefined;
-  /** MCP for the sessions on eta's own loop; its OAuth credentials are the primary's. */
+  /** MCP for the sessions on Touko's own loop; its OAuth credentials are the primary's. */
   readonly #mcp: McpHost;
   /** The plugins the primary sent, by contents. */
   readonly #plugins: PluginStore;
@@ -232,7 +232,7 @@ export class DaemonNode {
           catalog: this.#catalog,
           peer: () => this.#peer,
         }),
-      // The realm and the platform briefing of eta's own loop, as the primary gives its own
+      // The realm and the platform briefing of Touko's own loop, as the primary gives its own
       // sessions (`@touko/server`'s `platformFor`): scripts run on this machine, in the session's
       // directory here. The config line is left out: the providers are the primary's.
       platformFor: (meta) => {
@@ -263,7 +263,7 @@ export class DaemonNode {
           warn,
         });
       },
-      // `import "mcp:<server>"` in eta's own loop: the agent's plugins, the user's file and the
+      // `import "mcp:<server>"` in Touko's own loop: the agent's plugins, the user's file and the
       // project's, as on the primary. A server starts on this machine, with the session.
       mcpFor: (meta) => this.#mcp.sessionMcp(meta),
       runtimeExtrasFor: async (meta) =>

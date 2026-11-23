@@ -16,7 +16,7 @@
     "modelCount": "{{count}} models",
     "modelCount_one": "{{count}} model",
     "modelCount_other": "{{count}} models",
-    "addEta": "Add {{name}}"
+    "addTokenPlan": "Add {{name}}"
   },
   "via": {
     "subscription": "Subscription",
@@ -49,7 +49,7 @@
       "custom": "OpenAI-compatible API",
       "local": "Local models",
       "localHint": "Ollama, LM Studio",
-      "etaHint": "Eta's own gateway: one key for many models"
+      "tokenPlanHint": "One API key for models from multiple providers"
     },
     "keyLabel": "{{name}} API key",
     "keyOptional": "API key (optional)",

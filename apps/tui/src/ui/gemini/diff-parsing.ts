@@ -2,7 +2,7 @@
  * @license
  * Copyright 2025 Google LLC
  * SPDX-License-Identifier: Apache-2.0
- * Modified for eta: split out of DiffRenderer.tsx (components/messages), with the hunk start read in one step.
+ * Modified for Touko: split out of DiffRenderer.tsx (components/messages), with the hunk start read in one step.
  */
 export interface DiffLine {
   type: "add" | "del" | "context" | "hunk" | "other";

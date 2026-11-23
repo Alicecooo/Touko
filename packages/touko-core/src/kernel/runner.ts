@@ -1111,7 +1111,7 @@ export class Runner {
     }
     const toolDefs = charsToTokens(JSON.stringify(context.tools ?? []));
     // `system` is the composed prompt as a whole; the prompt layer reports its own
-    // per-block split (`etaPromptSectionsDetailed`), which is what a panel shows.
+    // per-block split (`toukoPromptSectionsDetailed`), which is what a panel shows.
     return {
       system,
       persona: 0,

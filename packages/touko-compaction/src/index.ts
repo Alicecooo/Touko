@@ -474,7 +474,7 @@ async function foldTurnPrefix(
  * summarization that cannot produce notes is either digested or reported as a
  * failure the service records.
  */
-export function etaCompaction(): CompactionSummarizer {
+export function toukoCompaction(): CompactionSummarizer {
   return {
     async summarize(
       request: CompactionRequest,

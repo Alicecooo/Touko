@@ -1,8 +1,8 @@
 /**
- * An eta session on an external runtime, end to end, with oar's scripted runtime standing in for
+ * A Touko session on an external runtime, end to end, with oar's scripted runtime standing in for
  * Claude Code: no binary, no login, the same `Session` semantics.
  *
- * What these pin: the runtime's turn lands in the session's journal as eta turns (assistant
+ * What these pin: the runtime's turn lands in the session's journal as Touko turns (assistant
  * message, tool call, tool result), the model the session is on is the one the runtime is opened
  * with, a model change resumes the same runtime conversation, steering reaches the turn in flight
  * and what does not reach it is kept, `/compact` is the runtime's and says what became of it, an
@@ -96,7 +96,7 @@ function setup(
     ...scripted,
     session: async (installation, sessionOptions, context) => {
       // The scripted runtime lists no effort levels of its own and refuses any effort: with a
-      // stand-in list, what eta asked for is recorded below and the script runs without it.
+      // stand-in list, what Touko asked for is recorded below and the script runs without it.
       const { effort: _effort, ...withoutEffort } = sessionOptions;
       const session = await scripted.session(
         installation,
@@ -164,7 +164,7 @@ const MEMBER_TOOLS = [
 ];
 const EXECUTOR_TOOLS = ["update_task", "comment_task", "finish_task"];
 
-/** Names an eta session's tools, or a memory, that a runtime does not have. */
+/** Names a Touko session's tools, or a memory, that a runtime does not have. */
 const NOT_ON_A_RUNTIME = [
   "create_step",
   "list_steps",

@@ -9,7 +9,7 @@
  */
 import type { MutableModels } from "@earendil-works/pi-ai";
 import type { KernelModels } from "@touko/core";
-import type { EtaModelConfig } from "@touko/server";
+import type { ToukoModelConfig } from "@touko/server";
 import type { CatalogModel } from "./gateway";
 import { createModels } from "@earendil-works/pi-ai";
 import { LLM_PROVIDER_ID } from "@touko/client-contracts";
@@ -19,7 +19,7 @@ import { buildProvider } from "@touko/server";
 const EFFORTS = ["minimal", "low", "medium", "high", "xhigh", "max"] as const;
 
 /** One catalog entry as the config vocabulary states a model. */
-function modelConfig(model: CatalogModel): EtaModelConfig {
+function modelConfig(model: CatalogModel): ToukoModelConfig {
   const efforts = EFFORTS.filter((level) =>
     model.reasoningLevels.includes(level),
   );

@@ -55,7 +55,7 @@ export function HostFields(props: {
         </Label>
         <Field
           label={uiText("hostAddress")}
-          placeholder={uiText("hostAddressOrEtaLink")}
+          placeholder={uiText("hostAddressOrToukoLink")}
           value={props.address}
           onChange={props.onAddress}
           onSubmit={props.onSubmit}

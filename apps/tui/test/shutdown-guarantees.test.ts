@@ -1,6 +1,6 @@
 /**
- * What ending eta guarantees beyond the happy path: a crash exits 1 whatever step of it throws,
- * and a program that has the terminal does not outlive eta.
+ * What ending Touko guarantees beyond the happy path: a crash exits 1 whatever step of it throws,
+ * and a program that has the terminal does not outlive Touko.
  */
 import { describe, expect, it } from "vitest";
 import { createShutdown } from "../src/ui/shutdown";

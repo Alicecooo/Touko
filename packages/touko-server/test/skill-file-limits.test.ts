@@ -39,7 +39,7 @@ function image(bytes: number, width = 4000, height = 5000) {
   return data;
 }
 beforeEach(async () => {
-  home = await realpath(await mkdtemp(join(tmpdir(), "eta-skill-limit-")));
+  home = await realpath(await mkdtemp(join(tmpdir(), "touko-skill-limit-")));
   files = new SkillFiles(home);
 });
 afterEach(async () => {

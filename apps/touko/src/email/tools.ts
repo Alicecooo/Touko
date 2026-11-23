@@ -132,7 +132,7 @@ export function emailSessionTools(
     const read = defineTool({
       name: "read_email",
       description:
-        "Read one email thread linked to this session. A mail from another ETA host carries an agent-side payload, rendered here with its carrier and its provenance; a plain mail carries only its text.",
+        "Read one email thread linked to this session. A mail from another Touko host carries an agent-side payload, rendered here with its carrier and its provenance; a plain mail carries only its text.",
       parameters: Type.Object({
         threadId: Type.String({ description: "The linked mail thread id" }),
         messageId: Type.Optional(Type.String()),

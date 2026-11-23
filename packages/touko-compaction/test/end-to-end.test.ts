@@ -18,7 +18,7 @@ import { assistantMessage, fakeModels } from "@touko/core/testing";
 import { CompactionService } from "@touko/harness";
 import { journaledKernel } from "@touko/harness/testing";
 import { describe, expect, it } from "vitest";
-import { etaCompaction } from "../src/index";
+import { toukoCompaction } from "../src/index";
 
 /**
  * What a session assembler does: build the harness's compaction service over the
@@ -168,7 +168,7 @@ describe("the kernel's compaction seam, with the real summarizer", () => {
       resumed,
       resumedRunner,
       resumedJournaling,
-      etaCompaction(),
+      toukoCompaction(),
     );
 
     const statuses: { reason: string; status: string }[] = [];
@@ -260,7 +260,7 @@ describe("the kernel's compaction seam, with the real summarizer", () => {
       kernel,
       runner,
       journaling,
-      etaCompaction(),
+      toukoCompaction(),
     );
 
     const compacted = await compaction.manual("focus on the migration plan");
@@ -309,7 +309,7 @@ describe("the kernel's compaction seam, with the real summarizer", () => {
       },
     });
     const runner = new Runner(kernel, { models: fake, journal: journaling });
-    attachCompaction(kernel, runner, journaling, etaCompaction());
+    attachCompaction(kernel, runner, journaling, toukoCompaction());
     const failures: string[] = [];
     const off = kernelOn(kernel.ctx)("compaction:end", (event) => {
       if (event.status === "failed") failures.push(event.error ?? "");

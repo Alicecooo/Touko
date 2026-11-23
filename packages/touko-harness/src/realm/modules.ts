@@ -275,7 +275,7 @@ export interface ModuleMountOptions {
   root: string;
   /** The three-layer capability structure (when using Agent) */
   layers?: EnvLayers;
-  /** Hooks needed for eta module exports (memory, spawn) */
+  /** Hooks needed for Touko module exports (memory, spawn) */
   hooks?: Hooks;
   /** Approval store for shared layer capability authorization */
   approvalStore?: ApprovalStore;
@@ -520,7 +520,7 @@ export function mountModules(
       files.set(cacheKey, module);
       return module;
     } else {
-      // This is the main eta module for a layer
+      // This is the main Touko module for a layer
       const module = createToukoModule(layer, cacheKey);
       files.set(cacheKey, module);
       return module;
@@ -590,14 +590,14 @@ export function mountModules(
           { authorize: false },
         );
 
-        const etaObject: Record<string, any> = {
+        const toukoObject: Record<string, any> = {
           define: defineFn,
           modules: registry,
         };
 
         if (hooks?.memory) {
           const memory = hooks.memory;
-          etaObject.memory = {
+          toukoObject.memory = {
             append: realm.binding("touko.memory.append", (text: string) =>
               memory.append(text),
             ),
@@ -609,14 +609,14 @@ export function mountModules(
 
         if (hooks?.spawn) {
           const spawn = hooks.spawn;
-          etaObject.spawn = realm.binding(
+          toukoObject.spawn = realm.binding(
             "touko.spawn",
             (request: { prompt: string; model?: string }) => spawn(request),
           );
         }
 
         if (hooks?.ask && askQueue) {
-          etaObject.ask = realm.binding(
+          toukoObject.ask = realm.binding(
             "touko.ask",
             (prompt: string, options?: { model?: string }) => {
               // Build the new stack entry: truncate prompt to 30 chars
@@ -655,27 +655,27 @@ export function mountModules(
               async (input?: unknown) => realm.own(await call(input ?? {})),
             );
           }
-          etaObject.platform = platform;
+          toukoObject.platform = platform;
         }
 
         // The host's object itself: `touko.state.x = y` is a plain assignment, and every
-        // layer's `eta` sees the same one.
-        if (hooks?.state) etaObject.state = hooks.state;
+        // layer's `Touko` sees the same one.
+        if (hooks?.state) toukoObject.state = hooks.state;
 
         // Always there: without a sink every call says MCP is not on this machine.
-        etaObject.mcp = mcpDiscovery(realm, hooks?.mcp);
+        toukoObject.mcp = mcpDiscovery(realm, hooks?.mcp);
 
-        // Export default as the eta object
-        this.setExport("default", etaObject);
+        // Export default as the Touko object
+        this.setExport("default", toukoObject);
         // Also export named exports for backward compat
         this.setExport("modules", registry);
         this.setExport("define", defineFn);
-        if (hooks?.memory) this.setExport("memory", etaObject.memory);
-        if (hooks?.spawn) this.setExport("spawn", etaObject.spawn);
-        if (hooks?.ask) this.setExport("ask", etaObject.ask);
-        if (hooks?.platform) this.setExport("platform", etaObject.platform);
-        if (hooks?.state) this.setExport("state", etaObject.state);
-        this.setExport("mcp", etaObject.mcp);
+        if (hooks?.memory) this.setExport("memory", toukoObject.memory);
+        if (hooks?.spawn) this.setExport("spawn", toukoObject.spawn);
+        if (hooks?.ask) this.setExport("ask", toukoObject.ask);
+        if (hooks?.platform) this.setExport("platform", toukoObject.platform);
+        if (hooks?.state) this.setExport("state", toukoObject.state);
+        this.setExport("mcp", toukoObject.mcp);
       },
       { context: realm.context, identifier },
     );

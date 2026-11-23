@@ -9,7 +9,7 @@ import { MemorySessionStore } from "../src/memory-store";
 import { renderSkillsBlock } from "../src/skills";
 
 it("captures summaries once per native open, while later file reads see edits/deletion and context retains prior reads", async () => {
-  const root = await mkdtemp(join(tmpdir(), "eta-skill-lifecycle-"));
+  const root = await mkdtemp(join(tmpdir(), "touko-skill-lifecycle-"));
   const cwd = join(root, "project");
   const home = join(root, "home");
   const dir = join(cwd, ".agents/skills/lifecycle");
@@ -98,7 +98,7 @@ it("captures summaries once per native open, while later file reads see edits/de
 }, 20000);
 
 it("keeps directory discovery order and duplicate skill names, appending extras without replacing personal or project entries", async () => {
-  const root = await mkdtemp(join(tmpdir(), "eta-skill-order-"));
+  const root = await mkdtemp(join(tmpdir(), "touko-skill-order-"));
   const home = join(root, "home");
   const project = join(home, "project");
   const extra = join(root, "plugin");

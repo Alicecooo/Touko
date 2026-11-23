@@ -1,5 +1,5 @@
 /**
- * What the model writes is a snippet, not a module (Eta #288): a few statements
+ * What the model writes is a snippet, not a module (Touko #288): a few statements
  * and then the expression whose value is the answer, the way a REPL reads it.
  * `export default` is not how it says "this is the result".
  *

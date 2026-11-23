@@ -33,7 +33,7 @@ const mcpJson = (url: string) =>
 async function setUp(files: { user?: boolean; project?: boolean }) {
   const home = await tempDir("eta-home-");
   const dataDir = await tempDir("eta-data-");
-  const cwd = await tempDir("eta-project-");
+  const cwd = await tempDir("touko-project-");
   if (files.user === true) {
     await mkdir(join(home, ".touko"), { recursive: true });
     await writeFile(

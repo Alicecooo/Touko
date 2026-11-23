@@ -1,9 +1,9 @@
 /**
  * External agent runtimes, as the session host sees them.
  *
- * A session runs on eta's own loop unless its metadata names a `runtime` (Claude Code, Codex,
+ * A session runs on Touko's own loop unless its metadata names a `runtime` (Claude Code, Codex,
  * ...). Then the manager asks the host's runtimes for that one, and the session's runs are
- * delegated to it (`RunDelegate` in the kernel): the session stays an eta session, with its
+ * delegated to it (`RunDelegate` in the kernel): the session stays a Touko session, with its
  * journal, its bus, its inbox and its place in every list, and the runtime is what answers.
  *
  * The manager does not know what a runtime is or how it is reached; it knows the shape below. A
@@ -19,7 +19,7 @@ import type { KernelConfig, KernelModels, RunDelegate } from "@touko/core";
 export type { RuntimeCompaction };
 
 export interface SessionRuntimeInput {
-  /** The eta session whose runs this takes. */
+  /** The Touko session whose runs this takes. */
   sessionId: string;
   /** Which runtime (`claude`, `codex`, ...). */
   runtime: string;
@@ -28,7 +28,7 @@ export interface SessionRuntimeInput {
   /** The runtime's own session to pick up, when this one has run before. */
   resume?: string | undefined;
   /**
-   * Who the agent is, what it was told and what the app around it is: what stands in for an eta
+   * Who the agent is, what it was told and what the app around it is: what stands in for a Touko
    * session's platform section. Read when the runtime opens, after the session's tools exist,
    * because what it says about the board depends on them.
    */
@@ -65,14 +65,14 @@ export interface RuntimeExtras {
 export interface SessionRuntime {
   /**
    * What the session's model resolves against: the runtime's own models, as
-   * `runtime:modelId`. Only `getModel` is asked; the runtime generates, not eta.
+   * `runtime:modelId`. Only `getModel` is asked; the runtime generates, not Touko.
    */
   models: KernelModels;
   delegate: RunDelegate;
   /**
    * Compact the runtime's context now, in the runtime's own way (`/compact`). `config` is what
    * the session is on, for a runtime that has to be opened first. A session's context is the
-   * runtime's, so this is the one way to it: eta's compaction is not installed on such a session.
+   * runtime's, so this is the one way to it: Touko's compaction is not installed on such a session.
    */
   compact?: (config: KernelConfig) => Promise<RuntimeCompaction>;
   /** Let the runtime go: its process, and anything it served for the session. */

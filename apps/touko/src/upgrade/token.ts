@@ -1,5 +1,5 @@
 /**
- * The one token eta keeps: what the user typed into the settings, for a host where the environment
+ * The one token Touko keeps: what the user typed into the settings, for a host where the environment
  * and `gh` cannot help, as when a service is out of reach of the keychain.
  *
  * It is sealed under the host's key (`../secret`), in the `setting` table, so a backup of the

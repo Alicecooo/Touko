@@ -27,7 +27,7 @@ export const MODEL_THINKING_LEVELS = [
   "max",
 ] as const satisfies readonly ThinkingLevel[];
 
-/** The effort levels a configured model can name: eta's own models never take `ultra`. */
+/** The effort levels a configured model can name: Touko's own models never take `ultra`. */
 type ModelEffort = Exclude<(typeof MODEL_THINKING_LEVELS)[number], "off">;
 
 export type ModelInput = "text" | "image";
@@ -45,7 +45,7 @@ export interface ModelCapabilities {
 }
 
 /** A model as the config file holds it: capabilities plus the user's own choices. */
-export interface EtaModelConfig extends ModelCapabilities {
+export interface ToukoModelConfig extends ModelCapabilities {
   id: string;
   /** The protocol this model is served over; absent means the provider kind's own. */
   api?: ModelApi;
@@ -60,24 +60,24 @@ export interface EtaModelConfig extends ModelCapabilities {
 }
 
 /** One provider as the config file holds it. `apiKey` never leaves the server. */
-export interface EtaProviderConfig {
+export interface ToukoProviderConfig {
   id: string;
   name?: string;
   kind?: ProviderKind;
   baseUrl: string;
   apiKey?: string;
   headers?: ProviderHeaders;
-  models: EtaModelConfig[];
+  models: ToukoModelConfig[];
   lastRefreshedAt?: string;
 }
 
-export interface EtaConfig {
+export interface ToukoConfig {
   network?: {
     mode: "system" | "manual" | "direct";
     proxyUrl?: string;
     noProxy?: string;
   };
-  providers?: EtaProviderConfig[];
+  providers?: ToukoProviderConfig[];
 }
 
 /** RFC 7230 token: the only names worth accepting from a settings form. */
@@ -137,7 +137,7 @@ export function applyProviderHeaders(
   return out;
 }
 
-export function effectiveModel(model: EtaModelConfig): EtaModelConfig {
+export function effectiveModel(model: ToukoModelConfig): ToukoModelConfig {
   return { ...model, ...model.overrides };
 }
 
@@ -149,7 +149,7 @@ export function effectiveModel(model: EtaModelConfig): EtaModelConfig {
  * "unknown" is not "none", and a model whose provider always thinks must not acquire an invented
  * off switch.
  */
-export function modelThinkingLevels(input: EtaModelConfig): ThinkingLevel[] {
+export function modelThinkingLevels(input: ToukoModelConfig): ThinkingLevel[] {
   const model = effectiveModel(input);
   if (model.thinkingMode === "no" || model.reasoning === false) return ["off"];
   if (model.reasoning === undefined) return [];
@@ -160,7 +160,9 @@ export function modelThinkingLevels(input: EtaModelConfig): ThinkingLevel[] {
 }
 
 /** One provider, as a client sees it: the key becomes `hasApiKey`, the headers stay. */
-export function providerSummary(provider: EtaProviderConfig): ProviderSummary {
+export function providerSummary(
+  provider: ToukoProviderConfig,
+): ProviderSummary {
   const headers = sanitizeProviderHeaders(provider.headers);
   return {
     id: provider.id,

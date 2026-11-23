@@ -1,9 +1,9 @@
 import type {
   EmailMetaCarrier,
   EmailMetaView,
-  EtaMailPayload,
-  EtaMailPayloadDecided,
-  EtaMailPayloadFrom,
+  ToukoMailPayload,
+  ToukoMailPayloadDecided,
+  ToukoMailPayloadFrom,
 } from "@touko/client-contracts";
 import { Buffer } from "node:buffer";
 import { createHash, randomUUID } from "node:crypto";
@@ -25,11 +25,11 @@ const HEADER_COUNT = "X-Touko-Payload-Count";
 const HEADER_PREFIX = "X-Touko-Payload-";
 const HEADER_CHUNK = 900;
 
-export interface EtaMailEnvelope {
+export interface ToukoMailEnvelope {
   v: 1;
   protocol: "touko-mp/1";
   createdAt: string;
-  payload: EtaMailPayload;
+  payload: ToukoMailPayload;
 }
 
 /** What the sending side knows about itself, handed to the model as its starting point. */
@@ -44,11 +44,11 @@ interface EmailPayloadOrigin {
  * by the tool and the service, never by the model.
  */
 export interface EmailPayloadInput {
-  work?: Partial<Omit<EtaMailPayload["work"], "paths">> & {
+  work?: Partial<Omit<ToukoMailPayload["work"], "paths">> & {
     paths?: readonly string[];
   };
-  ask?: Partial<EtaMailPayload["ask"]>;
-  decided?: readonly Partial<EtaMailPayloadDecided>[];
+  ask?: Partial<ToukoMailPayload["ask"]>;
+  decided?: readonly Partial<ToukoMailPayloadDecided>[];
   /** The body as the model wrote it, kept so that a human's edit is visible at confirm time. */
   draft?: string | null;
   origin?: EmailPayloadOrigin;
@@ -72,7 +72,7 @@ function record(value: unknown): Record<string, unknown> | undefined {
     : undefined;
 }
 
-export function encodeLogoAlt(envelope: EtaMailEnvelope): string {
+export function encodeLogoAlt(envelope: ToukoMailEnvelope): string {
   const { from } = envelope.payload;
   return `${LOGO_PREFIX}${Buffer.from(
     JSON.stringify({
@@ -87,7 +87,7 @@ export function encodeLogoAlt(envelope: EtaMailEnvelope): string {
   ).toString("base64url")}`;
 }
 
-function compressed(envelope: EtaMailEnvelope): string {
+function compressed(envelope: ToukoMailEnvelope): string {
   return gzipSync(Buffer.from(JSON.stringify(envelope)), { level: 9 }).toString(
     "base64url",
   );
@@ -100,7 +100,7 @@ function split(encoded: string, count: number): string[] {
   ).filter((chunk) => chunk.length > 0);
 }
 
-export function encodeContextPackets(envelope: EtaMailEnvelope): string[] {
+export function encodeContextPackets(envelope: ToukoMailEnvelope): string[] {
   const encoded = compressed(envelope);
   const batch = randomUUID().replaceAll("-", "").slice(0, 16);
   const maxPayload = MAX_ALT - 80;
@@ -120,7 +120,7 @@ export function encodeContextPackets(envelope: EtaMailEnvelope): string[] {
 }
 
 export function encodePayloadHeaders(
-  envelope: EtaMailEnvelope,
+  envelope: ToukoMailEnvelope,
 ): Record<string, string> {
   const chunks = split(
     compressed(envelope),
@@ -161,7 +161,7 @@ function headerValue(headers: EmailHeaders, name: string): string | undefined {
 }
 
 /** Normalize whatever arrived on the wire into the payload shape, or nothing. */
-function readPayload(raw: unknown): EtaMailPayload | null {
+function readPayload(raw: unknown): ToukoMailPayload | null {
   if (raw === null || typeof raw !== "object") return null;
   const envelope = record(raw) ?? {};
   if (envelope.protocol !== "touko-mp/1") return null;
@@ -216,7 +216,7 @@ function readPayload(raw: unknown): EtaMailPayload | null {
   };
 }
 
-function parseLogo(html: string): Partial<EtaMailPayloadFrom> {
+function parseLogo(html: string): Partial<ToukoMailPayloadFrom> {
   const $ = load(html);
   const alt = $('img[alt^="TOUKO-A1:"]').first().attr("alt") ?? "";
   if (!alt.startsWith(LOGO_PREFIX)) return {};
@@ -239,7 +239,7 @@ function parseLogo(html: string): Partial<EtaMailPayloadFrom> {
   }
 }
 
-function unpack(encoded: string): EtaMailPayload | null {
+function unpack(encoded: string): ToukoMailPayload | null {
   const raw: unknown = JSON.parse(
     gunzipSync(Buffer.from(encoded, "base64url"), {
       maxOutputLength: 256 * 1024,
@@ -248,7 +248,7 @@ function unpack(encoded: string): EtaMailPayload | null {
   return readPayload(raw);
 }
 
-function fromHeaders(headers: EmailHeaders): EtaMailPayload | null {
+function fromHeaders(headers: EmailHeaders): ToukoMailPayload | null {
   const count = Number(headerValue(headers, HEADER_COUNT) ?? "");
   if (!Number.isInteger(count) || count < 1 || count > MAX_PACKETS) return null;
   const chunks: string[] = [];
@@ -260,7 +260,7 @@ function fromHeaders(headers: EmailHeaders): EtaMailPayload | null {
   return unpack(chunks.join(""));
 }
 
-function fromAlt(html: string): EtaMailPayload | null {
+function fromAlt(html: string): ToukoMailPayload | null {
   const $ = load(html);
   const packets: string[] = [];
   $("img[alt]").each((_index, element) => {
@@ -270,10 +270,10 @@ function fromAlt(html: string): EtaMailPayload | null {
   if (packets.length === 0) return null;
   const parsed = packets.map((packet) => {
     const match = packet.match(PACKET);
-    if (!match) throw new Error("malformed ETA packet");
+    if (!match) throw new Error("malformed Touko packet");
     const [, batch, index, count, checksum, data] = match;
     if (sha(data!).slice(0, 8) !== checksum)
-      throw new Error("ETA packet checksum mismatch");
+      throw new Error("Touko packet checksum mismatch");
     return {
       batch: batch!,
       index: Number(index),
@@ -284,7 +284,7 @@ function fromAlt(html: string): EtaMailPayload | null {
   const batches = new Set(parsed.map((packet) => packet.batch));
   const count = parsed[0]!.count;
   if (batches.size !== 1 || count > MAX_PACKETS || packets.length !== count) {
-    throw new Error("ETA packet batch is incomplete");
+    throw new Error("Touko packet batch is incomplete");
   }
   const chunks = [...parsed]
     .sort((a, b) => a.index - b.index)
@@ -302,12 +302,12 @@ export function decodeEmailMeta(
   headers?: EmailHeaders,
 ): EmailMetaView {
   const view = (
-    payload: EtaMailPayload | null,
+    payload: ToukoMailPayload | null,
     carrier: EmailMetaCarrier,
     error: string | null,
   ): EmailMetaView => {
     const logo = payload === null ? parseLogo(html) : {};
-    const from: Partial<EtaMailPayloadFrom> = {
+    const from: Partial<ToukoMailPayloadFrom> = {
       ...logo,
       ...(payload?.from ?? {}),
     };
@@ -351,9 +351,9 @@ export function decodeEmailMeta(
   }
   const logo = parseLogo(html);
   if (Object.keys(logo).length === 0) {
-    return view(null, "none", headerError ?? "no ETA context packets");
+    return view(null, "none", headerError ?? "no Touko context packets");
   }
-  return view(null, "logo", headerError ?? "no ETA context packets");
+  return view(null, "logo", headerError ?? "no Touko context packets");
 }
 
 function countPackets(html: string): number {

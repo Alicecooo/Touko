@@ -87,7 +87,7 @@ describe("the primary machine", () => {
 describe("projects", () => {
   it("makes one from a directory that exists, named for it", async () => {
     const w = await world();
-    const path = await tempDir("eta-project-");
+    const path = await tempDir("touko-project-");
     const project = await w.project({ path });
     expect(project).toMatchObject({
       path,
@@ -132,7 +132,7 @@ describe("projects", () => {
 
   it("returns the project that is already there, spelled however the path is", async () => {
     const w = await world();
-    const path = await tempDir("eta-project-");
+    const path = await tempDir("touko-project-");
     const first = (await w.client.call("projects", "create", { path })) as {
       project: ProjectView;
       existed: boolean;

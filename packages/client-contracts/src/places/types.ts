@@ -81,7 +81,7 @@ export interface PlaceCapabilities {
   cloneParent: PlaceRef;
 }
 
-/** A path, and how the machine writes it for a person (`~/Developer/eta`). */
+/** A path, and how the machine writes it for a person (`~/Developer/Touko`). */
 export interface PlaceRef {
   path: string;
   display: string;

@@ -68,7 +68,7 @@ const EXTRA: ConversationSummary[] = [
   row(
     "release",
     "Release process",
-    "eta",
+    "touko",
     "group",
     [member("agent-ache", "idle")],
     {

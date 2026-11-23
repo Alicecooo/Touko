@@ -1,5 +1,5 @@
 /**
- * There is no default model: an agent on eta's own loop and a routine run on the model they name.
+ * There is no default model: an agent on Touko's own loop and a routine run on the model they name.
  * What an upgrade does with the ones that named none, and what the host says to one that still
  * has none, or names a model the providers no longer have.
  */

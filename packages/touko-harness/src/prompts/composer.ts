@@ -13,14 +13,14 @@
  * change as work happens. Putting the volatile part first would invalidate the
  * cache on every turn and quietly spend the user's tokens.
  *
- * The sections are named so a UI can show them (`etaPromptSectionsDetailed`) and
- * measured so a panel can say what the split costs (`etaPromptBlockChars`).
+ * The sections are named so a UI can show them (`toukoPromptSectionsDetailed`) and
+ * measured so a panel can say what the split costs (`toukoPromptBlockChars`).
  */
 import type { Task } from "@touko/core";
 import { goalPursuitGuidelines } from "./goal";
 import { renderCurrentSteps, STEP_REVIEW_PROMPT } from "./tasks";
 
-export interface EtaPromptState {
+export interface ToukoPromptState {
   goal?: { objective: string; status: string } | undefined;
   tasks?: Task[] | undefined;
   /** Rendered persona block (stable card text); right after the base prompt. */
@@ -38,7 +38,7 @@ export interface EtaPromptState {
 }
 
 /** One section of the prompt pipeline: order and stable/adaptive defined once. */
-export interface EtaPromptSection {
+export interface ToukoPromptSection {
   name:
     | "base"
     | "persona"
@@ -51,8 +51,10 @@ export interface EtaPromptSection {
   text: string;
 }
 
-function sections(base: string, state: EtaPromptState): EtaPromptSection[] {
-  const out: EtaPromptSection[] = [{ name: "base", text: base, stable: true }];
+function sections(base: string, state: ToukoPromptState): ToukoPromptSection[] {
+  const out: ToukoPromptSection[] = [
+    { name: "base", text: base, stable: true },
+  ];
   if (state.persona !== undefined && state.persona.length > 0) {
     out.push({ name: "persona", text: state.persona, stable: true });
   }
@@ -85,17 +87,17 @@ function sections(base: string, state: EtaPromptState): EtaPromptSection[] {
 }
 
 /** The live prompt as named blocks, for a UI's prompt panel. */
-export function etaPromptSectionsDetailed(
+export function toukoPromptSectionsDetailed(
   base: string,
-  state: EtaPromptState,
-): EtaPromptSection[] {
+  state: ToukoPromptState,
+): ToukoPromptSection[] {
   return sections(base, state);
 }
 
 /** The split a cache thinks in: what stays across turns, and what does not. */
-export function splitEtaPromptSections(
+export function splitToukoPromptSections(
   base: string,
-  state: EtaPromptState,
+  state: ToukoPromptState,
 ): { stable: string[]; adaptive: string[] } {
   const all = sections(base, state);
   return {
@@ -109,25 +111,25 @@ export function splitEtaPromptSections(
 }
 
 /** How much of the prompt is cacheable, and how much is rewritten. */
-export function etaPromptBlockChars(
+export function toukoPromptBlockChars(
   base: string,
-  state: EtaPromptState,
+  state: ToukoPromptState,
 ): { stableChars: number; adaptiveChars: number } {
-  const { stable, adaptive } = splitEtaPromptSections(base, state);
+  const { stable, adaptive } = splitToukoPromptSections(base, state);
   const chars = (parts: string[]): number =>
     parts.reduce((sum, part) => sum + part.length, 0);
   return { stableChars: chars(stable), adaptiveChars: chars(adaptive) };
 }
 
 /** The sections that follow the base prompt, in stable order. */
-export function etaPromptSections(state: EtaPromptState): string[] {
+export function toukoPromptSections(state: ToukoPromptState): string[] {
   return sections("", state).map((section) => section.text);
 }
 
 /** The composed prompt, ready for the runner's `systemPrompt`. */
-export function composeEtaSystemPrompt(
+export function composeToukoSystemPrompt(
   base: string,
-  state: EtaPromptState,
+  state: ToukoPromptState,
 ): string {
   return sections(base, state)
     .map((section) => section.text)

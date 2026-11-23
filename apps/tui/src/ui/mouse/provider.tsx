@@ -19,7 +19,7 @@ export function MouseProvider({
   children: ReactNode;
 }) {
   // A layout effect, so the release runs as the tree is removed: when a component throws, Ink
-  // removes the tree and then leaves the alternate screen, in the same commit, before eta's crash
+  // removes the tree and then leaves the alternate screen, in the same commit, before Touko's crash
   // path runs.
   useLayoutEffect(() => () => reporting.release(), [reporting]);
   return (

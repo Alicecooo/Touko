@@ -2,7 +2,7 @@
  * @license
  * Copyright 2025 Google LLC
  * SPDX-License-Identifier: Apache-2.0
- * Modified for eta: returns styled spans instead of a chalk-coloured string, takes its colours from a palette, carries `stripUnsafeCharacters` from textUtils.ts without strip-ansi, and bounds what each inline marker may span so a line parses in time linear in its length; the code spans and URLs kept from the LaTeX pass are found in one scan.
+ * Modified for Touko: returns styled spans instead of a chalk-coloured string, takes its colours from a palette, carries `stripUnsafeCharacters` from textUtils.ts without strip-ansi, and bounds what each inline marker may span so a line parses in time linear in its length; the code spans and URLs kept from the LaTeX pass are found in one scan.
  */
 import type { Palette } from "./colors";
 import type { InlineSpan } from "./styled-spans";

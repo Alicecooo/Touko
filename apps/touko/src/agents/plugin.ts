@@ -141,7 +141,7 @@ export function agentsPlugin(deps: AgentsDeps, applied: () => void) {
             fields.runtime !== undefined && fields.runtime !== before.runtime;
           // Another runtime's names mean nothing on this one: a move that names no model clears it.
           if (moved && fields.model === undefined) fields.model = null;
-          // Clearing the model of an agent on eta's own loop, or moving one there without a model,
+          // Clearing the model of an agent on Touko's own loop, or moving one there without a model,
           // is refused; an edit that leaves the model alone (its plugins, say) is not held up by it.
           (fields.model !== undefined || moved ? requireModel : checkModel)(
             fields.runtime ?? before.runtime,

@@ -1,8 +1,8 @@
 import type {
-  EtaModelConfig,
   LlmConnector,
   ProviderDiscoverResult,
   ProviderKind,
+  ToukoModelConfig,
   UnsupportedModel,
 } from "@touko/client-contracts";
 import type { ReactNode } from "react";
@@ -66,7 +66,7 @@ const keyPresets = (models: string): SourcePreset[] =>
     })
     .map((kind) => ({
       id: kind,
-      // Eta's own gateway: one key, on top of every group.
+      // The recommended gateway sits above the other sources.
       group: kind === "eta" ? "recommended" : "key",
       kind,
       baseUrl: modelSource(kind)?.baseUrl ?? "",
@@ -160,7 +160,7 @@ function endpointName(baseUrl: string, local: boolean): string {
  * it that is current; a custom endpoint may list hundreds (OpenRouter), so only a short list is.
  */
 function recommended(
-  models: readonly EtaModelConfig[],
+  models: readonly ToukoModelConfig[],
   custom: boolean,
 ): string[] {
   const current = models.filter((model) => model.deprecated !== true);
@@ -215,7 +215,7 @@ function PresetGrid({ onPick }: { onPick: (preset: SourcePreset) => void }) {
             <span className="min-w-0 flex-1">
               <span className="block truncate font-medium">{name}</span>
               <span className="block truncate text-[11px] text-muted-foreground">
-                {translateText("add.presets.etaHint")}
+                {translateText("add.presets.tokenPlanHint")}
               </span>
             </span>
             <Tag>{translateText("add.recommended")}</Tag>

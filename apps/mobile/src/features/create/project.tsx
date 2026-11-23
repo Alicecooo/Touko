@@ -17,7 +17,7 @@ import { importRecentDirectories } from "./remember";
 export interface ProjectChoice {
   projectId: string | undefined;
   path: string;
-  /** The path as its machine writes it (`~/Developer/eta`), from the machine. */
+  /** The path as its machine writes it (`~/Developer/touko`), from the machine. */
   display: string;
   machineId?: string;
 }
@@ -31,7 +31,7 @@ export const choosableProjects = (): ProjectView[] =>
     (project) => project.kind === "project" && !project.archived,
   );
 
-/** `mac-studio · ~/Developer/eta`: the path as its machine writes it, which the host says. */
+/** `mac-studio · ~/Developer/touko`: the path as its machine writes it, which the host says. */
 export function placeLine(place: {
   machineId: string;
   display: string;

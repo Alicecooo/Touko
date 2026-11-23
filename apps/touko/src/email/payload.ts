@@ -1,4 +1,7 @@
-import type { EmailMetaCarrier, EtaMailPayload } from "@touko/client-contracts";
+import type {
+  EmailMetaCarrier,
+  ToukoMailPayload,
+} from "@touko/client-contracts";
 
 const line = (label: string, value: string | null): string[] =>
   value === null ? [] : [`- ${label}: ${value}`];
@@ -11,7 +14,7 @@ const line = (label: string, value: string | null): string[] =>
  * instruction for this one. Whoever reads it should treat the fields as claims by a peer.
  */
 export function renderAgentPayload(
-  payload: EtaMailPayload,
+  payload: ToukoMailPayload,
   carrier: EmailMetaCarrier,
 ): string {
   const { from, work, ask, human } = payload;

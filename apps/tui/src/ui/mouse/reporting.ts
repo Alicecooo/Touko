@@ -5,8 +5,8 @@ export const MOUSE_REPORTING_ON = "\u001B[?1000h\u001B[?1006h";
 export const MOUSE_REPORTING_OFF = "\u001B[?1006l\u001B[?1000l";
 
 /**
- * The terminal's mouse reporting. It is on while the `mouse` setting is on, eta has the terminal,
- * and eta has not ended; it writes to the terminal only when that changes.
+ * The terminal's mouse reporting. It is on while the `mouse` setting is on, Touko has the terminal,
+ * and Touko has not ended; it writes to the terminal only when that changes.
  */
 export interface MouseReporting {
   /** Applies the `mouse` setting in effect. */
@@ -16,7 +16,7 @@ export interface MouseReporting {
    * also when `task` throws or rejects; returns what `task` does.
    */
   handOver: <T>(task: () => Promise<T>) => Promise<T>;
-  /** Turns the reporting off for good, as eta ends; nothing turns it on again. */
+  /** Turns the reporting off for good, as Touko ends; nothing turns it on again. */
   release: () => void;
 }
 

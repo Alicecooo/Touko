@@ -10,7 +10,7 @@
  */
 
 import type { ProviderKind } from "@touko/client-contracts";
-import type { EtaProviderConfig } from "../src/providers/config-types";
+import type { ToukoProviderConfig } from "../src/providers/config-types";
 import { MODEL_SOURCES } from "@touko/client-contracts";
 import { describe, expect, it } from "vitest";
 import {
@@ -22,8 +22,8 @@ import { buildModels, buildProvider } from "../src/providers/runtime";
 
 /** A provider that speaks to a test server, so the request it builds can be inspected. */
 function localProvider(
-  overrides: Partial<EtaProviderConfig> = {},
-): EtaProviderConfig {
+  overrides: Partial<ToukoProviderConfig> = {},
+): ToukoProviderConfig {
   return {
     id: "local",
     kind: "openai-compatible",

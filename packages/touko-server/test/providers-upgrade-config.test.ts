@@ -178,7 +178,7 @@ const EXPECTED: Record<
   },
   "my-endpoint": {
     baseUrl: "https://llm.example.test/v1",
-    // The config's own User-Agent wins over the one eta attributes itself with.
+    // The config's own User-Agent wins over the one Touko attributes itself with.
     header: "eta-smoke",
     models: {
       "my-model": {

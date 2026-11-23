@@ -43,7 +43,7 @@ export const NO_RUN: Exclude<HostToolResult, string> = {
 };
 
 /**
- * A session tool as an MCP tool definition: the name, description and parameters the eta runtime
+ * A session tool as an MCP tool definition: the name, description and parameters the Touko runtime
  * gives its model, unchanged. The definition exists once, on the host; this only carries it.
  */
 function hostToolDefinition(tool: KernelTool): Omit<HostTool, "handler"> {

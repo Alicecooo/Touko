@@ -125,7 +125,7 @@ export async function writeEmbedded(options: {
   cpa: readonly string[];
 }): Promise<string> {
   const { out } = options;
-  const eta = resolve(import.meta.dirname, "..");
+  const appDir = resolve(import.meta.dirname, "..");
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
 
@@ -135,10 +135,10 @@ export async function writeEmbedded(options: {
   }));
   const daemons = await compressDaemons(options.daemons, join(out, "daemon"));
   const files = [
-    ...filesIn(join(eta, "src", "migrations"), "migrations"),
+    ...filesIn(join(appDir, "src", "migrations"), "migrations"),
     {
       name: "Touko-Logo.png",
-      path: resolve(eta, "..", "web", "public", "Touko-Logo.png"),
+      path: resolve(appDir, "..", "web", "public", "Touko-Logo.png"),
     },
     ...filesIn(options.web, "web"),
     ...cpa,
@@ -154,10 +154,10 @@ export async function writeEmbedded(options: {
   const embedded = join(out, "embedded.ts");
   writeFileSync(
     embedded,
-    embeddedModule(files, digests, join(eta, "src", "resources.ts")),
+    embeddedModule(files, digests, join(appDir, "src", "resources.ts")),
   );
   const entry = join(out, "main.ts");
-  const shell = resolve(eta, "..", "daemon", "src", "windows-shell.ts");
+  const shell = resolve(appDir, "..", "daemon", "src", "windows-shell.ts");
   writeFileSync(
     entry,
     [
@@ -168,7 +168,7 @@ export async function writeEmbedded(options: {
       `  const { runServiceShell } = await import(${JSON.stringify(shell)});`,
       "  runServiceShell(process.argv.slice(3));",
       "} else {",
-      `  await import(${JSON.stringify(join(eta, "src", "main.ts"))});`,
+      `  await import(${JSON.stringify(join(appDir, "src", "main.ts"))});`,
       "}",
       "",
     ].join("\n"),

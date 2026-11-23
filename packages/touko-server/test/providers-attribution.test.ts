@@ -7,8 +7,8 @@ describe("provider attribution", () => {
   it("scopes attribution and respects case-insensitive overrides and removal", () => {
     expect(attributionHeaders("https://openrouter.ai/api/v1")).toEqual({
       "User-Agent": "touko/dev",
-      "HTTP-Referer": "https://github.com/0xfe-project/eta",
-      "X-OpenRouter-Title": "Eta",
+      "HTTP-Referer": "https://github.com/Alicecooo/Touko",
+      "X-OpenRouter-Title": "Touko",
     });
     expect(attributionHeaders("https://openrouter.ai.example/v1")).toEqual({
       "User-Agent": "touko/dev",

@@ -1,5 +1,5 @@
 /**
- * ACP (Agent Client Protocol) agents as runtimes an eta session can run on.
+ * ACP (Agent Client Protocol) agents as runtimes a Touko session can run on.
  *
  * `createAcpRuntimes` is what a session host is given (`SessionRuntimes`), beside oar's: every
  * agent in this machine's `~/.touko/acp.json` is a runtime `acp.<id>`. For a session whose metadata

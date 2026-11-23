@@ -340,7 +340,7 @@ export class SessionsService extends Service implements SessionsApi {
    * Compact a session on demand — `/compact`. Takes it out of the threshold's hands
    * and does it now; a session assembled without a summarizer says so rather than
    * pretending it did nothing. A session an external runtime answers in holds no context
-   * of eta's: the runtime compacts its own, and says what became of it.
+   * of Touko's: the runtime compacts its own, and says what became of it.
    */
   async compact(id: string, instructions?: string): Promise<CompactResult> {
     const { managed } = await this.open(id);

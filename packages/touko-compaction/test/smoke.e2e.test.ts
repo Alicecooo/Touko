@@ -22,7 +22,7 @@ import {
 } from "@touko/core/testing";
 import { openSession, RunPump } from "@touko/harness";
 import { describe, expect, it } from "vitest";
-import { etaCompaction } from "../src/index";
+import { toukoCompaction } from "../src/index";
 
 const configPath = process.env.TOUKO_SMOKE_CONFIG;
 const modelSelector = process.env.TOUKO_SMOKE_MODEL;
@@ -97,7 +97,7 @@ describe.skipIf(configPath === undefined)("real model compaction", () => {
       const opened = await openSession({
         storage,
         models,
-        compaction: etaCompaction(),
+        compaction: toukoCompaction(),
         config: {
           model: { provider: selected.spec.id, modelId: selected.modelId },
           compaction: {

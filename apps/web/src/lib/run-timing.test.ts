@@ -23,7 +23,7 @@ const call = (id: string, name: string, args: object = {}) => ({
   name,
   arguments: args,
 });
-/** eta's own loop: stamped when the stream opened, written when it was done. */
+/** Touko's own loop: stamped when the stream opened, written when it was done. */
 const eta = (opened: number, at: number, content: object[]) =>
   row(at, {
     role: "assistant",

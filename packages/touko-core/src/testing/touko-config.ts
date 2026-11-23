@@ -3,7 +3,7 @@
  *
  * The smoke test must not carry a provider id or a model name in its source:
  * it reads whatever this machine is configured for, or whatever the environment
- * names. This reader knows the shape of the eta config (`providers[]` +
+ * names. This reader knows the shape of the Touko config (`providers[]` +
  * `defaultModel`), not the contents.
  */
 

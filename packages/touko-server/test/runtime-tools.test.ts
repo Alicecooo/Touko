@@ -1,8 +1,8 @@
 /**
  * The host's tools in a session an external runtime answers in.
  *
- * The runtime has its own files, shell and memory, so the session gets none of eta's. But the
- * host's own tools (publish_artifact, which packs a directory) still run on eta's side, through
+ * The runtime has its own files, shell and memory, so the session gets none of Touko's. But the
+ * host's own tools (publish_artifact, which packs a directory) still run on Touko's side, through
  * the delegate's `executeTool`, and they find the session's directory through their own cwd.
  * What these pin: such a tool is reachable from the runtime, handed the call it asked for, and
  * the session still has no read/write/edit/bash.

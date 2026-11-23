@@ -1,5 +1,5 @@
 import type { EmailAccountInput } from "@touko/client-contracts";
-import type { EtaMailEnvelope } from "../src/email/context";
+import type { ToukoMailEnvelope } from "../src/email/context";
 import { Buffer } from "node:buffer";
 import { join } from "node:path";
 import imapkit from "imapkit";
@@ -28,7 +28,7 @@ afterEach(async () => {
 });
 
 describe("email payload", () => {
-  const envelope = (): EtaMailEnvelope => {
+  const envelope = (): ToukoMailEnvelope => {
     const createdAt = "2025-01-01T00:00:00.000Z";
     return {
       v: 1,
@@ -164,7 +164,7 @@ describe("email wire", () => {
       messageId: "<mail@eta.test>",
       inReplyTo: null,
       references: [],
-      eta: null,
+      meta: null,
     });
     const agent = await w.agent("Mailer");
     const project = await w.project();

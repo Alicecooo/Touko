@@ -49,7 +49,7 @@ afterEach(() => {
 /** A seed put down where a host keeps its data, and this build's migrations run on it. */
 async function upgraded(version: string) {
   const seed = join(SEEDS, version);
-  const home = await tempDir("eta-seed-home-");
+  const home = await tempDir("touko-seed-home-");
   const dataDir = join(home, ".touko");
   // `restoreSeed` empties a data directory a host already has; it does not make one.
   mkdirSync(dataDir, { recursive: true });

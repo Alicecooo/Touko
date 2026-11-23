@@ -7,7 +7,7 @@ export type Language = "en" | "zh";
 export type LanguagePreference = Language | "system";
 export const languageStorageKey = "touko.language.v1";
 const preferenceSchema = z.enum(["en", "zh", "system"]);
-const preferenceEvent = "eta:language-preference";
+const preferenceEvent = "touko:language-preference";
 let volatilePreference: LanguagePreference | undefined;
 
 // Inline resources initialize synchronously. The shared instance starts in

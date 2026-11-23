@@ -40,7 +40,7 @@ export function WelcomeStep(props: { phone: boolean }) {
       </View>
       <View style={{ padding: 16, paddingTop: 24, gap: 7 }}>
         <Label size={20} line={28} weight={600}>
-          {uiText("welcomeToEta")}
+          {uiText("welcomeToTouko")}
         </Label>
         <Label tone="mutedInk">{uiText("twoShortStepsThenYourAgents")}</Label>
         <View style={{ gap: 5, paddingTop: 8 }}>

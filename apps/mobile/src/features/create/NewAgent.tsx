@@ -111,14 +111,14 @@ function useDraft() {
     if (preferred !== undefined) model.set(preferred.id);
   });
 
-  // Nothing is saved on a runtime yet: a machine without it moves the draft to eta's own loop.
+  // Nothing is saved on a runtime yet: a machine without it moves the draft to touko's own loop.
   effect(() => {
     if (!external()) return;
     const known = runtimes();
     if (known === undefined) return;
     const info = known?.find((item) => item.id === runtime());
     if (info?.status === "available") return;
-    const next = t("create.agent.runtimeEta");
+    const next = t("create.agent.runtimeTouko");
     note.set(
       known === null
         ? t("create.agent.runtimeUnknown", { machine: machineName(), next })
@@ -155,7 +155,7 @@ function useDraft() {
         ? t("create.agent.wentOffline", { machine: gone.name })
         : undefined,
     );
-    // An agent on eta's own loop needs a model: there is no default one to run on.
+    // An agent on touko's own loop needs a model: there is no default one to run on.
     const unchosen = !external() && model() === "";
     modelError.set(unchosen ? t("create.agent.modelRequired") : undefined);
     return (
@@ -246,7 +246,7 @@ export function NewAgentScreen() {
     if (answer === undefined) return t("create.agent.runtimeLoading");
     if (answer === null) return t("create.agent.runtimesUnknown");
     return [
-      t("create.agent.runtimeEta"),
+      t("create.agent.runtimeTouko"),
       ...answer
         .filter((each) => each.status === "available")
         .map((each) => each.label),
@@ -275,7 +275,7 @@ export function NewAgentScreen() {
   const runtimeOptions = (): SelectOption<string>[] => {
     const known = draft.runtimes();
     const options: SelectOption<string>[] = [
-      { value: "touko", label: t("create.agent.runtimeEta") },
+      { value: "touko", label: t("create.agent.runtimeTouko") },
     ];
     if (known === undefined)
       options.push({
@@ -435,7 +435,7 @@ export function NewAgentScreen() {
             draft.external()
               ? (draft.runtimes()?.find((each) => each.id === draft.runtime())
                   ?.label ?? draft.runtime())
-              : t("create.agent.runtimeEta")
+              : t("create.agent.runtimeTouko")
           }
           hint={
             draft.runtimes() === null

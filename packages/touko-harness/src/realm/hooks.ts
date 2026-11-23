@@ -62,7 +62,7 @@ export interface McpSink {
  * Nothing below is implemented here. esm-mode owns the realm, the module graph,
  * the effect ledger and `env.js`; everything that needs a session, a model, a
  * human or a platform service is a slot the host fills. The test for whether
- * this file is right is whether eta can be wired up without esm-mode learning
+ * this file is right is whether Touko can be wired up without esm-mode learning
  * what a turn or a conversation is.
  */
 
@@ -124,7 +124,7 @@ export interface ToolsSink {
  * Top-level `const` does not outlive one evaluation (each is its own module), and
  * `globalThis` is the realm's, not the script's. This object is where a value goes
  * to reach the next call. The host owns it, so it survives a realm being rebuilt;
- * what of it is persisted (eta journals the JSON-able values) is the host's call.
+ * what of it is persisted (Touko journals the JSON-able values) is the host's call.
  */
 export type StateObject = Record<string, unknown>;
 
@@ -210,13 +210,13 @@ export interface Hooks {
   memory?: MemorySink;
   /**
    * `touko.platform`: the host's services, one function each. A function form is
-   * read when the `eta` module is first imported in a realm, so a host whose
+   * read when the `Touko` module is first imported in a realm, so a host whose
    * services are registered after the agent was built still gets all of them.
    */
   platform?:
     | Record<string, PlatformCall>
     | (() => Record<string, PlatformCall>);
-  /** `touko.state`, shared by every layer's `eta`. Absent means there is none. */
+  /** `touko.state`, shared by every layer's `Touko`. Absent means there is none. */
   state?: StateObject;
   /** MCP servers and tools. Absent in remote/daemon sessions. */
   mcp?: McpSink;

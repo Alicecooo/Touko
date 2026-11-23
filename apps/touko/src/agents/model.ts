@@ -15,7 +15,7 @@ export function checkModel(runtime: AgentRuntime, model: string | null): void {
 }
 
 /**
- * An agent on eta's own loop runs on the model it names: there is no default model to fall back
+ * An agent on Touko's own loop runs on the model it names: there is no default model to fall back
  * to. An external runtime (Claude Code, Codex, ...) has its own default, so none is fine there.
  */
 export function requireModel(
@@ -28,7 +28,7 @@ export function requireModel(
 }
 
 /**
- * Why an agent cannot run at all: on eta's own loop with no model chosen. Said when it is asked
+ * Why an agent cannot run at all: on Touko's own loop with no model chosen. Said when it is asked
  * to answer, rather than running it on some other model the user never picked.
  */
 export function missingModel(agent: {

@@ -20,7 +20,7 @@ agents can read your Claude, Codex and gh logins), and hands it to Windows witho
 `--host` the host stays on `127.0.0.1`.
 
 The data directory is always `$HOME/.touko`; there is no switch. To move it, move `HOME` (in systemd,
-`Environment=HOME=/var/lib/eta`).
+`Environment=HOME=/var/lib/Touko`).
 
 ## Upgrading
 
@@ -65,7 +65,7 @@ Set `TOUKO_ALLOW_ORIGIN=https://your.domain`, and give the host `--allow-origin 
 the proxy rewrites `Host`. The proxy has to upgrade WebSocket for `/ws` and `/machines/connect`. `/up`
 is the health check and needs no token.
 
-Run it under systemd with `HOME=/var/lib/eta` and everything — database, sessions, artifacts, memory —
+Run it under systemd with `HOME=/var/lib/Touko` and everything — database, sessions, artifacts, memory —
 lives in that one directory.
 
 ## More machines: the daemon
@@ -103,6 +103,6 @@ capability routing so a daemon sees only what it needs. The full story is in
 
 The host and the desktop installers are not signed yet. On macOS, clear the download flag before the
 first run: `xattr -d com.apple.quarantine touko-host-darwin-arm64` for the host, and
-`xattr -dr com.apple.quarantine /Applications/eta.app` for the desktop app. On Windows, when SmartScreen
+`xattr -dr com.apple.quarantine /Applications/Touko.app` for the desktop app. On Windows, when SmartScreen
 says "Windows protected your PC", choose "More info", then "Run anyway". Details and checksums:
 [Release](release.md#download-and-run).

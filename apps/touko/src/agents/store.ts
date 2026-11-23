@@ -14,7 +14,7 @@ export interface AgentRecord {
   name: string;
   instructions: string;
   persona: string;
-  /** What answers for it: eta's own loop, or an external runtime its sessions delegate to. */
+  /** What answers for it: Touko's own loop, or an external runtime its sessions delegate to. */
   runtime: AgentRuntime;
   /** `provider:modelId`, or `runtime:modelId` on an external runtime. */
   model: string | null;

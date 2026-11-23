@@ -427,7 +427,7 @@ ContextMenu.on("context-menu-clicked", (event) => {
   const action = data?.action ?? data?.data?.action;
   if (action === undefined || action === "") return;
   current?.webview.executeJavascript(
-    `window.__etaNative?.(${JSON.stringify({ kind: "context-menu", action })});`,
+    `window.__toukoNative?.(${JSON.stringify({ kind: "context-menu", action })});`,
   );
 });
 

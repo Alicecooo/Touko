@@ -1378,7 +1378,7 @@
     color: var(--muted-foreground);
     word-break: break-all;
   }
-  /* What eta adds after a script's value (effects, the script's file): there, not asking to be read. */
+  /* What Touko adds after a script's value (effects, the script's file): there, not asking to be read. */
   .tool-card-tail {
     color: var(--faint);
   }

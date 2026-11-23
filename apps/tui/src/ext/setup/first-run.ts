@@ -34,7 +34,7 @@ export function needsSetup(facts: SetupFacts): boolean {
 
 /**
  * The model new agents get: the last one used, else the first usable one. The TUI keeps no memory
- * of its own, so "last used" is the model of the newest agent on eta's own loop that names a
+ * of its own, so "last used" is the model of the newest agent on Touko's own loop that names a
  * usable one.
  */
 export function preferredModel(

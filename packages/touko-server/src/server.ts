@@ -26,7 +26,7 @@ import type { MountedPlugin } from "@touko/client-contracts";
 import type { CompactionSummarizer, KernelModels } from "@touko/core";
 import type { RemoteSessions } from "./bundled/sessions";
 import type { SessionManagerOptions } from "./manager";
-import type { EtaConfig } from "./providers/config-types";
+import type { ToukoConfig } from "./providers/config-types";
 import type { Settings } from "./settings";
 import type { SessionMeta } from "./store";
 import type { WireServer, WireServerOptions } from "./transport";
@@ -275,7 +275,7 @@ export async function assembleServer(
   // session uses is the session's own configuration, but *how* to reach a provider is the
   // server's, and that has to follow the file: a provider added by hand is listed to the UI
   // within the watch tick, and must be generatable within it too, rather than after a restart.
-  const readConfig = async (): Promise<EtaConfig | undefined> => {
+  const readConfig = async (): Promise<ToukoConfig | undefined> => {
     try {
       return (await providers.read()).config;
     } catch (error) {
@@ -296,7 +296,7 @@ export async function assembleServer(
     },
   };
   /** The layer for one reading of the config. A failed build serves nothing, not something stale. */
-  const buildLayer = async (source: EtaConfig): Promise<KernelModels> => {
+  const buildLayer = async (source: ToukoConfig): Promise<KernelModels> => {
     try {
       const built = await buildModels(source.providers ?? [], { warn });
       return built.models ?? noProviders;
@@ -311,7 +311,7 @@ export async function assembleServer(
   const injected = options.models;
   const ownsModelLayer = injected === undefined;
   /** The config as it now stands, and the layer built from it. Both move when the file does. */
-  let live: EtaConfig = (await readConfig()) ?? {};
+  let live: ToukoConfig = (await readConfig()) ?? {};
   let currentModels: KernelModels = injected ?? (await buildLayer(live));
   /**
    * The layer every session, the gateway overlay and the observing wrapper hold. It never

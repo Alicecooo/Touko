@@ -118,13 +118,13 @@ export {
 export {
   applyProviderHeaders,
   effectiveModel,
-  type EtaConfig,
-  type EtaModelConfig,
-  type EtaProviderConfig,
   type ModelCapabilities,
   modelThinkingLevels,
   providerSummary,
   sanitizeProviderHeaders,
+  type ToukoConfig,
+  type ToukoModelConfig,
+  type ToukoProviderConfig,
 } from "./providers/config-types";
 export {
   discoverModels,

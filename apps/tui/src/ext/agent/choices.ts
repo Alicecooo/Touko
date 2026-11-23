@@ -33,7 +33,7 @@ async function sectionsOf(
   });
 }
 
-async function etaModels(ctx: ShellContext): Promise<string[]> {
+async function toukoModels(ctx: ShellContext): Promise<string[]> {
   const gateway = ctx.wire.store
     .getState()
     .mounted.find((plugin) => plugin.name === LLM_PROVIDER_ID);
@@ -140,7 +140,7 @@ export async function readChoices(
     }
   };
   const [models, runtimes, machines, plugins, personas] = await Promise.all([
-    listed("models", etaModels(ctx)),
+    listed("models", toukoModels(ctx)),
     runtimeModels(ctx, agent),
     listed("machines", machineChoices(ctx)),
     listed("plugins", pluginChoices(ctx)),

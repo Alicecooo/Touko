@@ -353,7 +353,7 @@ export function Email(props: {
           onClose={() => deleting.set(false)}
         >
           <View style={{ padding: 16, gap: 8 }}>
-            <Label>{uiText("deleteTheSelectedThreadsFromEta")}</Label>
+            <Label>{uiText("deleteTheSelectedThreadsFromTouko")}</Label>
             <Button
               label={uiText("delete")}
               tone="danger"

@@ -1,4 +1,4 @@
-import type { EtaMailEnvelope } from "./context";
+import type { ToukoMailEnvelope } from "./context";
 import { load } from "cheerio";
 import MarkdownIt from "markdown-it";
 import sanitizeHtml from "sanitize-html";
@@ -93,7 +93,7 @@ function markdownHtml(source: string): string {
  * sender is standing. It is generated from the payload, so the body can never say something the
  * agent side does not carry.
  */
-function contextBlock(payload: EtaMailEnvelope["payload"]): string {
+function contextBlock(payload: ToukoMailEnvelope["payload"]): string {
   const rows: [string, string][] = [];
   const needed = payload.ask.needed ?? payload.ask.question;
   if (needed !== null) rows.push(["Needs you", needed]);
@@ -118,7 +118,7 @@ function contextBlock(payload: EtaMailEnvelope["payload"]): string {
 }
 
 export interface MailTemplateInput {
-  envelope: EtaMailEnvelope;
+  envelope: ToukoMailEnvelope;
   title: string;
   status: string;
   markdown: string;

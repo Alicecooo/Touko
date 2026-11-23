@@ -20,7 +20,7 @@ test("02: groups under their project, with what each is doing", async () => {
   const app = await start();
   const texts = app.texts();
   for (const text of [
-    "eta",
+    "touko",
     "mac-studio",
     "官网",
     "mb-air",
@@ -64,7 +64,7 @@ test("02a: the private chats, a waiting one strong and the busy status over the 
 test("03p: a long press renames", async () => {
   const app = await start();
   await app.longPress("id:conversation-wire");
-  for (const text of ["eta · mac-studio", "改名", "归档"])
+  for (const text of ["touko · mac-studio", "改名", "归档"])
     expect(app.texts()).toContain(text);
   await app.press("改名");
   await app.clear("id:rename-input");
@@ -82,7 +82,7 @@ test("03p, 03p2: archiving moves a row to 已归档, and back", async () => {
   expect(app.shows("label:群聊 1")).toBe(true);
   await app.press("已归档");
   await app.waitFor("wire 重连");
-  expect(app.texts()).toContain("eta · 10月2日");
+  expect(app.texts()).toContain("touko · 10月2日");
   expect(app.texts()).toContain("官网 · 9月18日");
   await app.press("label:取消归档 wire 重连");
   await app.waitUntil(() => app.count("wire 重连") === 0);

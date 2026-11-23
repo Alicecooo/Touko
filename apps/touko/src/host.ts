@@ -29,7 +29,7 @@ import type { UpgradePluginOptions } from "./upgrade/plugin";
 import type { WebOptions } from "./web/service";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { etaCompaction } from "@touko/compaction";
+import { toukoCompaction } from "@touko/compaction";
 import { createAcpRuntimes } from "@touko/runtime-acp";
 import { createOarRuntimes } from "@touko/runtime-oar";
 import { assembleServer, composeRuntimes } from "@touko/server";
@@ -265,7 +265,7 @@ export async function startHost(options: HostOptions): Promise<Host> {
       // provider's window instead of compacting. The threshold is the harness's arithmetic — the
       // smaller of `window − reserve` and the 64k ceiling (`DEFAULT_MAX_CONTEXT_TOKENS`), which
       // is what the session's kernel config carries by default.
-      compaction: etaCompaction(),
+      compaction: toukoCompaction(),
       // What the product adds to every session it owns: the agent's words in the system prompt,
       // and, from each of its features, tools, tool middleware and an ear for questions.
       agentPromptFor: product.engine.agentPromptFor,

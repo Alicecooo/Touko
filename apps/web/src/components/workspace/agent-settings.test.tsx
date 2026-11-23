@@ -5,8 +5,8 @@ import { cleanup, flush, mount } from "@/test-render";
 import { FakeHost } from "@/test-wire";
 import { AgentSettings } from "./agent-settings";
 
-// The agents list in settings checks each agent's model against eta's provider catalog. Only an
-// agent on eta itself is checked: an external runtime's model is that runtime's own name for it.
+// The agents list in settings checks each agent's model against Touko's provider catalog. Only an
+// agent on Touko itself is checked: an external runtime's model is that runtime's own name for it.
 
 const providers = {
   revision: "r1",

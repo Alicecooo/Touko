@@ -248,7 +248,7 @@ export function MemberContext({
 }: {
   sessionId: string;
   name: string;
-  /** The member's runtime: one other than eta compacts out of sight, so a toast says how it went. */
+  /** The member's runtime: one other than Touko compacts out of sight, so a toast says how it went. */
   runtime: string | undefined;
   children: ReactNode;
 }) {

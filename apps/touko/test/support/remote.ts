@@ -42,7 +42,7 @@ export async function remoteWorld(
     tap: (direction, text) => traffic[direction].push(text),
   });
   await approve(w.client, daemon);
-  const dir = await tempDir("eta-remote-project-");
+  const dir = await tempDir("touko-remote-project-");
   const remoteProject = await w.project({
     path: dir,
     machineId: daemon.machineId,

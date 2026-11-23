@@ -211,7 +211,7 @@ function AgentEditorForm({
 
   const save = form.handleSubmit(
     (values) => {
-      // An agent on eta's own loop runs on the model it names; there is no default to fall back
+      // An agent on Touko's own loop runs on the model it names; there is no default to fall back
       // to. An external runtime runs its own default when none is chosen.
       if (values.runtime === "touko" && !values.model) {
         form.setError("model", {
@@ -288,7 +288,7 @@ function AgentEditorForm({
                 external={runtime !== "touko"}
               />
               <ThinkingField form={form} models={models} />
-              {/* A persona card only reaches eta's own runtime: an external one keeps its own identity, so
+              {/* A persona card only reaches Touko's own runtime: an external one keeps its own identity, so
                   the row is left out there. The value stays in the form for the way back. */}
               {runtime === "touko" ? <PersonaField form={form} /> : null}
             </>

@@ -14,7 +14,7 @@ const start = async (route: string, scenario = "") => {
 
 test("03j shows the group's facts, tasks, artifacts, members and goal", async () => {
   const app = await start("group:wire");
-  await app.waitFor("text:eta · mac-studio");
+  await app.waitFor("text:touko · mac-studio");
   const texts = app.texts();
   expect(texts).toContain("wire 重连");
   expect(texts).toContain("阿澈");

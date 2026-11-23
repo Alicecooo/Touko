@@ -26,7 +26,7 @@ export const FALLBACK_LEVELS = [
 ] as const satisfies readonly ThinkingLevel[];
 
 /**
- * What a model says about how it thinks. An eta model's comes from `config.json`
+ * What a model says about how it thinks. A Touko model's comes from `config.json`
  * (`reasoningEfforts`, `thinkingMode`); an external runtime's from the machine's runtime list
  * (`efforts`, in the runtime's spelling).
  */

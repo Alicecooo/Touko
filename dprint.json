@@ -20,7 +20,6 @@
     "**/.turbo",
     "**/.nsh",
     "**/*.gen.ts",
-    "packages/TOBEREFR/touko-plugin-akhook/presets",
     "**/*-lock.json",
     "bun.lock",
     "**/uv.lock",

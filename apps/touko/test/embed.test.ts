@@ -34,7 +34,7 @@ const RESOURCES = resolve(import.meta.dirname, "../src/resources.ts");
 
 /** A tree with a page, a stray `.env` and one in a dot directory. */
 async function web(): Promise<string> {
-  const dir = await tempDir("eta-web-");
+  const dir = await tempDir("touko-web-");
   mkdirSync(join(dir, "assets"));
   mkdirSync(join(dir, ".cache"));
   writeFileSync(join(dir, "index.html"), "<title>eta</title>");

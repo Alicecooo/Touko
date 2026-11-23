@@ -1,6 +1,6 @@
-/** What ending eta needs from the program around it. */
+/** What ending Touko needs from the program around it. */
 export interface ShutdownDeps {
-  /** Turn off the terminal modes eta turned on; the first step of every ending. */
+  /** Turn off the terminal modes Touko turned on; the first step of every ending. */
   releaseTerminal: () => void;
   /** Close the wire and stop the temporary host, waiting for it to end. */
   stop: () => Promise<void>;
@@ -37,11 +37,11 @@ function attempt(step: () => void): void {
 }
 
 /**
- * The ways eta ends. `quit` stops the controller, leaves the screen and exits 0. `crash` stops the
+ * The ways Touko ends. `quit` stops the controller, leaves the screen and exits 0. `crash` stops the
  * temporary host within `deadlineMs`, kills whatever is left, leaves the screen, prints the error
  * and exits 1, also when one of those steps throws; it takes over from a quit in progress. Each
  * runs once. While a program started with `runChild` has the terminal, SIGINT belongs to that
- * program and does not end eta. Both ways of ending release the terminal first, then kill that
+ * program and does not end Touko. Both ways of ending release the terminal first, then kill that
  * program, before they wait for anything.
  */
 export function createShutdown(deps: ShutdownDeps) {
@@ -96,7 +96,7 @@ export function createShutdown(deps: ShutdownDeps) {
     },
     /**
      * Marks the time `task` (a program on the terminal) runs, for `onSignal`; returns it unchanged.
-     * `kill` ends the program when eta quits or crashes while it runs.
+     * `kill` ends the program when Touko quits or crashes while it runs.
      */
     runChild: <T>(task: Promise<T>, kill?: () => void): Promise<T> => {
       children += 1;

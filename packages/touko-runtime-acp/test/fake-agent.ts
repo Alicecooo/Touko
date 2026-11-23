@@ -26,7 +26,7 @@ const dir = process.env.FAKE_ACP_DIR ?? process.cwd();
 const caps = process.env.FAKE_ACP_CAPS ?? "resume";
 
 interface Stored {
-  /** The `eta` MCP server the session was given, when it was. */
+  /** The `Touko` MCP server the session was given, when it was. */
   eta?: { url: string; headers: { name: string; value: string }[] };
   prompts: string[];
   model: string;

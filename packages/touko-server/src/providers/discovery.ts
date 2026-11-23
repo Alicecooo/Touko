@@ -22,7 +22,7 @@ import type {
   UnsupportedModel,
 } from "@touko/client-contracts";
 import type { ProviderReference } from "./catalog";
-import type { EtaModelConfig } from "./config-types";
+import type { ToukoModelConfig } from "./config-types";
 import { modelSource } from "@touko/client-contracts";
 import { attributionHeaders } from "./attribution";
 import { resolveConfiguredModels } from "./catalog";
@@ -45,7 +45,7 @@ export interface DiscoveryOptions {
 }
 
 export interface DiscoveryResult {
-  models: EtaModelConfig[];
+  models: ToukoModelConfig[];
   /** Listed by the provider's catalog, but not usable through this provider (models.dev only). */
   unsupported?: UnsupportedModel[];
   /** Why nothing came back, when nothing did. */
@@ -125,7 +125,7 @@ export async function discoverModels(
     };
 
   const requiresWindow = source.requireContextWindow === true;
-  const discovered: EtaModelConfig[] = [];
+  const discovered: ToukoModelConfig[] = [];
   for (const raw of entries) {
     const entry = raw as {
       id?: unknown;
@@ -157,9 +157,9 @@ function numberOr(value: unknown): number | undefined {
 }
 
 /**
- * The AI SDK packages whose protocol eta speaks, and as which API. `@ai-sdk/openai` is the
+ * The AI SDK packages whose protocol Touko speaks, and as which API. `@ai-sdk/openai` is the
  * Responses API (it is what the AI SDK's `openai()` provider posts to); Anthropic Messages,
- * Gemini and Mistral are listed as unsupported until eta speaks them.
+ * Gemini and Mistral are listed as unsupported until Touko speaks them.
  */
 const MODELS_DEV_PROTOCOLS: Readonly<Record<string, ModelApi>> = {
   "@ai-sdk/openai-compatible": "openai-completions",
@@ -182,7 +182,7 @@ function sameEndpoint(left: string, right: string): boolean {
  * public), and every listed model is accounted for — usable ones in `models`, the rest in
  * `unsupported` with the reason, so a model never just goes missing.
  *
- * A model is usable when its protocol is one eta speaks *and* its endpoint is this provider's
+ * A model is usable when its protocol is one Touko speaks *and* its endpoint is this provider's
  * base URL. The second rule is about the key: the catalog is someone else's data, and a model
  * listed at another address must not be where this provider's key is sent.
  *
@@ -222,7 +222,7 @@ async function discoverFromModelsDev(
       error: `models.dev has no ${providerId} entry`,
       failure: "response",
     };
-  const models: EtaModelConfig[] = [];
+  const models: ToukoModelConfig[] = [];
   const unsupported: UnsupportedModel[] = [];
   for (const id of Object.keys(provider.models)) {
     let parsed;

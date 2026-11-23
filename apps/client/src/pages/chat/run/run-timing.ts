@@ -91,7 +91,7 @@ export function transcriptTiming(
     const external = String(message.api).startsWith("oar-");
     const coarse =
       external && !["oar-claude", "oar-codex"].includes(String(message.api));
-    // Oar opens its row when it reports the calls and commits after a result. Eta commits before executing its calls.
+    // Oar opens its row when it reports the calls and commits after a result. Touko commits before executing its calls.
     const calls = message.content.filter((part) => part.type === "toolCall");
     const generated = message.content.flatMap((part, index) =>
       (part.type === "thinking" && part.thinking) ||

@@ -95,11 +95,11 @@ describe("the arguments OpenSSH is given", () => {
     expect(args).toContain("ControlMaster=no");
 
     const shared = sshArgs(target, {
-      path: "/tmp/eta-ssh-x/control",
+      path: "/tmp/touko-ssh-x/control",
       persist: true,
     }).join(" ");
     expect(shared).toContain("ControlMaster=auto");
-    expect(shared).toContain("ControlPath=/tmp/eta-ssh-x/control");
+    expect(shared).toContain("ControlPath=/tmp/touko-ssh-x/control");
     expect(shared).toContain("ControlPersist=60");
   });
 });

@@ -1,6 +1,6 @@
 /**
- * The shell going away as eta quits: the controller stops and drops its wire, and the interface
- * draws on without the shell's context. React's development build, which the compiled `eta` also
+ * The shell going away as Touko quits: the controller stops and drops its wire, and the interface
+ * draws on without the shell's context. React's development build, which the compiled `Touko` also
  * carries, records each re-rendered component's changed props by reading every enumerable property
  * of the old and new values; reading must not throw once the wire is gone.
  */

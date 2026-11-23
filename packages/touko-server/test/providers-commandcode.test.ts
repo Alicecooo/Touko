@@ -3,8 +3,8 @@
  * one key serves Chat Completions, Responses and Anthropic Messages at the same address.
  *
  * `fixtures/models-dev-commandcode.json` is the `commandcode` entry of
- * https://models.dev/api.json as of 2026-11-16, trimmed to the fields eta reads. Its Claude models
- * are marked `@ai-sdk/anthropic` (Messages only), which eta does not speak yet: they are listed as
+ * https://models.dev/api.json as of 2026-11-16, trimmed to the fields Touko reads. Its Claude models
+ * are marked `@ai-sdk/anthropic` (Messages only), which Touko does not speak yet: they are listed as
  * unsupported for that reason, never dropped and never sent over Chat Completions. Counts are read
  * from the fixture rather than written down, since the catalog grows.
  *

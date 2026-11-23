@@ -9,7 +9,7 @@
  *
  * One resolution (`resolvePluginServers`), two shapes. An external runtime takes a stdio server as a
  * command, arguments and an environment, with no working directory, so one that must start in the
- * plugin's directory is started through `sh`, and it has no sse (`toSessionServers`). eta's own
+ * plugin's directory is started through `sh`, and it has no sse (`toSessionServers`). Touko's own
  * loop takes `@touko/mcp`'s entries, which keep their working directory and do speak sse, and a
  * remote server there signs in with OAuth unless the extension sends `Authorization`
  * (`toMcpEntries`). Names are `<plugin>-<server>`; one that two servers would share goes to the
@@ -18,7 +18,7 @@
  * Skills reach a runtime in one of two ways. Claude Code takes them natively, as `--plugin-dir`; the
  * others have nothing per session, and hear of them in the system prompt. Claude Code is not given
  * the plugin itself: a directory there is read as a Claude plugin, whose `hooks/` run and whose
- * `commands/` load, and eta supports neither. It gets a generated directory with only the valid
+ * `commands/` load, and Touko supports neither. It gets a generated directory with only the valid
  * skills in it, by symlink.
  */
 import type {
@@ -93,7 +93,7 @@ export function sessionServerName(plugin: string, server: string): string {
   return `${plugin}-${server}`.replace(/[^\w-]/g, "_");
 }
 
-/** Whether an external runtime can attach this server. None that eta runs speaks legacy HTTP+SSE. */
+/** Whether an external runtime can attach this server. None that Touko runs speaks legacy HTTP+SSE. */
 export const serverSupported = (server: PluginServer): boolean =>
   server.config.type !== "sse";
 
@@ -231,7 +231,7 @@ function resolveStdio(
  * Every server of these plugins as this machine starts or reaches it: placeholders expanded, the
  * working directory checked, the extension's environment and headers added, the name made and
  * claimed. A server that cannot be resolved, or whose name is taken, is said to `warn` and left out.
- * Shared by both shapes below, so an external runtime and eta's own loop cannot disagree.
+ * Shared by both shapes below, so an external runtime and Touko's own loop cannot disagree.
  */
 export function resolvePluginServers(
   plugins: readonly PluginServersInput[],
@@ -330,7 +330,7 @@ const hasAuthorization = (headers: Record<string, string>): boolean =>
   Object.keys(headers).some((name) => name.toLowerCase() === "authorization");
 
 /**
- * A remote server's `auth` on eta's own loop: what the extension declares, else OAuth unless it is
+ * A remote server's `auth` on Touko's own loop: what the extension declares, else OAuth unless it is
  * already sent an `Authorization` header. The one place this is decided.
  */
 function authOf(server: {
@@ -342,7 +342,7 @@ function authOf(server: {
 }
 
 /**
- * The shape eta's own loop takes (`@touko/mcp`'s `McpServerEntry`), by name. A stdio server keeps
+ * The shape Touko's own loop takes (`@touko/mcp`'s `McpServerEntry`), by name. A stdio server keeps
  * its working directory, sse is taken as it is, and a remote server's sign-in is `authOf`'s: one
  * that needs no sign-in never asks, and one declared `auth: false` never does.
  */
@@ -379,7 +379,7 @@ export function toMcpEntries(
 }
 
 /**
- * The sources eta's own loop gets from these plugins: one `plugin:<plugin>` each, in their order,
+ * The sources Touko's own loop gets from these plugins: one `plugin:<plugin>` each, in their order,
  * a plugin with no server left out. The primary and a daemon both call it, so a session gets the
  * same servers wherever it runs.
  */

@@ -1,8 +1,8 @@
 import type {
-  EtaModelConfig,
   LlmConnector,
   ProviderRefreshResult,
   ProviderSummary,
+  ToukoModelConfig,
 } from "@touko/client-contracts";
 import type { ReactNode } from "react";
 import { ArrowClockwiseIcon } from "@phosphor-icons/react/ArrowClockwise";
@@ -48,7 +48,7 @@ import { useAgents } from "./use-agents";
 // offers it again.
 
 /** The levels a model can be set to: the ones it declares, else the levels every model is offered. */
-const levelsOf = (model: EtaModelConfig): readonly string[] =>
+const levelsOf = (model: ToukoModelConfig): readonly string[] =>
   levelsFor({
     efforts: model.reasoningEfforts,
     thinkingMode: model.thinkingMode,
@@ -81,10 +81,10 @@ function ThinkingSelect({
   disabled,
   onChange,
 }: {
-  model: EtaModelConfig;
+  model: ToukoModelConfig;
   label: string;
   disabled: boolean;
-  onChange: (next: EtaModelConfig) => void;
+  onChange: (next: ToukoModelConfig) => void;
 }) {
   const { t: translateText } = useTranslation(["providers"] as const);
   if (model.reasoning === false) return <span className="text-faint">—</span>;
@@ -98,7 +98,8 @@ function ThinkingSelect({
       onValueChange={(value) => {
         const next = { ...model };
         if (value === "") delete next.defaultThinking;
-        else next.defaultThinking = value as EtaModelConfig["defaultThinking"];
+        else
+          next.defaultThinking = value as ToukoModelConfig["defaultThinking"];
         onChange(next);
       }}
     >
@@ -120,9 +121,9 @@ function ModelFields({
   disabled,
   onSave,
 }: {
-  model: EtaModelConfig;
+  model: ToukoModelConfig;
   disabled: boolean;
-  onSave: (next: EtaModelConfig) => void;
+  onSave: (next: ToukoModelConfig) => void;
 }) {
   const { t: translateText } = useTranslation(["providers"] as const);
   const [name, setName] = useState(model.overrides?.name ?? "");
@@ -136,7 +137,7 @@ function ModelFields({
     vision?: boolean;
   }) => {
     const overrides = { ...model.overrides };
-    const next: EtaModelConfig = { ...model };
+    const next: ToukoModelConfig = { ...model };
     if (patch.name !== undefined) {
       const value = patch.name.trim();
       if (value === (model.overrides?.name ?? "")) return;
@@ -225,15 +226,15 @@ export function ProviderModels({ provider }: { provider: ProviderSummary }) {
   const refresh = useRefreshProvider();
   const { agents } = useAgents();
   const [listed, setListed] = useState<ProviderRefreshResult>();
-  const [turnedOff, setTurnedOff] = useState<EtaModelConfig[]>([]);
+  const [turnedOff, setTurnedOff] = useState<ToukoModelConfig[]>([]);
   const [search, setSearch] = useState("");
   const [open, setOpen] = useState<string>();
-  const [confirming, setConfirming] = useState<EtaModelConfig>();
+  const [confirming, setConfirming] = useState<ToukoModelConfig>();
   const providerName = providerLabel(provider);
 
   const configured = provider.models;
   const on = new Set(configured.map((model) => model.id));
-  const off = new Map<string, EtaModelConfig>();
+  const off = new Map<string, ToukoModelConfig>();
   for (const model of [...turnedOff, ...(listed?.models ?? [])])
     if (!on.has(model.id) && !off.has(model.id)) off.set(model.id, model);
   const query = search.trim().toLowerCase();
@@ -245,7 +246,7 @@ export function ProviderModels({ provider }: { provider: ProviderSummary }) {
   ].filter(({ model }) => matches(model));
   const unsupported = (listed?.unsupported ?? []).filter(matches);
 
-  const write = (models: EtaModelConfig[]) =>
+  const write = (models: ToukoModelConfig[]) =>
     save.mutate(
       {
         provider: {
@@ -258,13 +259,13 @@ export function ProviderModels({ provider }: { provider: ProviderSummary }) {
       },
       { onError: (error) => toast.error(providerErrorMessage(error)) },
     );
-  const usersOf = (model: EtaModelConfig) =>
+  const usersOf = (model: ToukoModelConfig) =>
     agents
       .filter((agent) => agent.model === `${provider.id}:${model.id}`)
       .map((agent) =>
         translateText("common:format.quotedValue", { value: agent.name }),
       );
-  const turnOff = (model: EtaModelConfig) => {
+  const turnOff = (model: ToukoModelConfig) => {
     setTurnedOff((current) => [
       model,
       ...current.filter((other) => other.id !== model.id),
@@ -272,7 +273,7 @@ export function ProviderModels({ provider }: { provider: ProviderSummary }) {
     if (open === model.id) setOpen(undefined);
     write(configured.filter((other) => other.id !== model.id));
   };
-  const toggle = (model: EtaModelConfig, enabled: boolean) => {
+  const toggle = (model: ToukoModelConfig, enabled: boolean) => {
     if (enabled) {
       write([...configured, model]);
       return;
@@ -280,7 +281,7 @@ export function ProviderModels({ provider }: { provider: ProviderSummary }) {
     if (usersOf(model).length > 0) setConfirming(model);
     else turnOff(model);
   };
-  const update = (next: EtaModelConfig) =>
+  const update = (next: ToukoModelConfig) =>
     write(configured.map((model) => (model.id === next.id ? next : model)));
 
   const refreshList = () =>

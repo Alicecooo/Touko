@@ -2,7 +2,7 @@
  * OpenCode Zen and OpenCode Go: providers whose model list is their models.dev entry.
  *
  * `fixtures/models-dev-opencode.json` is the `opencode` and `opencode-go` entries of
- * https://models.dev/api.json as of 2026-11-13, trimmed to the fields eta reads. The counts
+ * https://models.dev/api.json as of 2026-11-13, trimmed to the fields Touko reads. The counts
  * below are that day's: 139 Zen models (67 Chat Completions, 35 Responses, 25 Anthropic,
  * 11 Gemini, 1 Mistral) and 40 Go models (26, 6, 6, 2, 0).
  */
@@ -14,7 +14,7 @@ import type {
   ProvidersView,
 } from "@touko/client-contracts";
 import type { StateSnapshot } from "@touko/client-wire-proto";
-import type { EtaModelConfig } from "../src/providers/config-types";
+import type { ToukoModelConfig } from "../src/providers/config-types";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -90,7 +90,7 @@ describe("parsing a models.dev model", () => {
       name: "GPT-6 Luna",
       contextWindow: 1_050_000,
       maxTokens: 128_000,
-      // pdf is not an input eta can send; text and image are kept.
+      // pdf is not an input Touko can send; text and image are kept.
       input: ["text", "image"],
       reasoning: true,
       // "none" among the efforts is the off switch.
@@ -486,7 +486,7 @@ describe("an OpenCode provider over the wire", () => {
 
     // What the editor saves by default: the usable models that are not deprecated.
     const chosen = preview.models.filter((model) => !model.deprecated);
-    const mine: EtaModelConfig = {
+    const mine: ToukoModelConfig = {
       ...chosen.find((model) => model.id === "kimi-k3")!,
       defaultThinking: "max",
     };

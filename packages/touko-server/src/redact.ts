@@ -1,5 +1,5 @@
 /**
- * Keeping known secrets out of a session on eta's own loop.
+ * Keeping known secrets out of a session on Touko's own loop.
  *
  * A tool's result is what reaches the model and the journal, and a script can print whatever it
  * found in a file or a process's environment. This middleware takes every value it was given out of

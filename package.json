@@ -12,7 +12,6 @@
     "prepare": "lefthook install",
     "setup": "bun install && uv sync --project apps/memory --dev",
     "dev": "bun scripts/dev.ts",
-    "dev:client": "bun scripts/dev.ts",
     "client:package": "bun run --cwd apps/client package",
     "client:update-manifest": "bun scripts/nsh-client.ts update-manifest",
     "client:publish:ios": "bun run --cwd apps/client publish:ios",

@@ -5,7 +5,7 @@
  */
 import type { Api, Model } from "@earendil-works/pi-ai";
 import type { ProviderKind } from "@touko/client-contracts";
-import type { EtaModelConfig } from "./config-types";
+import type { ToukoModelConfig } from "./config-types";
 import { getBuiltinModels } from "@earendil-works/pi-ai/providers/all";
 import {
   isCustomKind,
@@ -53,7 +53,7 @@ function sourceKind(provider: ProviderReference): ProviderKind | undefined {
 }
 
 /** A model's capabilities as pi-ai knows them. */
-function fromPiModel(model: Model<Api>): EtaModelConfig {
+function fromPiModel(model: Model<Api>): ToukoModelConfig {
   return {
     id: model.id,
     name: model.name,
@@ -72,7 +72,7 @@ function fromPiModel(model: Model<Api>): EtaModelConfig {
  */
 export function providerModelCatalog(
   provider: ProviderReference,
-): EtaModelConfig[] {
+): ToukoModelConfig[] {
   const kind = sourceKind(provider);
   const source = modelSource(kind);
   if (kind === undefined || source === undefined) return [];
@@ -92,16 +92,16 @@ export function providerModelCatalog(
 export function providerModelDefinition(
   provider: ProviderReference,
   modelId: string,
-): EtaModelConfig | undefined {
+): ToukoModelConfig | undefined {
   return providerModelCatalog(provider).find((model) => model.id === modelId);
 }
 
 /** Fill exact catalog matches without treating the catalog as an allowlist. */
 export function resolveConfiguredModels(
   provider: ProviderReference,
-  models: EtaModelConfig[],
-): EtaModelConfig[] {
-  const resolved: EtaModelConfig[] = [];
+  models: ToukoModelConfig[],
+): ToukoModelConfig[] {
+  const resolved: ToukoModelConfig[] = [];
   for (const model of models) {
     const known = providerModelDefinition(provider, model.id);
     resolved.push({ ...(known ?? {}), ...model, id: model.id });

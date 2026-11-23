@@ -1002,7 +1002,7 @@ function Changes({ items, task }: { items: TaskActivity[]; task: TaskDetail }) {
   );
 }
 
-/** Who wrote a message, as a face: an agent's own, a filled square for me, a muted one for eta. */
+/** Who wrote a message, as a face: an agent's own, a filled square for me, a muted one for Touko. */
 function Face({ actor }: { actor: TaskActivity["actor"] }) {
   if (actor.kind === "agent" && actor.agentId)
     return <AgentAvatar agent={{ id: actor.agentId }} className="size-7" />;

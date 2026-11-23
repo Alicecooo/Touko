@@ -100,7 +100,7 @@ export function ProviderSettings() {
                 {translateText("list.empty")}
               </p>
               <Button size="sm" onClick={() => setAdding("eta")}>
-                {translateText("list.addEta", {
+                {translateText("list.addTokenPlan", {
                   name: MODEL_SOURCES.eta.name,
                 })}
               </Button>

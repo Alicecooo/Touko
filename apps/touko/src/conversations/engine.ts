@@ -326,7 +326,7 @@ export class Engine {
    * ended). It is said in the conversation like any reply, in a row of its own that works while
    * the run does, and that a message can join or the user can stop.
    *
-   * Only a session on an external runtime: an eta session's runs are all started by somebody.
+   * Only a session on an external runtime: a Touko session's runs are all started by somebody.
    */
   readonly sessionAttach = (input: ManagedSession): Promise<void> => {
     const { agentId, conversationId, runtime } = input.meta;

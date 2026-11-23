@@ -9,7 +9,7 @@ import type { AgentRuntimeInfo, ProcessStep, ToolActivity } from "./product";
  * One outbound WebSocket, dialed by the daemon, carrying three kinds of traffic in a JSON
  * envelope:
  *
- * - `pipe`: the eta wire protocol. The daemon is a pipe server (it hosts the sessions that run on
+ * - `pipe`: the Touko wire protocol. The daemon is a pipe server (it hosts the sessions that run on
  *   its machine) and the primary is its client, so frames go primary to daemon as client frames
  *   (call, subscribe, unsubscribe) and daemon to primary as server frames (hello, reply, state,
  *   event, error). Nothing here knows what those frames say.
@@ -136,7 +136,7 @@ export interface MachineFacts {
 }
 
 /**
- * What the daemon can be asked over the pipe, beyond the `sessions.*` actions every eta server
+ * What the daemon can be asked over the pipe, beyond the `sessions.*` actions every Touko server
  * has: `machine.<action>` calls. They are quick ones. The pipe applies a connection's frames in
  * order, so anything that can take long (a run, a script) is a `svc` call instead
  * (`DaemonServiceParams`), which runs alongside.
@@ -308,7 +308,7 @@ export interface OpenSessionArgs {
   conversationId: string;
   /**
    * The external runtime the session runs on (`claude`, `codex`, ...), on the daemon's machine;
-   * absent means eta's own loop. A session on another runtime than this is made again.
+   * absent means Touko's own loop. A session on another runtime than this is made again.
    */
   runtime?: string;
   /** `provider:modelId` (`runtime:modelId` on an external runtime). */
@@ -326,7 +326,7 @@ export interface OpenSessionArgs {
   tools: ToolSpec[];
   /** The plugins the agent has that can run, sent ahead with `pluginPut`. */
   plugins?: OpenedPlugin[];
-  /** The secrets a session on eta's own loop must not pass on; kept in memory. */
+  /** The secrets a session on Touko's own loop must not pass on; kept in memory. */
   redactions?: Redaction[];
   /**
    * The primary's akhook layers, as text: rules the daemon applies after its own user and project

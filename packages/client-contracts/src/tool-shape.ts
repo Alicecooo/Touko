@@ -3,7 +3,7 @@ import { createPatch } from "diff";
 import { commandOf } from "./run";
 
 // What a tool call was, read from the shape of what it was called with rather than from its name:
-// Claude Code's `Edit`, eta's `edit` and Codex's `fileChange` are one thing to a reader (a file
+// Claude Code's `Edit`, Touko's `edit` and Codex's `fileChange` are one thing to a reader (a file
 // changed), and a runtime that names its tools differently still says `command` or `file_path`.
 
 /** One file a call changed, as a unified diff. */
@@ -72,11 +72,11 @@ export function shapeOf(block: ToolBlock): ToolShape {
   if (!isRecord(input)) return { kind: "other" };
   const path = str(input.file_path) ?? str(input.path) ?? "";
 
-  // eta's own edit keeps the patch it applied.
+  // Touko's own edit keeps the patch it applied.
   const applied = str(details.patch);
   if (applied !== undefined && applied !== "")
     return { kind: "patch", files: [{ path, patch: applied }] };
-  // Claude Code's Edit and MultiEdit, and eta's edit before its result is back.
+  // Claude Code's Edit and MultiEdit, and Touko's edit before its result is back.
   const pairs = editPairs(input);
   if (pairs.length > 0)
     return {
@@ -177,7 +177,7 @@ function planItems(input: Fields, details: Fields): PlanItem[] {
   // Claude Code's TodoWrite, Codex's update_plan.
   const written = list(input.todos ?? input.plan);
   if (written.length > 0) return written;
-  // eta's step tools answer with the step, or the whole list.
+  // Touko's step tools answer with the step, or the whole list.
   const listed = list(details.tasks);
   if (listed.length > 0) return listed;
   const one = item(details.task);

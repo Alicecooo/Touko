@@ -2,7 +2,7 @@
  * Codex (ChatGPT) with OpenAI's device authorization, through `@cpajs/codex-auth`: CPA's
  * management API runs this protocol only in its CLI (the user code goes to stdout). The
  * credential is handed to CPA as a regular codex credential file, which CPA refreshes from then
- * on. What is eta's here is the session the UI polls, the codes its failures are, and the usage.
+ * on. What is Touko's here is the session the UI polls, the codes its failures are, and the usage.
  */
 import type { LlmLogin } from "@touko/client-contracts";
 import type { Connector, ConnectorContext, Usage } from "./connectors";

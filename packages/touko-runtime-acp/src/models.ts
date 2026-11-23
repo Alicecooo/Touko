@@ -122,7 +122,7 @@ export function acpModels(
 ): KernelModels {
   const refuse = (): never => {
     throw new Error(
-      `${runtime} generates on its own; eta does not call its models`,
+      `${runtime} generates on its own; Touko does not call its models`,
     );
   };
   return {

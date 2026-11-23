@@ -224,7 +224,7 @@ export interface IncomingEmailInput {
   messageId: string | null;
   inReplyTo: string | null;
   references: string[];
-  eta: unknown;
+  meta: unknown;
 }
 
 export interface OutgoingEmailInput {
@@ -238,7 +238,7 @@ export interface OutgoingEmailInput {
   messageId: string;
   inReplyTo: string | null;
   references: string[];
-  eta: unknown;
+  meta: unknown;
   status: EmailMessageStatus;
   error?: string | null;
 }
@@ -444,8 +444,8 @@ export class EmailStore {
     }
     const now = Date.now();
     const logicalThreadId =
-      input.eta && typeof input.eta === "object"
-        ? String((input.eta as Record<string, unknown>).mailThreadId ?? "")
+      input.meta && typeof input.meta === "object"
+        ? String((input.meta as Record<string, unknown>).mailThreadId ?? "")
         : "";
     let thread = this.findThreadForReply(
       input.accountId,
@@ -511,7 +511,7 @@ export class EmailStore {
           input.messageId,
           input.inReplyTo,
           JSON.stringify(input.references),
-          JSON.stringify(input.eta),
+          JSON.stringify(input.meta),
           now,
         );
     })();
@@ -548,7 +548,7 @@ export class EmailStore {
           input.messageId,
           input.inReplyTo,
           JSON.stringify(input.references),
-          JSON.stringify(input.eta),
+          JSON.stringify(input.meta),
           input.error ?? null,
           now,
         );

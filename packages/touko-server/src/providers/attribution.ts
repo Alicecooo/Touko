@@ -14,8 +14,8 @@ export function attributionHeaders(
   const defaults: Record<string, string> = { "User-Agent": TOUKO_USER_AGENT };
   // Attribution is scoped to the official endpoint, never a look-alike or a custom proxy.
   if (new URL(baseUrl).origin === "https://openrouter.ai") {
-    defaults["HTTP-Referer"] = "https://github.com/0xfe-project/eta";
-    defaults["X-OpenRouter-Title"] = "Eta";
+    defaults["HTTP-Referer"] = "https://github.com/Alicecooo/Touko";
+    defaults["X-OpenRouter-Title"] = "Touko";
   }
   return applyProviderHeaders(defaults, sanitizeProviderHeaders(configured));
 }

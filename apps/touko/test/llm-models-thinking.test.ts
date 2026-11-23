@@ -1,5 +1,5 @@
 /**
- * eta's own models never take `ultra` (#624): it is an external runtime's level, the gateway's
+ * Touko's own models never take `ultra` (#624): it is an external runtime's level, the gateway's
  * effort words are read through a list that does not have it, and pi-ai has no word for it.
  */
 import { thinkingLevelsFor } from "@touko/core";

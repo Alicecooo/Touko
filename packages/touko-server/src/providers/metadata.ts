@@ -169,7 +169,7 @@ export function parseModelsDevModel(
   }
   if (model.reasoning === true && Array.isArray(entry.reasoning_options)) {
     // `effort` options name the levels the model takes; `none` among them is its off switch.
-    // A `toggle` or a token budget names no level eta could send, so it adds none.
+    // A `toggle` or a token budget names no level Touko could send, so it adds none.
     const values = new Set<string>();
     for (const option of entry.reasoning_options as unknown[]) {
       const { type, values: listed } = (option ?? {}) as {

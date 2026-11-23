@@ -10,7 +10,7 @@ export function folderName(path: string): string {
  * Where a project is, as one line: its path, with the machine's name in front when that machine is
  * not the primary (`gpu-box:/home/eric/training`).
  *
- * A path is unique only per machine, so `eta` on the primary and `eta` on a daemon at the same path
+ * A path is unique only per machine, so `Touko` on the primary and `Touko` on a daemon at the same path
  * would otherwise read the same. Someone with one machine never sees a prefix. `short` is the path
  * as its machine writes it (`display`: `~/…` under that machine's home, by its rules), which the
  * host works out; nothing here takes a path apart. The machine list can arrive after the projects:

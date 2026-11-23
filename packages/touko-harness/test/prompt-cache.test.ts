@@ -11,8 +11,8 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_SYSTEM_PROMPT } from "../src/prompts";
 import {
-  composeEtaSystemPrompt,
-  splitEtaPromptSections,
+  composeToukoSystemPrompt,
+  splitToukoPromptSections,
 } from "../src/prompts/composer";
 import { formatSkillsForSystemPrompt } from "../src/prompts/skills-block";
 
@@ -31,13 +31,13 @@ describe("the stable prefix", () => {
       skills: skillsBlock,
       platform: "<platform>paths</platform>",
     };
-    const first = composeEtaSystemPrompt(DEFAULT_SYSTEM_PROMPT, {
+    const first = composeToukoSystemPrompt(DEFAULT_SYSTEM_PROMPT, {
       ...stable,
       goal: { objective: "port the harness", status: "active" },
       tasks: [{ id: "t1", content: "the composer", status: "pending" }],
       memory: "<memory>\n- [1] a decision\n</memory>",
     });
-    const second = composeEtaSystemPrompt(DEFAULT_SYSTEM_PROMPT, {
+    const second = composeToukoSystemPrompt(DEFAULT_SYSTEM_PROMPT, {
       ...stable,
       goal: { objective: "port the harness", status: "active" },
       tasks: [
@@ -48,7 +48,7 @@ describe("the stable prefix", () => {
     });
     expect(first).not.toBe(second);
 
-    const { stable: stableParts } = splitEtaPromptSections(
+    const { stable: stableParts } = splitToukoPromptSections(
       DEFAULT_SYSTEM_PROMPT,
       stable,
     );

@@ -391,7 +391,7 @@ const KEPT_VALUE_NAMESPACES = ["pi.entry.label", "pi.session.name"];
 
 function keepsValue(namespace: string): boolean {
   // Not a reserved address: it belongs to whoever wrote it (a session, a
-  // plugin, the battery's own `eta.*` state).
+  // plugin, the battery's state).
   if (!namespace.startsWith("pi.")) return true;
   return KEPT_VALUE_NAMESPACES.includes(namespace);
 }

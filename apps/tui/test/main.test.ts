@@ -21,7 +21,7 @@ function run(args: string[]) {
     XDG_CONFIG_HOME: join(home, "xdg"),
     LANG: "C",
     // Bun itself caches transpiled source under ~/.bun when it runs a .tsx file; that is the
-    // runtime, not eta, and a compiled eta does not do it.
+    // runtime, not Touko, and a compiled Touko does not do it.
     BUN_RUNTIME_TRANSPILER_CACHE_PATH: "0",
   };
   // Pipes, not a terminal: stdin and stdout are not TTYs.

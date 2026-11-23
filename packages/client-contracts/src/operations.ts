@@ -174,7 +174,7 @@ export interface ProviderInput {
   /** Write-only; provider summaries expose hasApiKey instead. */
   apiKey?: string | null;
   headers?: import("./types").ProviderHeaders | null;
-  models: import("./types").EtaModelConfig[];
+  models: import("./types").ToukoModelConfig[];
 }
 export interface ProviderArgs {
   save: { revision: string; provider: ProviderInput };
@@ -205,7 +205,7 @@ export interface ProviderArgs {
 }
 /** What `providers.discover` answers: the models to offer, and the ones listed but not usable. */
 export interface ProviderDiscoverResult {
-  models: import("./types").EtaModelConfig[];
+  models: import("./types").ToukoModelConfig[];
   unsupported?: import("./types").UnsupportedModel[];
 }
 /**

@@ -1,5 +1,5 @@
 /**
- * An interrupted generation in the journal (eta #292).
+ * An interrupted generation in the journal (Touko #292).
  *
  * The attempt that was stopped is not history: its text never reaches the journal, a reload,
  * or the model. What does is the fact that it was stopped (one `interrupt` entry, who and why)

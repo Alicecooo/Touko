@@ -4,7 +4,7 @@
  *
  * What these pin: an agent names its runtime and a model in that runtime's names, and nothing
  * else; the editor can ask what the machine has; a conversation with such an agent is answered by
- * the runtime, tool calls included, and never by eta's own models; an edit of the model reaches
+ * the runtime, tool calls included, and never by Touko's own models; an edit of the model reaches
  * the runtime; and an agent moved to another runtime starts its conversations over.
  */
 import type { CompactionOutcome, Runtime, Session } from "@botiverse/oar";
@@ -27,10 +27,10 @@ import { say, scriptedModels } from "./support/models";
 import { remoteWorld, sessionOf } from "./support/remote";
 import { world } from "./support/world";
 
-/** A host whose Claude Code is a script, and whose eta models must never be asked. */
+/** A host whose Claude Code is a script, and whose Touko models must never be asked. */
 async function onClaude(
   turn: (turn: ScriptedTurn) => void | Promise<void>,
-): Promise<{ w: World; turns: ScriptedTurn[]; etaRequests: unknown[] }> {
+): Promise<{ w: World; turns: ScriptedTurn[]; toukoRequests: unknown[] }> {
   const turns: ScriptedTurn[] = [];
   const { models, requests } = scriptedModels(() => {
     throw new Error("an eta model was asked");
@@ -49,10 +49,10 @@ async function onClaude(
       ]),
     }),
   });
-  return { w, turns, etaRequests: requests };
+  return { w, turns, toukoRequests: requests };
 }
 
-/** Call one of eta's tools the way Claude Code does: over the MCP server the session was given. */
+/** Call one of Touko's tools the way Claude Code does: over the MCP server the session was given. */
 async function callHostTool(
   turn: ScriptedTurn,
   name: string,
@@ -150,7 +150,7 @@ describe("an agent's runtime", () => {
 
 describe("a conversation with an agent on Claude Code", () => {
   it("is answered by the runtime, with its tool calls, and never by eta's models", async () => {
-    const { w, turns, etaRequests } = await onClaude(async (turn) => {
+    const { w, turns, toukoRequests } = await onClaude(async (turn) => {
       turn.say("Let me look. ");
       await turn.tool("Bash", '{"command":"ls"}', () => "README.md");
       turn.say("There is a README.");
@@ -173,7 +173,7 @@ describe("a conversation with an agent on Claude Code", () => {
     expect(turns[0]!.input).toContain("what is here?");
     expect(turns[0]!.options.model).toBe("sonnet");
     expect(turns[0]!.options.appendSystemPrompt).toContain("Be terse.");
-    expect(etaRequests).toEqual([]);
+    expect(toukoRequests).toEqual([]);
   });
 
   it("an edit of the agent's model reaches the runtime", async () => {
@@ -382,7 +382,7 @@ describe("eta's tools, called by an agent on Claude Code", () => {
 });
 
 describe("eta's tools, on eta and on Claude Code", () => {
-  /** What eta's model is given of a tool, as JSON: what reaches a provider. */
+  /** What Touko's model is given of a tool, as JSON: what reaches a provider. */
   interface Definition {
     name: string;
     description: string;
@@ -390,13 +390,13 @@ describe("eta's tools, on eta and on Claude Code", () => {
   }
 
   it("are defined once: the MCP listing is what the eta runtime gives its model, field by field", async () => {
-    const etaTools: Definition[] = [];
+    const toukoTools: Definition[] = [];
     const { models } = scriptedModels(() => say("ok"));
     const stream = models.streamSimple.bind(models);
     models.streamSimple = (model, context, options) => {
-      if (etaTools.length === 0)
+      if (toukoTools.length === 0)
         for (const tool of context.tools ?? [])
-          etaTools.push(
+          toukoTools.push(
             JSON.parse(
               JSON.stringify({
                 name: tool.name,
@@ -461,8 +461,8 @@ describe("eta's tools, on eta and on Claude Code", () => {
       await w.settled(chat, (await w.send(chat, "hello")).replies[0]!.id);
     }
 
-    const byName = new Map(etaTools.map((tool) => [tool.name, tool]));
-    // Claude Code is offered only the host's tools; every one of them is one eta's model has too.
+    const byName = new Map(toukoTools.map((tool) => [tool.name, tool]));
+    // Claude Code is offered only the host's tools; every one of them is one Touko's model has too.
     expect(served.length).toBeGreaterThan(0);
     expect(served.map((tool) => tool.name)).toEqual(
       expect.arrayContaining(["draft_task", "create_task", "list_tasks"]),

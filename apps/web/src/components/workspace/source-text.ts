@@ -1,4 +1,4 @@
-import type { EtaModelConfig } from "@touko/client-contracts";
+import type { ToukoModelConfig } from "@touko/client-contracts";
 import type { Source, SourceStatus } from "@/queries/sources";
 import { translate } from "@/lib/i18n";
 
@@ -51,7 +51,7 @@ export function formatContext(tokens: number | undefined): string {
 }
 
 /** Tags for what a model can do; nothing when nothing is known. */
-export function abilityTags(model: EtaModelConfig): string[] {
+export function abilityTags(model: ToukoModelConfig): string[] {
   return [
     ...(model.reasoning === true
       ? [translate("providers:models.reasoning")]

@@ -91,7 +91,7 @@ export class PathRules {
     return rest.startsWith("..") || this.#p.isAbsolute(rest) ? undefined : rest;
   }
 
-  /** `~/Developer/eta` (Windows: `~\Developer\eta`) under the home; the path itself elsewhere. */
+  /** `~/Developer/Touko` (Windows: `~\Developer\Touko`) under the home; the path itself elsewhere. */
   display(path: string): string {
     const rest = this.#inHome(path);
     if (rest === undefined) return path;

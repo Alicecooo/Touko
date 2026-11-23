@@ -205,7 +205,7 @@ export class Plugins {
   }
 
   /**
-   * The MCP servers eta's own loop gets from an agent's plugins, on this machine: one source per
+   * The MCP servers Touko's own loop gets from an agent's plugins, on this machine: one source per
    * plugin, `plugin:<name>`, for `McpHost` to put before the user's and the project's files. An
    * agent on an external runtime has none here; its runtime is given them (`runtimeExtrasFor`).
    */
@@ -300,7 +300,7 @@ export class Plugins {
       opened.push({
         name: entry.name,
         hash: entry.hash!,
-        // An external runtime and eta's own loop both start the servers on the machine.
+        // An external runtime and Touko's own loop both start the servers on the machine.
         servers: serversConfig(entry.plugin!, this.rows.values(entry.name)),
       });
     }
@@ -378,7 +378,7 @@ export class Plugins {
           headers: Object.keys(binding?.headers ?? {}),
           problem: serverSupported(server)
             ? null
-            : "legacy HTTP+SSE: external runtimes skip it; eta's own loop takes it",
+            : "legacy HTTP+SSE: external runtimes skip it; Touko's own loop takes it",
         };
       }),
       requires,

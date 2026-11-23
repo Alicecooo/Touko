@@ -243,8 +243,8 @@ export interface CreateSessionOptions {
   model?: string | undefined;
   /**
    * The external runtime that answers in this session (see `SessionMeta.runtime`); absent, or
-   * `eta`, means eta's own loop. Such a session takes no model or thinking level from the
-   * settings: those name eta's models, and the runtime has its own.
+   * `touko`, means Touko's own loop. Such a session takes no model or thinking level from the
+   * settings: those name Touko's models, and the runtime has its own.
    */
   runtime?: string | undefined;
 }
@@ -312,7 +312,7 @@ export class SessionManager {
       options.runtime === undefined || options.runtime === "touko"
         ? undefined
         : options.runtime;
-    // The settings name eta's own levels; a runtime session has its own. No model comes from them:
+    // The settings name Touko's own levels; a runtime session has its own. No model comes from them:
     // a session without one is told so when it first runs.
     const settings =
       runtime === undefined ? ((await this.settings?.()) ?? {}) : {};
@@ -609,7 +609,7 @@ export class SessionManager {
    * that are the runtime's own business: no file and shell tools, no memory, no compaction, no
    * subagents. The runtime has all of those itself; `/compact` asks it (`compactRuntime`).
    *
-   * The runtime keeps its own system prompt, so the words of eta's it needs reach it through
+   * The runtime keeps its own system prompt, so the words of Touko's it needs reach it through
    * `agentPrompt`, the platform briefing written for it among them.
    */
   private async openRuntimeSession(
@@ -629,7 +629,7 @@ export class SessionManager {
       resume: meta.runtimeSession,
       mcpServers: extras?.mcpServers,
       launchArgs: extras?.launchArgs,
-      // Same channel, same order as an eta session's platform section: who it is, then the app.
+      // Same channel, same order as a Touko session's platform section: who it is, then the app.
       agentPrompt: () => {
         const parts = [
           ...(agentPrompt === undefined ? [] : [agentPrompt]),
@@ -667,7 +667,7 @@ export class SessionManager {
               onAnswer: (payload) => recordAnswer?.(payload),
             });
       // The host's own tools run here too. They reach the session's directory through the
-      // tools' own cwd, not through an environment: eta's file and shell tools belong to the
+      // tools' own cwd, not through an environment: Touko's file and shell tools belong to the
       // runtime in such a session, not to the host.
       const session = await openSession({
         storage: (await this.store.open(meta.id))!.storage,
@@ -685,11 +685,11 @@ export class SessionManager {
         };
       }
       // What the host adds to the toolset (an approval list, redaction) holds here as well: the
-      // runtime reaches the host's tools through the same chain an eta session's model does.
+      // runtime reaches the host's tools through the same chain a Touko session's model does.
       for (const middleware of this.toolMiddleware?.({ meta, session }) ?? []) {
         session.kernel.tools.use(middleware);
       }
-      // The host attaches its tools and starts the pump, here as in an eta session.
+      // The host attaches its tools and starts the pump, here as in a Touko session.
       const hostTools = this.sessionTools?.({ meta, session }) ?? [];
       registerSessionTools(session, hostTools);
       await this.sessionAttach?.({ meta, session });
@@ -830,5 +830,5 @@ function titleForFork(title: string | undefined): string {
 /** A fresh session id in the shape the app has always used. */
 export function newSessionId(): string {
   const random = Math.random().toString(36).slice(2, 8);
-  return `eta-${Date.now().toString(36)}${random}`;
+  return `touko-${Date.now().toString(36)}${random}`;
 }

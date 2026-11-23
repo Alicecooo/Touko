@@ -109,7 +109,7 @@ export interface SessionSettings {
 export const messageOf = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
 
-/** The runtime a session's row names; a row that names none runs on eta's own loop. */
+/** The runtime a session's row names; a row that names none runs on Touko's own loop. */
 const runtimeOf = (runtime: string | undefined): string => runtime ?? "touko";
 
 /** A session in this process. */

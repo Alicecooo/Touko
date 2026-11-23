@@ -24,7 +24,7 @@ const agent = (
   name,
   instructions: "",
   persona,
-  runtime: "eta",
+  runtime: "touko",
   model: "anthropic:claude-opus-5-5",
   thinkingLevel: null,
   machineId: null,
@@ -88,7 +88,7 @@ const project = (id: string, name: string, machineId: string): ProjectView => ({
 });
 
 export const PROJECTS: ProjectView[] = [
-  project("eta", "eta", "mac-studio"),
+  project("touko", "touko", "mac-studio"),
   project("site", "Website", "mb-air"),
 ];
 
@@ -128,7 +128,7 @@ export const CONVERSATIONS: ConversationSummary[] = [
   conversation(
     "wire",
     "wire reconnect",
-    "eta",
+    "touko",
     "group",
     [member("agent-ache", "waiting_for_input"), member("agent-mori", "queued")],
     {
@@ -139,13 +139,13 @@ export const CONVERSATIONS: ConversationSummary[] = [
         "The migration will lock the message table for about 40 seconds; you'll need to decide.",
     },
   ),
-  conversation("board", "Task board redesign", "eta", "group", [
+  conversation("board", "Task board redesign", "touko", "group", [
     member("agent-mori", "working"),
   ]),
   conversation(
     "artifacts",
     "Artifact version",
-    "eta",
+    "touko",
     "group",
     [member("agent-ache", "idle"), member("agent-xiaoman", "idle")],
     {

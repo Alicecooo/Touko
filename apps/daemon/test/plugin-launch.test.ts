@@ -301,7 +301,7 @@ describe("skills on an external runtime", () => {
     );
     await mkdir(join(root, "skills", "bad"));
     await writeFile(join(root, "skills", "bad", "SKILL.md"), "no frontmatter");
-    // What a Claude plugin may hold: eta supports none of it, so it must not get through.
+    // What a Claude plugin may hold: Touko supports none of it, so it must not get through.
     await mkdir(join(root, "hooks"));
     await writeFile(join(root, "hooks", "hooks.json"), "{}");
     await mkdir(join(root, "commands"));

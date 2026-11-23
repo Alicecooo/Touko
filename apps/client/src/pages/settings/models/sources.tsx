@@ -3,7 +3,7 @@ import type {
   LlmLogin,
   ProviderKind,
 } from "@touko/client-contracts";
-import { modelSource } from "@touko/client-contracts";
+import { MODEL_SOURCES, modelSource } from "@touko/client-contracts";
 import { cleanup, Clipboard, effect, openUrl, Scroll, signal, View } from "nsh";
 import {
   Button,
@@ -136,7 +136,7 @@ export function ModelSources(props: {
                   </Label>
                 </View>
                 <Button
-                  label="Eta Token Plan"
+                  label={MODEL_SOURCES.eta.name}
                   end="right"
                   size={40}
                   style={{ justifyContent: "space-between" }}
@@ -146,7 +146,7 @@ export function ModelSources(props: {
                   }}
                 />
                 <Label size={12} tone="muted">
-                  {uiText("etasOwnGatewayOneKeyFor")}
+                  {uiText("tokenPlanHint")}
                 </Label>
                 <Caption text={uiText("providerApiKeys")} />
                 <Each of={keySources}>

@@ -38,7 +38,7 @@ test("03: a group's run in its box, who waits near the composer, the question ov
   const app = await chat("wire");
   await app.waitFor("text:重连后先补发，再恢复实时帧。迁移也一起带上。");
   await app.waitFor("text:14 步");
-  expect(app.texts()).toContain("eta · 主理人：阿澈");
+  expect(app.texts()).toContain("touko · 主理人：阿澈");
   expect(app.texts()).toContain("写了 migrations/0042_seq.sql +20");
   expect(app.texts()).toContain("运行 bun test wire 51 pass");
   expect(app.texts()).toContain("迁移会锁 message 表大约 40 秒，得你定。");
@@ -156,7 +156,7 @@ test("03i: a failed command says how, and where the rest is", async () => {
   await app.waitFor("text:退出 1");
   await app.press("text:/expected seq 41/");
   await app.waitFor(
-    "text:输出太长，只保留了一部分；完整输出在 /tmp/eta/out-41.log",
+    "text:输出太长，只保留了一部分；完整输出在 /tmp/touko/out-41.log",
   );
   expect(app.texts()).toContain("退出 1");
   await app.waitFor("id:tool-image");

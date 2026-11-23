@@ -49,7 +49,7 @@ describe("the print listener", () => {
       null,
       undefined,
       "touko:print",
-      { type: "eta:Print" },
+      { type: "touko:Print" },
       { type: "print" },
       ["touko:print"],
       { kind: "touko:print" },

@@ -1,5 +1,5 @@
 /**
- * Eta Token Plan: eta's own gateway, an OpenAI Chat Completions endpoint whose ids are other
+ * Eta Token Plan: Touko's own gateway, an OpenAI Chat Completions endpoint whose ids are other
  * makers' models (`claude-sonnet-5`).
  *
  * The gateway is a scripted stand-in with the real one's answers: `/models` refuses a wrong key
@@ -132,7 +132,7 @@ describe("models.dev by model id (Eta Token Plan)", () => {
         { id: "kimi-k3", name: "Kimi K3 (mirror)", contextWindow: 131072 },
       ],
     });
-    // A custom endpoint at another address is no gateway of eta's: nothing is guessed.
+    // A custom endpoint at another address is no gateway of Touko's: nothing is guessed.
     for (const reference of [
       { kind: "eta", baseUrl: "https://proxy.example/v1" },
       { kind: "openai-compatible", baseUrl: "https://proxy.example/v1" },

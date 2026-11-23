@@ -16,11 +16,11 @@ import type { Entry } from "@touko/core/session";
 import type { Usage } from "@touko/core/storage";
 import { describe, expect, it } from "vitest";
 import {
-  etaCompaction,
   planCompaction,
   SUMMARIZATION_PROMPT,
   SUMMARIZATION_SYSTEM_PROMPT,
   SUMMARY_FOLD_LIMIT,
+  toukoCompaction,
   TURN_PREFIX_SUMMARIZATION_PROMPT,
   UNTRUSTED_SUMMARY_NOTE,
 } from "../src/index";
@@ -193,7 +193,7 @@ describe("the cut", () => {
   it("keeps the recent tail and summarizes what is left", async () => {
     const messages = longHistory();
     const { ask, calls } = asker(["notes"]);
-    const outcome = await etaCompaction().summarize(request(messages, ask));
+    const outcome = await toukoCompaction().summarize(request(messages, ask));
 
     expect(outcome?.summary).toContain("notes");
     // The retained tail is a suffix of the history, and a real part of it.
@@ -222,7 +222,7 @@ describe("the cut", () => {
     messages.push(toolCall, toolResult);
     messages.push(user("the last question"), answer("the last answer"));
     const { ask } = asker(["notes"]);
-    const outcome = await etaCompaction().summarize(request(messages, ask));
+    const outcome = await toukoCompaction().summarize(request(messages, ask));
 
     const kept = outcome!.retainedTail;
     expect(kept.length).toBeGreaterThan(0);
@@ -271,7 +271,7 @@ describe("nothing to summarize", () => {
       },
     ];
     const { ask, calls } = asker([]);
-    const outcome = await etaCompaction().summarize(
+    const outcome = await toukoCompaction().summarize(
       request(messages, ask, {
         entries,
         settings: {
@@ -316,7 +316,7 @@ describe("incremental summaries", () => {
     const { ask, calls } = asker([
       "## Goal\nship the compaction\n\n## Progress\n- [x] cut the history",
     ]);
-    const outcome = await etaCompaction().summarize(
+    const outcome = await toukoCompaction().summarize(
       request(messages, ask, { entries }),
     );
 
@@ -331,7 +331,7 @@ describe("incremental summaries", () => {
 
   it("uses the first-time prompt when there are no previous notes", async () => {
     const { ask, calls } = asker(["notes"]);
-    await etaCompaction().summarize(request(longHistory(), ask));
+    await toukoCompaction().summarize(request(longHistory(), ask));
     const prompt = JSON.stringify(calls[0]!.messages);
     expect(prompt).not.toContain("<previous-summary>");
     expect(prompt).toContain(SUMMARIZATION_PROMPT.split("\n")[0]!.slice(0, 40));
@@ -350,7 +350,7 @@ describe("folding a history the window cannot hold", () => {
       "piece 4",
       "piece 5",
     ]);
-    const outcome = await etaCompaction().summarize(
+    const outcome = await toukoCompaction().summarize(
       request(messages, ask, {
         contextWindow: 4_000,
         settings: {
@@ -382,7 +382,7 @@ describe("folding a history the window cannot hold", () => {
     // shape), along with everything after it.
     const messages = longHistory(200, 2_000);
     const { ask, calls } = asker([]);
-    const outcome = await etaCompaction().summarize(
+    const outcome = await toukoCompaction().summarize(
       request(messages, ask, {
         contextWindow: 4_000,
         settings: {
@@ -409,7 +409,7 @@ describe("when there is nothing to compact", () => {
     // nothing to replace, so nothing to ask.
     const messages = [user("one question"), answer("one answer")];
     const { ask, calls } = asker([]);
-    const outcome = await etaCompaction().summarize(
+    const outcome = await toukoCompaction().summarize(
       request(messages, ask, {
         settings: {
           enabled: true,
@@ -445,7 +445,7 @@ describe("when there is nothing to compact", () => {
       },
     ];
     const { ask, calls } = asker([]);
-    const outcome = await etaCompaction().summarize(
+    const outcome = await toukoCompaction().summarize(
       request(messages, ask, { entries }),
     );
     expect(outcome).toBeUndefined();
@@ -456,7 +456,7 @@ describe("when there is nothing to compact", () => {
 describe("when the summarizer refuses", () => {
   it("declines on an abort, leaving the decision to the caller", async () => {
     const { ask } = asker(["never used"], "aborted");
-    const outcome = await etaCompaction().summarize(
+    const outcome = await toukoCompaction().summarize(
       request(longHistory(), ask),
     );
     expect(outcome).toBeUndefined();
@@ -487,7 +487,7 @@ describe("when the summarizer refuses", () => {
         timestamp: 0,
       } as unknown as AssistantMessage;
     };
-    const outcome = await etaCompaction().summarize(request(history, ask));
+    const outcome = await toukoCompaction().summarize(request(history, ask));
     expect(prompts).toHaveLength(2);
     expect(prompts[0]).toContain("flagged tool output");
     expect(prompts[1]).not.toContain("flagged tool output");
@@ -512,7 +512,7 @@ describe("when the summarizer refuses", () => {
       ]).flat(),
     ];
     const { ask } = asker([], "error");
-    const outcome = await etaCompaction().summarize(
+    const outcome = await toukoCompaction().summarize(
       request(messages, ask, {
         settings: {
           enabled: true,
@@ -530,7 +530,7 @@ describe("when the summarizer refuses", () => {
 
   it("digests the history when the request fails, rather than losing it", async () => {
     const { ask, calls } = asker(["never used"], "error");
-    const outcome = await etaCompaction().summarize(
+    const outcome = await toukoCompaction().summarize(
       request(longHistory(), ask),
     );
     expect(calls).toHaveLength(1);
@@ -557,7 +557,7 @@ describe("a split turn", () => {
       );
     }
     const { ask, calls } = asker(["history notes", "prefix notes"]);
-    const outcome = await etaCompaction().summarize(
+    const outcome = await toukoCompaction().summarize(
       request(messages, ask, {
         settings: {
           enabled: true,
@@ -603,7 +603,7 @@ describe("what the summary carries", () => {
       answer("ack"),
     ];
     const { ask } = asker(["notes"]);
-    const outcome = await etaCompaction().summarize(
+    const outcome = await toukoCompaction().summarize(
       request(messages, ask, {
         settings: { enabled: true, reserveTokens: 100, keepRecentTokens: 10 },
       }),
@@ -623,7 +623,7 @@ describe("what the summary carries", () => {
 
   it("asks with the token budget the reserve allows", async () => {
     const { ask, calls } = asker(["notes"]);
-    await etaCompaction().summarize(
+    await toukoCompaction().summarize(
       request(longHistory(), ask, {
         settings: {
           enabled: true,
@@ -638,7 +638,7 @@ describe("what the summary carries", () => {
 
   it("passes the thinking level through when it is on", async () => {
     const { ask, calls } = asker(["notes"]);
-    await etaCompaction().summarize(
+    await toukoCompaction().summarize(
       request(longHistory(), ask, { thinkingLevel: "high" }),
     );
     expect(calls[0]!.reasoning).toBe("high");
@@ -646,7 +646,7 @@ describe("what the summary carries", () => {
 
   it("carries a manual compaction's extra focus into the prompt", async () => {
     const { ask, calls } = asker(["notes"]);
-    await etaCompaction().summarize(
+    await toukoCompaction().summarize(
       request(longHistory(), ask, {
         reason: "manual",
         customInstructions: "focus on the migration plan",

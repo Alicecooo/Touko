@@ -1,6 +1,6 @@
 import type { AgentView, ConversationSummary } from "@touko/client-contracts";
 
-// Captain is eta's own agent, which the host makes when it starts, with a private conversation of
+// Captain is Touko's own agent, which the host makes when it starts, with a private conversation of
 // its own. It is not one of the agents a person creates, edits or picks, and the desktop keeps it
 // out of those lists too (its own section stands at the head of the sidebar). The TUI has no place
 // for Captain yet, so its lists leave it out. Names are another matter: Captain speaks in groups,

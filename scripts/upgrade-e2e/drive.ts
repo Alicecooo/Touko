@@ -143,7 +143,10 @@ function run(
   });
 }
 
-const eta = (args: string[], env: Record<string, string> = {}): Promise<Ran> =>
+const runHost = (
+  args: string[],
+  env: Record<string, string> = {},
+): Promise<Ran> =>
   run(EXE, args, {
     env: { ...(REAL ? {} : { TOUKO_RELEASES_URL: RELEASES }), ...env },
   });
@@ -623,7 +626,7 @@ const CROSS: Record<string, () => Promise<void>> = {
   "from a release to the next, by the command": async () => {
     const manifest = await seeded(FROM!);
     const before = await hostPid();
-    const { code, out } = await eta(["upgrade", TO!]);
+    const { code, out } = await runHost(["upgrade", TO!]);
     console.log(out.replace(/^/gm, "    | "));
     want("exit", code, 0);
     record("it is a new process", (await hostPid()) !== before, "same pid");
@@ -659,7 +662,7 @@ const CROSS: Record<string, () => Promise<void>> = {
     if (REAL) return;
     const manifest = await seeded(FROM!);
     renameSync(BAD_AWAY, join(BUILDS, BAD));
-    const { code, out } = await eta(["upgrade", BAD]).finally(() =>
+    const { code, out } = await runHost(["upgrade", BAD]).finally(() =>
       renameSync(join(BUILDS, BAD), BAD_AWAY),
     );
     console.log(out.replace(/^/gm, "    | "));
@@ -799,7 +802,7 @@ const SCENARIOS: Record<string, () => Promise<void>> = {
   "the command upgrades the service": async () => {
     await reset();
     const before = await hostPid();
-    const { code, out } = await eta(["upgrade", "0.9.1"]);
+    const { code, out } = await runHost(["upgrade", "0.9.1"]);
     console.log(out.replace(/^/gm, "    | "));
     want("exit", code, 0);
     await expectNew(before);
@@ -820,7 +823,7 @@ const SCENARIOS: Record<string, () => Promise<void>> = {
     await startService();
     await waitFor("/up", up);
     const before = await hostPid();
-    const { code } = await eta(["upgrade", "0.9.1"]);
+    const { code } = await runHost(["upgrade", "0.9.1"]);
     want("exit", code, 0);
     await expectNew(before);
   },
@@ -922,7 +925,7 @@ const SCENARIOS: Record<string, () => Promise<void>> = {
     write(
       "INSERT INTO task (id, title, created_at, updated_at) VALUES ('late', 'written just before', 1, 1)",
     );
-    const { code, out } = await eta(["upgrade", "0.9.2"]);
+    const { code, out } = await runHost(["upgrade", "0.9.2"]);
     console.log(out.replace(/^/gm, "    | "));
     want("exit", code, 1);
     has("it says so", out, "did not hold");
@@ -953,7 +956,7 @@ const SCENARIOS: Record<string, () => Promise<void>> = {
     copyFileSync(join(BUILDS, "0.9.1", ASSET), join(dir, ASSET));
     writeFileSync(join(dir, "SHA256SUMS"), `${"0".repeat(64)}  ${ASSET}\n`);
     const before = await hostPid();
-    const { code, out } = await eta(["upgrade", "0.9.5"]);
+    const { code, out } = await runHost(["upgrade", "0.9.5"]);
     rmSync(dir, { recursive: true, force: true });
     want("exit", code, 1);
     has("it says so", out, "checksum");
@@ -973,14 +976,14 @@ const SCENARIOS: Record<string, () => Promise<void>> = {
         "INSERT INTO task_run (id, task_id, status, created_at) VALUES ('r', 'seed', 'running', 1)",
       );
       const before = await hostPid();
-      const refused = await eta(["upgrade", "0.9.1", "--wait", "0"]);
+      const refused = await runHost(["upgrade", "0.9.1", "--wait", "0"]);
       want("exit", refused.code, 1);
       has("it names what is working", refused.out, "survives");
       want("the same process", await hostPid(), before);
 
-      const waiting = eta(["upgrade", "0.9.1"]);
+      const waiting = runHost(["upgrade", "0.9.1"]);
       await waitFor("it to wait", () => upgradeStatus()?.phase === "waiting");
-      const cancelled = await eta(["upgrade", "--cancel"]);
+      const cancelled = await runHost(["upgrade", "--cancel"]);
       want("--cancel", cancelled.code, 0);
       await finished();
       want("it was cancelled", upgradeStatus()?.state, "cancelled");
@@ -989,7 +992,7 @@ const SCENARIOS: Record<string, () => Promise<void>> = {
       want("the file is the old build", await fileVersion(), "0.9.0");
       want("no lock left", existsSync(join(DATA, "upgrade.lock")), false);
 
-      const forced = await eta(["upgrade", "0.9.1", "--force"]);
+      const forced = await runHost(["upgrade", "0.9.1", "--force"]);
       want("--force exit", forced.code, 0);
       want("the file is the new build", await fileVersion(), "0.9.1");
     },
@@ -1120,7 +1123,7 @@ const SCENARIOS: Record<string, () => Promise<void>> = {
     await reset();
     process.kill(await hostPid(), "SIGKILL");
     await sleep(1000);
-    const { code, out } = await eta(["upgrade", "0.9.1"]);
+    const { code, out } = await runHost(["upgrade", "0.9.1"]);
     console.log(out.replace(/^/gm, "    | "));
     want("exit", code, 0);
     has("it was stopped, not left to the manager", out, "Stopping the service");
@@ -1132,7 +1135,7 @@ const SCENARIOS: Record<string, () => Promise<void>> = {
   "with the service stopped only the file changes": async () => {
     await reset();
     await stopService();
-    const { code, out } = await eta(["upgrade", "0.9.1"]);
+    const { code, out } = await runHost(["upgrade", "0.9.1"]);
     console.log(out.replace(/^/gm, "    | "));
     want("exit", code, 0);
     has("it says how to start it", out, "The service is stopped");
@@ -1161,7 +1164,7 @@ const SCENARIOS: Record<string, () => Promise<void>> = {
 
   "uninstalling leaves nothing": async () => {
     await reset();
-    await eta(["upgrade", "0.9.1"]);
+    await runHost(["upgrade", "0.9.1"]);
     const removed = await uninstall();
     want("exit", removed?.code, 0);
     want("no service", await serviceState(), "absent");

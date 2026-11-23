@@ -29,7 +29,7 @@ import { Select, SelectOption } from "./select-field";
 /**
  * An artifact's page in a dialog: large on a desktop, nearly the whole
  * screen on a phone. The site runs in a sandboxed frame (an opaque origin:
- * no cookies, storage or eta API), loaded from a preview address the host
+ * no cookies, storage or Touko API), loaded from a preview address the host
  * hands out for the version; it works without cookies for an hour, and the
  * same policy holds when it is opened in a new window.
  */

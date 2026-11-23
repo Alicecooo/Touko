@@ -57,26 +57,26 @@ export interface EmailAccountInput {
 }
 
 /**
- * What one ETA agent sends another, next to the mail a person reads.
+ * What one Touko agent sends another, next to the mail a person reads.
  *
  * Two audiences in one message. `ask`, `work` and `decided` are the part the sending agent writes;
  * `from` and `human` are filled by the host that sends it, from what it already knows. The body a
  * person reads is short on purpose: it has to be auditable in one look before the human presses
  * send. The payload is the superset of it — `read_email` gives the peer this, not the body.
  */
-export interface EtaMailPayload {
+export interface ToukoMailPayload {
   protocol: "touko-mp/1";
   v: 1;
   createdAt: string;
-  from: EtaMailPayloadFrom;
-  work: EtaMailPayloadWork;
-  ask: EtaMailPayloadAsk;
-  decided: EtaMailPayloadDecided[];
-  human: EtaMailPayloadHuman;
+  from: ToukoMailPayloadFrom;
+  work: ToukoMailPayloadWork;
+  ask: ToukoMailPayloadAsk;
+  decided: ToukoMailPayloadDecided[];
+  human: ToukoMailPayloadHuman;
 }
 
 /** Who sent it and where they were standing. The host fills every field here. */
-export interface EtaMailPayloadFrom {
+export interface ToukoMailPayloadFrom {
   agentId: string | null;
   agentName: string | null;
   /** The session that sent it, on the sending side. */
@@ -95,7 +95,7 @@ export interface EtaMailPayloadFrom {
 }
 
 /** What the work is, as the sender would say it to the peer. */
-export interface EtaMailPayloadWork {
+export interface ToukoMailPayloadWork {
   /** One line: what this session is doing. */
   doing: string | null;
   repo: string | null;
@@ -105,7 +105,7 @@ export interface EtaMailPayloadWork {
 }
 
 /** What the sender is asking for. */
-export interface EtaMailPayloadAsk {
+export interface ToukoMailPayloadAsk {
   /** The human's question, close to their own words. */
   question: string | null;
   /** What the sender needs the peer's agent to do. */
@@ -115,14 +115,14 @@ export interface EtaMailPayloadAsk {
 }
 
 /** Something the sender has already settled, so that the peer does not reopen it. */
-export interface EtaMailPayloadDecided {
+export interface ToukoMailPayloadDecided {
   text: string;
   /** Where it came from: a message, a task, an artifact, a path. */
   source: string | null;
 }
 
 /** What the sending human did to the body before confirming it. */
-export interface EtaMailPayloadHuman {
+export interface ToukoMailPayloadHuman {
   /** The final body, when the human changed it. Carried so the agent side never loses it. */
   note: string | null;
   edited: boolean;
@@ -145,7 +145,7 @@ export interface EmailMetaView {
   signaturePresent: boolean;
   signatureValid: boolean | null;
   decodeError: string | null;
-  payload: EtaMailPayload | null;
+  payload: ToukoMailPayload | null;
 }
 
 export type EmailMetaCarrier = "header" | "alt" | "logo" | "none";

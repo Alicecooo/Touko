@@ -31,7 +31,7 @@ Architecture notes:
 - [Web](architecture/web.md): `web_fetch` and `web_search`, in the host process; SSRF guard, paging, the SearXNG it runs
 - [Tasks](architecture/tasks.md): an agent proposes, the user confirms, the same agent executes in a fresh session
 - [Tasks, artifacts and routines](architecture/tasks-artifacts-routines.md)
-- [TUI](architecture/tui.md): the terminal interface `eta`, its connection, settings files and how to add a command or a screen; [commands](tui/commands.md)
+- [TUI](architecture/tui.md): the terminal interface `Touko`, its connection, settings files and how to add a command or a screen; [commands](tui/commands.md)
 
 UI conventions live in [DESIGN.md](../DESIGN.md) and [apps/web/AGENTS.md](../apps/web/AGENTS.md).
 
@@ -80,7 +80,7 @@ Or run the host by hand:
 
 ```sh
 bun run --cwd apps/web build
-HOME=/var/lib/eta bun apps/touko/src/main.ts --web-dir apps/web/dist --host 0.0.0.0 --port 8787
+HOME=/var/lib/Touko bun apps/touko/src/main.ts --web-dir apps/web/dist --host 0.0.0.0 --port 8787
 ```
 
 To build the daemon on its own:

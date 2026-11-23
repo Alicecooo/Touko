@@ -31,7 +31,7 @@ function AgentRow({ agent }: { agent: AgentView }) {
   const instructions = agent.instructions.trim();
   const catalog = useModelAvailability(agent);
   // An external runtime (Claude Code, Codex, ...) names its models itself, on the machine the
-  // agent runs on. The catalog here only knows eta's providers, so it has no say on them: the
+  // agent runs on. The catalog here only knows Touko's providers, so it has no say on them: the
   // model is shown as the agent has it, and never as gone.
   const external = agent.runtime !== "touko";
   const availability: ModelAvailability = external
@@ -140,7 +140,7 @@ function AgentRow({ agent }: { agent: AgentView }) {
 export function AgentSettings() {
   const { t: translateText } = useTranslation(["agents", "common"] as const);
   const { agents: all, loaded, error, openEditor } = useAgents();
-  // Captain is eta's own agent, with its own place at the head of the sidebar; the host refuses to
+  // Captain is Touko's own agent, with its own place at the head of the sidebar; the host refuses to
   // edit or delete it as an ordinary agent, so a row here would only offer actions that fail.
   const agents = all.filter((agent) => agent.systemRole !== "captain");
 

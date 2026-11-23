@@ -1,5 +1,4 @@
 import type {
-  EtaModelConfig,
   LlmAccounts,
   LlmConnection,
   LlmModel,
@@ -11,6 +10,7 @@ import type {
   ProviderRefreshResult,
   ProviderSummary,
   ProvidersView,
+  ToukoModelConfig,
 } from "@touko/client-contracts";
 import { QueryClient } from "@tanstack/react-query";
 import { MODEL_SOURCES } from "@touko/client-contracts";
@@ -451,7 +451,7 @@ describe("the model sources list", () => {
               contextWindow: 64000,
               overrides: { name: "Mine" },
               defaultThinking: "high",
-            } as EtaModelConfig,
+            } as ToukoModelConfig,
           ],
           hasApiKey: false,
         }),
@@ -781,14 +781,13 @@ describe("Eta Token Plan", () => {
       { id: "gpt-5.4", api: "openai-completions" },
     ],
   };
-  const etaButton = () => find("[role=dialog] button", /Eta Token Plan/);
+  const tokenPlanButton = () => find("[role=dialog] button", /Eta Token Plan/);
 
-  it("sits above every group as the recommended source, with Eta's own mark", async () => {
+  it("sits above every group as the recommended source, with the gateway logo", async () => {
     await render();
     await click(/添加来源/);
-    const card = etaButton();
+    const card = tokenPlanButton();
     expect(card.textContent).toContain("推荐");
-    expect(card.textContent).toContain("Eta 自家网关");
     const firstGroup = document.querySelector("[role=dialog] section")!;
     expect(
       card.compareDocumentPosition(firstGroup) &

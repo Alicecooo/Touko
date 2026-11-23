@@ -158,7 +158,7 @@ function setRun(
     ...row,
     description: "",
     artifacts: [],
-    projectId: "eta",
+    projectId: "touko",
     workspace: { mode: "worktree", base: null, path: null, branch: null },
     originConversationId: null,
     runs: [run],

@@ -70,15 +70,15 @@ export const updatesMessages = {
     "正在下载 {{percentage}}%",
   ],
   downloadUpdate: ["Download update", "下载更新"],
-  etaDownloadsTheReleaseBacksUp: [
+  toukoDownloadsTheReleaseBacksUp: [
     "Touko downloads the release, backs up the data, and restarts the Host. The Host is briefly unavailable during restart.",
     "Touko 会下载新版本、备份数据并重启主机。重启期间，主机会暂时无法连接。",
   ],
-  etaQuitsSwapsInTheNew: [
+  toukoQuitsSwapsInTheNew: [
     "Touko quits, swaps in the new version and opens again. The Host on this computer restarts with it and is unreachable for some seconds. If it doesn’t work, the old version opens as before.",
     "Touko 会退出，换成新版本后重新打开。这台电脑上的 host 也会跟着重启，大约几十秒连不上。没成功的话旧版本照常打开。",
   ],
-  etaQuitsSwapsInTheNewVersion: [
+  toukoQuitsSwapsInTheNewVersion: [
     "Touko quits, swaps in the new version and opens again. The remote Host keeps running.",
     "Touko 会退出、替换为新版本并重新打开。远程主机会继续运行。",
   ],

@@ -6,7 +6,7 @@ import type {
 /**
  * The primary as the client of a daemon's pipe.
  *
- * A daemon is an eta server: the same frames a browser sends the primary, the primary sends it.
+ * A daemon is a Touko server: the same frames a browser sends the primary, the primary sends it.
  * This is the client half of that, over the link's `pipe` channel. It does three things: calls
  * (with a deadline, and with a cut link failing them as unknown), subscriptions (the daemon's
  * `state` and `event` frames go to whoever asked), and the hello that says the pipe is ready.

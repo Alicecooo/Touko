@@ -1,5 +1,5 @@
 /**
- * Memory (ported from eta-agent's `test/eta/memory-persona.test.ts`).
+ * Memory (ported from eta-agent's `test/Touko/memory-persona.test.ts`).
  *
  * The notes are a small untrusted file per project, in three fixed sections, and
  * every rule here exists because of something that goes wrong without it: ids
