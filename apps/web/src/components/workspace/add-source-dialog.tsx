@@ -48,7 +48,7 @@ type SourcePreset =
   | { id: string; group: "subscription" | "key"; connector: string }
   | {
       id: string;
-      group: "recommended" | "key" | "custom";
+      group: "key" | "custom";
       kind: ProviderKind;
       baseUrl: string;
       /** The address and protocol are the person's: the custom endpoint and the local server. */
@@ -61,13 +61,13 @@ const LOCAL_URL = "http://127.0.0.1:11434/v1";
 const keyPresets = (models: string): SourcePreset[] =>
   (Object.keys(MODEL_SOURCES) as ProviderKind[])
     .filter((kind) => {
+      if (kind === "eta") return false;
       const source = modelSource(kind);
       return source?.auth === "key" && source.models === models;
     })
     .map((kind) => ({
       id: kind,
-      // The recommended gateway sits above the other sources.
-      group: kind === "eta" ? "recommended" : "key",
+      group: "key",
       kind,
       baseUrl: modelSource(kind)?.baseUrl ?? "",
     }));
@@ -197,31 +197,8 @@ function PresetGrid({ onPick }: { onPick: (preset: SourcePreset) => void }) {
       !("connector" in preset) ||
       llm.connectors.some((connector) => connector.id === preset.connector),
   );
-  const recommended = offered.filter(
-    (preset) => preset.group === "recommended",
-  );
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
-      {recommended.map((preset) => {
-        const name = presetName(preset, llm.connectors);
-        return (
-          <button
-            key={preset.id}
-            type="button"
-            className="flex min-w-0 items-center gap-2.5 border p-2.5 text-left text-xs duration-[60ms] ease-linear hover:bg-overlay-hover focus-visible:outline-2 focus-visible:outline-ring"
-            onClick={() => onPick(preset)}
-          >
-            <SourceLogo name={name} svg={presetLogo(preset, logos)} />
-            <span className="min-w-0 flex-1">
-              <span className="block truncate font-medium">{name}</span>
-              <span className="block truncate text-[11px] text-muted-foreground">
-                {translateText("add.presets.tokenPlanHint")}
-              </span>
-            </span>
-            <Tag>{translateText("add.recommended")}</Tag>
-          </button>
-        );
-      })}
       {GROUPS.map((group) => {
         const presets = offered.filter((preset) => preset.group === group);
         if (presets.length === 0) return null;
@@ -390,12 +367,9 @@ function AccountReady({ connector }: { connector: LlmConnector }) {
 export function AddSourceDialog({
   open,
   onOpenChange,
-  initialPreset,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  /** Opens on this preset's connect step (the empty list's way to Touko Token Plan). */
-  initialPreset?: string;
 }) {
   const { t: translateText } = useTranslation(["providers", "common"] as const);
   const formId = useId();
@@ -403,15 +377,10 @@ export function AddSourceDialog({
   const llm = useLlm();
   const save = useSaveProvider();
   const check = useCheckProviders();
-  const found = sourcePresets().find((entry) => entry.id === initialPreset);
-  const initial =
-    found === undefined || "connector" in found ? undefined : found;
-  const [step, setStep] = useState(initial === undefined ? 0 : 1);
-  const [preset, setPreset] = useState<SourcePreset | undefined>(initial);
-  const [baseUrl, setBaseUrl] = useState(initial?.baseUrl ?? "");
-  const [kind, setKind] = useState<ProviderKind>(
-    initial?.kind ?? "openai-compatible",
-  );
+  const [step, setStep] = useState(0);
+  const [preset, setPreset] = useState<SourcePreset | undefined>();
+  const [baseUrl, setBaseUrl] = useState("");
+  const [kind, setKind] = useState<ProviderKind>("openai-compatible");
   const [apiKey, setApiKey] = useState("");
   const [connecting, setConnecting] = useState(false);
   const [error, setError] = useState<string>();

@@ -63,10 +63,19 @@ export function Settings(
   );
   const mailbox = signal<EmailAccountView | "new" | undefined>(undefined);
   const phone = () => props.layout === "phone";
-  const showingProvider = () =>
-    section() === "Model services" && provider() && provider() !== "new";
+  const showingProvider = () => {
+    const selected = provider();
+    return (
+      section() === "Model services" &&
+      selected !== undefined &&
+      selected !== "new" &&
+      selected.kind !== "eta"
+    );
+  };
   const { providers, machines, email, externalAgents, summary } =
     useSettingsOverview(() => props.theme);
+  const visibleProviders = () =>
+    providers()?.providers.filter((item) => item.kind !== "eta") ?? [];
   const selectedAcp = () => {
     const selected = acpAgent();
     return externalAgents().find(
@@ -174,7 +183,7 @@ export function Settings(
                   else={
                     <If
                       when={
-                        providers()?.providers.length ||
+                        visibleProviders().length ||
                         host.section<LlmAccounts>("llm", "accounts")
                           ?.connections.length
                       }
@@ -182,10 +191,7 @@ export function Settings(
                     >
                       <Scroll style={grow} scrollbar={false}>
                         <GatewayAccounts />
-                        <Each
-                          of={providers()?.providers ?? []}
-                          key={(item) => item.id}
-                        >
+                        <Each of={visibleProviders()} key={(item) => item.id}>
                           {(item) => (
                             <SettingRow
                               icon="plugins"

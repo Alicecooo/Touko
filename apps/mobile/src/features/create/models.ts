@@ -28,18 +28,20 @@ export interface Model {
 }
 
 function modelsOf(view: ProvidersView): Model[] {
-  return view.providers.flatMap((provider) =>
-    provider.models.map(
-      (model): Model => ({
-        id: `${provider.id}:${model.id}`,
-        provider: provider.id,
-        providerName: providerLabel(provider),
-        name: model.name ?? model.id,
-        contextWindow: model.contextWindow,
-        available: !keyMissing(provider),
-      }),
-    ),
-  );
+  return view.providers
+    .filter((provider) => provider.kind !== "eta")
+    .flatMap((provider) =>
+      provider.models.map(
+        (model): Model => ({
+          id: `${provider.id}:${model.id}`,
+          provider: provider.id,
+          providerName: providerLabel(provider),
+          name: model.name ?? model.id,
+          contextWindow: model.contextWindow,
+          available: !keyMissing(provider),
+        }),
+      ),
+    );
 }
 
 const gatewayModels = (

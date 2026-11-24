@@ -3,7 +3,7 @@ import type {
   LlmLogin,
   ProviderKind,
 } from "@touko/client-contracts";
-import { MODEL_SOURCES, modelSource } from "@touko/client-contracts";
+import { modelSource } from "@touko/client-contracts";
 import { cleanup, Clipboard, effect, openUrl, Scroll, signal, View } from "nsh";
 import {
   Button,
@@ -135,19 +135,6 @@ export function ModelSources(props: {
                     {uiText("pickWhereTheModelsComeFrom")}
                   </Label>
                 </View>
-                <Button
-                  label={MODEL_SOURCES.eta.name}
-                  end="right"
-                  size={40}
-                  style={{ justifyContent: "space-between" }}
-                  onPress={() => {
-                    props.onClose();
-                    props.onCustom({ kind: "eta" });
-                  }}
-                />
-                <Label size={12} tone="muted">
-                  {uiText("tokenPlanHint")}
-                </Label>
                 <Caption text={uiText("providerApiKeys")} />
                 <Each of={keySources}>
                   {(kind) => (

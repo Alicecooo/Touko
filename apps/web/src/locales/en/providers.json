@@ -15,8 +15,7 @@
     "empty": "No model sources yet. Add one so agents have a model to run on.",
     "modelCount": "{{count}} models",
     "modelCount_one": "{{count}} model",
-    "modelCount_other": "{{count}} models",
-    "addTokenPlan": "Add {{name}}"
+    "modelCount_other": "{{count}} models"
   },
   "via": {
     "subscription": "Subscription",
@@ -48,8 +47,7 @@
     "presets": {
       "custom": "OpenAI-compatible API",
       "local": "Local models",
-      "localHint": "Ollama, LM Studio",
-      "tokenPlanHint": "One API key for models from multiple providers"
+      "localHint": "Ollama, LM Studio"
     },
     "keyLabel": "{{name}} API key",
     "keyOptional": "API key (optional)",
@@ -70,7 +68,6 @@
     "accountReady": "{{name}} is connected, with {{count}} models.",
     "accountReady_one": "{{name}} is connected, with {{count}} model.",
     "accountReady_other": "{{name}} is connected, with {{count}} models.",
-    "recommended": "Recommended",
     "getKey": "Get a key",
     "sources": {
       "commandcode": {

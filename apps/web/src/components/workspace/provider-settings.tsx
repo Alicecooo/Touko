@@ -1,7 +1,6 @@
 import type { Source } from "@/queries/sources";
 import { CaretRightIcon } from "@phosphor-icons/react/CaretRight";
 import { PlusIcon } from "@phosphor-icons/react/Plus";
-import { MODEL_SOURCES } from "@touko/client-contracts";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadError, Loading } from "@/components/states";
@@ -63,11 +62,14 @@ export function ProviderSettings() {
   const { sources, error } = useSources();
   const logos = useSourceLogos();
   const [opened, setOpened] = useState<string>();
-  // `true` opens the first step; a preset's id opens straight on its connect step.
-  const [adding, setAdding] = useState<boolean | string>(false);
+  // The add button opens the first step.
+  const [adding, setAdding] = useState(false);
   if (error) return <LoadError what={translateText("title")} error={error} />;
+  const visibleSources = sources?.filter(
+    (source) => source.type === "account" || source.provider.kind !== "eta",
+  );
   // A source that went away (removed here or elsewhere) leaves its page for the list.
-  const open = sources?.find((source) => source.key === opened);
+  const open = visibleSources?.find((source) => source.key === opened);
   if (open !== undefined)
     return (
       <SourceDetail
@@ -90,19 +92,17 @@ export function ProviderSettings() {
           {translateText("actions.add")}
         </Button>
       </div>
-      {sources === undefined ? (
+      {visibleSources === undefined ? (
         <Loading rows={3} />
       ) : (
         <>
-          {sources.length === 0 ? (
+          {visibleSources.length === 0 ? (
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border border-dashed px-3 py-2.5 text-xs">
               <p className="min-w-0 flex-1 text-muted-foreground">
                 {translateText("list.empty")}
               </p>
-              <Button size="sm" onClick={() => setAdding("eta")}>
-                {translateText("list.addTokenPlan", {
-                  name: MODEL_SOURCES.eta.name,
-                })}
+              <Button size="sm" onClick={() => setAdding(true)}>
+                {translateText("actions.add")}
               </Button>
             </div>
           ) : (
@@ -110,7 +110,7 @@ export function ProviderSettings() {
               aria-label={translateText("list.label")}
               className="divide-y border"
             >
-              {sources.map((source) => (
+              {visibleSources.map((source) => (
                 <SourceRow
                   key={source.key}
                   source={source}
@@ -122,13 +122,7 @@ export function ProviderSettings() {
           )}
         </>
       )}
-      {adding === false ? null : (
-        <AddSourceDialog
-          open
-          onOpenChange={setAdding}
-          {...(adding === true ? {} : { initialPreset: adding })}
-        />
-      )}
+      {adding ? <AddSourceDialog open onOpenChange={setAdding} /> : null}
     </div>
   );
 }

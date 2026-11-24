@@ -15,8 +15,7 @@
     "empty": "还没有模型来源。添加一个，智能体才有模型可用。",
     "modelCount": "{{count}} 个模型",
     "modelCount_one": "{{count}} 个模型",
-    "modelCount_other": "{{count}} 个模型",
-    "addTokenPlan": "添加 {{name}}"
+    "modelCount_other": "{{count}} 个模型"
   },
   "via": {
     "subscription": "订阅登录",
@@ -48,8 +47,7 @@
     "presets": {
       "custom": "OpenAI 兼容接口",
       "local": "本机模型",
-      "localHint": "Ollama、LM Studio",
-      "tokenPlanHint": "一个 API 密钥可用多家模型"
+      "localHint": "Ollama、LM Studio"
     },
     "keyLabel": "{{name}} 的 API key",
     "keyOptional": "API key（可不填）",
@@ -70,7 +68,6 @@
     "accountReady": "已连上 {{name}}，带来 {{count}} 个模型。",
     "accountReady_one": "已连上 {{name}}，带来 {{count}} 个模型。",
     "accountReady_other": "已连上 {{name}}，带来 {{count}} 个模型。",
-    "recommended": "推荐",
     "getKey": "获取 key",
     "sources": {
       "commandcode": {
