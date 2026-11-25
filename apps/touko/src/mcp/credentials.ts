@@ -29,6 +29,11 @@ export class CredentialRows implements CredentialStore {
     return this.#table.read(INTEGRATION, serverKey, kind) !== undefined;
   }
 
+  /** When this credential was saved (epoch milliseconds); undefined when none is stored. */
+  savedAt(serverKey: string, kind: CredentialKind): number | undefined {
+    return this.#table.writtenAt(INTEGRATION, serverKey, kind);
+  }
+
   async get<K extends CredentialKind>(
     serverKey: string,
     kind: K,

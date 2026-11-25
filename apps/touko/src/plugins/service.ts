@@ -19,7 +19,11 @@ import type {
   PluginView,
   Redaction,
 } from "@touko/client-contracts";
-import type { McpConfigSource } from "@touko/mcp";
+import type {
+  CredentialRecord,
+  McpConfigSource,
+  RefreshStoredTokensOptions,
+} from "@touko/mcp";
 import type { RuntimeExtras, SessionMeta } from "@touko/server";
 import type { Database } from "bun:sqlite";
 import type { Buffer } from "node:buffer";
@@ -37,12 +41,17 @@ import {
 } from "@touko/client-contracts/plugin-fields";
 import {
   claimServerNames,
+  mcpServerKey,
   pluginChunks,
   pluginMcpSources,
+  resolvePluginServers,
   runtimeExtras,
   serversConfig,
   serverSupported,
+  toMcpEntries,
 } from "@touko/daemon";
+import { createRefreshDedupingFetch, refreshStoredTokens } from "@touko/mcp";
+import { CredentialRows } from "../mcp/credentials";
 import { PluginRegistry } from "./registry";
 import { PluginRows } from "./store";
 
@@ -56,7 +65,11 @@ export interface PluginsOptions {
   /** Say that what plugins are, or what agents make of them, moved. */
   changed: () => void;
   warn: (message: string) => void;
+  /** The shared fetch used when an OAuth sign-in needs refreshing. */
+  fetchFn?: RefreshStoredTokensOptions["fetchFn"];
 }
+
+const EXPIRY_MARGIN_MS = 60_000;
 
 const messageOf = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
@@ -84,6 +97,9 @@ export class Plugins {
   readonly #hub: MachineHub;
   readonly #changed: () => void;
   readonly #warn: (message: string) => void;
+  readonly #signIns: CredentialRows;
+  readonly #refreshFetch: RefreshStoredTokensOptions["fetchFn"];
+  readonly #handedOut = new Map<string, string>();
   /** What a daemon has, by machine, of the commands asked about. */
   readonly #found = new Map<string, Set<string>>();
   /** The sends in flight, by `machine:hash`. */
@@ -106,6 +122,8 @@ export class Plugins {
     this.#hub = options.hub;
     this.#changed = options.changed;
     this.#warn = options.warn;
+    this.#signIns = new CredentialRows(options.db, options.key);
+    this.#refreshFetch = options.fetchFn ?? createRefreshDedupingFetch();
     // A machine that connects (or reconnects) is asked again what it has.
     options.hub.onReady(() => void this.recheck());
   }
@@ -194,14 +212,98 @@ export class Plugins {
   async runtimeExtrasFor(meta: SessionMeta): Promise<RuntimeExtras> {
     const { agentId } = meta;
     if (agentId === undefined) return {};
+    const external = meta.runtime !== undefined && meta.runtime !== "touko";
     return await runtimeExtras(
-      this.active(agentId).map((entry) => ({
-        plugin: entry.plugin!,
-        hash: entry.hash!,
-        config: serversConfig(entry.plugin!, this.rows.values(entry.name)),
-      })),
+      await Promise.all(
+        this.active(agentId).map(async (entry) => {
+          const config = serversConfig(
+            entry.plugin!,
+            this.rows.values(entry.name),
+          );
+          return {
+            plugin: entry.plugin!,
+            hash: entry.hash!,
+            config: external ? await this.#withSignIns(entry, config) : config,
+          };
+        }),
+      ),
       { dataDir: this.#dataDir, runtime: meta.runtime, warn: this.#warn },
     );
+  }
+
+  async #withSignIns(
+    entry: PluginEntry,
+    config: ReturnType<typeof serversConfig>,
+  ): Promise<ReturnType<typeof serversConfig>> {
+    const resolved = resolvePluginServers(
+      [{ plugin: entry.plugin!, config }],
+      this.#dataDir,
+      () => {},
+    );
+    const entries = toMcpEntries(resolved);
+    const next = { ...config };
+    for (const server of resolved) {
+      if (
+        server.type !== "streamable-http" ||
+        entries[server.name]?.auth !== "oauth" ||
+        Object.keys(server.headers).some(
+          (name) => name.toLowerCase() === "authorization",
+        )
+      )
+        continue;
+      const token = await this.#signInToken(entry.name, server);
+      if (token === undefined) continue;
+      next[server.server] = {
+        ...config[server.server],
+        headers: {
+          ...config[server.server]?.headers,
+          Authorization: `Bearer ${token}`,
+        },
+      };
+    }
+    return next;
+  }
+
+  async #signInToken(
+    plugin: string,
+    server: { server: string; url: string },
+  ): Promise<string | undefined> {
+    const who = `plugin ${plugin}: server ${server.server}`;
+    const serverKey = mcpServerKey(server.url);
+    let tokens: CredentialRecord["tokens"] | undefined =
+      await this.#signIns.get(serverKey, "tokens");
+    if (tokens === undefined) {
+      this.#warn(`[touko] ${who} has no sign-in; it is sent without a token`);
+      return undefined;
+    }
+    const savedAt = this.#signIns.savedAt(serverKey, "tokens");
+    if (
+      tokens.expires_in !== undefined &&
+      savedAt !== undefined &&
+      savedAt + tokens.expires_in * 1000 - EXPIRY_MARGIN_MS <= Date.now()
+    ) {
+      try {
+        tokens = await refreshStoredTokens({
+          serverKey,
+          serverUrl: server.url,
+          store: this.#signIns,
+          fetchFn: this.#refreshFetch,
+        });
+      } catch {
+        this.#warn(
+          `[touko] ${who}: its sign-in expired and could not be refreshed; it is sent without a token`,
+        );
+        return undefined;
+      }
+      if (tokens === undefined) {
+        this.#warn(
+          `[touko] ${who}: its sign-in expired and has no refresh token; it is sent without a token`,
+        );
+        return undefined;
+      }
+    }
+    this.#handedOut.set(`${plugin}.${server.server}`, tokens.access_token);
+    return tokens.access_token;
   }
 
   /**
@@ -263,6 +365,8 @@ export class Plugins {
             readable.add(`${entry.name}.${field.name}`);
       }
     const redactions: Redaction[] = [];
+    for (const [label, value] of this.#handedOut)
+      redactions.push({ value, label: `[secret ${label} sign-in]` });
     for (const entry of this.registry.entries()) {
       if (entry.plugin === undefined) continue;
       const values = this.rows.values(entry.name);
@@ -284,6 +388,8 @@ export class Plugins {
   async openOn(link: MachineLink, agentId: string): Promise<OpenedPlugin[]> {
     const active = this.active(agentId);
     if (active.length === 0) return [];
+    const runtime = this.#agents.get(agentId)?.runtime;
+    const external = runtime !== undefined && runtime !== "touko";
     const { missing } = await link.machine("pluginHave", {
       hashes: [...new Set(active.map((entry) => entry.hash!))],
     });
@@ -297,11 +403,11 @@ export class Plugins {
         );
         continue;
       }
+      const config = serversConfig(entry.plugin!, this.rows.values(entry.name));
       opened.push({
         name: entry.name,
         hash: entry.hash!,
-        // An external runtime and Touko's own loop both start the servers on the machine.
-        servers: serversConfig(entry.plugin!, this.rows.values(entry.name)),
+        servers: external ? await this.#withSignIns(entry, config) : config,
       });
     }
     return opened;
