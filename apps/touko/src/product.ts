@@ -603,8 +603,8 @@ export function createProduct(options: {
     warn,
     { publicUrl: options.publicUrl },
   );
-  const runHooks = combineRunHooks(
-    memory === undefined
+  const runHooks = combineRunHooks([
+    ...(memory === undefined
       ? []
       : [
           memoryRunHooks(memory, (run) => {
@@ -615,8 +615,13 @@ export function createProduct(options: {
               made.captain?.memoryEnabled({ conversationId: key }) !== false
             );
           }),
-        ],
-  );
+        ]),
+    {
+      afterRun: (run) => {
+        if (run.status === "done") made.captain?.replyEnded(run.replyId);
+      },
+    },
+  ]);
   const engine = new Engine({
     db,
     attachments,
