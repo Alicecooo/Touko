@@ -48,15 +48,6 @@ AGPL 协议约束该独立程序；Touko 自身代码依旧使用 MIT。
 
 ## 衍生/改编代码
 
-### Gemini CLI（终端渲染模块）
-
-`apps/tui/src/ui/gemini/` 目录下，Markdown、代码高亮、表格、Diff 渲染逻辑改编自
-[Gemini CLI](https://github.com/google-gemini/gemini-cli)（源路径 `packages/cli/src/ui/`，commit `62bab5b`）。
-该模块会打包进 TUI 构建产物以及所有编译版 Touko。
-
-- 版权 2025 Google LLC，协议为 [Apache License 2.0](apps/tui/src/ui/gemini/LICENSE)，**不属于 Touko MIT 许可范围**
-- 每一个改编文件都保留原始许可头，并且标注了针对 Touko 的改动说明
-
 ### pi-mcp-adapter / opencode（MCP 相关）
 
 `packages/touko-mcp` 包含改编自 [pi-mcp-adapter](https://github.com/nicobailon/pi-mcp-adapter)、[opencode](https://github.com/anomalyco/opencode) 的代码，二者均为 MIT 许可。

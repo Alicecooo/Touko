@@ -2,8 +2,8 @@
 # every push to main: squash merges, `--no-verify` and bots skip the hook. A release
 # runs it over the whole repository (release.yml).
 #
-# The check runs as four parts on runners of their own, because the TUI's and the
-# host's tests each take minutes and slow each other down on one 2-core runner. Together
+# The check runs as three parts on runners of their own, because the host's tests
+# take minutes and slow the others down on one 2-core runner. Together
 # the parts run exactly the tasks of package.json's `check` (`check:affected`): change
 # one, change the other. A part that the change does not reach stops after checkout.
 # `check` passes only when every part did, so the status to require stays `check`.
@@ -41,15 +41,12 @@ jobs:
           - part: static
             name: format, build, types, lint, knip
             tasks: build typecheck lint //#lint:repo //#knip
-          - part: tui
-            name: test TUI
-            tasks: test --filter=@touko/tui
           - part: host
             name: test host
             tasks: test --filter=@touko/app
           - part: rest
             name: test the rest
-            tasks: test --filter=!@touko/tui --filter=!@touko/app
+            tasks: test --filter=!@touko/app
     env:
       # Tests that need a tool fail instead of skipping without it.
       CI: "1"
