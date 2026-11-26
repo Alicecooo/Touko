@@ -1,7 +1,7 @@
 /**
  * The shared wire across reconnects: what is subscribed again, what is kept on screen meanwhile,
  * what is rejected, and how long it waits. Both kinds of socket: one that reports its handshake
- * (the page's and the TUI's WebSocket) and one that does not (the phone's).
+ * (the browser client's WebSocket) and one that does not (the native client's).
  */
 import type { ClientFrame } from "@touko/client-wire-proto";
 import type { WireSocketEvents, WireState } from "../src/wire";

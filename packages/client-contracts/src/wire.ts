@@ -1,6 +1,6 @@
-// The client half of the pipe protocol (@touko/client-wire-proto), shared by the web page, the TUI
-// and the phone app. Each of them only says how a socket is opened and where the state is kept
-// (zustand for the page and the TUI, signals on the phone); the rules are here, once.
+// The client half of the pipe protocol (@touko/client-wire-proto), shared by the web page and the
+// native app. Each only says how a socket is opened and where the state is kept (zustand on the page,
+// signals in the app); the rules are here, once.
 //
 // - `hello` (the first frame, again after every reconnect): the ops, the mounted plugins and the
 //   state of the eager targets, so a client draws before it asks for anything.

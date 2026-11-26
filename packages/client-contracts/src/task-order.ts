@@ -7,7 +7,7 @@
  * the places they already hold. Places that held an `in_review` task still hold one afterwards, so
  * the order between statuses is the list's own and never changes; inside a status the running
  * tasks take its first places, the queued ones the next, the rest the last, each in the order the
- * list had them. Web, mobile and the TUI all import it from here.
+ * list had them. Web and the native app both import it from here.
  */
 import type { BoardTaskStatus, TaskRunStatus } from "./tasks";
 

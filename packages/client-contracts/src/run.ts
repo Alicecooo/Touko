@@ -2,7 +2,7 @@ import type { AgentMessage } from "./data";
 import type { ProcessStep, ToolActivity } from "./product";
 import type { ViewMessageRow } from "./types";
 
-// How a reply reads, for every client: the web, the TUI and the phone draw what these return and
+// How a reply reads, for every client: the web and native app draw what these return and
 // only decide how it looks.
 //
 // What a member's session is doing in the run that is in flight, as the blocks a reply is drawn
