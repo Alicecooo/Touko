@@ -33,15 +33,20 @@ export function mobileSchedule(schedule: RoutineSchedule) {
     : scheduleLabel(schedule);
 }
 
+function distance(minutes: number, direction: "In" | "Ago") {
+  if (minutes < 1) return uiText("routineThisMinute");
+  const unit = minutes >= 1440 ? "Day" : minutes >= 60 ? "Hour" : "Minute";
+  const count = Math.floor(
+    minutes / (unit === "Day" ? 1440 : unit === "Hour" ? 60 : 1),
+  );
+  return uiText(
+    `routine${direction}${unit}${count === 1 ? "" : "s"}` as const,
+    { count },
+  );
+}
+
 export function runAgo(at: number) {
-  const minutes = Math.max(0, Math.floor((Date.now() - at) / 60_000));
-  const formatter = new Intl.RelativeTimeFormat(formatLocale(), {
-    numeric: "auto",
-  });
-  if (minutes >= 1440)
-    return formatter.format(-Math.floor(minutes / 1440), "day");
-  if (minutes >= 60) return formatter.format(-Math.floor(minutes / 60), "hour");
-  return formatter.format(-minutes, "minute");
+  return distance(Math.floor((Date.now() - at) / 60_000), "Ago");
 }
 
 export function runHistory(runs: RoutineSummary["runs"]) {
@@ -69,12 +74,5 @@ export function routineTime(at: number) {
 }
 
 export function clockDistance(at: number) {
-  const minutes = Math.max(0, Math.floor((at - Date.now()) / 60_000));
-  const formatter = new Intl.RelativeTimeFormat(formatLocale(), {
-    numeric: "auto",
-  });
-  if (minutes >= 1440)
-    return formatter.format(Math.floor(minutes / 1440), "day");
-  if (minutes >= 60) return formatter.format(Math.floor(minutes / 60), "hour");
-  return formatter.format(minutes, "minute");
+  return distance(Math.floor((at - Date.now()) / 60_000), "In");
 }
