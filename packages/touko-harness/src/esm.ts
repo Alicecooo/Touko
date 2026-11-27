@@ -597,10 +597,13 @@ export function openEsmSession(options: EsmSessionOptions): EsmSession {
     await hydrate();
     await frames.run(frame, async () => {
       try {
+        call.signal?.throwIfAborted();
         const realm = agent.realm();
         const module = snippetSource(source, (s) => realm.parses(s));
+        await abortable(agent.wake(), call.signal);
+        call.signal?.throwIfAborted();
         const result = await abortable(
-          agent.run(module, {
+          agent.realm().evaluate(module, {
             identifier: file,
             ...(timeoutMs === undefined ? {} : { timeoutMs }),
           }),
@@ -808,12 +811,18 @@ export function openEsmSession(options: EsmSessionOptions): EsmSession {
         `touko.define(${JSON.stringify(args.name)}, ${source}, ${JSON.stringify({ desc: args.desc })});`,
         `export default value;`,
       ].join("\n");
-      const result = await evaluate(
-        wrapper,
-        join(runsDir, `${stamp(run.call)}.js`),
-        run.call,
-        undefined,
-      );
+      let result: ToolResult;
+      try {
+        result = await evaluate(
+          wrapper,
+          join(runsDir, `${stamp(run.call)}.js`),
+          run.call,
+          undefined,
+        );
+      } catch (error) {
+        if (!existed) rmSync(file, { force: true });
+        throw error;
+      }
       if (result.isError === true) {
         if (!existed) rmSync(file, { force: true });
         return result;
