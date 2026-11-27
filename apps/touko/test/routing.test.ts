@@ -44,7 +44,7 @@ describe("a message that names members", () => {
     >(`conversations.${group.id}`, "members")!;
     expect(members.find((m) => m.agentId === ada.id)?.sessionId).toBeNull();
     expect(members.find((m) => m.agentId === bob.id)?.sessionId).toMatch(
-      /^eta-/,
+      /^touko-/,
     );
   });
 

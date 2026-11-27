@@ -179,9 +179,9 @@ describe("search", () => {
   it("finds directories by name under the home, the name's match first", async () => {
     const at = await home();
     await dirs(at, [
-      "Developer/eta/apps/web",
+      "Developer/touko/apps/web",
       "Developer/touko-web-old",
-      "src/etaweb/.git",
+      "src/toukoweb/.git",
       "Developer/website",
     ]);
     const places = new Places({
@@ -189,19 +189,19 @@ describe("search", () => {
       os: process.platform,
       run: programs().run,
     });
-    const found = await places.search("eta");
+    const found = await places.search("touko");
     expect(found.matches.map((m) => m.display).slice(0, 3)).toEqual([
-      display("~/Developer/eta"),
+      display("~/Developer/touko"),
       display("~/Developer/touko-web-old"),
-      display("~/src/etaweb"),
+      display("~/src/toukoweb"),
     ]);
     expect(
-      found.matches.find((m) => m.display === display("~/src/etaweb"))?.git,
+      found.matches.find((m) => m.display === display("~/src/toukoweb"))?.git,
     ).toBe(true);
     // Across the path when the name alone does not match.
     expect(
-      (await places.search("eta web")).matches.map((m) => m.display),
-    ).toContain(display("~/Developer/eta/apps/web"));
+      (await places.search("touko web")).matches.map((m) => m.display),
+    ).toContain(display("~/Developer/touko/apps/web"));
     expect((await places.search("")).matches).toEqual([]);
   });
 

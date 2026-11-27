@@ -9,7 +9,7 @@ const STOP_WHEN_READY = fileURLToPath(
   new URL("fixtures/stop-when-ready.ts", import.meta.url),
 );
 
-describe("Touko host stopped as soon as it is ready", () => {
+describe("stopping the Touko host as soon as it is ready", () => {
   // Windows has no SIGTERM to send oneself; a stop there comes over the stop pipe.
   it.skipIf(process.platform === "win32")(
     "closes and exits 0 rather than dying of the signal",

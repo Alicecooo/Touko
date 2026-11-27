@@ -91,7 +91,7 @@ describe("switching the steward", () => {
     >(`conversations.${group.id}`, "members")!;
     expect(members.map((member) => member.agentId)).toEqual([ada.id, bob.id]);
     expect(members[0]!.sessionId).not.toBe(members[1]!.sessionId);
-    expect(members[1]!.sessionId).toMatch(/^eta-/);
+    expect(members[1]!.sessionId).toMatch(/^touko-/);
 
     // His next wake is told nothing he has seen.
     await talk("m4");

@@ -275,7 +275,7 @@ describe("the private chat", () => {
       `conversations.${conversation.id}`,
       "members",
     )!;
-    expect(members[0]?.sessionId).toMatch(/^eta-/);
+    expect(members[0]?.sessionId).toMatch(/^touko-/);
   });
 
   it("opens the chat again when it was put away", async () => {

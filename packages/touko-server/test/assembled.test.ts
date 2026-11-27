@@ -171,7 +171,7 @@ describe("a server started the way main starts it", () => {
     const created = (await first.call("sessions", "create", {
       cwd: "/work/eta",
     })) as { session: string };
-    expect(created.session).toMatch(/^eta-/);
+    expect(created.session).toMatch(/^touko-/);
     await until(() =>
       first.frames.some(
         (frame) =>
